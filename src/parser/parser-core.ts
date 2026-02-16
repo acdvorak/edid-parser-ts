@@ -7,6 +7,8 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import type { IntClosedRange } from 'type-fest';
+
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
 import { isTruthy } from '../util/truthy';
 import { getVendorInfo } from '../vids/vendor-funcs';
@@ -17,9 +19,19 @@ import type {
   BaseExtensionBlock,
   BasicDisplayParams,
   ChromaticityCoordinates,
+  ColorChannelBitDepth,
   ColorGamut,
+  DisplayDeviceTechnologyCode,
+  DisplayDeviceTechnologyLabel,
+  DisplayDeviceThemePreferenceCode,
+  DisplayDeviceThemePreferenceLabel,
   DisplayIdAdaptiveSyncDataBlock,
+  DisplayIdAudioSpeakerInformationCode,
+  DisplayIdAudioSpeakerInformationLabel,
   DisplayIdColorCharacteristicsDataBlock,
+  DisplayIdColorInformationCode,
+  DisplayIdColorInformationLabel,
+  DisplayIdContentProtectionCode,
   DisplayIdCta861DataBlock,
   DisplayIdDataBlock,
   DisplayIdDetailedTiming,
@@ -28,11 +40,22 @@ import type {
   DisplayIdDisplayParametersDataBlock,
   DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
   DisplayIdExtensionData,
+  DisplayIdInterfaceTypeLabel,
+  DisplayIdLuminanceInformationCode,
+  DisplayIdLuminanceInformationLabel,
+  DisplayIdNativeColorDepthCode,
+  DisplayIdNativeGammaEotf,
   DisplayIdPrimaryUseCaseCode,
   DisplayIdPrimaryUseCaseMap,
   DisplayIdProductIdentificationDataBlock,
+  DisplayIdProductIdKnownOuiNumber,
+  DisplayIdProductIdKnownOuiString,
   DisplayIdProductTypeCode,
   DisplayIdProductTypeMap,
+  DisplayIdScanOrientationCode,
+  DisplayIdScanOrientationLabel,
+  DisplayIdSpreadSpectrumCode,
+  DisplayIdSupportedRgbBitsPerColorCode,
   DisplayIdTimingDataBlock,
   DisplayIdVersion,
   Dtd,
@@ -41,7 +64,6 @@ import type {
   ExtendedTagDataBlock,
   FeatureSupport,
   HdmiVersion,
-  InputSignalBitDepth,
   NativeResolution,
   ParsedBaseEdidBlock,
   ParsedEdid,
@@ -1600,6 +1622,56 @@ function parseVendorDataBlockHDMIForum(
   return vendorBlock;
 }
 
+function parseVendorDataBlockAMD(
+  reader: BlockReader,
+  startAddress: number,
+  blockLength: number,
+  vendorBlock: VendorDataBlock,
+): VendorDataBlock {
+  if (blockLength < 11) {
+    vendorBlock.error = 'AMD VSDB too short';
+    return vendorBlock;
+  }
+
+  const dataByte = (index: number): number | undefined =>
+    reader.u8(startAddress + index);
+
+  const versionMajor = dataByte(3);
+  const versionMinor = dataByte(4);
+  const minRefreshRateHz = dataByte(5);
+  const maxRefreshRateHz = dataByte(6);
+  const flags1x = dataByte(7);
+  const flags2x = dataByte(8);
+  const maximumLuminanceCode = dataByte(9);
+  const minimumLuminanceCode = dataByte(10);
+
+  vendorBlock.amdVersionMajor = versionMajor;
+  vendorBlock.amdVersionMinor = versionMinor;
+  if (versionMajor !== undefined && versionMinor !== undefined) {
+    vendorBlock.amdVersionString = `${versionMajor}.${versionMinor}`;
+  }
+
+  vendorBlock.amdMinRefreshRateHz = minRefreshRateHz;
+  vendorBlock.amdMaxRefreshRateHz = maxRefreshRateHz;
+  vendorBlock.vrrMinHz = minRefreshRateHz;
+  vendorBlock.vrrMaxHz = maxRefreshRateHz;
+
+  vendorBlock.amdFlags1x = flags1x;
+  vendorBlock.amdFlags2x = flags2x;
+
+  vendorBlock.amdMaximumLuminanceCode = maximumLuminanceCode;
+  vendorBlock.amdMaximumLuminanceCdPerM2 =
+    decodeCtaLuminanceCodeToCdPerM2(maximumLuminanceCode);
+
+  vendorBlock.amdMinimumLuminanceCode = minimumLuminanceCode;
+  vendorBlock.amdMinimumLuminanceCdPerM2 = decodeCtaMinLuminanceCodeToCdPerM2(
+    minimumLuminanceCode,
+    vendorBlock.amdMaximumLuminanceCdPerM2,
+  );
+
+  return vendorBlock;
+}
+
 function parseVendorDataBlock(
   reader: BlockReader,
   startAddress: number,
@@ -1643,6 +1715,15 @@ function parseVendorDataBlock(
       );
     }
     return parseVendorDataBlockHDMI20(
+      reader,
+      startAddress,
+      blockLength,
+      vendorBlock,
+    );
+  }
+
+  if (vendorBlock.ieeeOui === IEEE_OUI_TYPE.AMD.value) {
+    return parseVendorDataBlockAMD(
       reader,
       startAddress,
       blockLength,
@@ -2005,11 +2086,15 @@ function parseHDRStaticMetadataDataBlock(
     const maxLum = reader.u8(startAddress + 3);
     if (maxLum !== undefined) {
       extendedTagBlock.desiredContentMaxLuminanceCode = maxLum;
+      extendedTagBlock.desiredContentMaxLuminanceCdPerM2 =
+        decodeCtaLuminanceCodeToCdPerM2(maxLum);
     }
     const maxFrameAvgLum = reader.u8(startAddress + 4);
     if (maxFrameAvgLum !== undefined) {
       extendedTagBlock.desiredContentMaxFrameAverageLuminanceCode =
         maxFrameAvgLum;
+      extendedTagBlock.desiredContentMaxFrameAverageLuminanceCdPerM2 =
+        decodeCtaLuminanceCodeToCdPerM2(maxFrameAvgLum);
     }
   }
 
@@ -2017,6 +2102,11 @@ function parseHDRStaticMetadataDataBlock(
     const minLum = reader.u8(startAddress + 5);
     if (minLum !== undefined) {
       extendedTagBlock.desiredContentMinLuminanceCode = minLum;
+      extendedTagBlock.desiredContentMinLuminanceCdPerM2 =
+        decodeCtaMinLuminanceCodeToCdPerM2(
+          minLum,
+          extendedTagBlock.desiredContentMaxLuminanceCdPerM2,
+        );
     }
   }
 
@@ -2747,6 +2837,8 @@ const DISPLAYID_DATA_BLOCK_TAG = {
 
 // TODO(acdvorak): Refactor
 const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
+  0x00: 'no_product_type',
+  0x02: 'display_panel_or_other_transducer',
   0x03: 'standalone_display_device',
   0x06: 'direct_drive_monitor',
   0x07: 'extension_section',
@@ -2755,7 +2847,11 @@ const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
 // TODO(acdvorak): Refactor
 const DISPLAYID_PRIMARY_USE_CASE_LABELS: DisplayIdPrimaryUseCaseMap = {
   0x00: 'generic_display',
+  0x01: 'test_structure_test_equipment_only',
+  0x02: 'generic_display',
   0x05: 'desktop_gaming_display',
+  0x06: 'presentation_display',
+  0x07: 'head_mounted_virtual_reality_display',
 };
 
 function readU16Le(
@@ -2781,6 +2877,55 @@ function readU24Le(
     return undefined;
   }
   return (b2 << 16) | (b1 << 8) | b0;
+}
+
+function readF16Le(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): number | undefined {
+  const raw = readU16Le(bytes, offset);
+  if (raw === undefined) {
+    return undefined;
+  }
+
+  const sign = (raw & 0x8000) !== 0 ? -1 : 1;
+  const exponent = (raw >> 10) & 0x1f;
+  const fraction = raw & 0x03ff;
+
+  if (exponent === 0) {
+    if (fraction === 0) {
+      return sign === 1 ? 0 : -0;
+    }
+    return sign * (fraction / 1024) * 2 ** -14;
+  }
+
+  if (exponent === 0x1f) {
+    if (fraction === 0) {
+      return sign * Number.POSITIVE_INFINITY;
+    }
+    return Number.NaN;
+  }
+
+  return sign * (1 + fraction / 1024) * 2 ** (exponent - 15);
+}
+
+function decodeCtaLuminanceCodeToCdPerM2(
+  code: number | undefined,
+): number | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+  return 50 * 2 ** (code / 32);
+}
+
+function decodeCtaMinLuminanceCodeToCdPerM2(
+  minCode: number | undefined,
+  maxLuminanceCdPerM2: number | undefined,
+): number | undefined {
+  if (minCode === undefined || maxLuminanceCdPerM2 === undefined) {
+    return undefined;
+  }
+  return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
 }
 
 function formatOui(oui: number | undefined): string | undefined {
@@ -2816,31 +2961,191 @@ function decodeDisplayIdColorPoint(
 }
 
 function decodeDisplayIdInterfaceBpcMask(
-  value: number,
-): InputSignalBitDepth[] | undefined {
+  value: number | undefined,
+): ColorChannelBitDepth[] | undefined {
+  // TODO: Change this to a bitmask, and fix the value checks.
   if (value === 0x0e || value === 0x07) {
     return [8, 10, 12];
   }
   if (value === 0x01) {
     return [8];
   }
-
   return undefined;
 }
 
 function decodeDisplayIdInterfaceFeaturesBpc(
-  value: number,
-): InputSignalBitDepth[] | undefined {
-  if (value === 0x01) {
-    return [8];
+  value: number | undefined,
+): ColorChannelBitDepth[] | undefined {
+  if (value == null) {
+    return undefined;
   }
-  if (value === 0x06) {
-    return [8, 10];
+
+  const depths: ColorChannelBitDepth[] = [];
+  if (value & 0x02) {
+    depths.push(8);
   }
-  if (value === 0x07) {
-    return [8, 10, 12];
+  if (value & 0x04) {
+    depths.push(10);
   }
-  return undefined;
+  if (value & 0x01) {
+    depths.push(12);
+  }
+  return depths;
+}
+
+function decodeDisplayIdScanOrientationLabel(
+  code: DisplayIdScanOrientationCode | undefined,
+): DisplayIdScanOrientationLabel | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+
+  const labelMap = {
+    0: 'left_to_right_top_to_bottom',
+    1: 'right_to_left_top_to_bottom',
+    2: 'left_to_right_bottom_to_top',
+    3: 'right_to_left_bottom_to_top',
+    4: 'top_to_bottom_left_to_right',
+    5: 'bottom_to_top_left_to_right',
+    6: 'top_to_bottom_right_to_left',
+    7: 'bottom_to_top_right_to_left',
+  } as const satisfies Record<
+    DisplayIdScanOrientationCode,
+    DisplayIdScanOrientationLabel
+  >;
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
+}
+
+function decodeDisplayIdLuminanceInformationLabel(
+  code: DisplayIdLuminanceInformationCode | undefined,
+): DisplayIdLuminanceInformationLabel | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+  const labelMap = {
+    0: 'minimum_guaranteed_value',
+    1: 'deprecated',
+    2: 'guidance_for_source_device',
+    3: 'reserved',
+  } as const satisfies Record<
+    DisplayIdLuminanceInformationCode,
+    DisplayIdLuminanceInformationLabel
+  >;
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
+}
+
+function decodeDisplayIdColorInformationLabel(
+  code: DisplayIdColorInformationCode | undefined,
+): DisplayIdColorInformationLabel | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+  const labelMap = {
+    0: 'cie_1931',
+    1: 'cie_1976',
+    2: 'ictcp',
+    3: 'reserved',
+  } as const satisfies Record<
+    DisplayIdColorInformationCode,
+    DisplayIdColorInformationLabel
+  >;
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
+}
+
+function decodeDisplayIdAudioSpeakerInformationLabel(
+  code: DisplayIdAudioSpeakerInformationCode | undefined,
+): DisplayIdAudioSpeakerInformationLabel | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+
+  const labelMap = {
+    0: 'integrated',
+    1: 'not_integrated',
+  } as const satisfies Record<
+    DisplayIdAudioSpeakerInformationCode,
+    DisplayIdAudioSpeakerInformationLabel
+  >;
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
+}
+
+function decodeDisplayIdNativeColorDepthBpc(
+  code: number | undefined,
+): ColorChannelBitDepth | undefined {
+  if (code === undefined || code <= 0) {
+    return undefined;
+  }
+  return (code * 2 + 6) as ColorChannelBitDepth;
+}
+
+function decodeDisplayIdDisplayDeviceTechnologyLabel(
+  code: DisplayDeviceTechnologyCode | undefined,
+): DisplayDeviceTechnologyLabel | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+  const labelMap = {
+    0: 'unspecified',
+    1: 'active_matrix_lcd',
+    2: 'organic_led',
+    3: 'other',
+  } as const satisfies Record<
+    DisplayDeviceTechnologyCode,
+    DisplayDeviceTechnologyLabel
+  >;
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
+}
+
+function decodeDisplayIdDisplayDeviceThemePreferenceLabel(
+  code: DisplayDeviceThemePreferenceCode | undefined,
+): DisplayDeviceThemePreferenceLabel | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+
+  const labelMap = {
+    0: 'no_preference',
+    1: 'dark',
+    2: 'light',
+    3: 'reserved',
+  } as const satisfies Record<
+    DisplayDeviceThemePreferenceCode,
+    DisplayDeviceThemePreferenceLabel
+  >;
+
+  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
+  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
+}
+
+function decodeDisplayIdInterfaceFeaturesColorSpaceEotfCombinations(
+  bitmap: number | undefined,
+): string[] | undefined {
+  if (bitmap === undefined) {
+    return undefined;
+  }
+
+  const combinations: string[] = [];
+  if (bitmap & 0x01) {
+    combinations.push('srgb');
+  }
+  if (bitmap & 0x10) {
+    combinations.push('dci_p3');
+  }
+  if (bitmap & 0x40) {
+    combinations.push('bt_2020_st_2084');
+  }
+
+  return combinations.length > 0 ? combinations : undefined;
 }
 
 function parseDisplayIdDetailedTiming(
@@ -2892,7 +3197,7 @@ function parseDisplayIdDetailedTiming(
     hSyncPolarity: (horizontalSyncFlagsByte & 0x80) !== 0,
     vSyncPolarity: (verticalSyncFlagsByte & 0x80) !== 0,
     isPreferredTiming: (flags & 0x80) !== 0,
-    aspectRatioCode: flags & 0x0f,
+    aspectRatioCode: bitMaskOf(flags, 0x0f),
     rawDescriptorBytes: descriptor,
   };
 }
@@ -2974,7 +3279,7 @@ function parseDisplayIdAdaptiveSyncDataBlock(
     offset += descriptorLength
   ) {
     const descriptor = payload.slice(offset, offset + descriptorLength);
-    const minCode = descriptor[0];
+    const minCode = descriptor[2];
     const maxCode = descriptor[3];
     descriptors.push({
       descriptorFlagsByte0: descriptor[0] ?? 0,
@@ -2984,7 +3289,7 @@ function parseDisplayIdAdaptiveSyncDataBlock(
       descriptorFlagsByte4: descriptor[4] ?? 0,
       descriptorFlagsByte5: descriptor[5] ?? 0,
       minRefreshRateHz:
-        minCode !== undefined && minCode > 0 ? minCode + 1 : undefined,
+        minCode !== undefined && minCode > 0 ? minCode : undefined,
       maxRefreshRateHz:
         maxCode !== undefined && maxCode > 0 ? maxCode + 1 : undefined,
     });
@@ -3009,13 +3314,15 @@ function parseDisplayIdProductIdentificationDataBlock(
     payload[0] !== undefined &&
     payload[1] !== undefined &&
     payload[2] !== undefined
-      ? (payload[0] << 16) | (payload[1] << 8) | payload[2]
+      ? (((payload[0] << 16) |
+          (payload[1] << 8) |
+          payload[2]) as DisplayIdProductIdKnownOuiNumber)
       : undefined;
   const productCode = readU16Le(payload, 3);
   const yearCode = payload[10];
   const manufactureYear =
     yearCode !== undefined && yearCode > 0 ? 2000 + yearCode : undefined;
-  const productIdScheme = payload[11];
+  const productIdScheme = payload[11] as 0 | 4 | 7 | 12 | 13;
 
   const productIdBytes = payload.slice(12);
   const productId = productIdBytes.length
@@ -3033,12 +3340,37 @@ function parseDisplayIdProductIdentificationDataBlock(
     rawPayload: payload,
     blockType: 'product_identification',
     oui,
-    ouiString: formatOui(oui),
+    ouiString: formatOui(oui) as DisplayIdProductIdKnownOuiString | undefined,
     productCode,
     manufactureYear,
     productIdScheme,
     productId: productId && productId.length > 0 ? productId : undefined,
   };
+}
+
+function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
+  value: number | null | undefined,
+  mask: TMask,
+): 0 | IntClosedRange<0, TMask> | undefined;
+function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
+  value: number | null | undefined,
+  rshift: (b: number) => number,
+  mask: TMask,
+): 0 | IntClosedRange<0, TMask> | undefined;
+function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
+  value: number | null | undefined,
+  two: TMask | ((b: number) => number),
+  three?: TMask | ((b: number) => number),
+): 0 | IntClosedRange<0, TMask> | undefined {
+  if (value == null) {
+    return undefined;
+  }
+  const mask = typeof two === 'number' ? two : (three as TMask);
+  const rshift =
+    typeof two === 'function'
+      ? two
+      : (three as ((b: number) => number) | undefined);
+  return ((rshift?.(value) ?? value) & mask) as IntClosedRange<0, TMask>;
 }
 
 function parseDisplayIdDisplayParametersDataBlock(
@@ -3048,6 +3380,22 @@ function parseDisplayIdDisplayParametersDataBlock(
 ): DisplayIdDisplayParametersDataBlock {
   const imageWidthTenthsMm = readU16Le(payload, 0);
   const imageHeightTenthsMm = readU16Le(payload, 2);
+
+  /** Feature Flags byte */
+  const ffb = payload[8];
+  const scanOrientationCode = bitMaskOf(ffb, 0x07);
+  const audioSpeakerInformationCode = bitMaskOf(ffb, (b) => b >> 3, 0x01);
+  const colorInformationCode = bitMaskOf(ffb, (b) => b >> 4, 0x03);
+  const luminanceInformationCode = bitMaskOf(ffb, (b) => b >> 6, 0x03);
+
+  /** Display Device Features byte */
+  const ddfb = payload[27];
+  const nativeColorDepthCode = bitMaskOf(
+    ddfb,
+    0x0f,
+  ) as DisplayIdNativeColorDepthCode;
+  const displayDeviceTechnologyCode = bitMaskOf(ddfb, (b) => b >> 4, 0x03);
+  const displayDeviceThemePreferenceCode = bitMaskOf(ddfb, (b) => b >> 6, 0x03);
 
   const primary1 = decodeDisplayIdColorPoint(payload, 9);
   const primary2 = decodeDisplayIdColorPoint(payload, 12);
@@ -3066,13 +3414,49 @@ function parseDisplayIdDisplayParametersDataBlock(
       imageHeightTenthsMm !== undefined ? imageHeightTenthsMm / 10 : undefined,
     nativeHorizontalPixels: readU16Le(payload, 4),
     nativeVerticalPixels: readU16Le(payload, 6),
-    featureFlagsByte: payload[8],
+    featureFlagsByte: ffb,
+    scanOrientationCode,
+    scanOrientationLabel:
+      decodeDisplayIdScanOrientationLabel(scanOrientationCode),
+    luminanceInformationCode,
+    luminanceInformationLabel: decodeDisplayIdLuminanceInformationLabel(
+      luminanceInformationCode,
+    ),
+    colorInformationCode,
+    colorInformationLabel:
+      decodeDisplayIdColorInformationLabel(colorInformationCode),
+    audioSpeakerInformationCode,
+    audioSpeakerInformationLabel: decodeDisplayIdAudioSpeakerInformationLabel(
+      audioSpeakerInformationCode,
+    ),
     nativeColorChromaticity: {
       primary1,
       primary2,
       primary3,
       whitePoint,
     },
+    nativeMaximumLuminanceFullCoverageCdPerM2: readF16Le(payload, 21),
+    nativeMaximumLuminance10PercentRectangularCoverageCdPerM2: readF16Le(
+      payload,
+      23,
+    ),
+    nativeMinimumLuminanceCdPerM2: readF16Le(payload, 25),
+    nativeColorDepthCode,
+    nativeColorDepthBitsPerColor:
+      decodeDisplayIdNativeColorDepthBpc(nativeColorDepthCode),
+    displayDeviceTechnologyCode,
+    displayDeviceTechnologyLabel: decodeDisplayIdDisplayDeviceTechnologyLabel(
+      displayDeviceTechnologyCode,
+    ),
+    displayDeviceThemePreferenceCode,
+    displayDeviceThemePreferenceLabel:
+      decodeDisplayIdDisplayDeviceThemePreferenceLabel(
+        displayDeviceThemePreferenceCode,
+      ),
+    nativeGammaEotf:
+      payload[28] !== undefined
+        ? (((payload[28] + 100) / 100) as DisplayIdNativeGammaEotf)
+        : undefined,
   };
 }
 
@@ -3081,22 +3465,18 @@ function parseDisplayIdDisplayInterfaceDataBlock(
   revision: number,
   payload: Uint8ClampedArray,
 ): DisplayIdDisplayInterfaceDataBlock {
-  const interfaceTypeCode =
-    payload[0] !== undefined ? payload[0] & 0x0f : undefined;
-  const linkCountCode =
-    payload[0] !== undefined ? (payload[0] >> 4) & 0x03 : undefined;
+  const interfaceTypeCode = bitMaskOf(payload[0], 0x0f);
+  const linkCountCode = bitMaskOf(payload[0], (b) => b >> 4, 0x03);
 
-  const interfaceTypeLabel =
+  const interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined =
     interfaceTypeCode === 0x04
       ? 'displayport'
       : interfaceTypeCode !== undefined
         ? `unknown_${interfaceTypeCode.toString(16).padStart(2, '0')}`
         : undefined;
 
-  const interfaceVersionMajor =
-    payload[1] !== undefined ? (payload[1] >> 4) & 0x0f : undefined;
-  const interfaceVersionMinor =
-    payload[1] !== undefined ? payload[1] & 0x0f : undefined;
+  const interfaceVersionMajor = bitMaskOf(payload[1], (b) => b >> 4, 0x0f);
+  const interfaceVersionMinor = bitMaskOf(payload[1], 0x0f);
 
   const numberOfLinks =
     linkCountCode !== undefined ? 1 << Math.min(3, linkCountCode) : undefined;
@@ -3112,20 +3492,11 @@ function parseDisplayIdDisplayInterfaceDataBlock(
     numberOfLinks,
     interfaceVersionMajor,
     interfaceVersionMinor,
-    supportedRgbBitsPerColor:
-      payload[2] !== undefined
-        ? decodeDisplayIdInterfaceBpcMask(payload[2])
-        : undefined,
-    supportedYCbCr444BitsPerColor:
-      payload[3] !== undefined
-        ? decodeDisplayIdInterfaceBpcMask(payload[3])
-        : undefined,
-    supportedYCbCr422BitsPerColor:
-      payload[4] !== undefined
-        ? decodeDisplayIdInterfaceBpcMask(payload[4])
-        : undefined,
-    contentProtectionCode: payload[5],
-    spreadSpectrumCode: payload[6],
+    supportedRgbBitsPerColor: decodeDisplayIdInterfaceBpcMask(payload[2]),
+    supportedYCbCr444BitsPerColor: decodeDisplayIdInterfaceBpcMask(payload[3]),
+    supportedYCbCr422BitsPerColor: decodeDisplayIdInterfaceBpcMask(payload[4]),
+    contentProtectionCode: payload[5] as DisplayIdContentProtectionCode,
+    spreadSpectrumCode: payload[6] as DisplayIdSpreadSpectrumCode,
   };
 }
 
@@ -3155,7 +3526,12 @@ function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
   revision: number,
   payload: Uint8ClampedArray,
 ): DisplayIdDisplayInterfaceFeaturesDataBlock {
-  const supportedRgbBitsPerColorCode = payload[0];
+  const supportedRgbBitsPerColorCode = payload[0] as
+    | DisplayIdSupportedRgbBitsPerColorCode
+    | undefined;
+
+  const colorSpaceEotfCombinationBitmap = readU24Le(payload, 6);
+
   return {
     tag,
     revision,
@@ -3163,11 +3539,14 @@ function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
     rawPayload: payload,
     blockType: 'display_interface_features',
     supportedRgbBitsPerColorCode,
-    supportedRgbBitsPerColor:
-      supportedRgbBitsPerColorCode !== undefined
-        ? decodeDisplayIdInterfaceFeaturesBpc(supportedRgbBitsPerColorCode)
-        : undefined,
-    colorSpaceEotfCombinationBitmap: readU24Le(payload, 6),
+    supportedRgbBitsPerColor: decodeDisplayIdInterfaceFeaturesBpc(
+      supportedRgbBitsPerColorCode,
+    ),
+    colorSpaceEotfCombinationBitmap,
+    supportedColorSpaceEotfCombinations:
+      decodeDisplayIdInterfaceFeaturesColorSpaceEotfCombinations(
+        colorSpaceEotfCombinationBitmap,
+      ),
   };
 }
 
@@ -3175,8 +3554,8 @@ function parseCtaDataBlocksFromDisplayIdPayload(
   payload: Uint8ClampedArray,
   parentReader: BlockReader,
   warnings: ParsedEdidWarning[],
-): Array<AnyDataBlock | undefined> {
-  const dataBlocks: Array<AnyDataBlock | undefined> = [];
+): AnyDataBlock[] {
+  const dataBlocks: AnyDataBlock[] = [];
   const context: ExtensionParseContext = {};
   const payloadReader: BlockReader = {
     blockIndex: parentReader.blockIndex,
@@ -3253,7 +3632,9 @@ function parseCtaDataBlocksFromDisplayIdPayload(
       );
     }
 
-    dataBlocks.push(dataBlock);
+    if (dataBlock) {
+      dataBlocks.push(dataBlock);
+    }
     startAddress = dataStart + blockLength;
   }
 
@@ -3650,9 +4031,9 @@ function getDtdRefreshRateHz(dtd: Dtd): number | undefined {
 }
 
 function maxBitDepth(
-  current: InputSignalBitDepth,
-  next: InputSignalBitDepth,
-): InputSignalBitDepth {
+  current: ColorChannelBitDepth,
+  next: ColorChannelBitDepth,
+): ColorChannelBitDepth {
   return next > current ? next : current;
 }
 
@@ -3714,7 +4095,7 @@ function buildFeatureSupport(
     colorGamuts.add('srgb');
   }
 
-  let maxInputSignalBitDepth: InputSignalBitDepth = 8;
+  let maxInputSignalBitDepth: ColorChannelBitDepth = 8;
   let supportsHDR10 = false;
   let supportsHDR10Plus = false;
   let supportsDolbyVision = false;
@@ -3907,12 +4288,24 @@ function buildFeatureSupport(
         }
         if (
           dataBlock.vrrMinHz !== undefined ||
-          dataBlock.vrrMaxHz !== undefined
+          dataBlock.vrrMaxHz !== undefined ||
+          dataBlock.amdMinRefreshRateHz !== undefined ||
+          dataBlock.amdMaxRefreshRateHz !== undefined
         ) {
           supportsVRR = true;
         }
-        addVrrMin(dataBlock.vrrMinHz);
-        addVrrMax(dataBlock.vrrMaxHz);
+        const vendorVrrMinHz = dataBlock.vrrMinHz;
+        const vendorVrrMaxHz = dataBlock.vrrMaxHz;
+        const amdMinRefreshRateHz = dataBlock.amdMinRefreshRateHz;
+        const amdMaxRefreshRateHz = dataBlock.amdMaxRefreshRateHz;
+        addVrrMin(vendorVrrMinHz);
+        addVrrMax(vendorVrrMaxHz);
+        if (amdMinRefreshRateHz !== vendorVrrMinHz) {
+          addVrrMin(amdMinRefreshRateHz);
+        }
+        if (amdMaxRefreshRateHz !== vendorVrrMaxHz) {
+          addVrrMax(amdMaxRefreshRateHz);
+        }
         continue;
       }
 

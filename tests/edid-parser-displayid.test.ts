@@ -6,17 +6,18 @@ import { parseEdid } from '../src/parser/parser-core';
 import type {
   DisplayIdAdaptiveSyncDataBlock,
   DisplayIdColorCharacteristicsDataBlock,
+  DisplayIdCta861DataBlock,
   DisplayIdDisplayInterfaceDataBlock,
+  DisplayIdDisplayInterfaceFeaturesDataBlock,
   DisplayIdDisplayParametersDataBlock,
   DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
   DisplayIdProductIdentificationDataBlock,
   DisplayIdTimingDataBlock,
+  ExtendedTagDataBlock,
+  VendorDataBlock,
 } from '../src/parser/parser-types';
 
-import {
-  LG_31MU97_BYTES,
-  SAMSUNG_ODYSSEY_G75F_BYTES,
-} from './edid-test-data';
+import { LG_31MU97_BYTES, SAMSUNG_ODYSSEY_G75F_BYTES } from './edid-test-data';
 
 function loadEdidBytesFromDecodedDump(relativePath: string): Uint8ClampedArray {
   const text = readFileSync(relativePath, 'utf8');
@@ -24,6 +25,35 @@ function loadEdidBytesFromDecodedDump(relativePath: string): Uint8ClampedArray {
   const matches = hexSection.match(/\b[0-9a-fA-F]{2}\b/g);
   const bytes = matches ? matches.map((hex) => Number.parseInt(hex, 16)) : [];
   return new Uint8ClampedArray(bytes);
+}
+
+function patchAmdVsdbRefreshRange(
+  bytes: Uint8ClampedArray,
+  minRefreshRateHz: number,
+  maxRefreshRateHz: number,
+): Uint8ClampedArray {
+  const patched = new Uint8ClampedArray(bytes);
+  let patchedPayloadCount = 0;
+
+  for (let index = 0; index <= patched.length - 7; index++) {
+    if (
+      patched[index] === 0x1a &&
+      patched[index + 1] === 0x00 &&
+      patched[index + 2] === 0x00 &&
+      patched[index + 3] === 0x03 &&
+      patched[index + 4] === 0x01
+    ) {
+      patched[index + 5] = minRefreshRateHz;
+      patched[index + 6] = maxRefreshRateHz;
+      patchedPayloadCount++;
+    }
+  }
+
+  if (patchedPayloadCount === 0) {
+    throw new Error('Expected at least one AMD CTA VSDB payload to patch.');
+  }
+
+  return patched;
 }
 
 function isTimingType1Block(
@@ -70,6 +100,17 @@ function isColorCharacteristicsBlock(
   );
 }
 
+function isDisplayInterfaceFeaturesBlock(
+  block: unknown,
+): block is DisplayIdDisplayInterfaceFeaturesDataBlock {
+  return (
+    typeof block === 'object' &&
+    block !== null &&
+    'blockType' in block &&
+    block.blockType === 'display_interface_features'
+  );
+}
+
 function isProductIdentificationBlock(
   block: unknown,
 ): block is DisplayIdProductIdentificationDataBlock {
@@ -90,6 +131,46 @@ function isDisplayParametersBlock(
     'blockType' in block &&
     block.blockType === 'display_parameters'
   );
+}
+
+function isCta861Block(block: unknown): block is DisplayIdCta861DataBlock {
+  return (
+    typeof block === 'object' &&
+    block !== null &&
+    'blockType' in block &&
+    block.blockType === 'cta_861'
+  );
+}
+
+function isExtendedTagDataBlock(block: unknown): block is ExtendedTagDataBlock {
+  return (
+    typeof block === 'object' &&
+    block !== null &&
+    'tag' in block &&
+    typeof block.tag === 'object' &&
+    block.tag !== null &&
+    'value' in block.tag &&
+    block.tag.value === 7
+  );
+}
+
+function isVendorDataBlock(block: unknown): block is VendorDataBlock {
+  return (
+    typeof block === 'object' &&
+    block !== null &&
+    'tag' in block &&
+    typeof block.tag === 'object' &&
+    block.tag !== null &&
+    'value' in block.tag &&
+    block.tag.value === 3
+  );
+}
+
+function getExtendedTagValue(block: ExtendedTagDataBlock): number | undefined {
+  if (typeof block.extendedTag === 'number') {
+    return block.extendedTag;
+  }
+  return block.extendedTag?.value;
 }
 
 function isAdaptiveSyncBlock(
@@ -119,7 +200,8 @@ describe('DisplayID Parsing', () => {
       'direct_drive_monitor',
     );
 
-    const timingBlock = extension.displayId?.dataBlocks.find(isTimingType1Block);
+    const timingBlock =
+      extension.displayId?.dataBlocks.find(isTimingType1Block);
     expect(timingBlock?.blockType).toBe('video_timing_type_1');
     if (!timingBlock) {
       throw new Error('Expected a DisplayID Type 1 timing block.');
@@ -141,12 +223,16 @@ describe('DisplayID Parsing', () => {
       'submodules/linuxhw-edid/Digital/Samsung/SAM7475/C879FAA9A4A1',
     );
     const parsed = parseEdid(bytes);
-    const dataBlocks = parsed.extensions.flatMap((ext) => ext.displayId?.dataBlocks ?? []);
+    const dataBlocks = parsed.extensions.flatMap(
+      (ext) => ext.displayId?.dataBlocks ?? [],
+    );
     const rangeBlock = dataBlocks.find(isDynamicRangeBlock);
 
     expect(rangeBlock?.blockType).toBe('dynamic_video_timing_range_limits');
     if (!rangeBlock) {
-      throw new Error('Expected a DisplayID dynamic timing range limits block.');
+      throw new Error(
+        'Expected a DisplayID dynamic timing range limits block.',
+      );
     }
 
     expect(rangeBlock.minPixelClockKhz).toBe(25000);
@@ -243,6 +329,230 @@ describe('DisplayID Parsing', () => {
     expect(parsed.featureSupport.maxVrrHz).toBe(120);
     expect(parsed.featureSupport.maxInputSignalBitDepth).toBe(10);
     expect(parsed.featureSupport.colorGamuts).toContain('rec_2020');
+  });
+
+  it('parses DisplayID 2.0 product identification and dynamic timing fields', () => {
+    const bytes = loadEdidBytesFromDecodedDump(
+      'submodules/linuxhw-edid/Digital/LG Display/LGD0784/54A5877CA461',
+    );
+    const parsed = parseEdid(bytes);
+    const dataBlocks = parsed.extensions.flatMap(
+      (ext) => ext.displayId?.dataBlocks ?? [],
+    );
+
+    const productBlock = dataBlocks.find(isProductIdentificationBlock);
+    expect(productBlock?.blockType).toBe('product_identification');
+    if (!productBlock) {
+      throw new Error('Expected a DisplayID product identification block.');
+    }
+
+    expect(productBlock.ouiString).toBe('3C-E6-24');
+    expect(productBlock.productCode).toBe(1924);
+    expect(productBlock.manufactureYear).toBe(2023);
+    expect(productBlock.productId).toBe('160WQG');
+
+    const dynamicRangeBlock = dataBlocks.find(isDynamicRangeBlock);
+    expect(dynamicRangeBlock?.blockType).toBe(
+      'dynamic_video_timing_range_limits',
+    );
+    if (!dynamicRangeBlock) {
+      throw new Error(
+        'Expected a DisplayID dynamic timing range limits data block.',
+      );
+    }
+
+    expect(dynamicRangeBlock.minPixelClockKhz).toBe(1175040);
+    expect(dynamicRangeBlock.maxPixelClockKhz).toBe(1175040);
+    expect(dynamicRangeBlock.minVerticalRefreshRateHz).toBe(60);
+    expect(dynamicRangeBlock.maxVerticalRefreshRateHz).toBe(240);
+    expect(dynamicRangeBlock.supportsSeamlessDynamicVideoTiming).toBe(true);
+  });
+
+  it('parses DisplayID 2.0 display parameters, adaptive-sync, and AMD CTA vendor fields', () => {
+    const bytes = loadEdidBytesFromDecodedDump(
+      'submodules/linuxhw-edid/Digital/BOE/BOE0D54/BAF8815FA834',
+    );
+    const parsed = parseEdid(bytes);
+    const dataBlocks = parsed.extensions.flatMap(
+      (ext) => ext.displayId?.dataBlocks ?? [],
+    );
+
+    const parametersBlock = dataBlocks.find(isDisplayParametersBlock);
+    expect(parametersBlock?.blockType).toBe('display_parameters');
+    if (!parametersBlock) {
+      throw new Error('Expected a DisplayID display parameters block.');
+    }
+
+    expect(parametersBlock.imageWidthMm).toBeCloseTo(387.8, 1);
+    expect(parametersBlock.imageHeightMm).toBeCloseTo(242.4, 1);
+    expect(parametersBlock.nativeHorizontalPixels).toBe(3840);
+    expect(parametersBlock.nativeVerticalPixels).toBe(2400);
+    expect(parametersBlock.scanOrientationLabel).toBe(
+      'left_to_right_top_to_bottom',
+    );
+    expect(parametersBlock.luminanceInformationLabel).toBe(
+      'guidance_for_source_device',
+    );
+    expect(parametersBlock.colorInformationLabel).toBe('cie_1931');
+    expect(parametersBlock.audioSpeakerInformationLabel).toBe('not_integrated');
+    expect(
+      parametersBlock.nativeMaximumLuminanceFullCoverageCdPerM2,
+    ).toBeCloseTo(500, 3);
+    expect(
+      parametersBlock.nativeMaximumLuminance10PercentRectangularCoverageCdPerM2,
+    ).toBeCloseTo(500, 3);
+    expect(parametersBlock.nativeMinimumLuminanceCdPerM2).toBeCloseTo(
+      0.416016,
+      5,
+    );
+    expect(parametersBlock.nativeColorDepthBitsPerColor).toBe(10);
+    expect(parametersBlock.displayDeviceTechnologyLabel).toBe(
+      'active_matrix_lcd',
+    );
+    expect(parametersBlock.displayDeviceThemePreferenceLabel).toBe(
+      'no_preference',
+    );
+    expect(parametersBlock.nativeGammaEotf).toBeCloseTo(2.2, 2);
+
+    const adaptiveSyncBlock = dataBlocks.find(isAdaptiveSyncBlock);
+    expect(adaptiveSyncBlock?.blockType).toBe('adaptive_sync');
+    if (!adaptiveSyncBlock) {
+      throw new Error('Expected a DisplayID adaptive-sync block.');
+    }
+    expect(adaptiveSyncBlock.descriptors[1]?.minRefreshRateHz).toBe(48);
+    expect(adaptiveSyncBlock.descriptors[1]?.maxRefreshRateHz).toBe(120);
+
+    const ctaBlock = dataBlocks.find(isCta861Block);
+    expect(ctaBlock?.blockType).toBe('cta_861');
+    if (!ctaBlock) {
+      throw new Error('Expected a DisplayID CTA-861 block.');
+    }
+
+    const amdVendorBlock = ctaBlock.ctaDataBlocks
+      .filter(isVendorDataBlock)
+      .find((block) => block.ieeeOui === 0x00001a);
+    expect(amdVendorBlock?.ieeeOui).toBe(0x00001a);
+    if (!amdVendorBlock) {
+      throw new Error('Expected an AMD CTA vendor block.');
+    }
+
+    expect(amdVendorBlock.amdVersionString).toBe('3.1');
+    expect(amdVendorBlock.amdMinRefreshRateHz).toBe(48);
+    expect(amdVendorBlock.amdMaxRefreshRateHz).toBe(240);
+    expect(amdVendorBlock.amdFlags1x).toBe(0x00);
+    expect(amdVendorBlock.amdFlags2x).toBe(0x00);
+    expect(amdVendorBlock.amdMaximumLuminanceCode).toBe(106);
+    expect(amdVendorBlock.amdMaximumLuminanceCdPerM2).toBeCloseTo(496.743, 3);
+    expect(amdVendorBlock.amdMinimumLuminanceCode).toBe(74);
+    expect(amdVendorBlock.amdMinimumLuminanceCdPerM2).toBeCloseTo(0.418, 3);
+
+    expect(parsed.featureSupport.supportsVRR).toBe(true);
+    expect(parsed.featureSupport.minVrrHz).toBe(48);
+    expect(parsed.featureSupport.maxVrrHz).toBe(240);
+  });
+
+  it('accumulates AMD min/max refresh rates into top-level featureSupport VRR range', () => {
+    const bytes = loadEdidBytesFromDecodedDump(
+      'submodules/linuxhw-edid/Digital/BOE/BOE0D54/BAF8815FA834',
+    );
+    const patched = patchAmdVsdbRefreshRange(bytes, 30, 250);
+    const parsed = parseEdid(patched);
+
+    expect(parsed.featureSupport.supportsVRR).toBe(true);
+    expect(parsed.featureSupport.minVrrHz).toBe(30);
+    expect(parsed.featureSupport.maxVrrHz).toBe(250);
+  });
+
+  it('parses DisplayID 2.0 interface-features color/EOTF combinations and CTA HDR luminance values', () => {
+    const bytes = loadEdidBytesFromDecodedDump(
+      'submodules/linuxhw-edid/Digital/Samsung/SDC420C/B4CD64030370',
+    );
+    const parsed = parseEdid(bytes);
+    const dataBlocks = parsed.extensions.flatMap(
+      (ext) => ext.displayId?.dataBlocks ?? [],
+    );
+
+    const interfaceFeaturesBlock = dataBlocks.find(
+      isDisplayInterfaceFeaturesBlock,
+    );
+    expect(interfaceFeaturesBlock?.blockType).toBe(
+      'display_interface_features',
+    );
+    if (!interfaceFeaturesBlock) {
+      throw new Error(
+        'Expected a DisplayID display interface features data block.',
+      );
+    }
+
+    expect(interfaceFeaturesBlock.supportedRgbBitsPerColor).toEqual([8, 10]);
+    expect(interfaceFeaturesBlock.supportedColorSpaceEotfCombinations).toEqual([
+      'dci_p3',
+      'bt_2020_st_2084',
+    ]);
+
+    const ctaBlock = dataBlocks.find(isCta861Block);
+    expect(ctaBlock?.blockType).toBe('cta_861');
+    if (!ctaBlock) {
+      throw new Error('Expected a DisplayID CTA-861 block.');
+    }
+
+    const colorimetryBlock = ctaBlock.ctaDataBlocks
+      .filter(isExtendedTagDataBlock)
+      .find((block) => getExtendedTagValue(block) === 5);
+    expect(colorimetryBlock).toBeDefined();
+    if (!colorimetryBlock) {
+      throw new Error('Expected a CTA colorimetry block.');
+    }
+    expect(colorimetryBlock.supportsBT2020RGB).toBe(true);
+
+    const hdrBlock = ctaBlock.ctaDataBlocks
+      .filter(isExtendedTagDataBlock)
+      .find((block) => getExtendedTagValue(block) === 6);
+    expect(hdrBlock).toBeDefined();
+    if (!hdrBlock) {
+      throw new Error('Expected a CTA HDR static metadata block.');
+    }
+    expect(hdrBlock.supportedEOTFs).toContain(
+      'Traditional gamma - SDR luminance range',
+    );
+    expect(hdrBlock.supportedEOTFs).toContain('SMPTE ST2084 (PQ)');
+    expect(hdrBlock.supportedStaticMetadataDescriptors).toContain(
+      'Static Metadata Type 1',
+    );
+    expect(hdrBlock.desiredContentMaxLuminanceCode).toBe(160);
+    expect(hdrBlock.desiredContentMaxLuminanceCdPerM2).toBeCloseTo(1600, 3);
+    expect(hdrBlock.desiredContentMaxFrameAverageLuminanceCode).toBe(138);
+    expect(hdrBlock.desiredContentMaxFrameAverageLuminanceCdPerM2).toBeCloseTo(
+      993.486,
+      3,
+    );
+    expect(hdrBlock.desiredContentMinLuminanceCode).toBe(1);
+    expect(hdrBlock.desiredContentMinLuminanceCdPerM2).toBeCloseTo(0.000246, 6);
+  });
+
+  it('decodes DisplayID 2.0 interface-features RGB bpc code 0x04 as 10 bpc', () => {
+    const bytes = loadEdidBytesFromDecodedDump(
+      'submodules/linuxhw-edid/Digital/Samsung/SDC41AE/D666ACF8109B',
+    );
+    const parsed = parseEdid(bytes);
+    const dataBlocks = parsed.extensions.flatMap(
+      (ext) => ext.displayId?.dataBlocks ?? [],
+    );
+
+    const interfaceFeaturesBlock = dataBlocks.find(
+      isDisplayInterfaceFeaturesBlock,
+    );
+    expect(interfaceFeaturesBlock?.blockType).toBe(
+      'display_interface_features',
+    );
+    if (!interfaceFeaturesBlock) {
+      throw new Error(
+        'Expected a DisplayID display interface features data block.',
+      );
+    }
+
+    expect(interfaceFeaturesBlock.supportedRgbBitsPerColorCode).toBe(4);
+    expect(interfaceFeaturesBlock.supportedRgbBitsPerColor).toEqual([10]);
   });
 
   it('captures DisplayID 2.0 primary use-case and unknown data blocks', () => {

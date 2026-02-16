@@ -92,6 +92,7 @@ export const IEEE_OUI_TYPE: IeeeOuiTypeMap = {
   HDMI_FORUM: { string: 'HDMI FORUM', value: 0xc45dd8 },
   HDR10_PLUS: { string: 'HDR10 PLUS', value: 0x90848b },
   DOLBY_VISION: { string: 'DOLBY VISION', value: 0x00d046 },
+  AMD: { string: 'AMD', value: 0x00001a },
 };
 
 export function isAudioBlock(

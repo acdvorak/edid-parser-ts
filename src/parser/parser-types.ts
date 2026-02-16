@@ -267,6 +267,39 @@ export interface VendorDataBlock {
   /** Maximum VRR refresh rate in Hz, when advertised by an HDMI Forum payload. */
   vrrMaxHz?: number;
 
+  /** AMD Adaptive-Sync/FreeSync vendor payload major version byte. */
+  amdVersionMajor?: number;
+
+  /** AMD Adaptive-Sync/FreeSync vendor payload minor version byte. */
+  amdVersionMinor?: number;
+
+  /** Human-readable AMD Adaptive-Sync/FreeSync version string (e.g. `3.1`). */
+  amdVersionString?: string;
+
+  /** AMD payload minimum refresh rate in Hz. */
+  amdMinRefreshRateHz?: number;
+
+  /** AMD payload maximum refresh rate in Hz. */
+  amdMaxRefreshRateHz?: number;
+
+  /** AMD payload Flags 1.x byte (raw). */
+  amdFlags1x?: number;
+
+  /** AMD payload Flags 2.x byte (raw). */
+  amdFlags2x?: number;
+
+  /** AMD payload maximum luminance code (raw). */
+  amdMaximumLuminanceCode?: number;
+
+  /** AMD payload maximum luminance converted to cd/m^2. */
+  amdMaximumLuminanceCdPerM2?: number;
+
+  /** AMD payload minimum luminance code (raw). */
+  amdMinimumLuminanceCode?: number;
+
+  /** AMD payload minimum luminance converted to cd/m^2. */
+  amdMinimumLuminanceCdPerM2?: number;
+
   /**
    * Indicates Dolby Vision signaling was detected from a Dolby OUI
    * (`0x00d046`) vendor-specific payload.
@@ -605,17 +638,26 @@ export interface ExtendedTagDataBlock {
    */
   desiredContentMaxLuminanceCode?: number;
 
+  /** Desired maximum content luminance converted to cd/m^2. */
+  desiredContentMaxLuminanceCdPerM2?: number;
+
   /**
    * Static HDR metadata hint: desired maximum frame-average luminance (raw
    * CTA-861 code, not nits).
    */
   desiredContentMaxFrameAverageLuminanceCode?: number;
 
+  /** Desired maximum frame-average luminance converted to cd/m^2. */
+  desiredContentMaxFrameAverageLuminanceCdPerM2?: number;
+
   /**
    * Static HDR metadata hint: desired minimum content luminance (raw CTA-861
    * code, not nits).
    */
   desiredContentMinLuminanceCode?: number;
+
+  /** Desired minimum content luminance converted to cd/m^2. */
+  desiredContentMinLuminanceCdPerM2?: number;
 
   /** Dynamic HDR metadata standards the display advertises support for. */
   supportedDynamicMetadataTypes?: Array<
@@ -1118,6 +1160,10 @@ export interface IeeeOuiTypeMap {
     readonly string: 'DOLBY VISION';
     readonly value: 0x00d046;
   };
+  readonly AMD: {
+    readonly string: 'AMD';
+    readonly value: 0x00001a;
+  };
 }
 
 /**
@@ -1242,7 +1288,7 @@ export type ColorGamut = 'srgb' | 'display_p3' | 'adobe_rgb' | 'rec_2020';
  * - 10-bit = practical "deep color" baseline (common for HDR)
  * - 12-bit = higher-precision input (less commonly end-to-end)
  */
-export type InputSignalBitDepth = 8 | 10 | 12 | 16;
+export type ColorChannelBitDepth = 8 | 10 | 12 | 16;
 
 export type HdmiVersion = LiteralUnion<1.4 | 2.0 | 2.1, number>;
 
@@ -1285,7 +1331,7 @@ export interface FeatureSupport {
    * - 10-bit = practical "deep color" baseline (common for HDR)
    * - 12-bit = higher-precision input (less commonly end-to-end)
    */
-  maxInputSignalBitDepth: InputSignalBitDepth;
+  maxInputSignalBitDepth: ColorChannelBitDepth;
 
   supportsHDR10: boolean;
   supportsHDR10Plus: boolean;
@@ -1497,6 +1543,8 @@ export interface BaseExtensionBlock {
 // TODO(acdvorak): Refactor
 /** DisplayID product types from the extension header (DisplayID 1.x). */
 export interface DisplayIdProductTypeMap {
+  readonly 0x00: 'no_product_type';
+  readonly 0x02: 'display_panel_or_other_transducer';
   readonly 0x03: 'standalone_display_device';
   readonly 0x06: 'direct_drive_monitor';
   readonly 0x07: 'extension_section';
@@ -1512,7 +1560,11 @@ export type DisplayIdProductTypeLabel = ValueOf<DisplayIdProductTypeMap>;
 /** DisplayID primary use-case from the extension header (DisplayID 2.0). */
 export interface DisplayIdPrimaryUseCaseMap {
   readonly 0x00: 'generic_display';
+  readonly 0x01: 'test_structure_test_equipment_only';
+  readonly 0x02: 'generic_display';
   readonly 0x05: 'desktop_gaming_display';
+  readonly 0x06: 'presentation_display';
+  readonly 0x07: 'head_mounted_virtual_reality_display';
 }
 
 /** DisplayID primary use-case value from the extension header (DisplayID 2.0). */
@@ -1526,6 +1578,24 @@ export interface DisplayIdXyPoint {
   y: number;
 }
 
+export type DisplayIdAspectRatioCode =
+  | 0
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15;
+
 export interface DisplayIdDetailedTiming extends Dtd {
   /**
    * True when this timing is flagged as preferred inside the DisplayID timing
@@ -1534,7 +1604,7 @@ export interface DisplayIdDetailedTiming extends Dtd {
   isPreferredTiming?: boolean;
 
   /** Raw aspect-ratio code from the timing descriptor flags byte. */
-  aspectRatioCode?: number;
+  aspectRatioCode?: DisplayIdAspectRatioCode;
 
   /** Raw 20-byte DisplayID timing descriptor payload. */
   rawDescriptorBytes: Uint8ClampedArray;
@@ -1599,15 +1669,93 @@ export interface DisplayIdAdaptiveSyncDataBlock extends DisplayIdDataBlockBase {
   descriptors: DisplayIdAdaptiveSyncDescriptor[];
 }
 
+export type DisplayIdProductIdScheme = 0 | 4 | 7 | 12 | 13;
+
+export type DisplayIdProductIdKnownOuiNumber =
+  | 0x0012fb
+  | 0x0e7700
+  | 0x38ec11
+  | 0x3ce624
+  | 0x4c8300
+  | 0x4f5541
+  | 0x848a59
+  | 0x8c5219
+  | 0x940bd5
+  | 0x9a0e00
+  | 0xba4159
+  | 0xe40e00
+  | 0xf68b40;
+
+export type DisplayIdProductIdKnownOuiString =
+  | '00-12-FB'
+  | '0E-77-00'
+  | '38-EC-11'
+  | '3C-E6-24'
+  | '4C-83-00'
+  | '4F-55-41'
+  | '84-8A-59'
+  | '8C-52-19'
+  | '94-0B-D5'
+  | '9A-0E-00'
+  | 'BA-41-59'
+  | 'E4-0E-00'
+  | 'F6-8B-40';
+
 export interface DisplayIdProductIdentificationDataBlock extends DisplayIdDataBlockBase {
   blockType: 'product_identification';
-  oui?: number;
-  ouiString?: string;
+  oui?: DisplayIdProductIdKnownOuiNumber;
+  ouiString?: DisplayIdProductIdKnownOuiString;
   productCode?: number;
   manufactureYear?: number;
-  productIdScheme?: number;
+  productIdScheme?: DisplayIdProductIdScheme;
   productId?: string;
 }
+
+export type DisplayIdScanOrientationCode = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
+export type DisplayIdScanOrientationLabel =
+  | 'left_to_right_top_to_bottom'
+  | 'right_to_left_top_to_bottom'
+  | 'left_to_right_bottom_to_top'
+  | 'right_to_left_bottom_to_top'
+  | 'top_to_bottom_left_to_right'
+  | 'bottom_to_top_left_to_right'
+  | 'top_to_bottom_right_to_left'
+  | 'bottom_to_top_right_to_left'
+  | `unknown_${string}`;
+
+export type DisplayIdLuminanceInformationCode = 0 | 1 | 2 | 3;
+export type DisplayIdLuminanceInformationLabel =
+  | 'minimum_guaranteed_value'
+  | 'deprecated'
+  | 'guidance_for_source_device'
+  | 'reserved'
+  | `unknown_${string}`;
+
+export type DisplayIdColorInformationCode = 0 | 1 | 2 | 3;
+export type DisplayIdColorInformationLabel =
+  | 'cie_1931'
+  | 'cie_1976'
+  | 'ictcp'
+  | 'reserved'
+  | `unknown_${string}`;
+
+export type DisplayIdAudioSpeakerInformationCode = 0 | 1;
+export type DisplayIdAudioSpeakerInformationLabel =
+  | 'integrated'
+  | 'not_integrated'
+  | `unknown_${string}`;
+
+/**
+ * Formula: `color_depth_bits = (code * 2) + 6`
+ *
+ * - 1*2+6 = 8
+ * - 2*2+6 = 10
+ * - 3*2+6 = 12
+ * - 5*2+6 = 16
+ */
+export type DisplayIdNativeColorDepthCode = 1 | 2 | 3 | 5;
+
+export type DisplayIdNativeGammaEotf = 2.2;
 
 export interface DisplayIdDisplayParametersDataBlock extends DisplayIdDataBlockBase {
   blockType: 'display_parameters';
@@ -1616,26 +1764,83 @@ export interface DisplayIdDisplayParametersDataBlock extends DisplayIdDataBlockB
   nativeHorizontalPixels?: number;
   nativeVerticalPixels?: number;
   featureFlagsByte?: number;
+  scanOrientationCode?: DisplayIdScanOrientationCode;
+  scanOrientationLabel?: DisplayIdScanOrientationLabel;
+  luminanceInformationCode?: DisplayIdLuminanceInformationCode;
+  luminanceInformationLabel?: DisplayIdLuminanceInformationLabel;
+  colorInformationCode?: DisplayIdColorInformationCode;
+  colorInformationLabel?: DisplayIdColorInformationLabel;
+  audioSpeakerInformationCode?: DisplayIdAudioSpeakerInformationCode;
+  audioSpeakerInformationLabel?: DisplayIdAudioSpeakerInformationLabel;
   nativeColorChromaticity?: {
     primary1?: DisplayIdXyPoint;
     primary2?: DisplayIdXyPoint;
     primary3?: DisplayIdXyPoint;
     whitePoint?: DisplayIdXyPoint;
   };
+  nativeMaximumLuminanceFullCoverageCdPerM2?: number;
+  nativeMaximumLuminance10PercentRectangularCoverageCdPerM2?: number;
+  nativeMinimumLuminanceCdPerM2?: number;
+  nativeColorDepthCode?: DisplayIdNativeColorDepthCode;
+  nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
+  displayDeviceTechnologyCode?: DisplayDeviceTechnologyCode;
+  displayDeviceTechnologyLabel?: DisplayDeviceTechnologyLabel;
+  displayDeviceThemePreferenceCode?: DisplayDeviceThemePreferenceCode;
+  displayDeviceThemePreferenceLabel?: DisplayDeviceThemePreferenceLabel;
+  nativeGammaEotf?: DisplayIdNativeGammaEotf;
 }
+
+export type DisplayDeviceTechnologyCode = 0 | 1 | 2 | 3;
+export type DisplayDeviceTechnologyLabel =
+  | 'unspecified'
+  | 'active_matrix_lcd'
+  | 'organic_led'
+  | 'other'
+  | `unknown_${string}`;
+
+export type DisplayDeviceThemePreferenceCode = 0 | 1 | 2 | 3;
+export type DisplayDeviceThemePreferenceLabel =
+  | 'no_preference'
+  | 'dark'
+  | 'light'
+  | 'reserved'
+  | `unknown_${string}`;
+
+export type DisplayIdInterfaceTypeCode =
+  | 0
+  | 1
+  | 2
+  | 3
+  | 4
+  | 5
+  | 6
+  | 7
+  | 8
+  | 9
+  | 10
+  | 11
+  | 12
+  | 13
+  | 14
+  | 15;
+export type DisplayIdInterfaceTypeLabel = 'displayport' | `unknown_${string}`;
+
+export type DisplayIdLinkCountCode = 0 | 1 | 2 | 3;
+export type DisplayIdContentProtectionCode = 0 | 1;
+export type DisplayIdSpreadSpectrumCode = 32 | 34 | 35;
 
 export interface DisplayIdDisplayInterfaceDataBlock extends DisplayIdDataBlockBase {
   blockType: 'display_interface';
-  interfaceTypeCode?: number;
-  interfaceTypeLabel?: string;
+  interfaceTypeCode?: DisplayIdInterfaceTypeCode;
+  interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
   numberOfLinks?: number;
   interfaceVersionMajor?: number;
   interfaceVersionMinor?: number;
-  supportedRgbBitsPerColor?: InputSignalBitDepth[];
-  supportedYCbCr444BitsPerColor?: InputSignalBitDepth[];
-  supportedYCbCr422BitsPerColor?: InputSignalBitDepth[];
-  contentProtectionCode?: number;
-  spreadSpectrumCode?: number;
+  supportedRgbBitsPerColor?: ColorChannelBitDepth[];
+  supportedYCbCr444BitsPerColor?: ColorChannelBitDepth[];
+  supportedYCbCr422BitsPerColor?: ColorChannelBitDepth[];
+  contentProtectionCode?: DisplayIdContentProtectionCode;
+  spreadSpectrumCode?: DisplayIdSpreadSpectrumCode;
 }
 
 export interface DisplayIdColorCharacteristicsDataBlock extends DisplayIdDataBlockBase {
@@ -1648,16 +1853,34 @@ export interface DisplayIdColorCharacteristicsDataBlock extends DisplayIdDataBlo
   whitePoint?: DisplayIdXyPoint;
 }
 
+/**
+ * Bit mask:
+ * - 0x01 = 12-bit
+ * - 0x02 = 8-bit
+ * - 0x03 = 10-bit
+ */
+export type DisplayIdSupportedRgbBitsPerColorCode = 2 | 4 | 6 | 7;
+
 export interface DisplayIdDisplayInterfaceFeaturesDataBlock extends DisplayIdDataBlockBase {
   blockType: 'display_interface_features';
-  supportedRgbBitsPerColorCode?: number;
-  supportedRgbBitsPerColor?: InputSignalBitDepth[];
+
+  /**
+   * Bit mask:
+   * - 0x01 = 12-bit
+   * - 0x02 = 8-bit
+   * - 0x03 = 10-bit
+   */
+  supportedRgbBitsPerColorCode?: DisplayIdSupportedRgbBitsPerColorCode;
+
+  supportedRgbBitsPerColor?: ColorChannelBitDepth[];
+
   colorSpaceEotfCombinationBitmap?: number;
+  supportedColorSpaceEotfCombinations?: string[];
 }
 
 export interface DisplayIdCta861DataBlock extends DisplayIdDataBlockBase {
   blockType: 'cta_861';
-  ctaDataBlocks: Array<AnyDataBlock | undefined>;
+  ctaDataBlocks: AnyDataBlock[];
 }
 
 export interface DisplayIdUnknownDataBlock extends DisplayIdDataBlockBase {

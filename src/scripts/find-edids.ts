@@ -5,7 +5,14 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import type { Entries, Tagged } from 'type-fest';
 
 import { parseEdid } from '../parser/parser-core';
-import type { ParsedEdid } from '../parser/parser-types';
+import type {
+  DisplayIdExtensionData,
+  DisplayIdPrimaryUseCaseCode,
+  DisplayIdProductTypeCode,
+  ParsedEdid,
+} from '../parser/parser-types';
+import { caseInsensitive } from '../util/strings';
+import { isTruthy } from '../util/truthy';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '../../');
@@ -20,13 +27,34 @@ interface EdidVisitor {
   print(): void;
 }
 
-class DisplayIDVisitor implements EdidVisitor {
+function toHex2(num: number): `0x${string}` {
+  return `0x${num.toString(16).padStart(2, '0')}`;
+}
+
+function getDisplayIdBlocks(parsed: ParsedEdid): DisplayIdExtensionData[] {
+  return parsed.extensions
+    .filter((ext) => {
+      return ext.extTagByte === DISPLAYID_EXTENSION_TAG;
+    })
+    .map((ext) => ext.displayId)
+    .filter(isTruthy);
+}
+
+class DisplayIdLargestBytesVisitor implements EdidVisitor {
   private readonly v11_all = new Map<RelativeFilePath, ParsedEdid>();
   private readonly v12_all = new Map<RelativeFilePath, ParsedEdid>();
   private readonly v13_all = new Map<RelativeFilePath, ParsedEdid>();
   private readonly v20_all = new Map<RelativeFilePath, ParsedEdid>();
 
   visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void {
+    // Skip Samsung for now
+    if (
+      parsed.vendorInfo.goodName === 'Samsung' ||
+      parsed.vendorInfo.goodName === 'Goldstar'
+    ) {
+      return;
+    }
+
     if (parsed.featureSupport.displayIdVersion === 1.1) {
       this.v11_all.set(relativePath, parsed);
     }
@@ -80,6 +108,94 @@ class DisplayIDVisitor implements EdidVisitor {
         console.log(`    `, relativePath);
       }
       console.log();
+    }
+  }
+}
+
+class DisplayIdProductVisitor implements EdidVisitor {
+  private readonly values: Record<string, Set<string | number>> = {};
+
+  private add(key: string, value: string | number | undefined): void {
+    if (value == null) {
+      return;
+    }
+    if (!this.values[key]) {
+      this.values[key] = new Set<string | number>();
+    }
+    this.values[key].add(value);
+  }
+
+  visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void {
+    const dids = getDisplayIdBlocks(parsed);
+    for (const did of dids) {
+      this.add('displayProductTypeCode', did.displayProductTypeCode);
+      this.add('primaryUseCaseCode', did.primaryUseCaseCode);
+
+      did.dataBlocks.forEach((block) => {
+        if (block.blockType === 'adaptive_sync') {
+          // TODO
+          // block.descriptors.map((desc) => desc.maxRefreshRateHz);
+        } else if (block.blockType === 'display_interface') {
+          this.add('interfaceTypeCode', block.interfaceTypeCode);
+          this.add('contentProtectionCode', block.contentProtectionCode);
+          this.add('spreadSpectrumCode', block.spreadSpectrumCode);
+        } else if (block.blockType === 'display_interface_features') {
+          this.add(
+            'colorSpaceEotfCombinationBitmap',
+            block.colorSpaceEotfCombinationBitmap,
+          );
+          this.add(
+            'supportedRgbBitsPerColorCode',
+            block.supportedRgbBitsPerColorCode,
+          );
+        } else if (block.blockType === 'display_parameters') {
+          this.add(
+            'audioSpeakerInformationCode',
+            block.audioSpeakerInformationCode,
+          );
+          this.add('colorInformationCode', block.colorInformationCode);
+          this.add(
+            'displayDeviceTechnologyCode',
+            block.displayDeviceTechnologyCode,
+          );
+          this.add(
+            'displayDeviceThemePreferenceCode',
+            block.displayDeviceThemePreferenceCode,
+          );
+          this.add('featureFlagsByte', block.featureFlagsByte);
+          this.add('luminanceInformationCode', block.luminanceInformationCode);
+          this.add(
+            'nativeColorDepthBitsPerColor',
+            block.nativeColorDepthBitsPerColor,
+          );
+          this.add('nativeColorDepthCode', block.nativeColorDepthCode);
+          this.add('nativeGammaEotf', block.nativeGammaEotf);
+          this.add('scanOrientationCode', block.scanOrientationCode);
+        } else if (block.blockType === 'product_identification') {
+          this.add('manufactureYear', block.manufactureYear);
+          this.add('oui', block.oui);
+          this.add('ouiString', block.ouiString);
+          this.add('productCode', block.productCode);
+          this.add('productId', block.productId);
+          this.add('productIdScheme', block.productIdScheme);
+        } else if (
+          block.blockType === 'video_timing_type_1' ||
+          block.blockType === 'video_timing_type_7'
+        ) {
+          block.detailedTimings.forEach((timing) => {
+            this.add('detailedTimings.aspectRatioCode', timing.aspectRatioCode);
+            this.add('detailedTimings.stereoModeCode', timing.stereoModeCode);
+          });
+        }
+      });
+    }
+  }
+
+  print(): void {
+    for (const [key, values] of Object.entries(this.values).sort(([a], [b]) =>
+      caseInsensitive(a, b),
+    )) {
+      console.log(key, [...values].sort());
     }
   }
 }
@@ -194,7 +310,10 @@ async function main(): Promise<void> {
   await findInterestingEdids({
     cwd: ROOT_DIR,
     globPattern: 'submodules/linuxhw-edid/Digital/**/*',
-    visitors: [new DisplayIDVisitor()],
+    visitors: [
+      // new DisplayIdLargestBytesVisitor()
+      new DisplayIdProductVisitor(),
+    ],
   });
 }
 
