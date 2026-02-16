@@ -2716,6 +2716,66 @@ function parseCtaExtension(
   return extBlock;
 }
 
+// TODO: Add parser support for all known "DisplayID Extension Block" properties
+// and sub-extensions.
+//
+// First, read the following text files, which contain EDIDs with DisplayID
+// blocks that have already been parsed by the Linux `edid-reader` CLI tool.
+// These pre-parsed files should be used as the canonical reference for expected
+// correct parser output:
+//
+// DisplayID 1.1:
+//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/803D2928D0B5
+//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/B73B27992095
+//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/E30B965CE195
+//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/0D9D5087F177
+//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/16E26628A451
+//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/D2F56F3FA6E8
+//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/E9E107025CA8
+//
+// DisplayID 1.2:
+//      submodules/linuxhw-edid/Digital/Sony/SNY07EE/43371A2D81FD
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7867/17226F8CC827
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7867/6C4E60120117
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7478/F9987D04DA38
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7475/C879FAA9A4A1
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7475/F2CAD181276D
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/44C1912442E6
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/46E5AE52FCDF
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/84CA5DC56AC8
+//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/94470363B500
+//
+// DisplayID 1.3:
+//      submodules/linuxhw-edid/Digital/ViewSonic/VSC2E3B/7A940FEC0AD7
+//      submodules/linuxhw-edid/Digital/Sharp/SHP1574/C34678B969DB
+//      submodules/linuxhw-edid/Digital/Sharp/SHP155B/64B7E5581D38
+//      submodules/linuxhw-edid/Digital/Sharp/SHP1556/9199835FCE66
+//      submodules/linuxhw-edid/Digital/Sharp/SHP14DB/900EEA353D75
+//      submodules/linuxhw-edid/Digital/PANDA/NCP005F/8BB1275199FE
+//      submodules/linuxhw-edid/Digital/Others/TMX2006/A5F4D8B8671D
+//      submodules/linuxhw-edid/Digital/Others/TMX2005/C333BB8E8EF0
+//      submodules/linuxhw-edid/Digital/Others/TMX1601/725EF3D572E9
+//      submodules/linuxhw-edid/Digital/Others/TMX1600/8A964DF7009D
+//
+// DisplayID 2.0:
+//      submodules/linuxhw-edid/Digital/Samsung/SDC421F/59C2CC30F47A
+//      submodules/linuxhw-edid/Digital/Samsung/SDC421B/7FA5DFA24E6B
+//      submodules/linuxhw-edid/Digital/Samsung/SDC4219/E251896F71FA
+//      submodules/linuxhw-edid/Digital/Samsung/SDC4218/72E3A66B5AE7
+//      submodules/linuxhw-edid/Digital/Samsung/SDC420C/B4CD64030370
+//      submodules/linuxhw-edid/Digital/Samsung/SDC420B/798E044534D8
+//      submodules/linuxhw-edid/Digital/Samsung/SDC420A/B698C11FEB43
+//      submodules/linuxhw-edid/Digital/Samsung/SAM796F/EF3F6557F80C
+//      submodules/linuxhw-edid/Digital/LG Display/LGD0784/54A5877CA461
+//      submodules/linuxhw-edid/Digital/BOE/BOE0D54/BAF8815FA834
+//
+// Once you understand which fields need to be extract from the DisplayID block
+// and its sub-extensions, proceed to add parser support in this file, AND
+// add any necessary fields and interface definitions to `parser-types.ts`.
+//
+// Finally, write a new Vitest unit test file in `tests/` to verify correct
+// parsing of DisplayID data. The run ALL unit tests with `npm test` to ensure
+// that all tests are still passing.
 function parseDisplayIdExtension(
   reader: BlockReader,
   ctx: ReadContext,
@@ -2801,6 +2861,7 @@ function parseUnknownExtension(
   return extBlock;
 }
 
+// TODO(acdvorak): Refactor these values
 const CTA_EXTENSION_TAG = 0x02;
 const DISPLAYID_EXTENSION_TAG = 0x70;
 
