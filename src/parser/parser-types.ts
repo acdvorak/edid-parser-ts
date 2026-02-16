@@ -1494,6 +1494,219 @@ export interface BaseExtensionBlock {
   checksum: number;
 }
 
+// TODO(acdvorak): Refactor
+/** DisplayID product types from the extension header (DisplayID 1.x). */
+export interface DisplayIdProductTypeMap {
+  readonly 0x03: 'standalone_display_device';
+  readonly 0x06: 'direct_drive_monitor';
+  readonly 0x07: 'extension_section';
+}
+
+/** DisplayID product type value from the extension header (DisplayID 1.x). */
+export type DisplayIdProductTypeCode = keyof DisplayIdProductTypeMap;
+
+/** DisplayID product type label from the extension header (DisplayID 1.x). */
+export type DisplayIdProductTypeLabel = ValueOf<DisplayIdProductTypeMap>;
+
+// TODO(acdvorak): Refactor
+/** DisplayID primary use-case from the extension header (DisplayID 2.0). */
+export interface DisplayIdPrimaryUseCaseMap {
+  readonly 0x00: 'generic_display';
+  readonly 0x05: 'desktop_gaming_display';
+}
+
+/** DisplayID primary use-case value from the extension header (DisplayID 2.0). */
+export type DisplayIdPrimaryUseCaseCode = keyof DisplayIdPrimaryUseCaseMap;
+
+/** DisplayID primary use-case label from the extension header (DisplayID 2.0). */
+export type DisplayIdPrimaryUseCaseLabel = ValueOf<DisplayIdPrimaryUseCaseMap>;
+
+export interface DisplayIdXyPoint {
+  x: number;
+  y: number;
+}
+
+export interface DisplayIdDetailedTiming extends Dtd {
+  /**
+   * True when this timing is flagged as preferred inside the DisplayID timing
+   * descriptor payload.
+   */
+  isPreferredTiming?: boolean;
+
+  /** Raw aspect-ratio code from the timing descriptor flags byte. */
+  aspectRatioCode?: number;
+
+  /** Raw 20-byte DisplayID timing descriptor payload. */
+  rawDescriptorBytes: Uint8ClampedArray;
+}
+
+export interface DisplayIdAdaptiveSyncDescriptor {
+  /** Raw first descriptor byte (contains min refresh coding). */
+  descriptorFlagsByte0: number;
+
+  /** Raw second descriptor byte (mode/capability bits). */
+  descriptorFlagsByte1: number;
+
+  /** Raw third descriptor byte. */
+  descriptorFlagsByte2: number;
+
+  /** Raw fourth descriptor byte (contains max refresh coding). */
+  descriptorFlagsByte3: number;
+
+  /** Raw fifth descriptor byte. */
+  descriptorFlagsByte4: number;
+
+  /** Raw sixth descriptor byte. */
+  descriptorFlagsByte5: number;
+
+  /** Parsed minimum adaptive-sync refresh rate in Hz, when available. */
+  minRefreshRateHz?: number;
+
+  /** Parsed maximum adaptive-sync refresh rate in Hz, when available. */
+  maxRefreshRateHz?: number;
+}
+
+export interface DisplayIdDataBlockBase {
+  /** DisplayID Data Block tag byte. */
+  tag: number;
+
+  /** DisplayID Data Block revision byte. */
+  revision: number;
+
+  /** DisplayID Data Block payload length (bytes). */
+  payloadLength: number;
+
+  /** Raw payload bytes (without the 3-byte DisplayID Data Block header). */
+  rawPayload: Uint8ClampedArray;
+}
+
+export interface DisplayIdTimingDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'video_timing_type_1' | 'video_timing_type_7';
+  detailedTimings: DisplayIdDetailedTiming[];
+}
+
+export interface DisplayIdDynamicVideoTimingRangeLimitsDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'dynamic_video_timing_range_limits';
+  minPixelClockKhz?: number;
+  maxPixelClockKhz?: number;
+  minVerticalRefreshRateHz?: number;
+  maxVerticalRefreshRateHz?: number;
+  supportsSeamlessDynamicVideoTiming?: boolean;
+}
+
+export interface DisplayIdAdaptiveSyncDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'adaptive_sync';
+  descriptors: DisplayIdAdaptiveSyncDescriptor[];
+}
+
+export interface DisplayIdProductIdentificationDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'product_identification';
+  oui?: number;
+  ouiString?: string;
+  productCode?: number;
+  manufactureYear?: number;
+  productIdScheme?: number;
+  productId?: string;
+}
+
+export interface DisplayIdDisplayParametersDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'display_parameters';
+  imageWidthMm?: number;
+  imageHeightMm?: number;
+  nativeHorizontalPixels?: number;
+  nativeVerticalPixels?: number;
+  featureFlagsByte?: number;
+  nativeColorChromaticity?: {
+    primary1?: DisplayIdXyPoint;
+    primary2?: DisplayIdXyPoint;
+    primary3?: DisplayIdXyPoint;
+    whitePoint?: DisplayIdXyPoint;
+  };
+}
+
+export interface DisplayIdDisplayInterfaceDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'display_interface';
+  interfaceTypeCode?: number;
+  interfaceTypeLabel?: string;
+  numberOfLinks?: number;
+  interfaceVersionMajor?: number;
+  interfaceVersionMinor?: number;
+  supportedRgbBitsPerColor?: InputSignalBitDepth[];
+  supportedYCbCr444BitsPerColor?: InputSignalBitDepth[];
+  supportedYCbCr422BitsPerColor?: InputSignalBitDepth[];
+  contentProtectionCode?: number;
+  spreadSpectrumCode?: number;
+}
+
+export interface DisplayIdColorCharacteristicsDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'color_characteristics';
+  usesSpatialColor?: boolean;
+  usesCie1931?: boolean;
+  primary1?: DisplayIdXyPoint;
+  primary2?: DisplayIdXyPoint;
+  primary3?: DisplayIdXyPoint;
+  whitePoint?: DisplayIdXyPoint;
+}
+
+export interface DisplayIdDisplayInterfaceFeaturesDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'display_interface_features';
+  supportedRgbBitsPerColorCode?: number;
+  supportedRgbBitsPerColor?: InputSignalBitDepth[];
+  colorSpaceEotfCombinationBitmap?: number;
+}
+
+export interface DisplayIdCta861DataBlock extends DisplayIdDataBlockBase {
+  blockType: 'cta_861';
+  ctaDataBlocks: Array<AnyDataBlock | undefined>;
+}
+
+export interface DisplayIdUnknownDataBlock extends DisplayIdDataBlockBase {
+  blockType: 'unknown';
+}
+
+export type DisplayIdDataBlock =
+  | DisplayIdTimingDataBlock
+  | DisplayIdDynamicVideoTimingRangeLimitsDataBlock
+  | DisplayIdAdaptiveSyncDataBlock
+  | DisplayIdProductIdentificationDataBlock
+  | DisplayIdDisplayParametersDataBlock
+  | DisplayIdDisplayInterfaceDataBlock
+  | DisplayIdColorCharacteristicsDataBlock
+  | DisplayIdDisplayInterfaceFeaturesDataBlock
+  | DisplayIdCta861DataBlock
+  | DisplayIdUnknownDataBlock;
+
+export interface DisplayIdExtensionData {
+  /** Payload byte-count from the DisplayID extension header (byte 2). */
+  payloadLength: number;
+
+  /** DisplayID extension header byte 3. */
+  headerByte3: number;
+
+  /**
+   * DisplayID 1.x Product Type code (same raw value as {@link headerByte3}).
+   */
+  displayProductTypeCode?: DisplayIdProductTypeCode;
+
+  /** Human-readable DisplayID 1.x Product Type label, when recognized. */
+  displayProductTypeLabel?: DisplayIdProductTypeLabel;
+
+  /**
+   * DisplayID 2.0 Primary Use Case code (same raw value as
+   * {@link headerByte3}).
+   */
+  primaryUseCaseCode?: DisplayIdPrimaryUseCaseCode;
+
+  /** Human-readable DisplayID 2.0 Primary Use Case label, when recognized. */
+  primaryUseCaseLabel?: DisplayIdPrimaryUseCaseLabel;
+
+  /** DisplayID extension-count byte (header byte 4). */
+  extensionCount: number;
+
+  /** Parsed DisplayID Data Blocks. */
+  dataBlocks: DisplayIdDataBlock[];
+}
+
 /**
  * Parsed EDID extension block including its raw bytes and checksum status.
  *
@@ -1509,6 +1722,9 @@ export interface ParsedExtensionBlock extends BaseExtensionBlock {
 
   /** Best-effort classification of the extension payload type. */
   extensionType?: 'cta-861' | 'displayid' | 'unknown';
+
+  /** Parsed DisplayID extension-header and data-block fields, when present. */
+  displayId?: DisplayIdExtensionData;
 }
 
 /**

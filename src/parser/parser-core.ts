@@ -18,6 +18,22 @@ import type {
   BasicDisplayParams,
   ChromaticityCoordinates,
   ColorGamut,
+  DisplayIdAdaptiveSyncDataBlock,
+  DisplayIdColorCharacteristicsDataBlock,
+  DisplayIdCta861DataBlock,
+  DisplayIdDataBlock,
+  DisplayIdDetailedTiming,
+  DisplayIdDisplayInterfaceDataBlock,
+  DisplayIdDisplayInterfaceFeaturesDataBlock,
+  DisplayIdDisplayParametersDataBlock,
+  DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
+  DisplayIdExtensionData,
+  DisplayIdPrimaryUseCaseCode,
+  DisplayIdPrimaryUseCaseMap,
+  DisplayIdProductIdentificationDataBlock,
+  DisplayIdProductTypeCode,
+  DisplayIdProductTypeMap,
+  DisplayIdTimingDataBlock,
   DisplayIdVersion,
   Dtd,
   EdidVersion,
@@ -2716,66 +2732,685 @@ function parseCtaExtension(
   return extBlock;
 }
 
-// TODO: Add parser support for all known "DisplayID Extension Block" properties
-// and sub-extensions.
-//
-// First, read the following text files, which contain EDIDs with DisplayID
-// blocks that have already been parsed by the Linux `edid-reader` CLI tool.
-// These pre-parsed files should be used as the canonical reference for expected
-// correct parser output:
-//
-// DisplayID 1.1:
-//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/803D2928D0B5
-//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/B73B27992095
-//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/E30B965CE195
-//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/0D9D5087F177
-//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/16E26628A451
-//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/D2F56F3FA6E8
-//      submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/E9E107025CA8
-//
-// DisplayID 1.2:
-//      submodules/linuxhw-edid/Digital/Sony/SNY07EE/43371A2D81FD
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7867/17226F8CC827
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7867/6C4E60120117
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7478/F9987D04DA38
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7475/C879FAA9A4A1
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7475/F2CAD181276D
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/44C1912442E6
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/46E5AE52FCDF
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/84CA5DC56AC8
-//      submodules/linuxhw-edid/Digital/Samsung/SAM7474/94470363B500
-//
-// DisplayID 1.3:
-//      submodules/linuxhw-edid/Digital/ViewSonic/VSC2E3B/7A940FEC0AD7
-//      submodules/linuxhw-edid/Digital/Sharp/SHP1574/C34678B969DB
-//      submodules/linuxhw-edid/Digital/Sharp/SHP155B/64B7E5581D38
-//      submodules/linuxhw-edid/Digital/Sharp/SHP1556/9199835FCE66
-//      submodules/linuxhw-edid/Digital/Sharp/SHP14DB/900EEA353D75
-//      submodules/linuxhw-edid/Digital/PANDA/NCP005F/8BB1275199FE
-//      submodules/linuxhw-edid/Digital/Others/TMX2006/A5F4D8B8671D
-//      submodules/linuxhw-edid/Digital/Others/TMX2005/C333BB8E8EF0
-//      submodules/linuxhw-edid/Digital/Others/TMX1601/725EF3D572E9
-//      submodules/linuxhw-edid/Digital/Others/TMX1600/8A964DF7009D
-//
-// DisplayID 2.0:
-//      submodules/linuxhw-edid/Digital/Samsung/SDC421F/59C2CC30F47A
-//      submodules/linuxhw-edid/Digital/Samsung/SDC421B/7FA5DFA24E6B
-//      submodules/linuxhw-edid/Digital/Samsung/SDC4219/E251896F71FA
-//      submodules/linuxhw-edid/Digital/Samsung/SDC4218/72E3A66B5AE7
-//      submodules/linuxhw-edid/Digital/Samsung/SDC420C/B4CD64030370
-//      submodules/linuxhw-edid/Digital/Samsung/SDC420B/798E044534D8
-//      submodules/linuxhw-edid/Digital/Samsung/SDC420A/B698C11FEB43
-//      submodules/linuxhw-edid/Digital/Samsung/SAM796F/EF3F6557F80C
-//      submodules/linuxhw-edid/Digital/LG Display/LGD0784/54A5877CA461
-//      submodules/linuxhw-edid/Digital/BOE/BOE0D54/BAF8815FA834
-//
-// Once you understand which fields need to be extract from the DisplayID block
-// and its sub-extensions, proceed to add parser support in this file, AND
-// add any necessary fields and interface definitions to `parser-types.ts`.
-//
-// Finally, write a new Vitest unit test file in `tests/` to verify correct
-// parsing of DisplayID data. The run ALL unit tests with `npm test` to ensure
-// that all tests are still passing.
+const DISPLAYID_DATA_BLOCK_TAG = {
+  COLOR_CHARACTERISTICS: 0x02,
+  VIDEO_TIMING_TYPE_1: 0x03,
+  DISPLAY_INTERFACE: 0x0f,
+  PRODUCT_IDENTIFICATION: 0x20,
+  DISPLAY_PARAMETERS: 0x21,
+  VIDEO_TIMING_TYPE_7: 0x22,
+  DYNAMIC_VIDEO_TIMING_RANGE_LIMITS: 0x25,
+  DISPLAY_INTERFACE_FEATURES: 0x26,
+  ADAPTIVE_SYNC: 0x2b,
+  CTA_861: 0x81,
+} as const;
+
+// TODO(acdvorak): Refactor
+const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
+  0x03: 'standalone_display_device',
+  0x06: 'direct_drive_monitor',
+  0x07: 'extension_section',
+};
+
+// TODO(acdvorak): Refactor
+const DISPLAYID_PRIMARY_USE_CASE_LABELS: DisplayIdPrimaryUseCaseMap = {
+  0x00: 'generic_display',
+  0x05: 'desktop_gaming_display',
+};
+
+function readU16Le(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): number | undefined {
+  const lo = bytes[offset];
+  const hi = bytes[offset + 1];
+  if (lo === undefined || hi === undefined) {
+    return undefined;
+  }
+  return (hi << 8) | lo;
+}
+
+function readU24Le(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): number | undefined {
+  const b0 = bytes[offset];
+  const b1 = bytes[offset + 1];
+  const b2 = bytes[offset + 2];
+  if (b0 === undefined || b1 === undefined || b2 === undefined) {
+    return undefined;
+  }
+  return (b2 << 16) | (b1 << 8) | b0;
+}
+
+function formatOui(oui: number | undefined): string | undefined {
+  if (oui === undefined) {
+    return undefined;
+  }
+  const b0 = (oui >> 16) & 0xff;
+  const b1 = (oui >> 8) & 0xff;
+  const b2 = oui & 0xff;
+  return `${b0.toString(16).padStart(2, '0')}-${b1
+    .toString(16)
+    .padStart(2, '0')}-${b2.toString(16).padStart(2, '0')}`.toUpperCase();
+}
+
+function decodeDisplayIdColorPoint(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): { x: number; y: number } | undefined {
+  const byte0 = bytes[offset];
+  const byte1 = bytes[offset + 1];
+  const byte2 = bytes[offset + 2];
+  if (byte0 === undefined || byte1 === undefined || byte2 === undefined) {
+    return undefined;
+  }
+
+  const xRaw = ((byte1 & 0x0f) << 8) | byte0;
+  const yRaw = (byte2 << 4) | ((byte1 >> 4) & 0x0f);
+
+  return {
+    x: xRaw / 4096,
+    y: yRaw / 4096,
+  };
+}
+
+function decodeDisplayIdInterfaceBpcMask(
+  value: number,
+): InputSignalBitDepth[] | undefined {
+  if (value === 0x0e || value === 0x07) {
+    return [8, 10, 12];
+  }
+  if (value === 0x01) {
+    return [8];
+  }
+
+  return undefined;
+}
+
+function decodeDisplayIdInterfaceFeaturesBpc(
+  value: number,
+): InputSignalBitDepth[] | undefined {
+  if (value === 0x01) {
+    return [8];
+  }
+  if (value === 0x06) {
+    return [8, 10];
+  }
+  if (value === 0x07) {
+    return [8, 10, 12];
+  }
+  return undefined;
+}
+
+function parseDisplayIdDetailedTiming(
+  descriptor: Uint8ClampedArray,
+  pixelClockDivisor: number,
+): DisplayIdDetailedTiming | undefined {
+  if (descriptor.length < 20) {
+    return undefined;
+  }
+
+  const pixelClockRaw = readU24Le(descriptor, 0);
+  const flags = descriptor[3] ?? 0;
+  const horizontalActiveMinus1 = readU16Le(descriptor, 4);
+  const horizontalBlankMinus1 = readU16Le(descriptor, 6);
+  const horizontalSyncOffsetMinus1 = readU16Le(descriptor, 8);
+  const horizontalSyncPulseMinus1 = readU16Le(descriptor, 10);
+  const verticalActiveMinus1 = readU16Le(descriptor, 12);
+  const verticalBlankMinus1 = readU16Le(descriptor, 14);
+  const verticalSyncOffsetMinus1 = descriptor[16];
+  const verticalSyncPulseMinus1 = descriptor[18];
+
+  if (
+    pixelClockRaw === undefined ||
+    horizontalActiveMinus1 === undefined ||
+    horizontalBlankMinus1 === undefined ||
+    horizontalSyncOffsetMinus1 === undefined ||
+    horizontalSyncPulseMinus1 === undefined ||
+    verticalActiveMinus1 === undefined ||
+    verticalBlankMinus1 === undefined ||
+    verticalSyncOffsetMinus1 === undefined ||
+    verticalSyncPulseMinus1 === undefined
+  ) {
+    return undefined;
+  }
+
+  const horizontalSyncFlagsByte = descriptor[9] ?? 0;
+  const verticalSyncFlagsByte = descriptor[17] ?? 0;
+
+  return {
+    pixelClockMhz: pixelClockRaw / pixelClockDivisor,
+    horizontalActivePixels: horizontalActiveMinus1 + 1,
+    horizontalBlankLineCount: horizontalBlankMinus1 + 1,
+    horizontalSyncOffsetPixels: (horizontalSyncOffsetMinus1 & 0x7fff) + 1,
+    horizontalSyncPulsePixels: horizontalSyncPulseMinus1 + 1,
+    verticalActivePixels: verticalActiveMinus1 + 1,
+    verticalBlankLineCount: verticalBlankMinus1 + 1,
+    verticalSyncOffset: (verticalSyncOffsetMinus1 & 0x7f) + 1,
+    verticalSyncPulseLineCount: (verticalSyncPulseMinus1 & 0x7f) + 1,
+    hSyncPolarity: (horizontalSyncFlagsByte & 0x80) !== 0,
+    vSyncPolarity: (verticalSyncFlagsByte & 0x80) !== 0,
+    isPreferredTiming: (flags & 0x80) !== 0,
+    aspectRatioCode: flags & 0x0f,
+    rawDescriptorBytes: descriptor,
+  };
+}
+
+function parseDisplayIdTimingDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdTimingDataBlock {
+  const blockType =
+    tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_1
+      ? 'video_timing_type_1'
+      : 'video_timing_type_7';
+  const pixelClockDivisor =
+    blockType === 'video_timing_type_1'
+      ? 100 // 10 kHz units
+      : 1000; // 1 kHz units
+
+  const detailedTimings: DisplayIdDetailedTiming[] = [];
+  const entryLength = 20;
+
+  for (
+    let offset = 0;
+    offset + entryLength <= payload.length;
+    offset += entryLength
+  ) {
+    const descriptor = payload.slice(offset, offset + entryLength);
+    const timing = parseDisplayIdDetailedTiming(descriptor, pixelClockDivisor);
+    if (timing) {
+      detailedTimings.push(timing);
+    }
+  }
+
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType,
+    detailedTimings,
+  };
+}
+
+function parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdDynamicVideoTimingRangeLimitsDataBlock {
+  const minPixelClockRaw = readU24Le(payload, 0);
+  const maxPixelClockRaw = readU24Le(payload, 3);
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'dynamic_video_timing_range_limits',
+    minPixelClockKhz:
+      minPixelClockRaw !== undefined ? minPixelClockRaw + 1 : undefined,
+    maxPixelClockKhz:
+      maxPixelClockRaw !== undefined ? maxPixelClockRaw + 1 : undefined,
+    minVerticalRefreshRateHz: payload[6],
+    maxVerticalRefreshRateHz: payload[7],
+    supportsSeamlessDynamicVideoTiming:
+      payload[8] !== undefined ? (payload[8] & 0x80) !== 0 : undefined,
+  };
+}
+
+function parseDisplayIdAdaptiveSyncDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdAdaptiveSyncDataBlock {
+  const descriptors: DisplayIdAdaptiveSyncDataBlock['descriptors'] = [];
+  const descriptorLength = 6;
+
+  for (
+    let offset = 0;
+    offset + descriptorLength <= payload.length;
+    offset += descriptorLength
+  ) {
+    const descriptor = payload.slice(offset, offset + descriptorLength);
+    const minCode = descriptor[0];
+    const maxCode = descriptor[3];
+    descriptors.push({
+      descriptorFlagsByte0: descriptor[0] ?? 0,
+      descriptorFlagsByte1: descriptor[1] ?? 0,
+      descriptorFlagsByte2: descriptor[2] ?? 0,
+      descriptorFlagsByte3: descriptor[3] ?? 0,
+      descriptorFlagsByte4: descriptor[4] ?? 0,
+      descriptorFlagsByte5: descriptor[5] ?? 0,
+      minRefreshRateHz:
+        minCode !== undefined && minCode > 0 ? minCode + 1 : undefined,
+      maxRefreshRateHz:
+        maxCode !== undefined && maxCode > 0 ? maxCode + 1 : undefined,
+    });
+  }
+
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'adaptive_sync',
+    descriptors,
+  };
+}
+
+function parseDisplayIdProductIdentificationDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdProductIdentificationDataBlock {
+  const oui =
+    payload[0] !== undefined &&
+    payload[1] !== undefined &&
+    payload[2] !== undefined
+      ? (payload[0] << 16) | (payload[1] << 8) | payload[2]
+      : undefined;
+  const productCode = readU16Le(payload, 3);
+  const yearCode = payload[10];
+  const manufactureYear =
+    yearCode !== undefined && yearCode > 0 ? 2000 + yearCode : undefined;
+  const productIdScheme = payload[11];
+
+  const productIdBytes = payload.slice(12);
+  const productId = productIdBytes.length
+    ? String.fromCharCode(...productIdBytes)
+        .replace(/\r?\n/g, '')
+        .split('\u0000')
+        .join('')
+        .trim()
+    : undefined;
+
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'product_identification',
+    oui,
+    ouiString: formatOui(oui),
+    productCode,
+    manufactureYear,
+    productIdScheme,
+    productId: productId && productId.length > 0 ? productId : undefined,
+  };
+}
+
+function parseDisplayIdDisplayParametersDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdDisplayParametersDataBlock {
+  const imageWidthTenthsMm = readU16Le(payload, 0);
+  const imageHeightTenthsMm = readU16Le(payload, 2);
+
+  const primary1 = decodeDisplayIdColorPoint(payload, 9);
+  const primary2 = decodeDisplayIdColorPoint(payload, 12);
+  const primary3 = decodeDisplayIdColorPoint(payload, 15);
+  const whitePoint = decodeDisplayIdColorPoint(payload, 18);
+
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'display_parameters',
+    imageWidthMm:
+      imageWidthTenthsMm !== undefined ? imageWidthTenthsMm / 10 : undefined,
+    imageHeightMm:
+      imageHeightTenthsMm !== undefined ? imageHeightTenthsMm / 10 : undefined,
+    nativeHorizontalPixels: readU16Le(payload, 4),
+    nativeVerticalPixels: readU16Le(payload, 6),
+    featureFlagsByte: payload[8],
+    nativeColorChromaticity: {
+      primary1,
+      primary2,
+      primary3,
+      whitePoint,
+    },
+  };
+}
+
+function parseDisplayIdDisplayInterfaceDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdDisplayInterfaceDataBlock {
+  const interfaceTypeCode =
+    payload[0] !== undefined ? payload[0] & 0x0f : undefined;
+  const linkCountCode =
+    payload[0] !== undefined ? (payload[0] >> 4) & 0x03 : undefined;
+
+  const interfaceTypeLabel =
+    interfaceTypeCode === 0x04
+      ? 'displayport'
+      : interfaceTypeCode !== undefined
+        ? `unknown_${interfaceTypeCode.toString(16).padStart(2, '0')}`
+        : undefined;
+
+  const interfaceVersionMajor =
+    payload[1] !== undefined ? (payload[1] >> 4) & 0x0f : undefined;
+  const interfaceVersionMinor =
+    payload[1] !== undefined ? payload[1] & 0x0f : undefined;
+
+  const numberOfLinks =
+    linkCountCode !== undefined ? 1 << Math.min(3, linkCountCode) : undefined;
+
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'display_interface',
+    interfaceTypeCode,
+    interfaceTypeLabel,
+    numberOfLinks,
+    interfaceVersionMajor,
+    interfaceVersionMinor,
+    supportedRgbBitsPerColor:
+      payload[2] !== undefined
+        ? decodeDisplayIdInterfaceBpcMask(payload[2])
+        : undefined,
+    supportedYCbCr444BitsPerColor:
+      payload[3] !== undefined
+        ? decodeDisplayIdInterfaceBpcMask(payload[3])
+        : undefined,
+    supportedYCbCr422BitsPerColor:
+      payload[4] !== undefined
+        ? decodeDisplayIdInterfaceBpcMask(payload[4])
+        : undefined,
+    contentProtectionCode: payload[5],
+    spreadSpectrumCode: payload[6],
+  };
+}
+
+function parseDisplayIdColorCharacteristicsDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdColorCharacteristicsDataBlock {
+  const flags = payload[0] ?? 0;
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'color_characteristics',
+    usesSpatialColor: (flags & 0x01) !== 0,
+    usesCie1931: (flags & 0x10) !== 0,
+    primary1: decodeDisplayIdColorPoint(payload, 1),
+    primary2: decodeDisplayIdColorPoint(payload, 4),
+    primary3: decodeDisplayIdColorPoint(payload, 7),
+    whitePoint: decodeDisplayIdColorPoint(payload, 10),
+  };
+}
+
+function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+): DisplayIdDisplayInterfaceFeaturesDataBlock {
+  const supportedRgbBitsPerColorCode = payload[0];
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'display_interface_features',
+    supportedRgbBitsPerColorCode,
+    supportedRgbBitsPerColor:
+      supportedRgbBitsPerColorCode !== undefined
+        ? decodeDisplayIdInterfaceFeaturesBpc(supportedRgbBitsPerColorCode)
+        : undefined,
+    colorSpaceEotfCombinationBitmap: readU24Le(payload, 6),
+  };
+}
+
+function parseCtaDataBlocksFromDisplayIdPayload(
+  payload: Uint8ClampedArray,
+  parentReader: BlockReader,
+  warnings: ParsedEdidWarning[],
+): Array<AnyDataBlock | undefined> {
+  const dataBlocks: Array<AnyDataBlock | undefined> = [];
+  const context: ExtensionParseContext = {};
+  const payloadReader: BlockReader = {
+    blockIndex: parentReader.blockIndex,
+    blockOffset: parentReader.blockOffset,
+    u8: (offset: number): number | undefined => payload[offset],
+    u8OrZero: (offset: number): number => payload[offset] ?? 0,
+  };
+
+  let startAddress = 0;
+  while (startAddress < payload.length) {
+    const headerByte = payloadReader.u8(startAddress);
+    if (headerByte === undefined || headerByte === 0x00) {
+      break;
+    }
+
+    const DATA_BLOCK_TAG_CODE_OFF = 5;
+    const DATA_BLOCK_TAG_CODE_MASK = 0x07;
+    const DATA_BLOCK_LENGTH_MASK = 0x1f;
+    const blockTagCode =
+      (headerByte >> DATA_BLOCK_TAG_CODE_OFF) & DATA_BLOCK_TAG_CODE_MASK;
+    const blockLength = headerByte & DATA_BLOCK_LENGTH_MASK;
+    const dataStart = startAddress + 1;
+
+    if (blockLength <= 0) {
+      startAddress += 1;
+      continue;
+    }
+
+    if (dataStart + blockLength > payload.length) {
+      warn(
+        warnings,
+        'parse_error',
+        'Malformed CTA-861 DisplayID payload: block exceeds payload length.',
+        parentReader.blockIndex,
+        dataStart,
+        {
+          startAddress,
+          blockLength,
+          payloadLength: payload.length,
+        },
+      );
+      break;
+    }
+
+    let dataBlock: AnyDataBlock | undefined;
+    if (blockTagCode === DATA_BLOCK_TYPE.AUDIO.value) {
+      dataBlock = parseAudioDataBlock(payloadReader, dataStart, blockLength);
+    } else if (blockTagCode === DATA_BLOCK_TYPE.VIDEO.value) {
+      dataBlock = parseVideoDataBlock(
+        payloadReader,
+        dataStart,
+        blockLength,
+        context,
+      );
+    } else if (blockTagCode === DATA_BLOCK_TYPE.VENDOR_SPECIFIC.value) {
+      dataBlock = parseVendorDataBlock(payloadReader, dataStart, blockLength);
+    } else if (blockTagCode === DATA_BLOCK_TYPE.SPEAKER_ALLOCATION.value) {
+      dataBlock = parseSpeakerDataBlock(payloadReader, dataStart, blockLength);
+    } else if (blockTagCode === DATA_BLOCK_TYPE.EXTENDED_TAG.value) {
+      dataBlock = parseExtendedTagDataBlock(
+        payloadReader,
+        dataStart,
+        blockLength,
+        context,
+      );
+    } else {
+      warn(
+        warnings,
+        'unknown_data_block',
+        'Encountered an unknown CTA data block tag in DisplayID CTA payload.',
+        parentReader.blockIndex,
+        dataStart,
+        { tagCode: blockTagCode, length: blockLength },
+      );
+    }
+
+    dataBlocks.push(dataBlock);
+    startAddress = dataStart + blockLength;
+  }
+
+  return dataBlocks;
+}
+
+function parseDisplayIdCta861DataBlock(
+  tag: number,
+  revision: number,
+  payload: Uint8ClampedArray,
+  reader: BlockReader,
+  warnings: ParsedEdidWarning[],
+): DisplayIdCta861DataBlock {
+  return {
+    tag,
+    revision,
+    payloadLength: payload.length,
+    rawPayload: payload,
+    blockType: 'cta_861',
+    ctaDataBlocks: parseCtaDataBlocksFromDisplayIdPayload(
+      payload,
+      reader,
+      warnings,
+    ),
+  };
+}
+
+function parseDisplayIdDataBlocks(
+  reader: BlockReader,
+  payloadLength: number,
+  warnings: ParsedEdidWarning[],
+): {
+  dataBlocks: DisplayIdDataBlock[];
+  dtds: Dtd[];
+  ctaDataBlocks: Array<AnyDataBlock | undefined>;
+} {
+  const dataBlocks: DisplayIdDataBlock[] = [];
+  const dtds: Dtd[] = [];
+  const ctaDataBlocks: Array<AnyDataBlock | undefined> = [];
+
+  const payloadEnd = Math.min(127, 5 + payloadLength);
+  let dataBlockOffset = 5;
+
+  while (dataBlockOffset + 2 < payloadEnd) {
+    const tag = reader.u8OrZero(dataBlockOffset);
+    const revision = reader.u8OrZero(dataBlockOffset + 1);
+    const blockLength = reader.u8OrZero(dataBlockOffset + 2);
+
+    if (tag === 0x00 || blockLength === 0) {
+      break;
+    }
+
+    const payloadOffset = dataBlockOffset + 3;
+    const payloadEndOffset = payloadOffset + blockLength;
+    if (payloadEndOffset > payloadEnd) {
+      warn(
+        warnings,
+        'parse_error',
+        'Malformed DisplayID data block length.',
+        reader.blockIndex,
+        dataBlockOffset,
+        {
+          tag,
+          revision,
+          blockLength,
+          payloadLength,
+        },
+      );
+      break;
+    }
+
+    const payload = new Uint8ClampedArray(blockLength);
+    for (let index = 0; index < blockLength; index++) {
+      payload[index] = reader.u8OrZero(payloadOffset + index);
+    }
+
+    let parsedDataBlock: DisplayIdDataBlock;
+    if (tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_1) {
+      parsedDataBlock = parseDisplayIdTimingDataBlock(tag, revision, payload);
+      dtds.push(...parsedDataBlock.detailedTimings);
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_7) {
+      parsedDataBlock = parseDisplayIdTimingDataBlock(tag, revision, payload);
+      dtds.push(...parsedDataBlock.detailedTimings);
+    } else if (
+      tag === DISPLAYID_DATA_BLOCK_TAG.DYNAMIC_VIDEO_TIMING_RANGE_LIMITS
+    ) {
+      parsedDataBlock = parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
+        tag,
+        revision,
+        payload,
+      );
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.ADAPTIVE_SYNC) {
+      parsedDataBlock = parseDisplayIdAdaptiveSyncDataBlock(
+        tag,
+        revision,
+        payload,
+      );
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.PRODUCT_IDENTIFICATION) {
+      parsedDataBlock = parseDisplayIdProductIdentificationDataBlock(
+        tag,
+        revision,
+        payload,
+      );
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_PARAMETERS) {
+      parsedDataBlock = parseDisplayIdDisplayParametersDataBlock(
+        tag,
+        revision,
+        payload,
+      );
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_INTERFACE) {
+      parsedDataBlock = parseDisplayIdDisplayInterfaceDataBlock(
+        tag,
+        revision,
+        payload,
+      );
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.COLOR_CHARACTERISTICS) {
+      parsedDataBlock = parseDisplayIdColorCharacteristicsDataBlock(
+        tag,
+        revision,
+        payload,
+      );
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_INTERFACE_FEATURES) {
+      parsedDataBlock = parseDisplayIdDisplayInterfaceFeaturesDataBlock(
+        tag,
+        revision,
+        payload,
+      );
+    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.CTA_861) {
+      parsedDataBlock = parseDisplayIdCta861DataBlock(
+        tag,
+        revision,
+        payload,
+        reader,
+        warnings,
+      );
+      ctaDataBlocks.push(...parsedDataBlock.ctaDataBlocks);
+    } else {
+      parsedDataBlock = {
+        tag,
+        revision,
+        payloadLength: payload.length,
+        rawPayload: payload,
+        blockType: 'unknown',
+      };
+    }
+
+    dataBlocks.push(parsedDataBlock);
+    dataBlockOffset = payloadEndOffset;
+  }
+
+  return {
+    dataBlocks,
+    dtds,
+    ctaDataBlocks,
+  };
+}
+
 function parseDisplayIdExtension(
   reader: BlockReader,
   ctx: ReadContext,
@@ -2804,6 +3439,39 @@ function parseDisplayIdExtension(
     ),
     extensionType: 'displayid',
   };
+
+  const version = parseDisplayIdVersionFromRevision(revision);
+  const headerByte3 = reader.u8OrZero(3);
+  const extensionCount = reader.u8OrZero(4);
+  const displayId: DisplayIdExtensionData = {
+    payloadLength,
+    headerByte3,
+    extensionCount,
+    dataBlocks: [],
+  };
+
+  if (version !== undefined && version >= 2) {
+    const code = headerByte3 as DisplayIdPrimaryUseCaseCode;
+    displayId.primaryUseCaseCode = code;
+    displayId.primaryUseCaseLabel = DISPLAYID_PRIMARY_USE_CASE_LABELS[code];
+  } else {
+    const code = headerByte3 as DisplayIdProductTypeCode;
+    displayId.displayProductTypeCode = code;
+    displayId.displayProductTypeLabel = DISPLAYID_PRODUCT_TYPE_LABELS[code];
+  }
+
+  const parsedData = parseDisplayIdDataBlocks(
+    reader,
+    payloadLength,
+    ctx.warnings,
+  );
+  displayId.dataBlocks = parsedData.dataBlocks;
+  extBlock.displayId = displayId;
+  extBlock.dtds = parsedData.dtds;
+  extBlock.numDtds = parsedData.dtds.length;
+  if (parsedData.ctaDataBlocks.length > 0) {
+    extBlock.dataBlockCollection = parsedData.ctaDataBlocks;
+  }
 
   const extChecksum = reader.u8(127);
   extBlock.checksum = extChecksum ?? 0;
@@ -3120,6 +3788,49 @@ function buildFeatureSupport(
       const version = parseDisplayIdVersionFromRevision(ext.revisionNumber);
       if (version !== undefined) {
         addDisplayIdVersion(version);
+      }
+    }
+
+    if (ext.displayId?.dataBlocks) {
+      for (const dataBlock of ext.displayId.dataBlocks) {
+        if (dataBlock.blockType === 'adaptive_sync') {
+          for (const descriptor of dataBlock.descriptors) {
+            addVrrMin(descriptor.minRefreshRateHz);
+            addVrrMax(descriptor.maxRefreshRateHz);
+            if (
+              descriptor.minRefreshRateHz !== undefined ||
+              descriptor.maxRefreshRateHz !== undefined
+            ) {
+              supportsVRR = true;
+            }
+          }
+          continue;
+        }
+
+        if (dataBlock.blockType === 'dynamic_video_timing_range_limits') {
+          addSrrRate(dataBlock.minVerticalRefreshRateHz);
+          addSrrRate(dataBlock.maxVerticalRefreshRateHz);
+          continue;
+        }
+
+        if (dataBlock.blockType === 'display_interface_features') {
+          for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
+            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          }
+          continue;
+        }
+
+        if (dataBlock.blockType === 'display_interface') {
+          for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
+            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          }
+          for (const depth of dataBlock.supportedYCbCr444BitsPerColor ?? []) {
+            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          }
+          for (const depth of dataBlock.supportedYCbCr422BitsPerColor ?? []) {
+            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          }
+        }
       }
     }
 
