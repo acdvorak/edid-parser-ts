@@ -2,17 +2,92 @@ import { glob, readFile, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
-import { outdent } from 'outdent';
+import type { Entries, Tagged } from 'type-fest';
 
 import { parseEdid } from '../parser/parser-core';
-import { isExtendedTagBlock } from '../parser/parser-utils';
+import type { ParsedEdid } from '../parser/parser-types';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '../../');
 
+// TODO(acdvorak): Refactor this value
+const DISPLAYID_EXTENSION_TAG = 0x70;
+
+type RelativeFilePath = Tagged<string, 'RelativeFilePath'>;
+
+interface EdidVisitor {
+  visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void;
+  print(): void;
+}
+
+class DisplayIDVisitor implements EdidVisitor {
+  private readonly v11_all = new Map<RelativeFilePath, ParsedEdid>();
+  private readonly v12_all = new Map<RelativeFilePath, ParsedEdid>();
+  private readonly v13_all = new Map<RelativeFilePath, ParsedEdid>();
+  private readonly v20_all = new Map<RelativeFilePath, ParsedEdid>();
+
+  visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void {
+    if (parsed.featureSupport.displayIdVersion === 1.1) {
+      this.v11_all.set(relativePath, parsed);
+    }
+    if (parsed.featureSupport.displayIdVersion === 1.2) {
+      this.v12_all.set(relativePath, parsed);
+    }
+    if (parsed.featureSupport.displayIdVersion === 1.3) {
+      this.v13_all.set(relativePath, parsed);
+    }
+    if (parsed.featureSupport.displayIdVersion === 2.0) {
+      this.v20_all.set(relativePath, parsed);
+    }
+  }
+
+  print(): void {
+    this.printTop10Entries(this.v11_all);
+    this.printTop10Entries(this.v12_all);
+    this.printTop10Entries(this.v13_all);
+    this.printTop10Entries(this.v20_all);
+  }
+
+  private printTop10Entries(map: Map<RelativeFilePath, ParsedEdid>): void {
+    const entries = [...map.entries()] as Entries<typeof map>;
+
+    entries.sort(([, a], [, b]) => {
+      const aExtensions = a.extensions.filter(
+        (ext) => ext.extTagByte === DISPLAYID_EXTENSION_TAG,
+      );
+      const bExtensions = b.extensions.filter(
+        (ext) => ext.extTagByte === DISPLAYID_EXTENSION_TAG,
+      );
+      const aByteCount = aExtensions.reduce(
+        (prev, cur) => prev + cur.rawBytes.byteLength,
+        0,
+      );
+      const bByteCount = bExtensions.reduce(
+        (prev, cur) => prev + cur.rawBytes.byteLength,
+        0,
+      );
+      return bByteCount - aByteCount;
+    });
+
+    const top10 = entries.slice(0, 10);
+    const top = top10[0];
+
+    if (top) {
+      const ver = top[1].featureSupport.displayIdVersion?.toFixed(1);
+      console.log(`DisplayID ${ver}:`);
+      for (const entry of top10) {
+        const relativePath = entry[0];
+        console.log(`    `, relativePath);
+      }
+      console.log();
+    }
+  }
+}
+
 interface FindEdidOptions {
-  cwd?: string;
-  globPattern?: string;
+  cwd: string;
+  globPattern: string;
+  visitors: EdidVisitor[];
 }
 
 function getEdidBytes(textFileContent: string): Uint8Array<ArrayBuffer> {
@@ -77,20 +152,11 @@ function getEdidBytes(textFileContent: string): Uint8Array<ArrayBuffer> {
 }
 
 export async function findInterestingEdids(
-  options: FindEdidOptions = {},
+  options: FindEdidOptions,
 ): Promise<void> {
-  const cwd = options.cwd ?? ROOT_DIR;
-  const globPattern =
-    options.globPattern ?? 'submodules/linuxhw-edid/Digital/**/*';
-
-  let longestBytes = new Uint8Array();
-  let longestPath = '';
-
-  const edidVerSet = new Set<number>();
-  const didVerSet = new Set<number>();
-  const hdmiVerSet = new Set<number>();
-  const eotfSet = new Set<string>();
-  const staticMetadataDescriptorSet = new Set<string>();
+  const cwd = options.cwd;
+  const globPattern = options.globPattern;
+  const visitors = options.visitors;
 
   for await (const relativePath of glob(globPattern, { cwd })) {
     const absolutePath = resolve(cwd, relativePath);
@@ -114,107 +180,22 @@ export async function findInterestingEdids(
 
     const parsed = parseEdid(edidBytes);
 
-    const unspecified: string[] = parsed.productInfo.unspecifiedStrings ?? [];
-    if (unspecified.length) {
-      if (unspecified.some((str) => /[^a-zA-Z0-9 _.+'"/-]/.test(str))) {
-        console.log(unspecified, `"${relativePath}"`);
-      }
+    for (const visitor of visitors) {
+      visitor.visit(parsed, relativePath as RelativeFilePath);
     }
-
-    const support = parsed.featureSupport;
-    const edidVer = support.edidVersion;
-    const didVer = support.displayIdVersion;
-    const hdmiVer = support.hdmiVersion;
-
-    parsed.extensions.forEach((ext) => {
-      ext.dataBlockCollection?.forEach((data) => {
-        if (isExtendedTagBlock(data)) {
-          data.supportedEOTFs?.forEach((eotf) => eotfSet.add(eotf));
-          data.supportedStaticMetadataDescriptors?.forEach((desc) =>
-            staticMetadataDescriptorSet.add(desc),
-          );
-        }
-      });
-    });
-
-    if (edidVer) {
-      edidVerSet.add(edidVer);
-    }
-    if (didVer) {
-      didVerSet.add(didVer);
-    }
-    if (hdmiVer) {
-      hdmiVerSet.add(hdmiVer);
-    }
-
-    if (!didVer) {
-      continue;
-    }
-
-    didVerSet.add(didVer);
-
-    if (didVer !== 2.0) {
-      continue;
-    }
-
-    if (edidBytes.byteLength <= longestBytes.byteLength) {
-      continue;
-    }
-
-    longestBytes = edidBytes;
-    // eslint-disable-next-line @typescript-eslint/no-unused-vars
-    longestPath = relativePath;
   }
 
-  // console.log();
-  // console.log([...allNonPrintableChars].sort());
-  // console.log();
-
-  if (Date.now() < 0) {
-    console.log(
-      'DisplayID versions:',
-      [...didVerSet].sort().map((ver) => ver.toFixed(1)),
-    );
-    console.log(
-      'EDID versions:',
-      [...edidVerSet].sort().map((ver) => ver.toFixed(1)),
-    );
-    console.log(
-      'HDMI versions:',
-      [...hdmiVerSet].sort().map((ver) => ver.toFixed(1)),
-    );
+  for (const visitor of visitors) {
+    visitor.print();
   }
+}
 
-  const parsed = parseEdid(longestBytes);
-  const didVer = (parsed.featureSupport.displayIdVersion ?? 0).toFixed(1);
-  const hdmiVer = (parsed.featureSupport.hdmiVersion ?? 0).toFixed(1);
-
-  if (Date.now() < 0) {
-    const mfg = parsed.vendorInfo.goodName
-      .toUpperCase()
-      .replaceAll(/\W+/g, '_');
-    const model = (parsed.productInfo.modelName ?? 'UNKNOWN')
-      .toUpperCase()
-      .replaceAll(/\W+/g, '_');
-    let str = outdent`
-    /**
-     * - DisplayID ${didVer}
-     * - HDMI ${hdmiVer}
-     */
-    export const ${mfg}_${model}_BYTES = new Uint8Array([
-  `;
-    let i = 0;
-    for (const b of longestBytes) {
-      if (i % 128 === 0) {
-        str += '\n//\n  ';
-      }
-      str += '0x' + b.toString(16).padStart(2, '0').toLowerCase() + ', ';
-      i++;
-    }
-    str += '\n]);\n';
-
-    console.log(str);
-  }
+async function main(): Promise<void> {
+  await findInterestingEdids({
+    cwd: ROOT_DIR,
+    globPattern: 'submodules/linuxhw-edid/Digital/**/*',
+    visitors: [new DisplayIDVisitor()],
+  });
 }
 
 const maybeEntryPath = process.argv[1] ?? '';
@@ -223,8 +204,5 @@ const isEntrypoint =
   import.meta.url === pathToFileURL(resolve(maybeEntryPath)).href;
 
 if (isEntrypoint) {
-  await findInterestingEdids({
-    cwd: ROOT_DIR,
-    globPattern: 'submodules/linuxhw-edid/Digital/**/*',
-  });
+  await main();
 }
