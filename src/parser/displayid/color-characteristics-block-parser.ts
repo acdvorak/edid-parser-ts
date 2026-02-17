@@ -1,3 +1,7 @@
+/**
+ * @fileoverview DisplayID 1.3 spec, section 4.3: Color Characteristics
+ */
+
 import type { DisplayIdColorCharacteristicsDataBlock } from './color-characteristics-block-types';
 
 function decodeDisplayIdColorPoint(

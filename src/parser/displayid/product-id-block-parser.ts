@@ -2,9 +2,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
 /**
- * DisplayID 2.0 - Product Identification Data Block (Tag 0x20)
- *
- * Spec refs: Tables 4-1 .. 4-6, sections 4.1.1 .. 4.1.5.
+ * @fileoverview DisplayID 2.0 spec, section 4.1: Product Identification Data Block
  */
 
 import type { DisplayIdProductIdKnownOuiString } from '../parser-types';
