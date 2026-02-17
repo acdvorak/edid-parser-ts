@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 /**
  * @fileoverview DisplayID 1.3 spec, section 4.12: Display Interface Data Block
  */
@@ -8,11 +6,10 @@
 export const DISPLAYID_DISPLAY_INTERFACE_DATA_TAG = 0x0f as const;
 
 /** Fixed payload size for this block revision. */
-const DISPLAY_INTERFACE_DATA_BLOCK_PAYLOAD_BYTES = 0x0a as const;
+const PAYLOAD_BYTE_LENGTH = 0x0a as const;
 
 /** Fixed total byte length (3-byte header + 10-byte payload). */
-const DISPLAY_INTERFACE_DATA_BLOCK_TOTAL_BYTES =
-  3 + DISPLAY_INTERFACE_DATA_BLOCK_PAYLOAD_BYTES;
+const TOTAL_BLOCK_BYTE_LENGTH = 3 + PAYLOAD_BYTE_LENGTH;
 
 /** Parsed Display Interface Data Block (DisplayID v1.3). */
 export interface DisplayInterfaceDataBlock {
@@ -20,13 +17,13 @@ export interface DisplayInterfaceDataBlock {
 
   /** Block tag code (must be 0x0F). */
   tag: typeof DISPLAYID_DISPLAY_INTERFACE_DATA_TAG;
+
   /** Block revision (must be 0 for DisplayID v1.3 section 4.12). */
   revision: number;
-  /** Number of payload bytes (must be 10). */
-  payloadBytes: number;
 
   /** Physical interface type (upper nibble of byte 3). */
-  interfaceType: DisplayInterfaceType;
+  interfaceTypeEnum: DisplayInterfaceTypeEnum;
+  interfaceTypeKind: DisplayInterfaceTypeKind;
 
   /**
    * Number of links/channels (lower nibble of byte 3), unless interfaceType is Analog.
@@ -35,7 +32,7 @@ export interface DisplayInterfaceDataBlock {
   linkCountOrSubtype: number;
 
   /** Analog sub-type, present only when interfaceType is Analog. */
-  analogSubtype?: AnalogInterfaceSubtype;
+  analogSubtype?: AnalogInterfaceSubtypeEnum;
 
   /** Interface standard version (upper nibble of byte 4). */
   interfaceStandardVersion: number;
@@ -50,7 +47,7 @@ export interface DisplayInterfaceDataBlock {
   colorDepthYcbcr422: SupportedColorDepth422;
 
   /** Supported content protection scheme (byte 8). */
-  contentProtection: ContentProtectionScheme;
+  contentProtection: ContentProtectionSchemeEnum;
 
   /** Content protection standard version (upper nibble of byte 9). */
   contentProtectionStandardVersion: number;
@@ -58,7 +55,7 @@ export interface DisplayInterfaceDataBlock {
   contentProtectionStandardRevision: number;
 
   /** Spread spectrum type (bits[7:6] of byte 10). */
-  spreadSpectrumType: SpreadSpectrumType;
+  spreadSpectrumType: SpreadSpectrumTypeEnum;
 
   /**
    * Spread spectrum percentage in percent (0.0 to 1.5), computed as (lowNibble / 10).
@@ -77,7 +74,7 @@ export interface DisplayInterfaceDataBlock {
 }
 
 /** Display interface type codes (upper nibble of byte 3). */
-export enum DisplayInterfaceType {
+export enum DisplayInterfaceTypeEnum {
   /** Analog interface (lower nibble is an analog sub-type, not link count). */
   analog = 0x0,
   /** LVDS (generic). */
@@ -112,8 +109,10 @@ export enum DisplayInterfaceType {
   reserved_f = 0xf,
 }
 
+export type DisplayInterfaceTypeKind = keyof typeof DisplayInterfaceTypeEnum;
+
 /** Analog interface sub-type codes (lower nibble of byte 3 when interface type is Analog). */
-export enum AnalogInterfaceSubtype {
+export enum AnalogInterfaceSubtypeEnum {
   /** 15HD/VGA (VESA EDDC Standard). */
   vga_15hd = 0x0,
   /** VESA NAVI-V (15HD). */
@@ -148,8 +147,11 @@ export enum AnalogInterfaceSubtype {
   reserved_f = 0xf,
 }
 
+export type AnalogInterfaceSubtypeKind =
+  keyof typeof AnalogInterfaceSubtypeEnum;
+
 /** Content protection scheme (bits[2:0] of byte 8). */
-export enum ContentProtectionScheme {
+export enum ContentProtectionSchemeEnum {
   /** No content protection support. */
   none = 0x0,
   /** HDCP. */
@@ -168,8 +170,11 @@ export enum ContentProtectionScheme {
   reserved_7 = 0x7,
 }
 
+export type ContentProtectionSchemeKind =
+  keyof typeof ContentProtectionSchemeEnum;
+
 /** Spread spectrum type (bits[7:6] of byte 10). */
-export enum SpreadSpectrumType {
+export enum SpreadSpectrumTypeEnum {
   /** No spread support. */
   none = 0b00,
   /** Down spread. */
@@ -180,37 +185,49 @@ export enum SpreadSpectrumType {
   reserved = 0b11,
 }
 
+export type SpreadSpectrumTypeKind = keyof typeof SpreadSpectrumTypeEnum;
+
 /** LVDS color mapping mode (bit 4 of LVDS attribute byte 11). */
-export enum LvdsColorMapping {
+export enum LvdsColorMappingEnum {
   /** Normal mode (MSBs mapped onto extra LVDS data pairs). */
   normal = 0,
   /** 6-bit compatible mode (LSBs mapped onto extra LVDS data pairs). */
   six_bit_compatible = 1,
 }
 
+export type LvdsColorMappingKind = keyof typeof LvdsColorMappingEnum;
+
 /** Data Enable mode (bit 2 of timing settings bytes). */
-export enum DataEnableMode {
+export enum DataEnableModeEnum {
   /** DE Mode (panel controlled by DE signal). */
   de_mode = 0,
   /** Fixed Mode (panel controlled by VSync/HSync; DE level is fixed). */
   fixed_mode = 1,
 }
 
+export type DataEnableModeKind = keyof typeof DataEnableModeEnum;
+
 /** DE polarity meaning depends on DE mode (bit 1 of timing settings bytes). */
-export enum DataEnablePolarityBitMeaning {
+export enum DataEnablePolarityBitMeaningEnum {
   /** Active High in DE mode; High signal level in Fixed mode. */
   high = 0,
   /** Active Low in DE mode; Low signal level in Fixed mode. */
   low = 1,
 }
 
+export type DataEnablePolarityBitMeaningKind =
+  keyof typeof DataEnablePolarityBitMeaningEnum;
+
 /** Shift clock data strobe edge (bit 0 of timing settings bytes). */
-export enum ShiftClockDataStrobeEdge {
+export enum ShiftClockDataStrobeEdgeEnum {
   /** Falling edge latches data. */
   falling = 0,
   /** Rising edge latches data. */
   rising = 1,
 }
+
+export type ShiftClockDataStrobeEdgeKind =
+  keyof typeof ShiftClockDataStrobeEdgeEnum;
 
 /** Supported per-primary color depths for RGB and YCbCr 4:4:4 encodings. */
 export interface SupportedColorDepthRgbOr444 {
@@ -256,7 +273,7 @@ export interface LvdsGenericAttributes {
   rawByte0c: number;
 
   /** LVDS data color mapping applied to extra LVDS data pairs. */
-  colorMapping: LvdsColorMapping;
+  colorMapping: LvdsColorMappingEnum;
 
   /** True if 2.8V is supported. */
   supports2v8: boolean;
@@ -268,11 +285,11 @@ export interface LvdsGenericAttributes {
   supports3v3: boolean;
 
   /** Data Enable mode. */
-  deMode: DataEnableMode;
+  deMode: DataEnableModeEnum;
   /** DE polarity bit (meaning depends on deMode). */
-  dePolarity: DataEnablePolarityBitMeaning;
+  dePolarity: DataEnablePolarityBitMeaningEnum;
   /** Data strobe clock edge. */
-  shiftClockDataStrobe: ShiftClockDataStrobeEdge;
+  shiftClockDataStrobe: ShiftClockDataStrobeEdgeEnum;
 
   /** Reserved bits from LVDS byte 11 (bits[7:5]). */
   reservedBits0b75: number;
@@ -290,11 +307,11 @@ export interface ProprietaryDigitalAttributes {
   rawByte0c: number;
 
   /** Data Enable mode. */
-  deMode: DataEnableMode;
+  deMode: DataEnableModeEnum;
   /** DE polarity bit (meaning depends on deMode). */
-  dePolarity: DataEnablePolarityBitMeaning;
+  dePolarity: DataEnablePolarityBitMeaningEnum;
   /** Data strobe clock edge. */
-  shiftClockDataStrobe: ShiftClockDataStrobeEdge;
+  shiftClockDataStrobe: ShiftClockDataStrobeEdgeEnum;
 
   /** Reserved bits from Proprietary byte 11 (bits[7:3]). */
   reservedBits0b73: number;
@@ -315,123 +332,6 @@ export type InterfaceTypeDependentAttributes =
   | LvdsGenericAttributes
   | ProprietaryDigitalAttributes
   | ReservedInterfaceAttributes;
-
-/**
- * Parse a Display Interface Data Block (Tag 0x0F) from a byte array at a given offset.
- *
- * Throws if the header tag, revision, or payload size do not match the fixed-format v1.3 definition.
- */
-export function parseDisplayInterfaceDataBlock(
-  bytes: Uint8ClampedArray,
-  offset = 0,
-): DisplayInterfaceDataBlock {
-  if (offset < 0 || offset > bytes.length) {
-    throw new RangeError(`offset out of range: ${offset}`);
-  }
-  if (bytes.length - offset < DISPLAY_INTERFACE_DATA_BLOCK_TOTAL_BYTES) {
-    throw new RangeError(
-      `insufficient bytes: need ${DISPLAY_INTERFACE_DATA_BLOCK_TOTAL_BYTES}, have ${bytes.length - offset}`,
-    );
-  }
-
-  const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_DISPLAY_INTERFACE_DATA_TAG) {
-    throw new Error(`unexpected tag: 0x${tag?.toString(16)} (expected 0x0f)`);
-  }
-
-  const b1 = bytes[offset + 1]!;
-  const revision = b1 & 0x07;
-  if (revision !== 0) {
-    throw new Error(
-      `unsupported Display Interface block revision: ${revision} (expected 0)`,
-    );
-  }
-
-  const payloadBytes = bytes[offset + 2]!;
-  if (payloadBytes !== DISPLAY_INTERFACE_DATA_BLOCK_PAYLOAD_BYTES) {
-    throw new Error(`unexpected payload size: ${payloadBytes} (expected 10)`);
-  }
-
-  const b3 = bytes[offset + 3]!;
-  const interfaceTypeNibble = (b3 >>> 4) & 0x0f;
-  const lowNibble = b3 & 0x0f;
-
-  const interfaceType = interfaceTypeNibble as DisplayInterfaceType;
-
-  const b4 = bytes[offset + 4]!;
-  const interfaceStandardVersion = (b4 >>> 4) & 0x0f;
-  const interfaceStandardRevision = b4 & 0x0f;
-
-  const b5 = bytes[offset + 5]!;
-  const b6 = bytes[offset + 6]!;
-  const b7 = bytes[offset + 7]!;
-
-  const b8 = bytes[offset + 8]!;
-  const contentProtection = (b8 & 0x07) as ContentProtectionScheme;
-
-  const b9 = bytes[offset + 9]!;
-  const contentProtectionStandardVersion = (b9 >>> 4) & 0x0f;
-  const contentProtectionStandardRevision = b9 & 0x0f;
-
-  const b0a = bytes[offset + 10]!;
-  const spreadSpectrumType = ((b0a >>> 6) & 0x03) as SpreadSpectrumType;
-  const spreadSpectrumReservedBits54 = (b0a >>> 4) & 0x03;
-  const spreadNibble = b0a & 0x0f;
-  const spreadSpectrumPercent = spreadNibble / 10;
-
-  const b0b = bytes[offset + 11]!;
-  const b0c = bytes[offset + 12]!;
-
-  const interfaceAttributes = parseInterfaceAttributes(interfaceType, b0b, b0c);
-
-  const rawBytes = bytes.slice(
-    offset,
-    offset + DISPLAY_INTERFACE_DATA_BLOCK_TOTAL_BYTES,
-  );
-
-  const out: DisplayInterfaceDataBlock = {
-    blockType: 'display_interface',
-    tag,
-    revision,
-    payloadBytes,
-
-    interfaceType,
-    linkCountOrSubtype: lowNibble,
-    ...(interfaceType === DisplayInterfaceType.analog
-      ? { analogSubtype: lowNibble as AnalogInterfaceSubtype }
-      : null),
-
-    interfaceStandardVersion,
-    interfaceStandardRevision,
-
-    colorDepthRgb: parseColorDepthRgbOr444(b5),
-    colorDepthYcbcr444: parseColorDepthRgbOr444(b6),
-    colorDepthYcbcr422: parseColorDepth422(b7),
-
-    contentProtection,
-    contentProtectionStandardVersion,
-    contentProtectionStandardRevision,
-
-    spreadSpectrumType,
-    spreadSpectrumPercent,
-    spreadSpectrumReservedBits54,
-
-    interfaceAttributes,
-    rawBytes,
-  };
-
-  return out;
-}
-
-/**
- * Parse a Display Interface Data Block located at the start of a Uint8ClampedArray.
- * Convenience wrapper around parseDisplayInterfaceDataBlock(bytes, 0).
- */
-export function parseDisplayInterfaceDataBlockAtStart(
-  bytes: Uint8ClampedArray,
-): DisplayInterfaceDataBlock {
-  return parseDisplayInterfaceDataBlock(bytes, 0);
-}
 
 function parseColorDepthRgbOr444(byte: number): SupportedColorDepthRgbOr444 {
   return {
@@ -457,24 +357,24 @@ function parseColorDepth422(byte: number): SupportedColorDepth422 {
 }
 
 function parseTimingSignalSettings(byte: number): {
-  deMode: DataEnableMode;
-  dePolarity: DataEnablePolarityBitMeaning;
-  shiftClockDataStrobe: ShiftClockDataStrobeEdge;
+  deMode: DataEnableModeEnum;
+  dePolarity: DataEnablePolarityBitMeaningEnum;
+  shiftClockDataStrobe: ShiftClockDataStrobeEdgeEnum;
 } {
-  const deMode = ((byte >>> 2) & 0x01) as DataEnableMode;
-  const dePolarity = ((byte >>> 1) & 0x01) as DataEnablePolarityBitMeaning;
-  const shiftClockDataStrobe = (byte & 0x01) as ShiftClockDataStrobeEdge;
+  const deMode = ((byte >>> 2) & 0x01) as DataEnableModeEnum;
+  const dePolarity = ((byte >>> 1) & 0x01) as DataEnablePolarityBitMeaningEnum;
+  const shiftClockDataStrobe = (byte & 0x01) as ShiftClockDataStrobeEdgeEnum;
   return { deMode, dePolarity, shiftClockDataStrobe };
 }
 
 function parseInterfaceAttributes(
-  interfaceType: DisplayInterfaceType,
+  interfaceType: DisplayInterfaceTypeEnum,
   byte0b: number,
   byte0c: number,
 ): InterfaceTypeDependentAttributes {
-  if (interfaceType === DisplayInterfaceType.lvds_generic) {
+  if (interfaceType === DisplayInterfaceTypeEnum.lvds_generic) {
     const reservedBits0b75 = (byte0b >>> 5) & 0x07;
-    const colorMapping = ((byte0b >>> 4) & 0x01) as LvdsColorMapping;
+    const colorMapping = ((byte0b >>> 4) & 0x01) as LvdsColorMappingEnum;
 
     const supports2v8 = ((byte0b >>> 3) & 0x01) === 1;
     const supports12v = ((byte0b >>> 2) & 0x01) === 1;
@@ -501,7 +401,7 @@ function parseInterfaceAttributes(
     };
   }
 
-  if (interfaceType === DisplayInterfaceType.proprietary_digital) {
+  if (interfaceType === DisplayInterfaceTypeEnum.proprietary_digital) {
     const reservedBits0b73 = (byte0b >>> 3) & 0x1f;
     const timing = parseTimingSignalSettings(byte0b);
 
@@ -517,4 +417,111 @@ function parseInterfaceAttributes(
   }
 
   return { kind: 'reserved', rawByte0b: byte0b, rawByte0c: byte0c };
+}
+
+/**
+ * Parse a Display Interface Data Block (Tag 0x0F) from a byte array at a given offset.
+ *
+ * Throws if the header tag, revision, or payload size do not match the fixed-format v1.3 definition.
+ */
+export function parseDisplayInterfaceDataBlock(
+  bytes: Uint8ClampedArray,
+  offset = 0,
+): DisplayInterfaceDataBlock {
+  if (offset < 0 || offset > bytes.length) {
+    throw new RangeError(`offset out of range: ${offset}`);
+  }
+  if (bytes.length - offset < TOTAL_BLOCK_BYTE_LENGTH) {
+    throw new RangeError(
+      `insufficient bytes: need ${TOTAL_BLOCK_BYTE_LENGTH}, have ${bytes.length - offset}`,
+    );
+  }
+
+  const tag = bytes[offset + 0];
+  if (tag !== DISPLAYID_DISPLAY_INTERFACE_DATA_TAG) {
+    throw new Error(`unexpected tag: 0x${tag?.toString(16)} (expected 0x0f)`);
+  }
+
+  const b1 = bytes[offset + 1]!;
+  const revision = b1 & 0x07;
+  if (revision !== 0) {
+    throw new Error(
+      `unsupported Display Interface block revision: ${revision} (expected 0)`,
+    );
+  }
+
+  const payloadLength = bytes[offset + 2]!;
+  if (payloadLength !== PAYLOAD_BYTE_LENGTH) {
+    throw new Error(`unexpected payload size: ${payloadLength} (expected 10)`);
+  }
+
+  const b3 = bytes[offset + 3]!;
+  const interfaceTypeNibble = (b3 >>> 4) & 0x0f;
+  const lowNibble = b3 & 0x0f;
+
+  const interfaceType = interfaceTypeNibble as DisplayInterfaceTypeEnum;
+
+  const b4 = bytes[offset + 4]!;
+  const interfaceStandardVersion = (b4 >>> 4) & 0x0f;
+  const interfaceStandardRevision = b4 & 0x0f;
+
+  const b5 = bytes[offset + 5]!;
+  const b6 = bytes[offset + 6]!;
+  const b7 = bytes[offset + 7]!;
+
+  const b8 = bytes[offset + 8]!;
+  const contentProtection = (b8 & 0x07) as ContentProtectionSchemeEnum;
+
+  const b9 = bytes[offset + 9]!;
+  const contentProtectionStandardVersion = (b9 >>> 4) & 0x0f;
+  const contentProtectionStandardRevision = b9 & 0x0f;
+
+  const b0a = bytes[offset + 10]!;
+  const spreadSpectrumType = ((b0a >>> 6) & 0x03) as SpreadSpectrumTypeEnum;
+  const spreadSpectrumReservedBits54 = (b0a >>> 4) & 0x03;
+  const spreadNibble = b0a & 0x0f;
+  const spreadSpectrumPercent = spreadNibble / 10;
+
+  const b0b = bytes[offset + 11]!;
+  const b0c = bytes[offset + 12]!;
+
+  const interfaceAttributes = parseInterfaceAttributes(interfaceType, b0b, b0c);
+
+  const rawBytes = bytes.slice(offset, offset + TOTAL_BLOCK_BYTE_LENGTH);
+
+  const out: DisplayInterfaceDataBlock = {
+    blockType: 'display_interface',
+    tag,
+    revision,
+
+    interfaceTypeEnum: interfaceType,
+    interfaceTypeKind: DisplayInterfaceTypeEnum[
+      interfaceType
+    ] as DisplayInterfaceTypeKind,
+
+    linkCountOrSubtype: lowNibble,
+    ...(interfaceType === DisplayInterfaceTypeEnum.analog
+      ? { analogSubtype: lowNibble as AnalogInterfaceSubtypeEnum }
+      : null),
+
+    interfaceStandardVersion,
+    interfaceStandardRevision,
+
+    colorDepthRgb: parseColorDepthRgbOr444(b5),
+    colorDepthYcbcr444: parseColorDepthRgbOr444(b6),
+    colorDepthYcbcr422: parseColorDepth422(b7),
+
+    contentProtection,
+    contentProtectionStandardVersion,
+    contentProtectionStandardRevision,
+
+    spreadSpectrumType,
+    spreadSpectrumPercent,
+    spreadSpectrumReservedBits54,
+
+    interfaceAttributes,
+    rawBytes,
+  };
+
+  return out;
 }

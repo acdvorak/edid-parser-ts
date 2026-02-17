@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 /**
  * @fileoverview DisplayID 2.0 spec, section 4.2: Display Parameters Data Block
  */
@@ -37,9 +35,9 @@ export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
 
   /* feature support flags (offset 0x0B) */
   featureSupportFlagsRaw: number;
-  scanOrientationValue: ScanOrientation;
+  scanOrientationValue: ScanOrientationEnum;
   scanOrientationKind: ScanOrientationKind;
-  luminanceInformationValue: LuminanceInfoMode;
+  luminanceInformationValue: LuminanceInfoEnum;
   luminanceInformationKind: LuminanceInformationKind;
   colorInformationUsesCie1976UvPrime: boolean; // bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y)
   audioSpeakersIntegrated: boolean; // bit 7: 0 => integrated, 1 => not integrated
@@ -56,16 +54,16 @@ export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
   nativeMinLuminance: LuminanceField; // offsets 0x1C..0x1D
 
   /* native color depth + display tech (offset 0x1E) */
-  nativeColorDepthValue: NativeColorDepthCode;
+  nativeColorDepthValue: NativeColorDepthEnum;
   nativeColorDepthKind: NativeColorDepthKind;
-  displayDeviceTechnologyValue: DeviceTechnologyCode;
+  displayDeviceTechnologyValue: DeviceTechnologyEnum;
   displayDeviceTechnologyKind: DisplayDeviceTechnologyKind;
 
   /* gamma EOTF (offset 0x1F) */
   nativeGammaEotf: NativeGammaEotf;
 }
 
-export enum ScanOrientation {
+export enum ScanOrientationEnum {
   left_to_right_top_to_bottom = 0,
   right_to_left_top_to_bottom = 1,
   top_to_bottom_right_to_left = 2,
@@ -76,12 +74,16 @@ export enum ScanOrientation {
   top_to_bottom_left_to_right = 7,
 }
 
-export enum LuminanceInfoMode {
+export type ScanOrientationKind = keyof typeof ScanOrientationEnum;
+
+export enum LuminanceInfoEnum {
   minimum_guaranteed_value = 0,
   guidance_for_source_device = 1,
   reserved_2 = 2,
   reserved_3 = 3,
 }
+
+export type LuminanceInformationKind = keyof typeof LuminanceInfoEnum;
 
 /**
  * NOTE: Enum values match the behavior of `edid-decode`, the canonical
@@ -103,7 +105,7 @@ export enum LuminanceInfoMode {
  * > - `101b` = `16bpc`.
  * > - `110b` and `111b` = `RESERVED`.
  */
-export enum NativeColorDepthCode {
+export enum NativeColorDepthEnum {
   bpc_6 = 0,
   bpc_8 = 1,
   bpc_10 = 2,
@@ -114,7 +116,9 @@ export enum NativeColorDepthCode {
   reserved_7 = 7,
 }
 
-export enum DeviceTechnologyCode {
+export type NativeColorDepthKind = keyof typeof NativeColorDepthEnum;
+
+export enum DeviceTechnologyEnum {
   not_specified = 0,
   active_matrix_lcd = 1,
   organic_led = 2,
@@ -124,6 +128,8 @@ export enum DeviceTechnologyCode {
   reserved_6 = 6,
   reserved_7 = 7,
 }
+
+export type DisplayDeviceTechnologyKind = keyof typeof DeviceTechnologyEnum;
 
 export interface Chromaticity {
   /* raw packed bytes as stored */
@@ -162,11 +168,6 @@ export interface NativeGammaEotf {
   gamma: number | null;
   isNoGammaInfo: boolean;
 }
-
-export type ScanOrientationKind = keyof typeof ScanOrientation;
-export type LuminanceInformationKind = keyof typeof LuminanceInfoMode;
-export type NativeColorDepthKind = keyof typeof NativeColorDepthCode;
-export type DisplayDeviceTechnologyKind = keyof typeof DeviceTechnologyCode;
 
 function u16le(bytes: Uint8ClampedArray, off: number): number {
   return (bytes[off]! | (bytes[off + 1]! << 8)) >>> 0;
@@ -306,9 +307,10 @@ function parseDisplayParamsBlockImpl(
     verticalPixelCountRaw === 0 ? null : verticalPixelCountRaw;
 
   const featureSupportFlagsRaw = blockBytes[0x0b]! >>> 0;
-  const scanOrientation = (featureSupportFlagsRaw & 0x07) as ScanOrientation;
+  const scanOrientation = (featureSupportFlagsRaw &
+    0x07) as ScanOrientationEnum;
   const luminanceInformation = ((featureSupportFlagsRaw >>> 3) &
-    0x03) as LuminanceInfoMode;
+    0x03) as LuminanceInfoEnum;
   const colorInformationUsesCie1976UvPrime =
     ((featureSupportFlagsRaw >>> 6) & 0x01) === 1;
   const audioSpeakersIntegrated = ((featureSupportFlagsRaw >>> 7) & 0x01) === 0;
@@ -323,9 +325,9 @@ function parseDisplayParamsBlockImpl(
   const nativeMinLuminance = parseLuminanceField(blockBytes, 0x1c);
 
   const depthAndTech = blockBytes[0x1e]! >>> 0;
-  const nativeColorDepth = (depthAndTech & 0x0f) as NativeColorDepthCode;
+  const nativeColorDepth = (depthAndTech & 0x0f) as NativeColorDepthEnum;
   const displayDeviceTechnology = ((depthAndTech >>> 4) &
-    0x0f) as DeviceTechnologyCode;
+    0x0f) as DeviceTechnologyEnum;
 
   const nativeGammaEotf = decodeGammaEotf(blockBytes[0x1f]! >>> 0);
 
@@ -346,13 +348,13 @@ function parseDisplayParamsBlockImpl(
 
     featureSupportFlagsRaw,
     scanOrientationValue: scanOrientation,
-    scanOrientationKind: ScanOrientation[
+    scanOrientationKind: ScanOrientationEnum[
       scanOrientation
-    ] as keyof typeof ScanOrientation,
+    ] as keyof typeof ScanOrientationEnum,
     luminanceInformationValue: luminanceInformation,
-    luminanceInformationKind: LuminanceInfoMode[
+    luminanceInformationKind: LuminanceInfoEnum[
       luminanceInformation
-    ] as keyof typeof LuminanceInfoMode,
+    ] as keyof typeof LuminanceInfoEnum,
     colorInformationUsesCie1976UvPrime,
     audioSpeakersIntegrated,
 
@@ -366,13 +368,13 @@ function parseDisplayParamsBlockImpl(
     nativeMinLuminance,
 
     nativeColorDepthValue: nativeColorDepth,
-    nativeColorDepthKind: NativeColorDepthCode[
+    nativeColorDepthKind: NativeColorDepthEnum[
       nativeColorDepth
-    ] as keyof typeof NativeColorDepthCode,
+    ] as keyof typeof NativeColorDepthEnum,
     displayDeviceTechnologyValue: displayDeviceTechnology,
-    displayDeviceTechnologyKind: DeviceTechnologyCode[
+    displayDeviceTechnologyKind: DeviceTechnologyEnum[
       displayDeviceTechnology
-    ] as keyof typeof DeviceTechnologyCode,
+    ] as keyof typeof DeviceTechnologyEnum,
 
     nativeGammaEotf,
   };

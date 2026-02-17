@@ -3720,7 +3720,7 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
   const nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
     undefined;
   const displayDeviceTechnologyLabel:
-    | keyof typeof DisplayId.DeviceTechnologyCode
+    | keyof typeof DisplayId.DeviceTechnologyEnum
     | undefined = undefined;
   let interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined = undefined;
   const supportedRgbBitsPerColor = new Set<ColorChannelBitDepth>();

@@ -44,8 +44,8 @@ export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
    * Standard color space id (byte 4) when numPrimaries is 0.
    * If present, explicit primaries are not provided.
    */
-  standardColorSpaceIdValue?: StandardColorSpaceId | number;
-  standardColorSpaceIdKind?: keyof typeof StandardColorSpaceId;
+  standardColorSpaceIdValue?: StandardColorSpaceIdEnum | number;
+  standardColorSpaceIdKind?: StandardColorSpaceIdKind;
 
   /**
    * Primary chromaticities in signal-channel order.
@@ -82,7 +82,7 @@ export enum ColorProductionMode {
  * Standard color space identifier used when Np (number of primaries) is 0.
  * Values match Table 4-15.
  */
-export enum StandardColorSpaceId {
+export enum StandardColorSpaceIdEnum {
   srgb = 0,
   rec_601 = 1,
   rec_709 = 2,
@@ -93,6 +93,8 @@ export enum StandardColorSpaceId {
   adobe_wide_gamut_rgb = 7,
   dicom_part_14_gsdf = 8,
 }
+
+export type StandardColorSpaceIdKind = keyof typeof StandardColorSpaceIdEnum;
 
 /**
  * A single chromaticity coordinate stored as a 12-bit binary fraction.
@@ -194,10 +196,10 @@ function parseColorCharacteristicsBlockImpl(
 
   let cursor = blockOffset + 4;
 
-  let standardColorSpaceId: StandardColorSpaceId | number | undefined;
+  let standardColorSpaceId: StandardColorSpaceIdEnum | number | undefined;
   if (numPrimaries === 0) {
     const id = readU8(bytes, cursor);
-    standardColorSpaceId = id <= 8 ? (id as StandardColorSpaceId) : id;
+    standardColorSpaceId = id <= 8 ? (id as StandardColorSpaceIdEnum) : id;
     cursor += 1;
   }
 
@@ -250,9 +252,9 @@ function parseColorCharacteristicsBlockImpl(
     numWhitePoints,
     standardColorSpaceIdValue: standardColorSpaceId,
     standardColorSpaceIdKind: standardColorSpaceId
-      ? (StandardColorSpaceId[
-          standardColorSpaceId
-        ] as keyof typeof StandardColorSpaceId)
+      ? (StandardColorSpaceIdEnum[standardColorSpaceId] as
+          | StandardColorSpaceIdKind
+          | undefined)
       : undefined,
     primaries,
     whitePoints,

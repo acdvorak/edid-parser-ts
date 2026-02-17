@@ -1,4 +1,6 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/**
+ * @fileoverview DisplayID 2.0 spec, section 4.10: CTA DisplayID Data Block
+ */
 
 export const DISPLAYID_CTA_861_TAG = 0x81 as const;
 
@@ -20,22 +22,8 @@ export interface Cta861DisplayIdDataBlock {
   /** Reserved bits (must be 0 per spec). */
   reserved: number;
 
-  /**
-   * Number of payload bytes following byte 0x02, in the range 0..248.
-   *
-   * Note: The payload starts at byte 0x03 and consists of concatenated CTA
-   * data blocks, each with a 1-byte (tag+length) header plus its descriptors.
-   */
-  numberOfPayloadBytes: number;
-
   /** Parsed CTA data blocks contained in the payload. */
   ctaBlocks: Cta861DataBlock[];
-
-  /**
-   * Raw payload bytes (length equals numberOfPayloadBytes, if available).
-   * This is the slice starting at byte 0x03.
-   */
-  payload: Uint8ClampedArray;
 }
 
 /**
@@ -99,12 +87,12 @@ export enum Cta861DataBlockTagCode {
 export type Cta861DataBlockTagKind = keyof typeof Cta861DataBlockTagCode;
 
 /**
- * Parse a CTA DisplayID Data Block from a byte array.
+ * Parse one CTA DisplayID Data Block from a byte array.
  *
  * `bytes` must begin at the CTA DisplayID Data Block's first byte (offset 0x00
  * in the spec table for this block), where bytes[offset + 0] is 0x81.
  */
-export function parseCta861DisplayIdDataBlock(
+export function parseCta861DataBlock(
   bytes: Uint8ClampedArray,
   offset = 0,
 ): Cta861DisplayIdDataBlock {
@@ -165,14 +153,12 @@ export function parseCta861DisplayIdDataBlock(
     tag: DISPLAYID_CTA_861_TAG,
     revision,
     reserved,
-    numberOfPayloadBytes,
     ctaBlocks,
-    payload,
   };
 }
 
 /**
- * Parse concatenated CTA data blocks from the CTA DisplayID payload.
+ * Parse multiple concatenated CTA data blocks from the CTA DisplayID payload.
  *
  * `payloadOffset` points at the first CTA block header byte (DisplayID byte 0x03).
  * `payloadLength` is the number of payload bytes declared at DisplayID byte 0x02.

@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
+import { Stereo3dSupportEnum, type Stereo3dSupportKind } from './common';
+
 /** DisplayID 1.3: Video Timing Modes - Type II Timing (Detailed), tag 0x04. */
 export const DISPLAYID_TYPE_2_TIMING_DETAILED_TAG = 0x04 as const;
 
@@ -16,24 +18,13 @@ export interface Type2TimingDetailedBlock {
   descriptors: Type2DetailedTimingDescriptor[];
 }
 
-/** Bit values for Type II stereo support (flags byte, bits 6-5). */
-export enum Type2StereoSupport {
-  /** Always monoscopic (no stereo). */
-  MonoOnly = 0b00,
-  /** Always stereo. */
-  StereoOnly = 0b01,
-  /** Mono or stereo depending on user action (glasses, etc.). */
-  UserSelectable = 0b10,
-  /** Reserved by spec. */
-  Reserved = 0b11,
-}
-
 /** Parsed flags for a Type II detailed timing descriptor. */
 export interface Type2TimingFlags {
   /** True if this timing is marked preferred. */
   isPreferred: boolean;
   /** Stereo mode support. */
-  stereoSupport: Type2StereoSupport;
+  stereoSupportValue: Stereo3dSupportEnum;
+  stereoSupportKind: Stereo3dSupportKind;
   /** True if interlaced scan frame, false if progressive. */
   isInterlaced: boolean;
   /** Horizontal sync polarity. */
@@ -79,13 +70,16 @@ function parsePolarityBit(polarityBit: number): 'negative' | 'positive' {
 
 function parseType2Flags(b: number): Type2TimingFlags {
   const isPreferred = (b & 0x80) !== 0;
-  const stereoSupport = ((b >> 5) & 0x03) as Type2StereoSupport;
+  const stereoSupport = ((b >> 5) & 0x03) as Stereo3dSupportEnum;
   const isInterlaced = (b & 0x10) !== 0;
   const hSyncPolarity = parsePolarityBit((b >> 3) & 0x1);
   const vSyncPolarity = parsePolarityBit((b >> 2) & 0x1);
   return {
     isPreferred,
-    stereoSupport,
+    stereoSupportValue: stereoSupport,
+    stereoSupportKind: Stereo3dSupportEnum[
+      stereoSupport
+    ] as Stereo3dSupportKind,
     isInterlaced,
     hSyncPolarity,
     vSyncPolarity,

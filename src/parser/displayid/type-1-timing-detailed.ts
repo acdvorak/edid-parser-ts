@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
+import type { Stereo3dSupportEnum } from './common';
+
 /** DisplayID 1.3: Video Timing Modes - Type I Timing (Detailed), tag 0x03. */
 export const DISPLAYID_TYPE_1_TIMING_DETAILED_TAG = 0x03 as const;
 
@@ -15,44 +17,6 @@ export interface Type1TimingDetailedBlock {
   payloadLength: number;
   /** Descriptors in priority order. */
   descriptors: Type1DetailedTimingDescriptor[];
-}
-
-/** Bit values for Type I stereo support (flags byte, bits 6-5). */
-export enum Type1StereoSupport {
-  /** Always monoscopic (no stereo). */
-  MonoOnly = 0b00,
-  /** Always stereo. */
-  StereoOnly = 0b01,
-  /** Mono or stereo depending on user action (glasses, etc.). */
-  UserSelectable = 0b10,
-  /** Reserved by spec. */
-  Reserved = 0b11,
-}
-
-/** Type I aspect ratio tag (flags byte, bits 3-0). */
-export enum Type1AspectRatioTag {
-  Ratio_1_1 = 0x0,
-  Ratio_5_4 = 0x1,
-  Ratio_4_3 = 0x2,
-  Ratio_15_9 = 0x3,
-  Ratio_16_9 = 0x4,
-  Ratio_16_10 = 0x5,
-  Ratio_64_27 = 0x6,
-  Ratio_256_135 = 0x7,
-  /** Not defined. */
-  NotDefined = 0x8,
-}
-
-/** Parsed flags for a Type I detailed timing descriptor. */
-export interface Type1TimingFlags {
-  /** True if this timing is marked preferred. */
-  isPreferred: boolean;
-  /** Stereo mode support. */
-  stereoSupport: Type1StereoSupport;
-  /** True if interlaced scan frame, false if progressive. */
-  isInterlaced: boolean;
-  /** Declared aspect ratio tag. */
-  aspectRatioTag: Type1AspectRatioTag | number;
 }
 
 /** A single Type I detailed timing descriptor (20 bytes). */
@@ -88,6 +52,35 @@ export interface Type1DetailedTimingDescriptor {
   vSyncPolarity: 'negative' | 'positive';
 }
 
+/** Type I aspect ratio tag (flags byte, bits 3-0). */
+export enum Type1AspectRatioTagEnum {
+  ratio_1_1 = 0x0,
+  ratio_5_4 = 0x1,
+  ratio_4_3 = 0x2,
+  ratio_15_9 = 0x3,
+  ratio_16_9 = 0x4,
+  ratio_16_10 = 0x5,
+  ratio_64_27 = 0x6,
+  ratio_256_135 = 0x7,
+  /** Not defined. */
+  not_defined = 0x8,
+}
+
+export type Type1AspectRatioTagKind = keyof typeof Type1AspectRatioTagEnum;
+
+/** Parsed flags for a Type I detailed timing descriptor. */
+export interface Type1TimingFlags {
+  /** True if this timing is marked preferred. */
+  isPreferred: boolean;
+  /** Stereo mode support. */
+  stereoSupport: Stereo3dSupportEnum;
+  /** True if interlaced scan frame, false if progressive. */
+  isInterlaced: boolean;
+  /** Declared aspect ratio tag. */
+  aspectRatioTagValue: Type1AspectRatioTagEnum | number;
+  aspectRatioTagKind?: Type1AspectRatioTagKind;
+}
+
 /** Parse a little-endian 16-bit value. */
 function u16le(bytes: Uint8ClampedArray, o: number): number {
   return bytes[o]! | (bytes[o + 1]! << 8);
@@ -100,10 +93,18 @@ function u24le(bytes: Uint8ClampedArray, o: number): number {
 
 function parseType1Flags(b: number): Type1TimingFlags {
   const isPreferred = (b & 0x80) !== 0;
-  const stereoSupport = ((b >> 5) & 0x03) as Type1StereoSupport;
+  const stereoSupport = ((b >> 5) & 0x03) as Stereo3dSupportEnum;
   const isInterlaced = (b & 0x10) !== 0;
   const aspectRatioTag = b & 0x0f;
-  return { isPreferred, stereoSupport, isInterlaced, aspectRatioTag };
+  return {
+    isPreferred,
+    stereoSupport,
+    isInterlaced,
+    aspectRatioTagValue: aspectRatioTag,
+    aspectRatioTagKind: Type1AspectRatioTagEnum[aspectRatioTag] as
+      | Type1AspectRatioTagKind
+      | undefined,
+  };
 }
 
 function parsePolarityBit(polarityBit: number): 'negative' | 'positive' {

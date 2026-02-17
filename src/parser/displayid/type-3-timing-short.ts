@@ -16,13 +16,30 @@ export interface Type3TimingShortBlock {
   descriptors: Type3ShortTimingDescriptor[];
 }
 
-/** Type III timing formula tag (byte 0, bits 6-4). */
-export enum Type3TimingFormulaTag {
-  /** VESA CVT, standard blanking. */
-  CVTStandardBlanking = 0b000,
-  /** VESA CVT, reduced blanking. */
-  CVTReducedBlanking = 0b001,
+/** A single Type III short timing descriptor (3 bytes). */
+export interface Type3ShortTimingDescriptor {
+  /** Options decoded from byte 0. */
+  options: Type3TimingOptions;
+
+  /** Horizontal active pixels. */
+  hActivePx: number;
+
+  /** True if field-interlaced timing, false if progressive. */
+  isInterlaced: boolean;
+
+  /** Frame or field refresh rate in Hz. */
+  refreshRateHz: number;
 }
+
+/** Type III timing formula tag (byte 0, bits 6-4). */
+export enum Type3TimingFormulaTagEnum {
+  /** VESA CVT, standard blanking. */
+  cvt_standard_blanking = 0b000,
+  /** VESA CVT, reduced blanking. */
+  cvt_reduced_blanking = 0b001,
+}
+
+export type Type3TimingFormulaTagKind = keyof typeof Type3TimingFormulaTagEnum;
 
 /** Type III aspect ratio tag (byte 0, bits 3-0). */
 export enum Type3AspectRatioTag {
@@ -43,31 +60,24 @@ export interface Type3TimingOptions {
   /** True if this timing is marked preferred. */
   isPreferred: boolean;
   /** Timing generation algorithm tag. */
-  formulaTag: Type3TimingFormulaTag | number;
+  formulaTagValue: Type3TimingFormulaTagEnum | number;
+  formulaTagKind?: Type3TimingFormulaTagKind;
   /** Declared aspect ratio tag. */
   aspectRatioTag: Type3AspectRatioTag | number;
-}
-
-/** A single Type III short timing descriptor (3 bytes). */
-export interface Type3ShortTimingDescriptor {
-  /** Options decoded from byte 0. */
-  options: Type3TimingOptions;
-
-  /** Horizontal active pixels. */
-  hActivePx: number;
-
-  /** True if field-interlaced timing, false if progressive. */
-  isInterlaced: boolean;
-
-  /** Frame or field refresh rate in Hz. */
-  refreshRateHz: number;
 }
 
 function parseType3Options(b: number): Type3TimingOptions {
   const isPreferred = (b & 0x80) !== 0;
   const formulaTag = (b >> 4) & 0x07;
   const aspectRatioTag = b & 0x0f;
-  return { isPreferred, formulaTag, aspectRatioTag };
+  return {
+    isPreferred,
+    formulaTagValue: formulaTag,
+    formulaTagKind: Type3TimingFormulaTagEnum[formulaTag] as
+      | Type3TimingFormulaTagKind
+      | undefined,
+    aspectRatioTag,
+  };
 }
 
 /** Parse a single 3-byte Type III short timing descriptor. */

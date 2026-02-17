@@ -1,8 +1,5 @@
 /**
- * DisplayID 2.0 - Display Interface Features Data Block (tag 0x26).
- *
- * Parses Section 4.5 "Display Interface Features Data Block".
- * Source: DisplayID v2.0 spec, section 4.5.  [oai_citation:0‡DisplayID_v2.0 [2017-09-11]-4.05-display-interface-features-block.pdf](sediment://file_00000000459871fdae29ef7595730178)
+ * @fileoverview DisplayID 2.0 spec, section 4.5: Display Interface Features Data Block
  */
 
 export const DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG = 0x26 as const;
@@ -75,21 +72,21 @@ export interface DisplayInterfaceFeaturesDataBlock {
  */
 export enum DisplayInterfaceFeaturesBlockRevision {
   /** Revision 0 (default). */
-  Rev0 = 0,
+  rev_0 = 0,
   /** Revision 1. */
-  Rev1 = 1,
+  rev_1 = 1,
   /** Revision 2. */
-  Rev2 = 2,
+  rev_2 = 2,
   /** Revision 3. */
-  Rev3 = 3,
+  rev_3 = 3,
   /** Revision 4. */
-  Rev4 = 4,
+  rev_4 = 4,
   /** Revision 5. */
-  Rev5 = 5,
+  rev_5 = 5,
   /** Revision 6. */
-  Rev6 = 6,
+  rev_6 = 6,
   /** Revision 7. */
-  Rev7 = 7,
+  rev_7 = 7,
 }
 
 /**
@@ -240,58 +237,64 @@ export interface SupportedStandardColorSpaceEotfCombination1 {
 /**
  * Supported interface color space nibble values for "additional combinations".
  */
-export enum SupportedInterfaceColorSpaceNibble {
+export enum SupportedInterfaceColorSpaceNibbleEnum {
   /** Not defined here; source should apply interface-specific rules. */
-  NotDefined = 0x0,
+  not_defined = 0x0,
   /** sRGB color space (IEC 61966-2-1). */
-  SRgb = 0x1,
+  srgb = 0x1,
   /** ITU-R BT.601 color space. */
-  Bt601 = 0x2,
+  bt_601 = 0x2,
   /** ITU-R BT.709 color space. */
-  Bt709 = 0x3,
+  bt_709 = 0x3,
   /** Adobe RGB color space. */
-  AdobeRgb = 0x4,
+  adobe_rgb = 0x4,
   /** DCI-P3 color space (SMPTE RP 431-2). */
-  DciP3 = 0x5,
+  dci_p3 = 0x5,
   /** ITU-R BT.2020 color space. */
-  Bt2020 = 0x6,
+  bt_2020 = 0x6,
   /** Custom color space; details defined elsewhere. */
-  Custom = 0x7,
+  custom = 0x7,
   /** Reserved values (0x8-0xF). */
-  Reserved = 0xff,
+  reserved = 0xff,
 }
+
+export type SupportedInterfaceColorSpaceNibbleKind =
+  keyof typeof SupportedInterfaceColorSpaceNibbleEnum;
 
 /**
  * Supported interface EOTF nibble values for "additional combinations".
  */
-export enum SupportedInterfaceEotfNibble {
+export enum SupportedInterfaceEotfNibbleEnum {
   /** Not defined here; source should apply interface-specific rules. */
-  NotDefined = 0x0,
+  not_defined = 0x0,
   /** sRGB EOTF (IEC 61966-2-1). */
-  SRgb = 0x1,
+  srgb = 0x1,
   /** BT.601 EOTF. */
-  Bt601 = 0x2,
+  bt_601 = 0x2,
   /** BT.1886 EOTF for BT.709. */
-  Bt1886ForBt709 = 0x3,
+  bt_1886_for_bt_709 = 0x3,
   /** Adobe RGB EOTF. */
-  AdobeRgb = 0x4,
+  adobe_rgb = 0x4,
   /** DCI-P3 EOTF (SMPTE RP 431-2). */
-  DciP3 = 0x5,
+  dci_p3 = 0x5,
   /** BT.2020 EOTF. */
-  Bt2020 = 0x6,
+  bt_2020 = 0x6,
   /**
    * Gamma within 1.00 through 3.54 (gamma value from Display Parameters block).
    */
-  GammaFromDisplayParameters = 0x7,
+  gamma_from_display_parameters = 0x7,
   /** SMPTE ST 2084 (PQ) EOTF. */
-  St2084 = 0x8,
+  st_2084 = 0x8,
   /** Hybrid Log-Gamma EOTF. */
-  Hlg = 0x9,
+  hlg = 0x9,
   /** Custom EOTF; details defined elsewhere. */
-  Custom = 0xa,
+  custom = 0xa,
   /** Reserved values (0xB-0xF). */
-  Reserved = 0xff,
+  reserved = 0xff,
 }
+
+export type SupportedInterfaceEotfNibbleKind =
+  keyof typeof SupportedInterfaceEotfNibbleEnum;
 
 /**
  * One "additional supported interface color space and EOTF" combination byte.
@@ -302,14 +305,16 @@ export interface AdditionalColorSpaceEotfCombination {
   /** Raw descriptor byte as stored in the block. */
   rawByte: number;
 
-  /** Supported interface color space (decoded from bits 7:4). */
-  colorSpace: SupportedInterfaceColorSpaceNibble;
-
-  /** Supported interface EOTF (decoded from bits 3:0). */
-  eotf: SupportedInterfaceEotfNibble;
-
   /** Raw color space nibble (0x0-0xF). */
   colorSpaceNibble: number;
+
+  /** Supported interface color space (decoded from bits 7:4). */
+  colorSpaceValue: SupportedInterfaceColorSpaceNibbleEnum;
+  colorSpaceKind: SupportedInterfaceColorSpaceNibbleKind;
+
+  /** Supported interface EOTF (decoded from bits 3:0). */
+  eotfValue: SupportedInterfaceEotfNibbleEnum;
+  eotfKind: SupportedInterfaceEotfNibbleKind;
 
   /** Raw EOTF nibble (0x0-0xF). */
   eotfNibble: number;
@@ -323,56 +328,20 @@ function u8(bytes: Uint8ClampedArray, index: number): number {
   return v & 0xff;
 }
 
-function decodeColorSpaceNibble(n: number): SupportedInterfaceColorSpaceNibble {
-  switch (n & 0xf) {
-    case 0x0:
-      return SupportedInterfaceColorSpaceNibble.NotDefined;
-    case 0x1:
-      return SupportedInterfaceColorSpaceNibble.SRgb;
-    case 0x2:
-      return SupportedInterfaceColorSpaceNibble.Bt601;
-    case 0x3:
-      return SupportedInterfaceColorSpaceNibble.Bt709;
-    case 0x4:
-      return SupportedInterfaceColorSpaceNibble.AdobeRgb;
-    case 0x5:
-      return SupportedInterfaceColorSpaceNibble.DciP3;
-    case 0x6:
-      return SupportedInterfaceColorSpaceNibble.Bt2020;
-    case 0x7:
-      return SupportedInterfaceColorSpaceNibble.Custom;
-    default:
-      return SupportedInterfaceColorSpaceNibble.Reserved;
+function decodeColorSpaceNibble(
+  n: number,
+): SupportedInterfaceColorSpaceNibbleEnum {
+  if (n in SupportedInterfaceColorSpaceNibbleEnum) {
+    return n as SupportedInterfaceColorSpaceNibbleEnum;
   }
+  return SupportedInterfaceColorSpaceNibbleEnum.not_defined;
 }
 
-function decodeEotfNibble(n: number): SupportedInterfaceEotfNibble {
-  switch (n & 0xf) {
-    case 0x0:
-      return SupportedInterfaceEotfNibble.NotDefined;
-    case 0x1:
-      return SupportedInterfaceEotfNibble.SRgb;
-    case 0x2:
-      return SupportedInterfaceEotfNibble.Bt601;
-    case 0x3:
-      return SupportedInterfaceEotfNibble.Bt1886ForBt709;
-    case 0x4:
-      return SupportedInterfaceEotfNibble.AdobeRgb;
-    case 0x5:
-      return SupportedInterfaceEotfNibble.DciP3;
-    case 0x6:
-      return SupportedInterfaceEotfNibble.Bt2020;
-    case 0x7:
-      return SupportedInterfaceEotfNibble.GammaFromDisplayParameters;
-    case 0x8:
-      return SupportedInterfaceEotfNibble.St2084;
-    case 0x9:
-      return SupportedInterfaceEotfNibble.Hlg;
-    case 0xa:
-      return SupportedInterfaceEotfNibble.Custom;
-    default:
-      return SupportedInterfaceEotfNibble.Reserved;
+function decodeEotfNibble(n: number): SupportedInterfaceEotfNibbleEnum {
+  if (n in SupportedInterfaceEotfNibbleEnum) {
+    return n as SupportedInterfaceEotfNibbleEnum;
   }
+  return SupportedInterfaceEotfNibbleEnum.not_defined;
 }
 
 function parseRgbOr444ColorDepthByte(
@@ -443,14 +412,25 @@ function parseStandardCombo1Byte(
 function parseAdditionalCombinationByte(
   rawByte: number,
 ): AdditionalColorSpaceEotfCombination {
-  const eotfNibble = rawByte & 0x0f;
   const colorSpaceNibble = (rawByte >>> 4) & 0x0f;
+  const colorSpaceValue = decodeColorSpaceNibble(colorSpaceNibble);
+
+  const eotfNibble = rawByte & 0x0f;
+  const eotfValue = decodeEotfNibble(eotfNibble);
+  const eotfKind = SupportedInterfaceEotfNibbleEnum[
+    eotfValue
+  ] as SupportedInterfaceEotfNibbleKind;
+
   return {
     rawByte,
     colorSpaceNibble,
+    colorSpaceValue,
+    colorSpaceKind: SupportedInterfaceColorSpaceNibbleEnum[
+      colorSpaceValue
+    ] as SupportedInterfaceColorSpaceNibbleKind,
     eotfNibble,
-    colorSpace: decodeColorSpaceNibble(colorSpaceNibble),
-    eotf: decodeEotfNibble(eotfNibble),
+    eotfValue,
+    eotfKind,
   };
 }
 

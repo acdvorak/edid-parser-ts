@@ -1882,7 +1882,7 @@ export interface DisplayIdInfo {
   nativeVerticalPixels?: number;
   nativeColorChromaticity?: ChromaticityCoordinates;
   nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
-  displayDeviceTechnologyLabel?: keyof typeof DisplayId.DeviceTechnologyCode;
+  displayDeviceTechnologyLabel?: keyof typeof DisplayId.DeviceTechnologyEnum;
 
   interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
   supportedRgbBitsPerColor?: ColorChannelBitDepth[];

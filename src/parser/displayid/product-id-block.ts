@@ -1,6 +1,3 @@
-/* eslint-disable @typescript-eslint/prefer-for-of */
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 /**
  * @fileoverview DisplayID 2.0 spec, section 4.1: Product Identification Data Block
  */
@@ -159,8 +156,7 @@ interface InternalProductIdBlock {
 
 function bytesToAsciiWithEscapes(input: Uint8ClampedArray): string {
   let out = '';
-  for (let i = 0; i < input.length; i++) {
-    const b = input[i]!;
+  for (const b of input) {
     if (b >= 0x20 && b <= 0x7e) {
       out += String.fromCharCode(b);
     }

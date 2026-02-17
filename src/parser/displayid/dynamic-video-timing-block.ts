@@ -1,4 +1,6 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+/**
+ * @fileoverview DisplayID 2.0 spec, section 4.4: Dynamic Video Timing Range Limits Data Block
+ */
 
 export const DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG = 0x25 as const;
 
@@ -69,17 +71,20 @@ export interface DynamicVideoTimingRangeLimitsDataBlock {
  * Whether seamless dynamic video timing changes are supported with a fixed horizontal pixel rate
  * and dynamic vertical blanking.
  */
-export enum SeamlessDynamicVideoTimingSupport {
+export enum SeamlessDynamicVideoTimingSupportEnum {
   /**
    * Seamless dynamic timing change is not supported.
    */
-  NotSupported = 0,
+  not_supported = 0,
 
   /**
    * Seamless dynamic timing change is supported.
    */
-  Supported = 1,
+  supported = 1,
 }
+
+export type SeamlessDynamicVideoTimingSupportKind =
+  keyof typeof SeamlessDynamicVideoTimingSupportEnum;
 
 /**
  * Support flags carried by the Dynamic Video Timing Range Limits Data Block.
@@ -89,7 +94,13 @@ export interface DynamicVideoTimingRangeSupportFlags {
    * Whether seamless dynamic video timing change is supported with a fixed horizontal pixel rate
    * and dynamic vertical blanking.
    */
-  seamlessDynamicVideoTimingSupport: SeamlessDynamicVideoTimingSupport;
+  seamlessDynamicVideoTimingSupportValue: SeamlessDynamicVideoTimingSupportEnum;
+
+  /**
+   * Whether seamless dynamic video timing change is supported with a fixed horizontal pixel rate
+   * and dynamic vertical blanking.
+   */
+  seamlessDynamicVideoTimingSupportKind: SeamlessDynamicVideoTimingSupportKind;
 
   /**
    * Reserved bits (6:0). Should be 0.
@@ -193,8 +204,8 @@ export function parseDynamicVideoTimingRangeLimitsDataBlock(
 
   const seamlessDynamicVideoTimingSupport =
     (flagsByte & 0x80) !== 0
-      ? SeamlessDynamicVideoTimingSupport.Supported
-      : SeamlessDynamicVideoTimingSupport.NotSupported;
+      ? SeamlessDynamicVideoTimingSupportEnum.supported
+      : SeamlessDynamicVideoTimingSupportEnum.not_supported;
 
   return {
     blockType: 'dynamic_video_timing_range_limits',
@@ -207,7 +218,11 @@ export function parseDynamicVideoTimingRangeLimitsDataBlock(
     minimumVerticalRefreshRateHz,
     maximumVerticalRefreshRateHz,
     flags: {
-      seamlessDynamicVideoTimingSupport,
+      seamlessDynamicVideoTimingSupportValue: seamlessDynamicVideoTimingSupport,
+      seamlessDynamicVideoTimingSupportKind:
+        SeamlessDynamicVideoTimingSupportEnum[
+          seamlessDynamicVideoTimingSupport
+        ] as SeamlessDynamicVideoTimingSupportKind,
       reserved_6_0: reservedFlags_6_0,
     },
     warnings,
