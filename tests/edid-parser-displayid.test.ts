@@ -3,8 +3,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import type { ColorCharacteristicsBlock } from '../src/parser/displayid/color-characteristics-block-types';
-import type { DisplayIdDisplayParametersDataBlock } from '../src/parser/displayid/display-params-block-types';
-import type { DisplayIdProductIdentificationDataBlock } from '../src/parser/displayid/product-id-block-types';
+import type { DisplayParamsBlock } from '../src/parser/displayid/display-params-block-types';
+import type { ProductIdBlock } from '../src/parser/displayid/product-id-block-types';
 import { parseEdid } from '../src/parser/parser-core';
 import type {
   DisplayIdAdaptiveSyncDataBlock,
@@ -111,9 +111,7 @@ function isDisplayInterfaceFeaturesBlock(
   );
 }
 
-function isProductIdentificationBlock(
-  block: unknown,
-): block is DisplayIdProductIdentificationDataBlock {
+function isProductIdentificationBlock(block: unknown): block is ProductIdBlock {
   return (
     typeof block === 'object' &&
     block !== null &&
@@ -122,9 +120,7 @@ function isProductIdentificationBlock(
   );
 }
 
-function isDisplayParametersBlock(
-  block: unknown,
-): block is DisplayIdDisplayParametersDataBlock {
+function isDisplayParametersBlock(block: unknown): block is DisplayParamsBlock {
   return (
     typeof block === 'object' &&
     block !== null &&

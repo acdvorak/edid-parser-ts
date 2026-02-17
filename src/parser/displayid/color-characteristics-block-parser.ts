@@ -26,7 +26,7 @@ function decode12BitFraction(raw12: number): ColorCoordinate12 {
  * - byte1: a bits 11..8 in low nibble; b bits 3..0 in high nibble
  * - byte2: b bits 11..4
  */
-export function parseColorPoint(
+function parseColorPoint(
   bytes: Uint8ClampedArray,
   offset: number,
   system: ColorCoordinateSystem,
@@ -157,7 +157,7 @@ function parseDisplayIdColorCharacteristicsBlockImpl(
   };
 }
 
-export function parseDisplayIdColorCharacteristicsBlock(
+export function parseColorCharacteristicsBlock(
   tag: number,
   revision: number,
   payload: Uint8ClampedArray,

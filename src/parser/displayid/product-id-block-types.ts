@@ -3,7 +3,7 @@ import type {
   DisplayIdProductIdKnownOuiString,
 } from '../parser-types';
 
-export interface DisplayIdProductIdentificationDataBlock extends DisplayIdDataBlockBase {
+export interface ProductIdBlock extends DisplayIdDataBlockBase {
   blockType: 'product_identification';
   ouiString?: DisplayIdProductIdKnownOuiString;
   productIdCodeLe?: number;
@@ -13,7 +13,7 @@ export interface DisplayIdProductIdentificationDataBlock extends DisplayIdDataBl
   serialNumberLe?: number;
 }
 
-export type DisplayIdManufactureInfo =
+export type ManufactureInfo =
   | {
       kind: 'manufacture-date';
 
@@ -42,7 +42,7 @@ export type DisplayIdManufactureInfo =
       modelYear?: undefined;
     };
 
-export interface ParseDisplayIdProductIdOptions {
+export interface ParseProductIdOptions {
   /**
    * If true, enforce that the tag is 0x20 (throw otherwise).
    * Default: true

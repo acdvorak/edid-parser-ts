@@ -5,16 +5,16 @@
  */
 
 import type {
-  DisplayIdChromaticity,
-  DisplayIdDisplayParametersDataBlock,
-  DisplayIdLuminanceField,
-  DisplayIdNativeGammaEotf,
+  Chromaticity,
+  DisplayParamsBlock,
+  LuminanceField,
+  NativeGammaEotf,
 } from './display-params-block-types';
 import {
-  DisplayIdDisplayDeviceTechnologyCode,
-  DisplayIdLuminanceInfoMode,
-  DisplayIdNativeColorDepthCode,
-  DisplayIdScanOrientation,
+  DeviceTechnologyCode,
+  LuminanceInfoMode,
+  NativeColorDepthCode,
+  ScanOrientation,
 } from './display-params-block-types';
 
 /* DisplayID 2.0 - Display Parameters Data Block (tag 0x21) */
@@ -26,7 +26,7 @@ function u16le(bytes: Uint8ClampedArray, off: number): number {
 function decodeChromaticity3(
   bytes: Uint8ClampedArray,
   off: number,
-): DisplayIdChromaticity {
+): Chromaticity {
   const b0 = bytes[off + 0]! >>> 0;
   const b1 = bytes[off + 1]! >>> 0;
   const b2 = bytes[off + 2]! >>> 0;
@@ -84,7 +84,7 @@ function halfToNumber(u16: number): number {
 function parseLuminanceField(
   bytes: Uint8ClampedArray,
   off: number,
-): DisplayIdLuminanceField {
+): LuminanceField {
   const rawU16 = u16le(bytes, off);
   const isNegativeZeroNoData = rawU16 === 0x8000;
 
@@ -100,7 +100,7 @@ function parseLuminanceField(
   return { rawU16, isNegativeZeroNoData, isReservedNegative, cdM2 };
 }
 
-function decodeGammaEotf(raw: number): DisplayIdNativeGammaEotf {
+function decodeGammaEotf(raw: number): NativeGammaEotf {
   const isNoGammaInfo = raw === 0xff;
   return {
     raw,
@@ -111,7 +111,7 @@ function decodeGammaEotf(raw: number): DisplayIdNativeGammaEotf {
 
 function parseDisplayIdDisplayParametersDataBlockImpl(
   blockBytes: Uint8ClampedArray,
-): DisplayIdDisplayParametersDataBlock {
+): DisplayParamsBlock {
   if (blockBytes.length < 0x20) {
     throw new Error(
       `DisplayID 0x21 block too short: need at least 0x20 bytes, got ${blockBytes.length}`,
@@ -157,10 +157,9 @@ function parseDisplayIdDisplayParametersDataBlockImpl(
     verticalPixelCountRaw === 0 ? null : verticalPixelCountRaw;
 
   const featureSupportFlagsRaw = blockBytes[0x0b]! >>> 0;
-  const scanOrientation = (featureSupportFlagsRaw &
-    0x07) as DisplayIdScanOrientation;
+  const scanOrientation = (featureSupportFlagsRaw & 0x07) as ScanOrientation;
   const luminanceInformation = ((featureSupportFlagsRaw >>> 3) &
-    0x03) as DisplayIdLuminanceInfoMode;
+    0x03) as LuminanceInfoMode;
   const colorInformationUsesCie1976UvPrime =
     ((featureSupportFlagsRaw >>> 6) & 0x01) === 1;
   const audioSpeakersIntegrated = ((featureSupportFlagsRaw >>> 7) & 0x01) === 0;
@@ -175,10 +174,9 @@ function parseDisplayIdDisplayParametersDataBlockImpl(
   const nativeMinLuminance = parseLuminanceField(blockBytes, 0x1c);
 
   const depthAndTech = blockBytes[0x1e]! >>> 0;
-  const nativeColorDepth = (depthAndTech &
-    0x0f) as DisplayIdNativeColorDepthCode;
+  const nativeColorDepth = (depthAndTech & 0x0f) as NativeColorDepthCode;
   const displayDeviceTechnology = ((depthAndTech >>> 4) &
-    0x0f) as DisplayIdDisplayDeviceTechnologyCode;
+    0x0f) as DeviceTechnologyCode;
 
   const nativeGammaEotf = decodeGammaEotf(blockBytes[0x1f]! >>> 0);
 
@@ -199,13 +197,13 @@ function parseDisplayIdDisplayParametersDataBlockImpl(
 
     featureSupportFlagsRaw,
     scanOrientationValue: scanOrientation,
-    scanOrientationKind: DisplayIdScanOrientation[
+    scanOrientationKind: ScanOrientation[
       scanOrientation
-    ] as keyof typeof DisplayIdScanOrientation,
+    ] as keyof typeof ScanOrientation,
     luminanceInformationValue: luminanceInformation,
-    luminanceInformationKind: DisplayIdLuminanceInfoMode[
+    luminanceInformationKind: LuminanceInfoMode[
       luminanceInformation
-    ] as keyof typeof DisplayIdLuminanceInfoMode,
+    ] as keyof typeof LuminanceInfoMode,
     colorInformationUsesCie1976UvPrime,
     audioSpeakersIntegrated,
 
@@ -219,13 +217,13 @@ function parseDisplayIdDisplayParametersDataBlockImpl(
     nativeMinLuminance,
 
     nativeColorDepthValue: nativeColorDepth,
-    nativeColorDepthKind: DisplayIdNativeColorDepthCode[
+    nativeColorDepthKind: NativeColorDepthCode[
       nativeColorDepth
-    ] as keyof typeof DisplayIdNativeColorDepthCode,
+    ] as keyof typeof NativeColorDepthCode,
     displayDeviceTechnologyValue: displayDeviceTechnology,
-    displayDeviceTechnologyKind: DisplayIdDisplayDeviceTechnologyCode[
+    displayDeviceTechnologyKind: DeviceTechnologyCode[
       displayDeviceTechnology
-    ] as keyof typeof DisplayIdDisplayDeviceTechnologyCode,
+    ] as keyof typeof DeviceTechnologyCode,
 
     nativeGammaEotf,
   };
@@ -235,7 +233,7 @@ export function parseDisplayIdDisplayParametersDataBlock(
   tag: number,
   revision: number,
   payload: Uint8ClampedArray,
-): DisplayIdDisplayParametersDataBlock {
+): DisplayParamsBlock {
   const bytes = new Uint8ClampedArray(payload.byteLength + 3);
   bytes[0] = tag;
   bytes[1] = revision;

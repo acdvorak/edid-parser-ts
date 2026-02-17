@@ -1,6 +1,6 @@
 import type { DisplayIdDataBlockBase } from '../parser-types';
 
-export enum DisplayIdScanOrientation {
+export enum ScanOrientation {
   LEFT_TO_RIGHT_TOP_TO_BOTTOM = 0,
   RIGHT_TO_LEFT_TOP_TO_BOTTOM = 1,
   TOP_TO_BOTTOM_RIGHT_TO_LEFT = 2,
@@ -11,7 +11,7 @@ export enum DisplayIdScanOrientation {
   TOP_TO_BOTTOM_LEFT_TO_RIGHT = 7,
 }
 
-export enum DisplayIdLuminanceInfoMode {
+export enum LuminanceInfoMode {
   MINIMUM_GUARANTEED_VALUE = 0,
   GUIDANCE_FOR_SOURCE_DEVICE = 1,
   RESERVED_2 = 2,
@@ -38,7 +38,7 @@ export enum DisplayIdLuminanceInfoMode {
  * > - `101b` = `16bpc`.
  * > - `110b` and `111b` = `RESERVED`.
  */
-export enum DisplayIdNativeColorDepthCode {
+export enum NativeColorDepthCode {
   BPC_6 = 0,
   BPC_8 = 1,
   BPC_10 = 2,
@@ -49,7 +49,7 @@ export enum DisplayIdNativeColorDepthCode {
   RESERVED_7 = 7,
 }
 
-export enum DisplayIdDisplayDeviceTechnologyCode {
+export enum DeviceTechnologyCode {
   NOT_SPECIFIED = 0,
   ACTIVE_MATRIX_LCD = 1,
   ORGANIC_LED = 2,
@@ -60,7 +60,7 @@ export enum DisplayIdDisplayDeviceTechnologyCode {
   RESERVED_7 = 7,
 }
 
-export interface DisplayIdChromaticity {
+export interface Chromaticity {
   /* raw packed bytes as stored */
   raw: { b0: number; b1: number; b2: number };
 
@@ -73,7 +73,7 @@ export interface DisplayIdChromaticity {
   y: number;
 }
 
-export interface DisplayIdLuminanceField {
+export interface LuminanceField {
   /* raw u16 as stored (little-endian) */
   rawU16: number;
 
@@ -88,7 +88,7 @@ export interface DisplayIdLuminanceField {
   cdM2: number | null;
 }
 
-export interface DisplayIdNativeGammaEotf {
+export interface NativeGammaEotf {
   raw: number; // 0x00..0xFF
   /*
     If raw is 0xFF: no gamma information provided.
@@ -98,7 +98,7 @@ export interface DisplayIdNativeGammaEotf {
   isNoGammaInfo: boolean;
 }
 
-export interface DisplayIdDisplayParametersDataBlock extends DisplayIdDataBlockBase {
+export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
   blockType: 'display_parameters';
 
   /* header */
@@ -122,30 +122,30 @@ export interface DisplayIdDisplayParametersDataBlock extends DisplayIdDataBlockB
 
   /* feature support flags (offset 0x0B) */
   featureSupportFlagsRaw: number;
-  scanOrientationValue: DisplayIdScanOrientation;
-  scanOrientationKind: keyof typeof DisplayIdScanOrientation;
-  luminanceInformationValue: DisplayIdLuminanceInfoMode;
-  luminanceInformationKind: keyof typeof DisplayIdLuminanceInfoMode;
+  scanOrientationValue: ScanOrientation;
+  scanOrientationKind: keyof typeof ScanOrientation;
+  luminanceInformationValue: LuminanceInfoMode;
+  luminanceInformationKind: keyof typeof LuminanceInfoMode;
   colorInformationUsesCie1976UvPrime: boolean; // bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y)
   audioSpeakersIntegrated: boolean; // bit 7: 0 => integrated, 1 => not integrated
 
   /* native color chromaticity */
-  primary1: DisplayIdChromaticity; // offsets 0x0C..0x0E
-  primary2: DisplayIdChromaticity; // offsets 0x0F..0x11
-  primary3: DisplayIdChromaticity; // offsets 0x12..0x14
-  whitePoint: DisplayIdChromaticity; // offsets 0x15..0x17
+  primary1: Chromaticity; // offsets 0x0C..0x0E
+  primary2: Chromaticity; // offsets 0x0F..0x11
+  primary3: Chromaticity; // offsets 0x12..0x14
+  whitePoint: Chromaticity; // offsets 0x15..0x17
 
   /* native luminance fields (binary16) */
-  nativeMaxLuminanceFullCoverage: DisplayIdLuminanceField; // offsets 0x18..0x19
-  nativeMaxLuminance10PercentRect: DisplayIdLuminanceField; // offsets 0x1A..0x1B
-  nativeMinLuminance: DisplayIdLuminanceField; // offsets 0x1C..0x1D
+  nativeMaxLuminanceFullCoverage: LuminanceField; // offsets 0x18..0x19
+  nativeMaxLuminance10PercentRect: LuminanceField; // offsets 0x1A..0x1B
+  nativeMinLuminance: LuminanceField; // offsets 0x1C..0x1D
 
   /* native color depth + display tech (offset 0x1E) */
-  nativeColorDepthValue: DisplayIdNativeColorDepthCode;
-  nativeColorDepthKind: keyof typeof DisplayIdNativeColorDepthCode;
-  displayDeviceTechnologyValue: DisplayIdDisplayDeviceTechnologyCode;
-  displayDeviceTechnologyKind: keyof typeof DisplayIdDisplayDeviceTechnologyCode;
+  nativeColorDepthValue: NativeColorDepthCode;
+  nativeColorDepthKind: keyof typeof NativeColorDepthCode;
+  displayDeviceTechnologyValue: DeviceTechnologyCode;
+  displayDeviceTechnologyKind: keyof typeof DeviceTechnologyCode;
 
   /* gamma EOTF (offset 0x1F) */
-  nativeGammaEotf: DisplayIdNativeGammaEotf;
+  nativeGammaEotf: NativeGammaEotf;
 }

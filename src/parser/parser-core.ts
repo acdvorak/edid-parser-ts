@@ -14,10 +14,8 @@ import { ascending } from '../util/sort';
 import { isTruthy } from '../util/truthy';
 import { getVendorInfo } from '../vids/vendor-funcs';
 
-import { parseDisplayIdColorCharacteristicsBlock } from './displayid/color-characteristics-block-parser';
-import { parseDisplayIdDisplayParametersDataBlock } from './displayid/display-params-block-parser';
-import type { DisplayIdDisplayDeviceTechnologyCode } from './displayid/display-params-block-types';
-import { parseDisplayIdProductIdentificationDataBlock } from './displayid/product-id-block-parser';
+import type * as DisplayId from './displayid/index';
+import * as displayId from './displayid/index';
 import type {
   AnyDataBlock,
   AudioDataBlock,
@@ -3352,13 +3350,9 @@ function parseDisplayIdDataBlocks(
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.PRODUCT_IDENTIFICATION) {
-      parsedDataBlock = parseDisplayIdProductIdentificationDataBlock(
-        tag,
-        revision,
-        payload,
-      );
+      parsedDataBlock = displayId.parseProductIdBlock(tag, revision, payload);
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_PARAMETERS) {
-      parsedDataBlock = parseDisplayIdDisplayParametersDataBlock(
+      parsedDataBlock = displayId.parseDisplayIdDisplayParametersDataBlock(
         tag,
         revision,
         payload,
@@ -3370,7 +3364,7 @@ function parseDisplayIdDataBlocks(
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.COLOR_CHARACTERISTICS) {
-      parsedDataBlock = parseDisplayIdColorCharacteristicsBlock(
+      parsedDataBlock = displayId.parseColorCharacteristicsBlock(
         tag,
         revision,
         payload,
@@ -3443,7 +3437,7 @@ function parseDisplayIdExtension(
   const version = parseDisplayIdVersionFromRevision(revision);
   const headerByte3 = reader.u8OrZero(3);
   const extensionCount = reader.u8OrZero(4);
-  const displayId: DisplayIdExtensionData = {
+  const did: DisplayIdExtensionData = {
     payloadLength,
     headerByte3,
     extensionCount,
@@ -3452,12 +3446,12 @@ function parseDisplayIdExtension(
 
   if (version !== undefined && version >= 2) {
     const code = headerByte3 as DisplayIdPrimaryUseCaseCode;
-    displayId.primaryUseCaseCode = code;
-    displayId.primaryUseCaseLabel = DISPLAYID_PRIMARY_USE_CASE_LABELS[code];
+    did.primaryUseCaseCode = code;
+    did.primaryUseCaseLabel = DISPLAYID_PRIMARY_USE_CASE_LABELS[code];
   } else {
     const code = headerByte3 as DisplayIdProductTypeCode;
-    displayId.displayProductTypeCode = code;
-    displayId.displayProductTypeLabel = DISPLAYID_PRODUCT_TYPE_LABELS[code];
+    did.displayProductTypeCode = code;
+    did.displayProductTypeLabel = DISPLAYID_PRODUCT_TYPE_LABELS[code];
   }
 
   const parsedData = parseDisplayIdDataBlocks(
@@ -3465,8 +3459,8 @@ function parseDisplayIdExtension(
     payloadLength,
     ctx.warnings,
   );
-  displayId.dataBlocks = parsedData.dataBlocks;
-  extBlock.displayId = displayId;
+  did.dataBlocks = parsedData.dataBlocks;
+  extBlock.displayId = did;
   extBlock.dtds = parsedData.dtds;
   extBlock.numDtds = parsedData.dtds.length;
   if (parsedData.ctaDataBlocks.length > 0) {
@@ -3715,7 +3709,7 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
   const nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
     undefined;
   const displayDeviceTechnologyLabel:
-    | keyof typeof DisplayIdDisplayDeviceTechnologyCode
+    | keyof typeof DisplayId.DeviceTechnologyCode
     | undefined = undefined;
   let interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined = undefined;
   const supportedRgbBitsPerColor = new Set<ColorChannelBitDepth>();
@@ -3725,17 +3719,17 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
     undefined;
 
   for (const ext of extensions) {
-    const displayId = ext.displayId;
-    if (!displayId) {
+    const did = ext.displayId;
+    if (!did) {
       continue;
     }
 
-    if (displayId.displayProductTypeLabel !== 'no_product_type') {
-      displayProductTypeLabel ||= displayId.displayProductTypeLabel;
+    if (did.displayProductTypeLabel !== 'no_product_type') {
+      displayProductTypeLabel ||= did.displayProductTypeLabel;
     }
-    primaryUseCaseLabel ||= displayId.primaryUseCaseLabel;
+    primaryUseCaseLabel ||= did.primaryUseCaseLabel;
 
-    for (const dataBlock of displayId.dataBlocks) {
+    for (const dataBlock of did.dataBlocks) {
       if (dataBlock.blockType === 'adaptive_sync') {
         for (const descriptor of dataBlock.descriptors) {
           if (descriptor.minRefreshRateHz) {

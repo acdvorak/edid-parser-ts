@@ -8,12 +8,7 @@ import type { LiteralUnion, Tagged, ValueOf } from 'type-fest';
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
 import type { VendorInfo } from '../vids/vendor-types';
 
-import type { ColorCharacteristicsBlock } from './displayid/color-characteristics-block-types';
-import type {
-  DisplayIdDisplayDeviceTechnologyCode,
-  DisplayIdDisplayParametersDataBlock,
-} from './displayid/display-params-block-types';
-import type { DisplayIdProductIdentificationDataBlock } from './displayid/product-id-block-types';
+import type * as DisplayId from './displayid/index';
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -1761,10 +1756,10 @@ export type DisplayIdDataBlock =
   | DisplayIdTimingDataBlock
   | DisplayIdDynamicVideoTimingRangeLimitsDataBlock
   | DisplayIdAdaptiveSyncDataBlock
-  | DisplayIdProductIdentificationDataBlock
-  | DisplayIdDisplayParametersDataBlock
+  | DisplayId.ProductIdBlock
+  | DisplayId.DisplayParamsBlock
   | DisplayIdDisplayInterfaceDataBlock
-  | ColorCharacteristicsBlock
+  | DisplayId.ColorCharacteristicsBlock
   | DisplayIdDisplayInterfaceFeaturesDataBlock
   | DisplayIdCta861DataBlock
   | DisplayIdUnknownDataBlock;
@@ -1887,7 +1882,7 @@ export interface DisplayIdInfo {
   nativeVerticalPixels?: number;
   nativeColorChromaticity?: ChromaticityCoordinates;
   nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
-  displayDeviceTechnologyLabel?: keyof typeof DisplayIdDisplayDeviceTechnologyCode;
+  displayDeviceTechnologyLabel?: keyof typeof DisplayId.DeviceTechnologyCode;
 
   interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
   supportedRgbBitsPerColor?: ColorChannelBitDepth[];

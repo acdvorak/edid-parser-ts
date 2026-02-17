@@ -9,12 +9,12 @@ import type { DisplayIdProductIdKnownOuiString } from '../parser-types';
 import { readU16LE, readU32LE } from '../parser-utils';
 
 import type {
-  DisplayIdManufactureInfo,
-  DisplayIdProductIdentificationDataBlock,
-  ParseDisplayIdProductIdOptions,
+  ManufactureInfo,
+  ParseProductIdOptions,
+  ProductIdBlock,
 } from './product-id-block-types';
 
-interface InternalDisplayIdProductIdentificationDataBlock {
+interface InternalProductIdBlock {
   /* Header (common DisplayID data block header layout) */
 
   /**
@@ -75,7 +75,7 @@ interface InternalDisplayIdProductIdentificationDataBlock {
   /**
    * Derived interpretation of 0x0C/0x0D.
    */
-  manufacture: DisplayIdManufactureInfo;
+  manufacture: ManufactureInfo;
 
   // Offsets 0x0E.. variable
 
@@ -110,11 +110,11 @@ function bytesToAsciiWithEscapes(input: Uint8ClampedArray): string {
  * - byte1: revision/reserved
  * - byte2: payload length
  */
-function parseDisplayIdProductIdentificationDataBlockImpl(
+function parseProductIdBlockImpl(
   bytes: Uint8ClampedArray,
   startOffset = 0,
-  options: ParseDisplayIdProductIdOptions = {},
-): InternalDisplayIdProductIdentificationDataBlock {
+  options: ParseProductIdOptions = {},
+): InternalProductIdBlock {
   const strictTag = options.strictTag ?? true;
   const strictMinPayloadLength = options.strictMinPayloadLength ?? true;
   const strictReservedBits = options.strictReservedBits ?? false;
@@ -178,49 +178,48 @@ function parseDisplayIdProductIdentificationDataBlockImpl(
   const weekRaw = bytes[offWeek]!;
   const yearRaw = bytes[offYear]!;
 
-  const manufacture: DisplayIdManufactureInfo =
-    ((): DisplayIdManufactureInfo => {
-      if (weekRaw === 0x00) {
-        // No week specified; year may still be 0 (unused) or a year offset
-        if (yearRaw === 0x00) {
-          return { kind: 'unspecified' };
-        }
-        return {
-          kind: 'manufacture-date',
-          yearOfManufacture: 2000 + yearRaw,
-        };
+  const manufacture: ManufactureInfo = ((): ManufactureInfo => {
+    if (weekRaw === 0x00) {
+      // No week specified; year may still be 0 (unused) or a year offset
+      if (yearRaw === 0x00) {
+        return { kind: 'unspecified' };
       }
+      return {
+        kind: 'manufacture-date',
+        yearOfManufacture: 2000 + yearRaw,
+      };
+    }
 
-      if (weekRaw === 0xff) {
-        // Model year specified in 0x0D
-        if (yearRaw === 0x00) {
-          // Odd, but keep it safe
-          return { kind: 'model-year' };
-        }
-        return {
-          kind: 'model-year',
-          modelYear: 2000 + yearRaw,
-        };
+    if (weekRaw === 0xff) {
+      // Model year specified in 0x0D
+      if (yearRaw === 0x00) {
+        // Odd, but keep it safe
+        return { kind: 'model-year' };
       }
+      return {
+        kind: 'model-year',
+        modelYear: 2000 + yearRaw,
+      };
+    }
 
-      // 0x01..0x34 are valid weeks (1..52)
-      if (weekRaw >= 0x01 && weekRaw <= 0x34) {
-        if (yearRaw === 0x00) {
-          return {
-            kind: 'manufacture-date',
-            weekOfManufacture: weekRaw,
-          };
-        }
+    // 0x01..0x34 are valid weeks (1..52)
+    if (weekRaw >= 0x01 && weekRaw <= 0x34) {
+      if (yearRaw === 0x00) {
         return {
           kind: 'manufacture-date',
           weekOfManufacture: weekRaw,
-          yearOfManufacture: 2000 + yearRaw,
         };
       }
+      return {
+        kind: 'manufacture-date',
+        weekOfManufacture: weekRaw,
+        yearOfManufacture: 2000 + yearRaw,
+      };
+    }
 
-      // Reserved values 0x35..0xFE: keep raw only, no interpretation
-      return { kind: 'unspecified' };
-    })();
+    // Reserved values 0x35..0xFE: keep raw only, no interpretation
+    return { kind: 'unspecified' };
+  })();
 
   // Product Name String length, required; 0 means "no string"
   const productNameLength = bytes[offNameLen]!;
@@ -270,18 +269,18 @@ function parseDisplayIdProductIdentificationDataBlockImpl(
   };
 }
 
-export function parseDisplayIdProductIdentificationDataBlock(
+export function parseProductIdBlock(
   tag: number,
   revision: number,
   payload: Uint8ClampedArray,
-): DisplayIdProductIdentificationDataBlock {
+): ProductIdBlock {
   const bytes = new Uint8ClampedArray(payload.byteLength + 3);
   bytes[0] = tag;
   bytes[1] = revision;
   bytes[2] = payload.byteLength;
   bytes.set(payload, 3);
 
-  const parsed = parseDisplayIdProductIdentificationDataBlockImpl(bytes);
+  const parsed = parseProductIdBlockImpl(bytes);
 
   const {
     manufacture,
