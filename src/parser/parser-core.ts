@@ -50,6 +50,7 @@ import type {
   DisplayIdProductIdentificationDataBlock,
   DisplayIdProductIdKnownOuiNumber,
   DisplayIdProductIdKnownOuiString,
+  DisplayIdProductIdScheme,
   DisplayIdProductTypeCode,
   DisplayIdProductTypeMap,
   DisplayIdScanOrientationCode,
@@ -3309,6 +3310,7 @@ function parseDisplayIdProductIdentificationDataBlock(
   tag: number,
   revision: number,
   payload: Uint8ClampedArray,
+  fallbackManufactureYear?: number,
 ): DisplayIdProductIdentificationDataBlock {
   const oui =
     payload[0] !== undefined &&
@@ -3319,10 +3321,43 @@ function parseDisplayIdProductIdentificationDataBlock(
           payload[2]) as DisplayIdProductIdKnownOuiNumber)
       : undefined;
   const productCode = readU16Le(payload, 3);
+
   const yearCode = payload[10];
-  const manufactureYear =
-    yearCode !== undefined && yearCode > 0 ? 2000 + yearCode : undefined;
-  const productIdScheme = payload[11] as 0 | 4 | 7 | 12 | 13;
+  const manufactureYear = (() => {
+    if (yearCode === undefined || yearCode <= 0) {
+      return undefined;
+    }
+
+    const yearFromOffset = 2000 + yearCode;
+    const bcdTens = (yearCode >> 4) & 0x0f;
+    const bcdOnes = yearCode & 0x0f;
+    const hasValidBcdDigits = bcdTens <= 9 && bcdOnes <= 9;
+
+    const plausibleFutureYear = new Date().getUTCFullYear() + 2;
+
+    if (yearFromOffset <= plausibleFutureYear) {
+      return yearFromOffset;
+    }
+
+    if (hasValidBcdDigits) {
+      const yearFromBcd = 2000 + bcdTens * 10 + bcdOnes;
+      if (yearFromBcd <= plausibleFutureYear) {
+        return yearFromBcd;
+      }
+    }
+
+    if (
+      fallbackManufactureYear !== undefined &&
+      fallbackManufactureYear > 0 &&
+      fallbackManufactureYear <= plausibleFutureYear
+    ) {
+      return fallbackManufactureYear;
+    }
+
+    return yearFromOffset;
+  })();
+
+  const productIdScheme = payload[11] as DisplayIdProductIdScheme;
 
   const productIdBytes = payload.slice(12);
   const productId = productIdBytes.length
@@ -3666,6 +3701,7 @@ function parseDisplayIdDataBlocks(
   reader: BlockReader,
   payloadLength: number,
   warnings: ParsedEdidWarning[],
+  fallbackManufactureYear?: number,
 ): {
   dataBlocks: DisplayIdDataBlock[];
   dtds: Dtd[];
@@ -3737,6 +3773,7 @@ function parseDisplayIdDataBlocks(
         tag,
         revision,
         payload,
+        fallbackManufactureYear,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_PARAMETERS) {
       parsedDataBlock = parseDisplayIdDisplayParametersDataBlock(
@@ -3796,6 +3833,7 @@ function parseDisplayIdExtension(
   reader: BlockReader,
   ctx: ReadContext,
   extIndex: number,
+  baseManufactureYear?: number,
 ): ParsedExtensionBlock {
   const extTag = reader.u8OrZero(0);
   const revision = reader.u8OrZero(1);
@@ -3845,6 +3883,7 @@ function parseDisplayIdExtension(
     reader,
     payloadLength,
     ctx.warnings,
+    baseManufactureYear,
   );
   displayId.dataBlocks = parsedData.dataBlocks;
   extBlock.displayId = displayId;
@@ -3918,6 +3957,7 @@ function parseExtensions(
   ctx: ReadContext,
   count: number,
   context: ExtensionParseContext,
+  baseManufactureYear?: number,
 ): ParsedExtensionBlock[] {
   const extensions: ParsedExtensionBlock[] = [];
 
@@ -3933,7 +3973,9 @@ function parseExtensions(
       if (extTag === CTA_EXTENSION_TAG) {
         extensions.push(parseCtaExtension(reader, ctx, extIndex, context));
       } else if (extTag === DISPLAYID_EXTENSION_TAG) {
-        extensions.push(parseDisplayIdExtension(reader, ctx, extIndex));
+        extensions.push(
+          parseDisplayIdExtension(reader, ctx, extIndex, baseManufactureYear),
+        );
       } else {
         extensions.push(parseUnknownExtension(reader, ctx, extIndex));
       }
@@ -4504,6 +4546,7 @@ export function parseEdid(
     ctx,
     actualExtensionCount,
     extensionContext,
+    productInfo.manufactureYear,
   );
 
   for (const ext of extensions) {

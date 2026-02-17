@@ -331,6 +331,25 @@ describe('DisplayID Parsing', () => {
     expect(parsed.featureSupport.colorGamuts).toContain('rec_2020');
   });
 
+  it('falls back to base EDID manufacture year for implausible DisplayID product year', () => {
+    const bytes = loadEdidBytesFromDecodedDump(
+      'submodules/linuxhw-edid/Digital/Samsung/SDC41B6/529300E32015',
+    );
+    const parsed = parseEdid(bytes);
+
+    expect(parsed.productInfo.manufactureYear).toBe(2024);
+
+    const productBlock = parsed.extensions
+      .flatMap((ext) => ext.displayId?.dataBlocks ?? [])
+      .find(isProductIdentificationBlock);
+    expect(productBlock?.blockType).toBe('product_identification');
+    if (!productBlock) {
+      throw new Error('Expected a DisplayID product identification block.');
+    }
+
+    expect(productBlock.manufactureYear).toBe(2024);
+  });
+
   it('parses DisplayID 2.0 product identification and dynamic timing fields', () => {
     const bytes = loadEdidBytesFromDecodedDump(
       'submodules/linuxhw-edid/Digital/LG Display/LGD0784/54A5877CA461',
