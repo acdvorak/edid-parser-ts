@@ -95,6 +95,61 @@ export const IEEE_OUI_TYPE: IeeeOuiTypeMap = {
   AMD: { string: 'AMD', value: 0x00001a },
 };
 
+export function readU16Le(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): number | undefined {
+  const lo = bytes[offset];
+  const hi = bytes[offset + 1];
+  if (lo === undefined || hi === undefined) {
+    return undefined;
+  }
+  return (hi << 8) | lo;
+}
+
+export function readU24Le(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): number | undefined {
+  const b0 = bytes[offset];
+  const b1 = bytes[offset + 1];
+  const b2 = bytes[offset + 2];
+  if (b0 === undefined || b1 === undefined || b2 === undefined) {
+    return undefined;
+  }
+  return (b2 << 16) | (b1 << 8) | b0;
+}
+
+export function readF16Le(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): number | undefined {
+  const raw = readU16Le(bytes, offset);
+  if (raw === undefined) {
+    return undefined;
+  }
+
+  const sign = (raw & 0x8000) !== 0 ? -1 : 1;
+  const exponent = (raw >> 10) & 0x1f;
+  const fraction = raw & 0x03ff;
+
+  if (exponent === 0) {
+    if (fraction === 0) {
+      return sign === 1 ? 0 : -0;
+    }
+    return sign * (fraction / 1024) * 2 ** -14;
+  }
+
+  if (exponent === 0x1f) {
+    if (fraction === 0) {
+      return sign * Number.POSITIVE_INFINITY;
+    }
+    return Number.NaN;
+  }
+
+  return sign * (1 + fraction / 1024) * 2 ** (exponent - 15);
+}
+
 export function isAudioBlock(
   block: AnyDataBlock | null | undefined,
 ): block is AudioDataBlock {

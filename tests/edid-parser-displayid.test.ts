@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import type { DisplayIdDisplayParametersDataBlockRaw } from '../src/parser/displayid/display-params-block-parser';
+import type { DisplayIdDisplayParametersDataBlock } from '../src/parser/displayid/display-params-block-types';
 import { parseEdid } from '../src/parser/parser-core';
 import type {
   DisplayIdAdaptiveSyncDataBlock,
@@ -124,7 +124,7 @@ function isProductIdentificationBlock(
 
 function isDisplayParametersBlock(
   block: unknown,
-): block is DisplayIdDisplayParametersDataBlockRaw {
+): block is DisplayIdDisplayParametersDataBlock {
   return (
     typeof block === 'object' &&
     block !== null &&

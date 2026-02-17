@@ -8,7 +8,10 @@ import type { LiteralUnion, Tagged, ValueOf } from 'type-fest';
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
 import type { VendorInfo } from '../vids/vendor-types';
 
-import type { DisplayIdDisplayParametersDataBlockRaw } from './displayid/display-params-block-parser';
+import type {
+  DisplayIdDisplayDeviceTechnologyCode,
+  DisplayIdDisplayParametersDataBlock,
+} from './displayid/display-params-block-types';
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -1696,68 +1699,6 @@ export interface DisplayIdProductIdentificationDataBlock extends DisplayIdDataBl
   serialNumberLe?: number;
 }
 
-export type DisplayIdScanOrientationCode = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
-export type DisplayIdScanOrientationLabel =
-  | 'left_to_right_top_to_bottom'
-  | 'right_to_left_top_to_bottom'
-  | 'left_to_right_bottom_to_top'
-  | 'right_to_left_bottom_to_top'
-  | 'top_to_bottom_left_to_right'
-  | 'bottom_to_top_left_to_right'
-  | 'top_to_bottom_right_to_left'
-  | 'bottom_to_top_right_to_left'
-  | `unknown_${string}`;
-
-export type DisplayIdLuminanceInformationCode = 0 | 1 | 2 | 3;
-export type DisplayIdLuminanceInformationLabel =
-  | 'minimum_guaranteed_value'
-  | 'deprecated'
-  | 'guidance_for_source_device'
-  | 'reserved'
-  | `unknown_${string}`;
-
-export type DisplayIdColorInformationCode = 0 | 1 | 2 | 3;
-export type DisplayIdColorInformationLabel =
-  | 'cie_1931'
-  | 'cie_1976'
-  | 'ictcp'
-  | 'reserved'
-  | `unknown_${string}`;
-
-export type DisplayIdAudioSpeakerInformationCode = 0 | 1;
-export type DisplayIdAudioSpeakerInformationLabel =
-  | 'integrated'
-  | 'not_integrated'
-  | `unknown_${string}`;
-
-/**
- * Formula: `color_depth_bits = (code * 2) + 6`
- *
- * - 1*2+6 = 8
- * - 2*2+6 = 10
- * - 3*2+6 = 12
- * - 5*2+6 = 16
- */
-export type DisplayIdNativeColorDepthCode = 1 | 2 | 3 | 5;
-
-export type DisplayIdNativeGammaEotf = 2.2;
-
-export type DisplayDeviceTechnologyCode = 0 | 1 | 2 | 3;
-export type DisplayDeviceTechnologyLabel =
-  | 'unspecified'
-  | 'active_matrix_lcd'
-  | 'organic_led'
-  | 'other'
-  | `unknown_${string}`;
-
-export type DisplayDeviceThemePreferenceCode = 0 | 1 | 2 | 3;
-export type DisplayDeviceThemePreferenceLabel =
-  | 'no_preference'
-  | 'dark'
-  | 'light'
-  | 'reserved'
-  | `unknown_${string}`;
-
 export type DisplayIdInterfaceTypeCode =
   | 0
   | 1
@@ -1844,7 +1785,7 @@ export type DisplayIdDataBlock =
   | DisplayIdDynamicVideoTimingRangeLimitsDataBlock
   | DisplayIdAdaptiveSyncDataBlock
   | DisplayIdProductIdentificationDataBlock
-  | DisplayIdDisplayParametersDataBlockRaw
+  | DisplayIdDisplayParametersDataBlock
   | DisplayIdDisplayInterfaceDataBlock
   | DisplayIdColorCharacteristicsDataBlock
   | DisplayIdDisplayInterfaceFeaturesDataBlock
@@ -1969,7 +1910,7 @@ export interface DisplayIdInfo {
   nativeVerticalPixels?: number;
   nativeColorChromaticity?: ChromaticityCoordinates;
   nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
-  displayDeviceTechnologyLabel?: DisplayDeviceTechnologyLabel;
+  displayDeviceTechnologyLabel?: keyof typeof DisplayIdDisplayDeviceTechnologyCode;
 
   interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
   supportedRgbBitsPerColor?: ColorChannelBitDepth[];

@@ -15,6 +15,7 @@ import { isTruthy } from '../util/truthy';
 import { getVendorInfo } from '../vids/vendor-funcs';
 
 import { parseDisplayIdDisplayParametersDataBlock } from './displayid/display-params-block-parser';
+import type { DisplayIdDisplayDeviceTechnologyCode } from './displayid/display-params-block-types';
 import { parseDisplayIdProductIdentificationDataBlock } from './displayid/product-id-block-parser';
 import type {
   AnyDataBlock,
@@ -24,16 +25,8 @@ import type {
   ChromaticityCoordinates,
   ColorChannelBitDepth,
   ColorGamut,
-  DisplayDeviceTechnologyCode,
-  DisplayDeviceTechnologyLabel,
-  DisplayDeviceThemePreferenceCode,
-  DisplayDeviceThemePreferenceLabel,
   DisplayIdAdaptiveSyncDataBlock,
-  DisplayIdAudioSpeakerInformationCode,
-  DisplayIdAudioSpeakerInformationLabel,
   DisplayIdColorCharacteristicsDataBlock,
-  DisplayIdColorInformationCode,
-  DisplayIdColorInformationLabel,
   DisplayIdContentProtectionCode,
   DisplayIdCta861DataBlock,
   DisplayIdDataBlock,
@@ -44,16 +37,12 @@ import type {
   DisplayIdExtensionData,
   DisplayIdInfo,
   DisplayIdInterfaceTypeLabel,
-  DisplayIdLuminanceInformationCode,
-  DisplayIdLuminanceInformationLabel,
   DisplayIdPrimaryUseCaseCode,
   DisplayIdPrimaryUseCaseLabel,
   DisplayIdPrimaryUseCaseMap,
   DisplayIdProductTypeCode,
   DisplayIdProductTypeLabel,
   DisplayIdProductTypeMap,
-  DisplayIdScanOrientationCode,
-  DisplayIdScanOrientationLabel,
   DisplayIdSpreadSpectrumCode,
   DisplayIdSupportedRgbBitsPerColorCode,
   DisplayIdTimingDataBlock,
@@ -92,6 +81,8 @@ import {
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
   isVendorBlock,
+  readU16Le,
+  readU24Le,
 } from './parser-utils';
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2854,61 +2845,6 @@ const DISPLAYID_PRIMARY_USE_CASE_LABELS: DisplayIdPrimaryUseCaseMap = {
   0x07: 'head_mounted_virtual_reality_display',
 };
 
-function readU16Le(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): number | undefined {
-  const lo = bytes[offset];
-  const hi = bytes[offset + 1];
-  if (lo === undefined || hi === undefined) {
-    return undefined;
-  }
-  return (hi << 8) | lo;
-}
-
-function readU24Le(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): number | undefined {
-  const b0 = bytes[offset];
-  const b1 = bytes[offset + 1];
-  const b2 = bytes[offset + 2];
-  if (b0 === undefined || b1 === undefined || b2 === undefined) {
-    return undefined;
-  }
-  return (b2 << 16) | (b1 << 8) | b0;
-}
-
-function readF16Le(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): number | undefined {
-  const raw = readU16Le(bytes, offset);
-  if (raw === undefined) {
-    return undefined;
-  }
-
-  const sign = (raw & 0x8000) !== 0 ? -1 : 1;
-  const exponent = (raw >> 10) & 0x1f;
-  const fraction = raw & 0x03ff;
-
-  if (exponent === 0) {
-    if (fraction === 0) {
-      return sign === 1 ? 0 : -0;
-    }
-    return sign * (fraction / 1024) * 2 ** -14;
-  }
-
-  if (exponent === 0x1f) {
-    if (fraction === 0) {
-      return sign * Number.POSITIVE_INFINITY;
-    }
-    return Number.NaN;
-  }
-
-  return sign * (1 + fraction / 1024) * 2 ** (exponent - 15);
-}
-
 function decodeCtaLuminanceCodeToCdPerM2(
   code: number | undefined,
 ): number | undefined {
@@ -2926,18 +2862,6 @@ function decodeCtaMinLuminanceCodeToCdPerM2(
     return undefined;
   }
   return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
-}
-
-function formatOui(oui: number | undefined): string | undefined {
-  if (oui === undefined) {
-    return undefined;
-  }
-  const b0 = (oui >> 16) & 0xff;
-  const b1 = (oui >> 8) & 0xff;
-  const b2 = oui & 0xff;
-  return `${b0.toString(16).padStart(2, '0')}-${b1
-    .toString(16)
-    .padStart(2, '0')}-${b2.toString(16).padStart(2, '0')}`.toUpperCase();
 }
 
 function decodeDisplayIdColorPoint(
@@ -2991,140 +2915,6 @@ function decodeDisplayIdInterfaceFeaturesBpc(
     depths.push(12);
   }
   return depths;
-}
-
-function decodeDisplayIdScanOrientationLabel(
-  code: DisplayIdScanOrientationCode | undefined,
-): DisplayIdScanOrientationLabel | undefined {
-  if (code === undefined) {
-    return undefined;
-  }
-
-  const labelMap = {
-    0: 'left_to_right_top_to_bottom',
-    1: 'right_to_left_top_to_bottom',
-    2: 'left_to_right_bottom_to_top',
-    3: 'right_to_left_bottom_to_top',
-    4: 'top_to_bottom_left_to_right',
-    5: 'bottom_to_top_left_to_right',
-    6: 'top_to_bottom_right_to_left',
-    7: 'bottom_to_top_right_to_left',
-  } as const satisfies Record<
-    DisplayIdScanOrientationCode,
-    DisplayIdScanOrientationLabel
-  >;
-
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
-}
-
-function decodeDisplayIdLuminanceInformationLabel(
-  code: DisplayIdLuminanceInformationCode | undefined,
-): DisplayIdLuminanceInformationLabel | undefined {
-  if (code === undefined) {
-    return undefined;
-  }
-  const labelMap = {
-    0: 'minimum_guaranteed_value',
-    1: 'deprecated',
-    2: 'guidance_for_source_device',
-    3: 'reserved',
-  } as const satisfies Record<
-    DisplayIdLuminanceInformationCode,
-    DisplayIdLuminanceInformationLabel
-  >;
-
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
-}
-
-function decodeDisplayIdColorInformationLabel(
-  code: DisplayIdColorInformationCode | undefined,
-): DisplayIdColorInformationLabel | undefined {
-  if (code === undefined) {
-    return undefined;
-  }
-  const labelMap = {
-    0: 'cie_1931',
-    1: 'cie_1976',
-    2: 'ictcp',
-    3: 'reserved',
-  } as const satisfies Record<
-    DisplayIdColorInformationCode,
-    DisplayIdColorInformationLabel
-  >;
-
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
-}
-
-function decodeDisplayIdAudioSpeakerInformationLabel(
-  code: DisplayIdAudioSpeakerInformationCode | undefined,
-): DisplayIdAudioSpeakerInformationLabel | undefined {
-  if (code === undefined) {
-    return undefined;
-  }
-
-  const labelMap = {
-    0: 'integrated',
-    1: 'not_integrated',
-  } as const satisfies Record<
-    DisplayIdAudioSpeakerInformationCode,
-    DisplayIdAudioSpeakerInformationLabel
-  >;
-
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
-}
-
-function decodeDisplayIdNativeColorDepthBpc(
-  code: number | undefined,
-): ColorChannelBitDepth | undefined {
-  if (code === undefined || code <= 0) {
-    return undefined;
-  }
-  return (code * 2 + 6) as ColorChannelBitDepth;
-}
-
-function decodeDisplayIdDisplayDeviceTechnologyLabel(
-  code: DisplayDeviceTechnologyCode | undefined,
-): DisplayDeviceTechnologyLabel | undefined {
-  if (code === undefined) {
-    return undefined;
-  }
-  const labelMap = {
-    0: 'unspecified',
-    1: 'active_matrix_lcd',
-    2: 'organic_led',
-    3: 'other',
-  } as const satisfies Record<
-    DisplayDeviceTechnologyCode,
-    DisplayDeviceTechnologyLabel
-  >;
-
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
-}
-
-function decodeDisplayIdDisplayDeviceThemePreferenceLabel(
-  code: DisplayDeviceThemePreferenceCode | undefined,
-): DisplayDeviceThemePreferenceLabel | undefined {
-  if (code === undefined) {
-    return undefined;
-  }
-
-  const labelMap = {
-    0: 'no_preference',
-    1: 'dark',
-    2: 'light',
-    3: 'reserved',
-  } as const satisfies Record<
-    DisplayDeviceThemePreferenceCode,
-    DisplayDeviceThemePreferenceLabel
-  >;
-
-  // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-  return labelMap[code] ?? `unknown_${code.toString(16).padStart(2, '0')}`;
 }
 
 function decodeDisplayIdInterfaceFeaturesColorSpaceEotfCombinations(
@@ -3536,7 +3326,6 @@ function parseDisplayIdDataBlocks(
   reader: BlockReader,
   payloadLength: number,
   warnings: ParsedEdidWarning[],
-  fallbackManufactureYear?: number,
 ): {
   dataBlocks: DisplayIdDataBlock[];
   dtds: Dtd[];
@@ -3667,7 +3456,6 @@ function parseDisplayIdExtension(
   reader: BlockReader,
   ctx: ReadContext,
   extIndex: number,
-  baseManufactureYear?: number,
 ): ParsedExtensionBlock {
   const extTag = reader.u8OrZero(0);
   const revision = reader.u8OrZero(1);
@@ -3717,7 +3505,6 @@ function parseDisplayIdExtension(
     reader,
     payloadLength,
     ctx.warnings,
-    baseManufactureYear,
   );
   displayId.dataBlocks = parsedData.dataBlocks;
   extBlock.displayId = displayId;
@@ -3791,7 +3578,6 @@ function parseExtensions(
   ctx: ReadContext,
   count: number,
   context: ExtensionParseContext,
-  baseManufactureYear?: number,
 ): ParsedExtensionBlock[] {
   const extensions: ParsedExtensionBlock[] = [];
 
@@ -3807,9 +3593,7 @@ function parseExtensions(
       if (extTag === CTA_EXTENSION_TAG) {
         extensions.push(parseCtaExtension(reader, ctx, extIndex, context));
       } else if (extTag === DISPLAYID_EXTENSION_TAG) {
-        extensions.push(
-          parseDisplayIdExtension(reader, ctx, extIndex, baseManufactureYear),
-        );
+        extensions.push(parseDisplayIdExtension(reader, ctx, extIndex));
       } else {
         extensions.push(parseUnknownExtension(reader, ctx, extIndex));
       }
@@ -3971,8 +3755,9 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
     undefined;
   const nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
     undefined;
-  const displayDeviceTechnologyLabel: DisplayDeviceTechnologyLabel | undefined =
-    undefined;
+  const displayDeviceTechnologyLabel:
+    | keyof typeof DisplayIdDisplayDeviceTechnologyCode
+    | undefined = undefined;
   let interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined = undefined;
   const supportedRgbBitsPerColor = new Set<ColorChannelBitDepth>();
   const supportedYCbCr444BitsPerColor = new Set<ColorChannelBitDepth>();
@@ -4517,7 +4302,6 @@ export function parseEdid(
     ctx,
     actualExtensionCount,
     extensionContext,
-    productInfo.manufactureYear,
   );
 
   for (const ext of extensions) {
