@@ -1,0 +1,10 @@
+// vitest.config.ts
+import { defineConfig } from 'vitest/config';
+
+export default defineConfig({
+  test: {
+    // Setting watch to false ensures the process exits after the first run
+    // This is useful if you cannot use the --run CLI flag for some reason
+    watch: false,
+  },
+});

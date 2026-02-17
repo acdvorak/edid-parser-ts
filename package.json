@@ -38,8 +38,8 @@
     "format:eslint": "eslint --cache --fix .",
     "lint": "eslint --cache .",
     "dev": "tsdown --watch",
-    "test": "vitest run",
-    "test:dev": "vitest",
+    "test": "vitest",
+    "test:dev": "vitest --watch",
     "typecheck": "tsc --build --noEmit tsconfig.json",
     "update": "tsx src/scripts/update-vid-dbs.ts",
     "prepublishOnly": "npm run build"
