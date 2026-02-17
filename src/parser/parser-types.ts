@@ -8,6 +8,7 @@ import type { LiteralUnion, Tagged, ValueOf } from 'type-fest';
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
 import type { VendorInfo } from '../vids/vendor-types';
 
+import type { DisplayIdColorCharacteristicsDataBlock } from './displayid/color-characteristics-block-types';
 import type {
   DisplayIdDisplayDeviceTechnologyCode,
   DisplayIdDisplayParametersDataBlock,
@@ -1579,11 +1580,6 @@ export type DisplayIdPrimaryUseCaseCode = keyof DisplayIdPrimaryUseCaseMap;
 /** DisplayID primary use-case label from the extension header (DisplayID 2.0). */
 export type DisplayIdPrimaryUseCaseLabel = ValueOf<DisplayIdPrimaryUseCaseMap>;
 
-export interface DisplayIdXyPoint {
-  x: number;
-  y: number;
-}
-
 export type DisplayIdAspectRatioCode =
   | 0
   | 1
@@ -1725,16 +1721,6 @@ export interface DisplayIdDisplayInterfaceDataBlock extends DisplayIdDataBlockBa
   supportedYCbCr422BitsPerColor?: ColorChannelBitDepth[];
   contentProtectionCode?: DisplayIdContentProtectionCode;
   spreadSpectrumCode?: DisplayIdSpreadSpectrumCode;
-}
-
-export interface DisplayIdColorCharacteristicsDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'color_characteristics';
-  usesSpatialColor?: boolean;
-  usesCie1931?: boolean;
-  primary1?: DisplayIdXyPoint;
-  primary2?: DisplayIdXyPoint;
-  primary3?: DisplayIdXyPoint;
-  whitePoint?: DisplayIdXyPoint;
 }
 
 /**

@@ -14,6 +14,7 @@ import { ascending } from '../util/sort';
 import { isTruthy } from '../util/truthy';
 import { getVendorInfo } from '../vids/vendor-funcs';
 
+import { parseDisplayIdColorCharacteristicsDataBlock } from './displayid/color-characteristics-block-parser';
 import { parseDisplayIdDisplayParametersDataBlock } from './displayid/display-params-block-parser';
 import type { DisplayIdDisplayDeviceTechnologyCode } from './displayid/display-params-block-types';
 import { parseDisplayIdProductIdentificationDataBlock } from './displayid/product-id-block-parser';
@@ -26,7 +27,6 @@ import type {
   ColorChannelBitDepth,
   ColorGamut,
   DisplayIdAdaptiveSyncDataBlock,
-  DisplayIdColorCharacteristicsDataBlock,
   DisplayIdContentProtectionCode,
   DisplayIdCta861DataBlock,
   DisplayIdDataBlock,
@@ -2864,26 +2864,6 @@ function decodeCtaMinLuminanceCodeToCdPerM2(
   return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
 }
 
-function decodeDisplayIdColorPoint(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): { x: number; y: number } | undefined {
-  const byte0 = bytes[offset];
-  const byte1 = bytes[offset + 1];
-  const byte2 = bytes[offset + 2];
-  if (byte0 === undefined || byte1 === undefined || byte2 === undefined) {
-    return undefined;
-  }
-
-  const xRaw = ((byte1 & 0x0f) << 8) | byte0;
-  const yRaw = (byte2 << 4) | ((byte1 >> 4) & 0x0f);
-
-  return {
-    x: xRaw / 4096,
-    y: yRaw / 4096,
-  };
-}
-
 function decodeDisplayIdInterfaceBpcMask(
   value: number | undefined,
 ): ColorChannelBitDepth[] | undefined {
@@ -3157,27 +3137,6 @@ function parseDisplayIdDisplayInterfaceDataBlock(
     supportedYCbCr422BitsPerColor: decodeDisplayIdInterfaceBpcMask(payload[4]),
     contentProtectionCode: payload[5] as DisplayIdContentProtectionCode,
     spreadSpectrumCode: payload[6] as DisplayIdSpreadSpectrumCode,
-  };
-}
-
-function parseDisplayIdColorCharacteristicsDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayIdColorCharacteristicsDataBlock {
-  const flags = payload[0] ?? 0;
-  return {
-    tag,
-    blockRevision: revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    blockType: 'color_characteristics',
-    usesSpatialColor: (flags & 0x01) !== 0,
-    usesCie1931: (flags & 0x10) !== 0,
-    primary1: decodeDisplayIdColorPoint(payload, 1),
-    primary2: decodeDisplayIdColorPoint(payload, 4),
-    primary3: decodeDisplayIdColorPoint(payload, 7),
-    whitePoint: decodeDisplayIdColorPoint(payload, 10),
   };
 }
 
