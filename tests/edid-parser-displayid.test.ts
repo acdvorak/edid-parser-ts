@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import type { DisplayIdDisplayParametersDataBlock } from '../src/parser/displayid/display-params-block-types';
+import type { DisplayIdProductIdentificationDataBlock } from '../src/parser/displayid/product-id-block-types';
 import { parseEdid } from '../src/parser/parser-core';
 import type {
   DisplayIdAdaptiveSyncDataBlock,
@@ -11,7 +12,6 @@ import type {
   DisplayIdDisplayInterfaceDataBlock,
   DisplayIdDisplayInterfaceFeaturesDataBlock,
   DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
-  DisplayIdProductIdentificationDataBlock,
   DisplayIdTimingDataBlock,
   ExtendedTagDataBlock,
   VendorDataBlock,

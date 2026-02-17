@@ -12,6 +12,7 @@ import type {
   DisplayIdDisplayDeviceTechnologyCode,
   DisplayIdDisplayParametersDataBlock,
 } from './displayid/display-params-block-types';
+import type { DisplayIdProductIdentificationDataBlock } from './displayid/product-id-block-types';
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -1688,16 +1689,6 @@ export type DisplayIdProductIdKnownOuiString =
   | 'BA-41-59'
   | 'E4-0E-00'
   | 'F6-8B-40';
-
-export interface DisplayIdProductIdentificationDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'product_identification';
-  ouiString?: DisplayIdProductIdKnownOuiString;
-  productIdCodeLe?: number;
-  manufactureYear?: number;
-  manufactureWeek?: number;
-  productNameAscii?: string;
-  serialNumberLe?: number;
-}
 
 export type DisplayIdInterfaceTypeCode =
   | 0

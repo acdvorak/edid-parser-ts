@@ -95,7 +95,7 @@ export const IEEE_OUI_TYPE: IeeeOuiTypeMap = {
   AMD: { string: 'AMD', value: 0x00001a },
 };
 
-export function readU16Le(
+export function readU16LE(
   bytes: Uint8ClampedArray,
   offset: number,
 ): number | undefined {
@@ -107,7 +107,7 @@ export function readU16Le(
   return (hi << 8) | lo;
 }
 
-export function readU24Le(
+export function readU24LE(
   bytes: Uint8ClampedArray,
   offset: number,
 ): number | undefined {
@@ -120,11 +120,33 @@ export function readU24Le(
   return (b2 << 16) | (b1 << 8) | b0;
 }
 
+export function readU32LE(
+  bytes: Uint8ClampedArray,
+  offset: number,
+): number | undefined {
+  const o0 = bytes[offset];
+  const o1 = bytes[offset + 1];
+  const o2 = bytes[offset + 2];
+  const o3 = bytes[offset + 3];
+
+  if (o0 == null || o1 == null || o2 == null || o3 == null) {
+    return undefined;
+  }
+
+  // Use unsigned math
+  const b0 = o0 >>> 0;
+  const b1 = (o1 << 8) >>> 0;
+  const b2 = (o2 << 16) >>> 0;
+  const b3 = (o3 << 24) >>> 0;
+
+  return (b0 | b1 | b2 | b3) >>> 0;
+}
+
 export function readF16Le(
   bytes: Uint8ClampedArray,
   offset: number,
 ): number | undefined {
-  const raw = readU16Le(bytes, offset);
+  const raw = readU16LE(bytes, offset);
   if (raw === undefined) {
     return undefined;
   }

@@ -81,8 +81,8 @@ import {
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
   isVendorBlock,
-  readU16Le,
-  readU24Le,
+  readU16LE,
+  readU24LE,
 } from './parser-utils';
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -2946,14 +2946,14 @@ function parseDisplayIdDetailedTiming(
     return undefined;
   }
 
-  const pixelClockRaw = readU24Le(descriptor, 0);
+  const pixelClockRaw = readU24LE(descriptor, 0);
   const flags = descriptor[3] ?? 0;
-  const horizontalActiveMinus1 = readU16Le(descriptor, 4);
-  const horizontalBlankMinus1 = readU16Le(descriptor, 6);
-  const horizontalSyncOffsetMinus1 = readU16Le(descriptor, 8);
-  const horizontalSyncPulseMinus1 = readU16Le(descriptor, 10);
-  const verticalActiveMinus1 = readU16Le(descriptor, 12);
-  const verticalBlankMinus1 = readU16Le(descriptor, 14);
+  const horizontalActiveMinus1 = readU16LE(descriptor, 4);
+  const horizontalBlankMinus1 = readU16LE(descriptor, 6);
+  const horizontalSyncOffsetMinus1 = readU16LE(descriptor, 8);
+  const horizontalSyncPulseMinus1 = readU16LE(descriptor, 10);
+  const verticalActiveMinus1 = readU16LE(descriptor, 12);
+  const verticalBlankMinus1 = readU16LE(descriptor, 14);
   const verticalSyncOffsetMinus1 = descriptor[16];
   const verticalSyncPulseMinus1 = descriptor[18];
 
@@ -3036,8 +3036,8 @@ function parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
   revision: number,
   payload: Uint8ClampedArray,
 ): DisplayIdDynamicVideoTimingRangeLimitsDataBlock {
-  const minPixelClockRaw = readU24Le(payload, 0);
-  const maxPixelClockRaw = readU24Le(payload, 3);
+  const minPixelClockRaw = readU24LE(payload, 0);
+  const maxPixelClockRaw = readU24LE(payload, 3);
   return {
     tag,
     blockRevision: revision,
@@ -3190,7 +3190,7 @@ function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
     | DisplayIdSupportedRgbBitsPerColorCode
     | undefined;
 
-  const colorSpaceEotfCombinationBitmap = readU24Le(payload, 6);
+  const colorSpaceEotfCombinationBitmap = readU24LE(payload, 6);
 
   return {
     tag,
