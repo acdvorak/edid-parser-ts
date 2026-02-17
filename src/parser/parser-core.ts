@@ -14,7 +14,7 @@ import { ascending } from '../util/sort';
 import { isTruthy } from '../util/truthy';
 import { getVendorInfo } from '../vids/vendor-funcs';
 
-import { parseDisplayIdColorCharacteristicsDataBlock } from './displayid/color-characteristics-block-parser';
+import { parseDisplayIdColorCharacteristicsBlock } from './displayid/color-characteristics-block-parser';
 import { parseDisplayIdDisplayParametersDataBlock } from './displayid/display-params-block-parser';
 import type { DisplayIdDisplayDeviceTechnologyCode } from './displayid/display-params-block-types';
 import { parseDisplayIdProductIdentificationDataBlock } from './displayid/product-id-block-parser';
@@ -3370,7 +3370,7 @@ function parseDisplayIdDataBlocks(
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.COLOR_CHARACTERISTICS) {
-      parsedDataBlock = parseDisplayIdColorCharacteristicsDataBlock(
+      parsedDataBlock = parseDisplayIdColorCharacteristicsBlock(
         tag,
         revision,
         payload,

@@ -2,12 +2,12 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
+import type { ColorCharacteristicsBlock } from '../src/parser/displayid/color-characteristics-block-types';
 import type { DisplayIdDisplayParametersDataBlock } from '../src/parser/displayid/display-params-block-types';
 import type { DisplayIdProductIdentificationDataBlock } from '../src/parser/displayid/product-id-block-types';
 import { parseEdid } from '../src/parser/parser-core';
 import type {
   DisplayIdAdaptiveSyncDataBlock,
-  DisplayIdColorCharacteristicsDataBlock,
   DisplayIdCta861DataBlock,
   DisplayIdDisplayInterfaceDataBlock,
   DisplayIdDisplayInterfaceFeaturesDataBlock,
@@ -91,7 +91,7 @@ function isDisplayInterfaceBlock(
 
 function isColorCharacteristicsBlock(
   block: unknown,
-): block is DisplayIdColorCharacteristicsDataBlock {
+): block is ColorCharacteristicsBlock {
   return (
     typeof block === 'object' &&
     block !== null &&
@@ -275,10 +275,10 @@ describe('DisplayID Parsing', () => {
       throw new Error('Expected a DisplayID color characteristics block.');
     }
 
-    expect(colorBlock.primary1?.x).toBeCloseTo(0.6858, 3);
-    expect(colorBlock.primary1?.y).toBeCloseTo(0.3059, 3);
-    expect(colorBlock.whitePoint?.x).toBeCloseTo(0.3127, 3);
-    expect(colorBlock.whitePoint?.y).toBeCloseTo(0.3291, 3);
+    expect(colorBlock.primaries?.[0]?.a.value).toBeCloseTo(0.6858, 3);
+    expect(colorBlock.primaries?.[0]?.b.value).toBeCloseTo(0.3059, 3);
+    expect(colorBlock.whitePoints[0]?.a.value).toBeCloseTo(0.3127, 3);
+    expect(colorBlock.whitePoints[0]?.b.value).toBeCloseTo(0.3291, 3);
   });
 
   it('parses DisplayID 2.0 CTA sub-extensions and adaptive-sync', () => {

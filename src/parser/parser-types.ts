@@ -8,7 +8,7 @@ import type { LiteralUnion, Tagged, ValueOf } from 'type-fest';
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
 import type { VendorInfo } from '../vids/vendor-types';
 
-import type { DisplayIdColorCharacteristicsDataBlock } from './displayid/color-characteristics-block-types';
+import type { ColorCharacteristicsBlock } from './displayid/color-characteristics-block-types';
 import type {
   DisplayIdDisplayDeviceTechnologyCode,
   DisplayIdDisplayParametersDataBlock,
@@ -1764,7 +1764,7 @@ export type DisplayIdDataBlock =
   | DisplayIdProductIdentificationDataBlock
   | DisplayIdDisplayParametersDataBlock
   | DisplayIdDisplayInterfaceDataBlock
-  | DisplayIdColorCharacteristicsDataBlock
+  | ColorCharacteristicsBlock
   | DisplayIdDisplayInterfaceFeaturesDataBlock
   | DisplayIdCta861DataBlock
   | DisplayIdUnknownDataBlock;

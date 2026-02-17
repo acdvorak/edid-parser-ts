@@ -95,6 +95,14 @@ export const IEEE_OUI_TYPE: IeeeOuiTypeMap = {
   AMD: { string: 'AMD', value: 0x00001a },
 };
 
+export function readU8(bytes: Uint8ClampedArray, offset: number): number {
+  const v = bytes[offset];
+  if (v === undefined) {
+    throw new RangeError(`Out of range read at ${offset}`);
+  }
+  return v;
+}
+
 export function readU16LE(
   bytes: Uint8ClampedArray,
   offset: number,
