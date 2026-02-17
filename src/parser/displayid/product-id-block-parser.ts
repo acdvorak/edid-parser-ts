@@ -270,7 +270,7 @@ function parseProductIdBlockImpl(
 }
 
 export function parseProductIdBlock(
-  tag: number,
+  tag: 0x20,
   revision: number,
   payload: Uint8ClampedArray,
 ): ProductIdBlock {

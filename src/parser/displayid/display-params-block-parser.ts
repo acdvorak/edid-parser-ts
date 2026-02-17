@@ -109,7 +109,7 @@ function decodeGammaEotf(raw: number): NativeGammaEotf {
   };
 }
 
-function parseDisplayIdDisplayParametersDataBlockImpl(
+function parseDisplayParamsBlockImpl(
   blockBytes: Uint8ClampedArray,
 ): DisplayParamsBlock {
   if (blockBytes.length < 0x20) {
@@ -229,8 +229,8 @@ function parseDisplayIdDisplayParametersDataBlockImpl(
   };
 }
 
-export function parseDisplayIdDisplayParametersDataBlock(
-  tag: number,
+export function parseDisplayParamsBlock(
+  tag: 0x21,
   revision: number,
   payload: Uint8ClampedArray,
 ): DisplayParamsBlock {
@@ -239,5 +239,5 @@ export function parseDisplayIdDisplayParametersDataBlock(
   bytes[1] = revision;
   bytes[2] = payload.byteLength;
   bytes.set(payload, 3);
-  return parseDisplayIdDisplayParametersDataBlockImpl(bytes);
+  return parseDisplayParamsBlockImpl(bytes);
 }

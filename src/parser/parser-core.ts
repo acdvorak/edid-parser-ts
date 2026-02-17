@@ -3352,7 +3352,7 @@ function parseDisplayIdDataBlocks(
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.PRODUCT_IDENTIFICATION) {
       parsedDataBlock = displayId.parseProductIdBlock(tag, revision, payload);
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_PARAMETERS) {
-      parsedDataBlock = displayId.parseDisplayIdDisplayParametersDataBlock(
+      parsedDataBlock = displayId.parseDisplayParamsBlock(
         tag,
         revision,
         payload,

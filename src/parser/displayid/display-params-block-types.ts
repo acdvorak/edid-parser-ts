@@ -101,11 +101,16 @@ export interface NativeGammaEotf {
 export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
   blockType: 'display_parameters';
 
-  /* header */
-  tag: number; // must be 0x21
-  blockRevision: number; // bits 2:0 of offset 0x01 (0..7)
-  payloadLength: number; // offset 0x02 (expected 0x1D for this block)
-  imageSizeMultiplier: 0 | 1; // bit 7 of offset 0x01
+  tag: 0x21;
+
+  /** bits 2:0 of offset 0x01 (0..7) */
+  blockRevision: number;
+
+  /** offset 0x02 (expected 0x1D for this block) */
+  payloadLength: number;
+
+  /** bit 7 of offset 0x01 */
+  imageSizeMultiplier: 0 | 1;
 
   /*
     If raw is 0 -> unknown.

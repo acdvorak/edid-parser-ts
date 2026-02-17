@@ -5,6 +5,7 @@ import type {
 
 export interface ProductIdBlock extends DisplayIdDataBlockBase {
   blockType: 'product_identification';
+  tag: 0x20;
   ouiString?: DisplayIdProductIdKnownOuiString;
   productIdCodeLe?: number;
   manufactureYear?: number;

@@ -53,7 +53,7 @@ function parseColorPoint(
  *
  * The input must begin at the block tag byte (offset 0 of the block).
  */
-function parseDisplayIdColorCharacteristicsBlockImpl(
+function parseColorCharacteristicsBlockImpl(
   bytes: Uint8ClampedArray,
   blockOffset = 0,
 ): ColorCharacteristicsBlock {
@@ -168,7 +168,7 @@ export function parseColorCharacteristicsBlock(
   bytes[2] = payload.byteLength;
   bytes.set(payload, 3);
 
-  const parsed = parseDisplayIdColorCharacteristicsBlockImpl(bytes);
+  const parsed = parseColorCharacteristicsBlockImpl(bytes);
 
   return parsed;
 }

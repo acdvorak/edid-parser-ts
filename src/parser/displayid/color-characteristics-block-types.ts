@@ -64,7 +64,6 @@ export interface ColorPoint {
 export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
   blockType: 'color_characteristics';
 
-  /** DisplayID data block tag (always 0x02). */
   tag: 0x02;
 
   /** Block revision from the header (lower 3 bits of byte 1). */
