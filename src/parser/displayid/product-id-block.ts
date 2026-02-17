@@ -11,9 +11,11 @@ import type {
 } from '../parser-types';
 import { readU16LE, readU32LE } from '../parser-utils';
 
+export const DISPLAYID_PRODUCT_ID_TAG = 0x20 as const;
+
 export interface ProductIdBlock extends DisplayIdDataBlockBase {
   blockType: 'product_identification';
-  tag: 0x20;
+  tag: typeof DISPLAYID_PRODUCT_ID_TAG;
   ouiString?: DisplayIdProductIdKnownOuiString;
   productIdCodeLe?: number;
   manufactureYear?: number;
@@ -83,7 +85,7 @@ interface InternalProductIdBlock {
   /**
    * must be 0x20.
    */
-  tag: number;
+  tag: typeof DISPLAYID_PRODUCT_ID_TAG;
 
   /**
    * bits 2:0 of byte 1.
@@ -195,7 +197,7 @@ function parseProductIdBlockImpl(
   const payloadLength = bytes[startOffset + 2]!;
   const totalLength = 3 + payloadLength;
 
-  if (strictTag && tag !== 0x20) {
+  if (strictTag && tag !== DISPLAYID_PRODUCT_ID_TAG) {
     throw new Error(`Unexpected tag 0x${tag.toString(16)} (expected 0x20)`);
   }
 
@@ -306,7 +308,7 @@ function parseProductIdBlockImpl(
   }
 
   return {
-    tag,
+    tag: DISPLAYID_PRODUCT_ID_TAG,
     revision,
     payloadLength,
     totalLength,
@@ -333,7 +335,7 @@ function parseProductIdBlockImpl(
 }
 
 export function parseProductIdBlock(
-  tag: 0x20,
+  tag: typeof DISPLAYID_PRODUCT_ID_TAG,
   revision: number,
   payload: Uint8ClampedArray,
 ): ProductIdBlock {

@@ -1,7 +1,21 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
 /** DisplayID 1.3: Video Timing Modes - Type I Timing (Detailed), tag 0x03. */
-export const DISPLAYID_TAG_TYPE_1_TIMING_DETAILED = 0x03 as const;
+export const DISPLAYID_TYPE_1_TIMING_DETAILED_TAG = 0x03 as const;
+
+/** A Type I Timing Data Block payload: 1..12 descriptors. */
+export interface Type1TimingDetailedBlock {
+  blockType: 'type_1_timing_detailed';
+
+  /** Block tag. Always 0x03. */
+  tag: typeof DISPLAYID_TYPE_1_TIMING_DETAILED_TAG;
+  /** Block revision from header byte 0x01 (low 3 bits). */
+  revision: number;
+  /** Payload length from header byte 0x02. */
+  payloadLength: number;
+  /** Descriptors in priority order. */
+  descriptors: Type1DetailedTimingDescriptor[];
+}
 
 /** Bit values for Type I stereo support (flags byte, bits 6-5). */
 export enum Type1StereoSupport {
@@ -72,18 +86,6 @@ export interface Type1DetailedTimingDescriptor {
   vSyncWidthLines: number;
   /** Vertical sync polarity. */
   vSyncPolarity: 'negative' | 'positive';
-}
-
-/** A Type I Timing Data Block payload: 1..12 descriptors. */
-export interface Type1TimingDetailedBlock {
-  /** Block tag. Always 0x03. */
-  tag: typeof DISPLAYID_TAG_TYPE_1_TIMING_DETAILED;
-  /** Block revision from header byte 0x01 (low 3 bits). */
-  revision: number;
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
-  /** Descriptors in priority order. */
-  descriptors: Type1DetailedTimingDescriptor[];
 }
 
 /** Parse a little-endian 16-bit value. */
@@ -160,9 +162,9 @@ export function parseType1DetailedTimingDescriptor(
 export function parseType1TimingDetailedBlock(
   bytes: Uint8ClampedArray,
   offset: number,
-): { block: Type1TimingDetailedBlock; byteLength: number } {
+): Type1TimingDetailedBlock {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TAG_TYPE_1_TIMING_DETAILED) {
+  if (tag !== DISPLAYID_TYPE_1_TIMING_DETAILED_TAG) {
     throw new Error(
       `Type I block tag mismatch: expected 0x03, got 0x${tag?.toString(16)}`,
     );
@@ -172,7 +174,6 @@ export function parseType1TimingDetailedBlock(
   const revision = revByte & 0x07;
 
   const payloadLength = bytes[offset + 2]!;
-  const byteLength = 3 + payloadLength;
 
   if (payloadLength % 20 !== 0) {
     throw new Error(`Type I payload length must be N*20, got ${payloadLength}`);
@@ -188,12 +189,10 @@ export function parseType1TimingDetailedBlock(
   }
 
   return {
-    block: {
-      tag: DISPLAYID_TAG_TYPE_1_TIMING_DETAILED,
-      revision,
-      payloadLength,
-      descriptors,
-    },
-    byteLength,
+    blockType: 'type_1_timing_detailed',
+    tag: DISPLAYID_TYPE_1_TIMING_DETAILED_TAG,
+    revision,
+    payloadLength,
+    descriptors,
   };
 }

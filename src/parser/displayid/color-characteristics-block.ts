@@ -5,63 +5,7 @@
 import type { DisplayIdDataBlockBase } from '../parser-types';
 import { readU8 } from '../parser-utils';
 
-/**
- * Which chromaticity coordinate system is used by the block.
- * - xy: CIE 1931 (x,y)
- * - uv: CIE 1976 (u',v')
- */
-export enum ColorCoordinateSystem {
-  xy1931 = 'xy',
-  uv1976 = 'uv',
-}
-
-/**
- * Indicates whether color is produced spatially (subpixels) or temporally
- * (field-sequential, etc.).
- */
-export enum ColorProductionMode {
-  spatial = 'spatial',
-  temporal = 'temporal',
-}
-
-/**
- * Standard color space identifier used when Np (number of primaries) is 0.
- * Values match Table 4-15.
- */
-export enum StandardColorSpaceId {
-  sRGB = 0,
-  rec601 = 1,
-  rec709 = 2,
-  adobeRgb1998 = 3,
-  dciP3 = 4,
-  ntsc1953 = 5,
-  ebuTech3213 = 6,
-  adobeWideGamutRgb = 7,
-  dicomPart14Gsdf = 8,
-}
-
-/**
- * A single chromaticity coordinate stored as a 12-bit binary fraction.
- * The decoded value is raw / 4096.
- */
-export interface ColorCoordinate12 {
-  /** Raw 12-bit binary fraction (0..4095). */
-  raw12: number;
-  /** Decoded value in the range [0, ~0.9998]. */
-  value: number;
-}
-
-/**
- * One (x,y) or (u',v') pair.
- */
-export interface ColorPoint {
-  /** Coordinate system used for this point (same for the whole block). */
-  system: ColorCoordinateSystem;
-  /** x (if xy) or u' (if uv). */
-  a: ColorCoordinate12;
-  /** y (if xy) or v' (if uv). */
-  b: ColorCoordinate12;
-}
+export const DISPLAYID_COLOR_CHARACTERISTICS_TAG = 0x02 as const;
 
 /**
  * Parsed Color Characteristics (tag 0x02) data block.
@@ -69,13 +13,13 @@ export interface ColorPoint {
 export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
   blockType: 'color_characteristics';
 
-  tag: 0x02;
+  tag: typeof DISPLAYID_COLOR_CHARACTERISTICS_TAG;
 
   /** Block revision from the header (lower 3 bits of byte 1). */
   revision: number;
 
   /** Coordinate system used for all points in this block. */
-  coordinateSystemValue: ColorCoordinateSystem;
+  coordinateSystem: ColorCoordinateSystem;
 
   /**
    * Transfer characteristic block association id (bits 5-3 of byte 1).
@@ -85,7 +29,7 @@ export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
   transferCharacteristicId: number;
 
   /** Whether the display uses spatial or temporal color (bit 7 of byte 3). */
-  colorProductionValue: ColorProductionMode;
+  colorProduction: ColorProductionMode;
 
   /**
    * Number of primaries (Np, bits 6-4 of byte 3).
@@ -115,6 +59,64 @@ export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
   whitePoints: ColorPoint[];
 }
 
+/**
+ * Which chromaticity coordinate system is used by the block.
+ * - xy: CIE 1931 (x,y)
+ * - uv: CIE 1976 (u',v')
+ */
+export enum ColorCoordinateSystem {
+  xy1931 = 'xy',
+  uv1976 = 'uv',
+}
+
+/**
+ * Indicates whether color is produced spatially (subpixels) or temporally
+ * (field-sequential, etc.).
+ */
+export enum ColorProductionMode {
+  spatial = 'spatial',
+  temporal = 'temporal',
+}
+
+/**
+ * Standard color space identifier used when Np (number of primaries) is 0.
+ * Values match Table 4-15.
+ */
+export enum StandardColorSpaceId {
+  srgb = 0,
+  rec_601 = 1,
+  rec_709 = 2,
+  adobe_rgb_1998 = 3,
+  dci_p3 = 4,
+  ntsc_1953 = 5,
+  ebu_tech_3213 = 6,
+  adobe_wide_gamut_rgb = 7,
+  dicom_part_14_gsdf = 8,
+}
+
+/**
+ * A single chromaticity coordinate stored as a 12-bit binary fraction.
+ * The decoded value is raw / 4096.
+ */
+export interface ColorCoordinate12 {
+  /** Raw 12-bit binary fraction (0..4095). */
+  raw12: number;
+  /** Decoded value in the range [0, ~0.9998]. */
+  value: number;
+}
+
+/**
+ * One (x,y) or (u',v') pair.
+ */
+export interface ColorPoint {
+  /** Coordinate system used for this point (same for the whole block). */
+  system: ColorCoordinateSystem;
+  /** x (if xy) or u' (if uv). */
+  x_or_u: ColorCoordinate12;
+  /** y (if xy) or v' (if uv). */
+  y_or_v: ColorCoordinate12;
+}
+
 function decode12BitFraction(raw12: number): ColorCoordinate12 {
   const v = raw12 / 4096; // 2^-12 resolution
   return { raw12, value: v };
@@ -141,8 +143,8 @@ function parseColorPoint(
   return {
     point: {
       system,
-      a: decode12BitFraction(aRaw12),
-      b: decode12BitFraction(bRaw12),
+      x_or_u: decode12BitFraction(aRaw12),
+      y_or_v: decode12BitFraction(bRaw12),
     },
     nextOffset: offset + 3,
   };
@@ -158,7 +160,7 @@ function parseColorCharacteristicsBlockImpl(
   blockOffset = 0,
 ): ColorCharacteristicsBlock {
   const tag = readU8(bytes, blockOffset + 0);
-  if (tag !== 0x02) {
+  if (tag !== DISPLAYID_COLOR_CHARACTERISTICS_TAG) {
     throw new Error(
       `Not a Color Characteristics block: tag=0x${tag.toString(16)}`,
     );
@@ -237,13 +239,13 @@ function parseColorCharacteristicsBlockImpl(
 
   return {
     blockType: 'color_characteristics',
-    tag: 0x02,
+    tag: DISPLAYID_COLOR_CHARACTERISTICS_TAG,
     revision,
     payloadLength,
     rawPayload: bytes.slice(blockOffset + 3),
-    coordinateSystemValue: coordinateSystem,
+    coordinateSystem,
     transferCharacteristicId,
-    colorProductionValue: colorProduction,
+    colorProduction,
     numPrimaries,
     numWhitePoints,
     standardColorSpaceIdValue: standardColorSpaceId,
@@ -258,7 +260,7 @@ function parseColorCharacteristicsBlockImpl(
 }
 
 export function parseColorCharacteristicsBlock(
-  tag: number,
+  tag: typeof DISPLAYID_COLOR_CHARACTERISTICS_TAG,
   revision: number,
   payload: Uint8ClampedArray,
 ): ColorCharacteristicsBlock {

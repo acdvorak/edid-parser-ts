@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
 /** DisplayID 1.3: Video Timing Modes - Type VI Timing (Detailed), tag 0x13. */
-export const DISPLAYID_TAG_TYPE_6_TIMING_DETAILED = 0x13 as const;
+export const DISPLAYID_TYPE_6_TIMING_DETAILED_TAG = 0x13 as const;
 
 /** Bit values for Type VI stereo support (byte 13, bits 6-5). */
 export enum Type5StereoSupport {
@@ -82,7 +82,7 @@ export interface Type5DetailedTimingDescriptor {
 /** A Type VI Timing Data Block containing mixed 14-byte and 17-byte descriptors. */
 export interface Type5TimingDetailedBlock {
   /** Block tag. Always 0x13. */
-  tag: typeof DISPLAYID_TAG_TYPE_6_TIMING_DETAILED;
+  tag: typeof DISPLAYID_TYPE_6_TIMING_DETAILED_TAG;
   /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
   /** Payload length from header byte 0x02. */
@@ -205,7 +205,7 @@ export function parseType5TimingDetailedBlock(
   offset: number,
 ): { block: Type5TimingDetailedBlock; byteLength: number } {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TAG_TYPE_6_TIMING_DETAILED) {
+  if (tag !== DISPLAYID_TYPE_6_TIMING_DETAILED_TAG) {
     throw new Error(
       `Type VI block tag mismatch: expected 0x13, got 0x${tag?.toString(16)}`,
     );
@@ -248,7 +248,7 @@ export function parseType5TimingDetailedBlock(
 
   return {
     block: {
-      tag: DISPLAYID_TAG_TYPE_6_TIMING_DETAILED,
+      tag: DISPLAYID_TYPE_6_TIMING_DETAILED_TAG,
       revision,
       payloadLength,
       descriptors,

@@ -3329,53 +3329,64 @@ function parseDisplayIdDataBlocks(
     }
 
     let parsedDataBlock: DisplayIdDataBlock;
+
     if (tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_1) {
+      // ✅
       parsedDataBlock = parseDisplayIdTimingDataBlock(tag, revision, payload);
       dtds.push(...parsedDataBlock.detailedTimings);
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_7) {
+      // ✅
       parsedDataBlock = parseDisplayIdTimingDataBlock(tag, revision, payload);
       dtds.push(...parsedDataBlock.detailedTimings);
     } else if (
       tag === DISPLAYID_DATA_BLOCK_TAG.DYNAMIC_VIDEO_TIMING_RANGE_LIMITS
     ) {
+      // ✅
       parsedDataBlock = parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
         tag,
         revision,
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.ADAPTIVE_SYNC) {
+      // TODO(acdvorak): ⚠️ ⚠️ ⚠️
       parsedDataBlock = parseDisplayIdAdaptiveSyncDataBlock(
         tag,
         revision,
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.PRODUCT_IDENTIFICATION) {
+      // ✅
       parsedDataBlock = displayId.parseProductIdBlock(tag, revision, payload);
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_PARAMETERS) {
+      // ✅
       parsedDataBlock = displayId.parseDisplayParamsBlock(
         tag,
         revision,
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_INTERFACE) {
+      // ✅
       parsedDataBlock = parseDisplayIdDisplayInterfaceDataBlock(
         tag,
         revision,
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.COLOR_CHARACTERISTICS) {
+      // ✅
       parsedDataBlock = displayId.parseColorCharacteristicsBlock(
         tag,
         revision,
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_INTERFACE_FEATURES) {
+      // ✅
       parsedDataBlock = parseDisplayIdDisplayInterfaceFeaturesDataBlock(
         tag,
         revision,
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.CTA_861) {
+      // TODO(acdvorak): ⚠️ ⚠️ ⚠️
       parsedDataBlock = parseDisplayIdCta861DataBlock(
         tag,
         revision,

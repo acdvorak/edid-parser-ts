@@ -1,7 +1,20 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
 /** DisplayID 1.3: Video Timing Modes - Type III Timing (Short), tag 0x05. */
-export const DISPLAYID_TAG_TYPE_3_TIMING_SHORT = 0x05 as const;
+export const DISPLAYID_TYPE_3_TIMING_SHORT_TAG = 0x05 as const;
+
+/** A Type III Timing Data Block payload: 1..82 descriptors. */
+export interface Type3TimingShortBlock {
+  blockType: 'type_3_timing_short';
+  /** Block tag. Always 0x05. */
+  tag: typeof DISPLAYID_TYPE_3_TIMING_SHORT_TAG;
+  /** Block revision from header byte 0x01 (low 3 bits). */
+  revision: number;
+  /** Payload length from header byte 0x02. */
+  payloadLength: number;
+  /** Descriptors in priority order. */
+  descriptors: Type3ShortTimingDescriptor[];
+}
 
 /** Type III timing formula tag (byte 0, bits 6-4). */
 export enum Type3TimingFormulaTag {
@@ -50,18 +63,6 @@ export interface Type3ShortTimingDescriptor {
   refreshRateHz: number;
 }
 
-/** A Type III Timing Data Block payload: 1..82 descriptors. */
-export interface Type3TimingShortBlock {
-  /** Block tag. Always 0x05. */
-  tag: typeof DISPLAYID_TAG_TYPE_3_TIMING_SHORT;
-  /** Block revision from header byte 0x01 (low 3 bits). */
-  revision: number;
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
-  /** Descriptors in priority order. */
-  descriptors: Type3ShortTimingDescriptor[];
-}
-
 function parseType3Options(b: number): Type3TimingOptions {
   const isPreferred = (b & 0x80) !== 0;
   const formulaTag = (b >> 4) & 0x07;
@@ -97,9 +98,9 @@ export function parseType3ShortTimingDescriptor(
 export function parseType3TimingShortBlock(
   bytes: Uint8ClampedArray,
   offset: number,
-): { block: Type3TimingShortBlock; byteLength: number } {
+): Type3TimingShortBlock {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TAG_TYPE_3_TIMING_SHORT) {
+  if (tag !== DISPLAYID_TYPE_3_TIMING_SHORT_TAG) {
     throw new Error(
       `Type III block tag mismatch: expected 0x05, got 0x${tag?.toString(16)}`,
     );
@@ -109,7 +110,6 @@ export function parseType3TimingShortBlock(
   const revision = revByte & 0x07;
 
   const payloadLength = bytes[offset + 2]!;
-  const byteLength = 3 + payloadLength;
 
   if (payloadLength % 3 !== 0) {
     throw new Error(
@@ -127,12 +127,10 @@ export function parseType3TimingShortBlock(
   }
 
   return {
-    block: {
-      tag: DISPLAYID_TAG_TYPE_3_TIMING_SHORT,
-      revision,
-      payloadLength,
-      descriptors,
-    },
-    byteLength,
+    blockType: 'type_3_timing_short',
+    tag: DISPLAYID_TYPE_3_TIMING_SHORT_TAG,
+    revision,
+    payloadLength,
+    descriptors,
   };
 }

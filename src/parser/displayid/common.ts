@@ -1,11 +1,13 @@
 /** 3D stereo support flags. */
-export enum Stereo3dSupport {
+export enum Stereo3dSupportEnum {
   /** Always mono. */
-  AlwaysMono = 0b00,
+  mono_only = 0b00,
   /** Always stereo. */
-  AlwaysStereo = 0b01,
+  stereo_only = 0b01,
   /** Mono or stereo depending on user action. */
-  MonoOrStereoUserSelectable = 0b10,
+  user_selectable = 0b10,
   /** Reserved value. */
-  Reserved = 0b11,
+  reserved = 0b11,
 }
+
+export type Stereo3dSupportKind = keyof typeof Stereo3dSupportEnum;

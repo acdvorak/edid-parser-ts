@@ -6,6 +6,65 @@
 
 import type { DisplayIdDataBlockBase } from '../parser-types';
 
+export const DISPLAYID_DISPLAY_PARAMS_TAG = 0x21 as const;
+
+export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
+  blockType: 'display_parameters';
+
+  tag: typeof DISPLAYID_DISPLAY_PARAMS_TAG;
+
+  /** bits 2:0 of offset 0x01 (0..7) */
+  revision: number;
+
+  /** offset 0x02 (expected 0x1D for this block) */
+  payloadLength: number;
+
+  /** bit 7 of offset 0x01 */
+  imageSizeMultiplier: 0 | 1;
+
+  /*
+    If raw is 0 -> unknown.
+    Units depend on imageSizeMultiplier:
+    - 0: 0.1 mm units => mm = raw / 10
+    - 1: 1.0 mm units => mm = raw
+  */
+  horizontalImageSizeMm: number | null;
+  verticalImageSizeMm: number | null;
+
+  /* native pixel format */
+  nativeHorizontalPixelCount: number | null; // null if 0
+  nativeVerticalPixelCount: number | null; // null if 0
+
+  /* feature support flags (offset 0x0B) */
+  featureSupportFlagsRaw: number;
+  scanOrientationValue: ScanOrientation;
+  scanOrientationKind: ScanOrientationKind;
+  luminanceInformationValue: LuminanceInfoMode;
+  luminanceInformationKind: LuminanceInformationKind;
+  colorInformationUsesCie1976UvPrime: boolean; // bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y)
+  audioSpeakersIntegrated: boolean; // bit 7: 0 => integrated, 1 => not integrated
+
+  /* native color chromaticity */
+  primary1: Chromaticity; // offsets 0x0C..0x0E
+  primary2: Chromaticity; // offsets 0x0F..0x11
+  primary3: Chromaticity; // offsets 0x12..0x14
+  whitePoint: Chromaticity; // offsets 0x15..0x17
+
+  /* native luminance fields (binary16) */
+  nativeMaxLuminanceFullCoverage: LuminanceField; // offsets 0x18..0x19
+  nativeMaxLuminance10PercentRect: LuminanceField; // offsets 0x1A..0x1B
+  nativeMinLuminance: LuminanceField; // offsets 0x1C..0x1D
+
+  /* native color depth + display tech (offset 0x1E) */
+  nativeColorDepthValue: NativeColorDepthCode;
+  nativeColorDepthKind: NativeColorDepthKind;
+  displayDeviceTechnologyValue: DeviceTechnologyCode;
+  displayDeviceTechnologyKind: DisplayDeviceTechnologyKind;
+
+  /* gamma EOTF (offset 0x1F) */
+  nativeGammaEotf: NativeGammaEotf;
+}
+
 export enum ScanOrientation {
   left_to_right_top_to_bottom = 0,
   right_to_left_top_to_bottom = 1,
@@ -109,65 +168,6 @@ export type LuminanceInformationKind = keyof typeof LuminanceInfoMode;
 export type NativeColorDepthKind = keyof typeof NativeColorDepthCode;
 export type DisplayDeviceTechnologyKind = keyof typeof DeviceTechnologyCode;
 
-export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
-  blockType: 'display_parameters';
-
-  tag: 0x21;
-
-  /** bits 2:0 of offset 0x01 (0..7) */
-  revision: number;
-
-  /** offset 0x02 (expected 0x1D for this block) */
-  payloadLength: number;
-
-  /** bit 7 of offset 0x01 */
-  imageSizeMultiplier: 0 | 1;
-
-  /*
-    If raw is 0 -> unknown.
-    Units depend on imageSizeMultiplier:
-    - 0: 0.1 mm units => mm = raw / 10
-    - 1: 1.0 mm units => mm = raw
-  */
-  horizontalImageSizeMm: number | null;
-  verticalImageSizeMm: number | null;
-
-  /* native pixel format */
-  nativeHorizontalPixelCount: number | null; // null if 0
-  nativeVerticalPixelCount: number | null; // null if 0
-
-  /* feature support flags (offset 0x0B) */
-  featureSupportFlagsRaw: number;
-  scanOrientationValue: ScanOrientation;
-  scanOrientationKind: ScanOrientationKind;
-  luminanceInformationValue: LuminanceInfoMode;
-  luminanceInformationKind: LuminanceInformationKind;
-  colorInformationUsesCie1976UvPrime: boolean; // bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y)
-  audioSpeakersIntegrated: boolean; // bit 7: 0 => integrated, 1 => not integrated
-
-  /* native color chromaticity */
-  primary1: Chromaticity; // offsets 0x0C..0x0E
-  primary2: Chromaticity; // offsets 0x0F..0x11
-  primary3: Chromaticity; // offsets 0x12..0x14
-  whitePoint: Chromaticity; // offsets 0x15..0x17
-
-  /* native luminance fields (binary16) */
-  nativeMaxLuminanceFullCoverage: LuminanceField; // offsets 0x18..0x19
-  nativeMaxLuminance10PercentRect: LuminanceField; // offsets 0x1A..0x1B
-  nativeMinLuminance: LuminanceField; // offsets 0x1C..0x1D
-
-  /* native color depth + display tech (offset 0x1E) */
-  nativeColorDepthValue: NativeColorDepthCode;
-  nativeColorDepthKind: NativeColorDepthKind;
-  displayDeviceTechnologyValue: DeviceTechnologyCode;
-  displayDeviceTechnologyKind: DisplayDeviceTechnologyKind;
-
-  /* gamma EOTF (offset 0x1F) */
-  nativeGammaEotf: NativeGammaEotf;
-}
-
-/* DisplayID 2.0 - Display Parameters Data Block (tag 0x21) */
-
 function u16le(bytes: Uint8ClampedArray, off: number): number {
   return (bytes[off]! | (bytes[off + 1]! << 8)) >>> 0;
 }
@@ -268,7 +268,7 @@ function parseDisplayParamsBlockImpl(
   }
 
   const tag = blockBytes[0x00]! >>> 0;
-  if (tag !== 0x21) {
+  if (tag !== DISPLAYID_DISPLAY_PARAMS_TAG) {
     throw new Error(
       `Not a Display Parameters Data Block: expected tag 0x21, got 0x${tag.toString(16)}`,
     );
@@ -379,7 +379,7 @@ function parseDisplayParamsBlockImpl(
 }
 
 export function parseDisplayParamsBlock(
-  tag: 0x21,
+  tag: typeof DISPLAYID_DISPLAY_PARAMS_TAG,
   revision: number,
   payload: Uint8ClampedArray,
 ): DisplayParamsBlock {

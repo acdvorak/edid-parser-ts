@@ -4,9 +4,9 @@
  * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
  */
 
-import type { Stereo3dSupport } from './common';
+import type { Stereo3dSupportEnum } from './common';
 
-export const DISPLAYID_TAG_TYPE_9_TIMING_FORMULA = 0x24 as const;
+export const DISPLAYID_TYPE_9_TIMING_FORMULA_TAG = 0x24 as const;
 
 /**
  * DisplayID 2.0 Type IX Timing - Formula-based Data Block (tag 0x24).
@@ -15,7 +15,7 @@ export const DISPLAYID_TAG_TYPE_9_TIMING_FORMULA = 0x24 as const;
  */
 export interface Type9FormulaBasedTimingBlock {
   /** Data block tag byte. Always 0x24. */
-  readonly tag: typeof DISPLAYID_TAG_TYPE_9_TIMING_FORMULA;
+  readonly tag: typeof DISPLAYID_TYPE_9_TIMING_FORMULA_TAG;
 
   /** Block revision (bits 2:0 of byte 0x01). */
   readonly revision: number;
@@ -46,7 +46,7 @@ export interface Type9FormulaBasedTimingDescriptor {
   readonly supportsVideoOptimizedRefreshRate: boolean;
 
   /** 3D stereo support field. */
-  readonly stereo3dSupport: Stereo3dSupport;
+  readonly stereo3dSupport: Stereo3dSupportEnum;
 
   /** Horizontal active image pixels (bytes 1-2, little-endian). */
   readonly horizontalActivePixels: number;
@@ -77,7 +77,7 @@ function parseType9FormulaBasedTimingDescriptor(
   const opts = bytes[offset + 0]!;
   const algorithm = opts & 0b0000_0111;
   const supportsVideoOptimizedRefreshRate = (opts & 0b0001_0000) !== 0;
-  const stereo3dSupport = ((opts >> 5) & 0b11) as Stereo3dSupport;
+  const stereo3dSupport = ((opts >> 5) & 0b11) as Stereo3dSupportEnum;
 
   const hActive = u16le(bytes, offset + 1);
   const vActive = u16le(bytes, offset + 3);
@@ -107,7 +107,7 @@ export function parseType9FormulaBasedTimingBlock(
   offset = 0,
 ): Type9FormulaBasedTimingBlock {
   const tag = bytes[offset];
-  if (tag !== DISPLAYID_TAG_TYPE_9_TIMING_FORMULA) {
+  if (tag !== DISPLAYID_TYPE_9_TIMING_FORMULA_TAG) {
     throw new Error(
       `Type IX tag mismatch: expected 0x24, got 0x${tag?.toString(16)}`,
     );
@@ -132,7 +132,7 @@ export function parseType9FormulaBasedTimingBlock(
   }
 
   return {
-    tag: DISPLAYID_TAG_TYPE_9_TIMING_FORMULA,
+    tag: DISPLAYID_TYPE_9_TIMING_FORMULA_TAG,
     revision,
     payloadLength,
     descriptors,

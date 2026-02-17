@@ -4,7 +4,7 @@
  * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
  */
 
-export const DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED = 0x23 as const;
+export const DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG = 0x23 as const;
 
 /**
  * DisplayID 2.0 Type VIII Timing - Enumerated Timing Code Data Block (tag 0x23).
@@ -13,7 +13,7 @@ export const DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED = 0x23 as const;
  */
 export interface Type8EnumeratedTimingCodeBlock {
   /** Data block tag byte. Always 0x23. */
-  readonly tag: typeof DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED;
+  readonly tag: typeof DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG;
 
   /** Block revision (bits 2:0 of byte 0x01). */
   readonly revision: number;
@@ -84,7 +84,7 @@ export function parseType8EnumeratedTimingCodeBlock(
   offset = 0,
 ): Type8EnumeratedTimingCodeBlock {
   const tag = bytes[offset];
-  if (tag !== DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED) {
+  if (tag !== DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG) {
     throw new Error(
       `Type VIII tag mismatch: expected 0x23, got 0x${tag?.toString(16)}`,
     );
@@ -134,7 +134,7 @@ export function parseType8EnumeratedTimingCodeBlock(
   }
 
   return {
-    tag: DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED,
+    tag: DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG,
     revision,
     timingCodeSize,
     timingCodeType,

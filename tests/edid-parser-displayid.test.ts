@@ -277,10 +277,10 @@ describe('DisplayID Parsing', () => {
       throw new Error('Expected a DisplayID color characteristics block.');
     }
 
-    expect(colorBlock.primaries?.[0]?.a.value).toBeCloseTo(0.6858, 3);
-    expect(colorBlock.primaries?.[0]?.b.value).toBeCloseTo(0.3059, 3);
-    expect(colorBlock.whitePoints[0]?.a.value).toBeCloseTo(0.3127, 3);
-    expect(colorBlock.whitePoints[0]?.b.value).toBeCloseTo(0.3291, 3);
+    expect(colorBlock.primaries?.[0]?.x_or_u.value).toBeCloseTo(0.6858, 3);
+    expect(colorBlock.primaries?.[0]?.y_or_v.value).toBeCloseTo(0.3059, 3);
+    expect(colorBlock.whitePoints[0]?.x_or_u.value).toBeCloseTo(0.3127, 3);
+    expect(colorBlock.whitePoints[0]?.y_or_v.value).toBeCloseTo(0.3291, 3);
   });
 
   it('parses DisplayID 2.0 CTA sub-extensions and adaptive-sync', () => {

@@ -3,6 +3,21 @@
 /** DisplayID 1.3: Video Timing Modes - Type IV Timing (Short, timing code list), tag 0x06. */
 export const DISPLAYID_TAG_TYPE_4_TIMING_SHORT = 0x06 as const;
 
+/** A Type IV Timing Data Block payload: 1..248 timing codes. */
+export interface Type4TimingShortBlock {
+  blockType: 'type_4_timing_short';
+  /** Block tag. Always 0x06. */
+  tag: typeof DISPLAYID_TAG_TYPE_4_TIMING_SHORT;
+  /** Block revision from header byte 0x01 (low 3 bits). */
+  revision: number;
+  /** Timing code type from header byte 0x01 (bits 7-6). */
+  codeType: Type4TimingCodeType;
+  /** Payload length from header byte 0x02. */
+  payloadLength: number;
+  /** Timing codes in priority order. */
+  descriptors: Type4TimingCodeDescriptor[];
+}
+
 /** Type IV timing code type (header byte 0x01, bits 7-6). */
 export enum Type4TimingCodeType {
   /** VESA DMT timing code. */
@@ -21,20 +36,6 @@ export interface Type4TimingCodeDescriptor {
   timingCode: number;
 }
 
-/** A Type IV Timing Data Block payload: 1..248 timing codes. */
-export interface Type4TimingShortBlock {
-  /** Block tag. Always 0x06. */
-  tag: typeof DISPLAYID_TAG_TYPE_4_TIMING_SHORT;
-  /** Block revision from header byte 0x01 (low 3 bits). */
-  revision: number;
-  /** Timing code type from header byte 0x01 (bits 7-6). */
-  codeType: Type4TimingCodeType;
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
-  /** Timing codes in priority order. */
-  descriptors: Type4TimingCodeDescriptor[];
-}
-
 /**
  * Parse a Type IV Timing (Short) Data Block at `offset`.
  * Returns the parsed block and the total byte length consumed (3 + payloadLength).
@@ -42,7 +43,7 @@ export interface Type4TimingShortBlock {
 export function parseType4TimingShortBlock(
   bytes: Uint8ClampedArray,
   offset: number,
-): { block: Type4TimingShortBlock; byteLength: number } {
+): Type4TimingShortBlock {
   const tag = bytes[offset + 0];
   if (tag !== DISPLAYID_TAG_TYPE_4_TIMING_SHORT) {
     throw new Error(
@@ -55,7 +56,6 @@ export function parseType4TimingShortBlock(
   const revision = header1 & 0x07;
 
   const payloadLength = bytes[offset + 2]!;
-  const byteLength = 3 + payloadLength;
 
   if (payloadLength < 1) {
     throw new Error('Type IV payload length must be >= 1');
@@ -68,13 +68,11 @@ export function parseType4TimingShortBlock(
   }
 
   return {
-    block: {
-      tag: DISPLAYID_TAG_TYPE_4_TIMING_SHORT,
-      revision,
-      codeType,
-      payloadLength,
-      descriptors,
-    },
-    byteLength,
+    blockType: 'type_4_timing_short',
+    tag: DISPLAYID_TAG_TYPE_4_TIMING_SHORT,
+    revision,
+    codeType,
+    payloadLength,
+    descriptors,
   };
 }
