@@ -1,5 +1,9 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
+/**
+ * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
+ */
+
 import type {
   ParsedBlock,
   TimingCode,

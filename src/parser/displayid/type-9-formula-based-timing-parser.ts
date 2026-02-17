@@ -1,12 +1,16 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
+/**
+ * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
+ */
+
 import { readU16LE } from '../parser-utils';
 
 import type {
   ParsedBlock,
   Stereo3dSupport,
   Type9FormulaBasedTimingBlock,
-  TypeIxFormulaBasedTimingDescriptor,
+  Type9FormulaBasedTimingDescriptor,
 } from './type-9-formula-based-timing-types';
 
 /**
@@ -37,7 +41,7 @@ export function parseType9FormulaBasedTimingBlock(
   }
 
   const descCount = payloadLength / 6;
-  const descriptors: TypeIxFormulaBasedTimingDescriptor[] = [];
+  const descriptors: Type9FormulaBasedTimingDescriptor[] = [];
 
   let p = offset + 3;
   for (let i = 0; i < descCount; i++) {
@@ -59,7 +63,7 @@ export function parseType9FormulaBasedTimingBlock(
 function parseType9FormulaBasedTimingDescriptor(
   bytes: Uint8ClampedArray,
   offset: number,
-): TypeIxFormulaBasedTimingDescriptor {
+): Type9FormulaBasedTimingDescriptor {
   const opts = bytes[offset + 0]!;
   const algorithm = opts & 0b0000_0111;
   const supportsVideoOptimizedRefreshRate = (opts & 0b0001_0000) !== 0;

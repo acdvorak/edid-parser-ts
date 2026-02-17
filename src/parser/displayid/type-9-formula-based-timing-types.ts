@@ -14,7 +14,7 @@ export interface Type9FormulaBasedTimingBlock {
   readonly payloadLength: number;
 
   /** Formula-based timing descriptors in priority order. */
-  readonly descriptors: readonly TypeIxFormulaBasedTimingDescriptor[];
+  readonly descriptors: readonly Type9FormulaBasedTimingDescriptor[];
 }
 
 /** Formula/algorithm selector (descriptor byte 0, bits 2:0). */
@@ -40,7 +40,7 @@ export enum Stereo3dSupport {
 }
 
 /** One 6-byte Type IX formula-based timing descriptor. */
-export interface TypeIxFormulaBasedTimingDescriptor {
+export interface Type9FormulaBasedTimingDescriptor {
   /** Timing formula/algorithm. */
   readonly algorithm: TimingFormulaAlgorithm | number;
 
