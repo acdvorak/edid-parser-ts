@@ -6,24 +6,16 @@ Exports ESM and CJS bundles.
 
 Supports _all JS runtimes_ (Node, browser, Deno, Bun, etc.).
 
-## Contributing
-
-This library is a passion project I wrote in my spare time. It's a hobby, not a
-job.
-
-Issues and pull requests are welcome, but don't be offended if you don't receive
-a timely response. It probably just means I'm busy with family, work, and life.
-
-## Usage
+## 🚀 Usage
 
 This library exports two API functions:
 
 - `parseEdid(bytes)` - Fully decodes EDID blocks, including CTA-861 extensions,
   colorimetry, and HDR static/dynamic metadata.
 - `getVendorInfo(vid)` - Returns the name of the display manufacturer.
-  - Well-known or notable display vendors have short, UI-friendly brand names
-    (e.g., "Samsung" instead of "Samsung Electronics Co., Ltd."), sourced from
-    several manually-curated lists.
+  - All well-known or notable vendors have short, UI-friendly brand names (e.g.,
+    "Samsung" instead of "Samsung Electronics Co., Ltd."), sourced from several
+    high-quality, manually-curated lists.
   - Less-common display vendors return whatever's in the official UEFI registry.
 
 Example:
@@ -279,7 +271,7 @@ will output:
 }
 ```
 
-## What is EDID?
+## ⁉️ What is EDID
 
 EDID is a **small array of bytes**, hard-coded into a monitor or TV's firmware
 at manufacture time, that advertises which features a physical display
@@ -290,7 +282,7 @@ mode, and it _cannot_ tell us whether a given display mode is actually usable
 with the current setup. It can only tell us which display modes the monitor/TV
 is _probably_ capable of displaying IFF the GPU and cable can also deliver them.
 
-### Metadata
+### 📖 Metadata
 
 From EDID you can _usually_ derive:
 
@@ -310,7 +302,7 @@ With extension blocks, you may also see things like:
 - **VRR support** (often via HDMI Forum VRR / Adaptive-Sync indicators rather
   than a single universal flag)
 
-### Gotchas
+### 🤬 Gotchas
 
 1. **Static metadata**: EDID bytes are effectively baked into the display's
    firmware at manufacturing/assembly time: **they do not change** when the user
@@ -328,7 +320,7 @@ answers, treat EDID as an identity _hint_ + capability _claims_, and combine it
 with other signals (OS display IDs, connector/path info, sink OUI/vendor blocks,
 and runtime mode queries).
 
-## Vendor IDs
+## 🆔 Vendor IDs
 
 Plug-n-Play Vendor IDs (aka PNP IDs or VIDs) are 3-letter codes that uniquely
 identify the company that manufactured the display.
@@ -410,7 +402,56 @@ According to the
 As of early 2026, no manufacturers are using ACPI IDs yet; VIDs are still the
 standard identifier used in all displays.
 
-## Development
+## ⚠️ Caveats
+
+### 1. Usefulness > exactness
+
+This library focuses on returning _useful_ information, not forensic-quality
+precision.
+
+It aims to make it easy for you to answer 3 simple questions:
+
+1. What's the name/model of a display?
+2. Who made it?
+3. What consumer-level features does it (claim to) support?
+   - Resolutions, refresh rates, VRR, HDR, etc.
+
+If an EDID contains values that are _obviously stupid_ - e.g., "Manufacture
+Year: 2319" (300 years in the future) or "Product Name: >>>???" (straight-up
+garbage) - this library tries to sanitize or omit them, _so you don't have to_.
+
+This approach is fundamentally different than that of `edid-decode`, which
+dutifully returns _exactly_ what's in an EDID, even if it's total nonsense.
+
+If you need reference-quality precision, or you need a tool that supports every
+conceivable EDID extension, I _highly_ recommend using `edid-decode` instead.
+It's a really impressive project.
+
+`edid-decode` is both a C++ library and a CLI. It's mainly written for Linux,
+but with a bit of work it can be compiled on macOS and cross-compiled for
+Windows. It also comes with a WASM version that supports both browsers and
+Node.js:
+
+- [Web UI demo (WASM)](https://hverkuil.home.xs4all.nl/edid-decode/edid-decode.html)
+- [Git repo (LinuxTV.org)](https://git.linuxtv.org/v4l-utils.git)
+  - [GitHub mirror](https://github.com/gjasny/v4l-utils)
+
+The downside of `edid-decode` is that it does not provide strong type
+definitions or JSON output, and the WASM version is not easy to use in a strict
+TypeScript project - especially if you need to support multiple JS runtimes and
+both ESM+CJS.
+
+### 2. EDID data quality
+
+EDID data quality varies wildly.
+
+It can be incomplete, wrong, reused across multiple display models, and
+spoofed/overridden by docks, KVMs, adapters, and drivers.
+
+Do not assume that EDID data is 100% accurate or trustworthy. It's a hint, not a
+guarantee.
+
+## 🛠️ Development
 
 Install dependencies:
 
@@ -436,7 +477,16 @@ Update EDID vendor ID databases:
 npm run update
 ```
 
-## Credit
+## 🤓 Contributing
+
+This library is a passion project that I wrote in my spare time. It's a hobby,
+not a job.
+
+Issues and pull requests are welcome, but don't be offended if you don't receive
+a timely response. It probably just means I'm busy with family, work, and life.
+Or I'm dead.
+
+## 🥇 Credit
 
 This package is a TypeScript fork of https://github.com/dgallegos/edidreader.
 They did all the hard work of figuring out how to actually parse the giant ball
