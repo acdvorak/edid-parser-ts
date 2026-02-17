@@ -4,8 +4,6 @@
  * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
  */
 
-import { readU16LE } from '../parser-utils';
-
 import type { Stereo3dSupport } from './common';
 
 export const DISPLAYID_TAG_TYPE_9_TIMING_FORMULA = 0x24 as const;
@@ -67,6 +65,11 @@ export interface Type9FormulaBasedTimingDescriptor {
   readonly refreshRateRaw: number;
 }
 
+/** Parse a little-endian 16-bit value. */
+function u16le(bytes: Uint8ClampedArray, o: number): number {
+  return bytes[o]! | (bytes[o + 1]! << 8);
+}
+
 function parseType9FormulaBasedTimingDescriptor(
   bytes: Uint8ClampedArray,
   offset: number,
@@ -76,8 +79,8 @@ function parseType9FormulaBasedTimingDescriptor(
   const supportsVideoOptimizedRefreshRate = (opts & 0b0001_0000) !== 0;
   const stereo3dSupport = ((opts >> 5) & 0b11) as Stereo3dSupport;
 
-  const hActive = readU16LE(bytes, offset + 1)!;
-  const vActive = readU16LE(bytes, offset + 3)!;
+  const hActive = u16le(bytes, offset + 1);
+  const vActive = u16le(bytes, offset + 3);
 
   const refreshRateRaw = bytes[offset + 5]!;
   const refreshRateHz = refreshRateRaw === 0 ? 256 : refreshRateRaw;
