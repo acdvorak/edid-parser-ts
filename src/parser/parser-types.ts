@@ -8,6 +8,8 @@ import type { LiteralUnion, Tagged, ValueOf } from 'type-fest';
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
 import type { VendorInfo } from '../vids/vendor-types';
 
+import type { DisplayIdDisplayParametersDataBlockRaw } from './displayid/display-params-block-parser';
+
 ////////////////////////////////////////////////////////////////////////////////
 
 // #region - Data Blocks
@@ -1641,7 +1643,7 @@ export interface DisplayIdDataBlockBase {
   tag: number;
 
   /** DisplayID Data Block revision byte. */
-  revision: number;
+  blockRevision: number;
 
   /** DisplayID Data Block payload length (bytes). */
   payloadLength: number;
@@ -1739,34 +1741,6 @@ export type DisplayIdAudioSpeakerInformationLabel =
 export type DisplayIdNativeColorDepthCode = 1 | 2 | 3 | 5;
 
 export type DisplayIdNativeGammaEotf = 2.2;
-
-export interface DisplayIdDisplayParametersDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'display_parameters';
-  imageWidthMm?: number;
-  imageHeightMm?: number;
-  nativeHorizontalPixels?: number;
-  nativeVerticalPixels?: number;
-  featureFlagsByte?: number;
-  scanOrientationCode?: DisplayIdScanOrientationCode;
-  scanOrientationLabel?: DisplayIdScanOrientationLabel;
-  luminanceInformationCode?: DisplayIdLuminanceInformationCode;
-  luminanceInformationLabel?: DisplayIdLuminanceInformationLabel;
-  colorInformationCode?: DisplayIdColorInformationCode;
-  colorInformationLabel?: DisplayIdColorInformationLabel;
-  audioSpeakerInformationCode?: DisplayIdAudioSpeakerInformationCode;
-  audioSpeakerInformationLabel?: DisplayIdAudioSpeakerInformationLabel;
-  nativeColorChromaticity?: ChromaticityCoordinates;
-  nativeMaximumLuminanceFullCoverageCdPerM2?: number;
-  nativeMaximumLuminance10PercentRectangularCoverageCdPerM2?: number;
-  nativeMinimumLuminanceCdPerM2?: number;
-  nativeColorDepthCode?: DisplayIdNativeColorDepthCode;
-  nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
-  displayDeviceTechnologyCode?: DisplayDeviceTechnologyCode;
-  displayDeviceTechnologyLabel?: DisplayDeviceTechnologyLabel;
-  displayDeviceThemePreferenceCode?: DisplayDeviceThemePreferenceCode;
-  displayDeviceThemePreferenceLabel?: DisplayDeviceThemePreferenceLabel;
-  nativeGammaEotf?: DisplayIdNativeGammaEotf;
-}
 
 export type DisplayDeviceTechnologyCode = 0 | 1 | 2 | 3;
 export type DisplayDeviceTechnologyLabel =
@@ -1870,7 +1844,7 @@ export type DisplayIdDataBlock =
   | DisplayIdDynamicVideoTimingRangeLimitsDataBlock
   | DisplayIdAdaptiveSyncDataBlock
   | DisplayIdProductIdentificationDataBlock
-  | DisplayIdDisplayParametersDataBlock
+  | DisplayIdDisplayParametersDataBlockRaw
   | DisplayIdDisplayInterfaceDataBlock
   | DisplayIdColorCharacteristicsDataBlock
   | DisplayIdDisplayInterfaceFeaturesDataBlock
@@ -1983,9 +1957,11 @@ export interface DisplayIdInfo {
   minRefreshRatesHz?: number[];
   maxRefreshRatesHz?: number[];
 
-  productCode?: number;
+  productIdCodeLe?: number;
+  serialNumberLe?: number;
   manufactureYear?: number;
-  productId?: string;
+  manufactureWeek?: number;
+  productIdAscii?: string;
 
   imageWidthMm?: number;
   imageHeightMm?: number;

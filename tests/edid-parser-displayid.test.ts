@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
+import type { DisplayIdDisplayParametersDataBlockRaw } from '../src/parser/displayid/display-params-block-parser';
 import { parseEdid } from '../src/parser/parser-core';
 import type {
   DisplayIdAdaptiveSyncDataBlock,
@@ -9,7 +10,6 @@ import type {
   DisplayIdCta861DataBlock,
   DisplayIdDisplayInterfaceDataBlock,
   DisplayIdDisplayInterfaceFeaturesDataBlock,
-  DisplayIdDisplayParametersDataBlock,
   DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
   DisplayIdProductIdentificationDataBlock,
   DisplayIdTimingDataBlock,
@@ -124,7 +124,7 @@ function isProductIdentificationBlock(
 
 function isDisplayParametersBlock(
   block: unknown,
-): block is DisplayIdDisplayParametersDataBlock {
+): block is DisplayIdDisplayParametersDataBlockRaw {
   return (
     typeof block === 'object' &&
     block !== null &&
@@ -307,10 +307,10 @@ describe('DisplayID Parsing', () => {
       throw new Error('Expected a DisplayID display parameters block.');
     }
 
-    expect(parametersBlock.nativeHorizontalPixels).toBe(3200);
-    expect(parametersBlock.nativeVerticalPixels).toBe(2000);
-    expect(parametersBlock.imageWidthMm).toBeCloseTo(344.4, 1);
-    expect(parametersBlock.imageHeightMm).toBeCloseTo(215.3, 1);
+    expect(parametersBlock.nativeHorizontalPixelCount).toBe(3200);
+    expect(parametersBlock.nativeVerticalPixelCount).toBe(2000);
+    expect(parametersBlock.horizontalImageSizeMm).toBeCloseTo(344.4, 1);
+    expect(parametersBlock.verticalImageSizeMm).toBeCloseTo(215.3, 1);
 
     const adaptiveSyncBlock = parsed.extensions
       .flatMap((ext) => ext.displayId?.dataBlocks ?? [])
@@ -402,36 +402,32 @@ describe('DisplayID Parsing', () => {
       throw new Error('Expected a DisplayID display parameters block.');
     }
 
-    expect(parametersBlock.imageWidthMm).toBeCloseTo(387.8, 1);
-    expect(parametersBlock.imageHeightMm).toBeCloseTo(242.4, 1);
-    expect(parametersBlock.nativeHorizontalPixels).toBe(3840);
-    expect(parametersBlock.nativeVerticalPixels).toBe(2400);
-    expect(parametersBlock.scanOrientationLabel).toBe(
-      'left_to_right_top_to_bottom',
+    expect(parametersBlock.horizontalImageSizeMm).toBeCloseTo(387.8, 1);
+    expect(parametersBlock.verticalImageSizeMm).toBeCloseTo(242.4, 1);
+    expect(parametersBlock.nativeHorizontalPixelCount).toBe(3840);
+    expect(parametersBlock.nativeVerticalPixelCount).toBe(2400);
+    expect(parametersBlock.scanOrientationKind).toBe(
+      'LEFT_TO_RIGHT_TOP_TO_BOTTOM',
     );
-    expect(parametersBlock.luminanceInformationLabel).toBe(
-      'guidance_for_source_device',
+    expect(parametersBlock.luminanceInformationKind).toBe(
+      'GUIDANCE_FOR_SOURCE_DEVICE',
     );
-    expect(parametersBlock.colorInformationLabel).toBe('cie_1931');
-    expect(parametersBlock.audioSpeakerInformationLabel).toBe('not_integrated');
-    expect(
-      parametersBlock.nativeMaximumLuminanceFullCoverageCdPerM2,
-    ).toBeCloseTo(500, 3);
-    expect(
-      parametersBlock.nativeMaximumLuminance10PercentRectangularCoverageCdPerM2,
-    ).toBeCloseTo(500, 3);
-    expect(parametersBlock.nativeMinimumLuminanceCdPerM2).toBeCloseTo(
-      0.416016,
-      5,
+    expect(parametersBlock.colorInformationUsesCie1976UvPrime).toBe(false);
+    expect(parametersBlock.audioSpeakersIntegrated).toBe(false);
+    expect(parametersBlock.nativeMaxLuminanceFullCoverage.cdM2).toBeCloseTo(
+      500,
+      3,
     );
-    expect(parametersBlock.nativeColorDepthBitsPerColor).toBe(10);
-    expect(parametersBlock.displayDeviceTechnologyLabel).toBe(
-      'active_matrix_lcd',
+    expect(parametersBlock.nativeMaxLuminance10PercentRect.cdM2).toBeCloseTo(
+      500,
+      3,
     );
-    expect(parametersBlock.displayDeviceThemePreferenceLabel).toBe(
-      'no_preference',
+    expect(parametersBlock.nativeMinLuminance.cdM2).toBeCloseTo(0.416016, 5);
+    expect(parametersBlock.nativeColorDepthKind).toBe('BPC_10');
+    expect(parametersBlock.displayDeviceTechnologyKind).toBe(
+      'ACTIVE_MATRIX_LCD',
     );
-    expect(parametersBlock.nativeGammaEotf).toBeCloseTo(2.2, 2);
+    expect(parametersBlock.nativeGammaEotf.gamma).toBeCloseTo(2.2, 2);
 
     const adaptiveSyncBlock = dataBlocks.find(isAdaptiveSyncBlock);
     expect(adaptiveSyncBlock?.blockType).toBe('adaptive_sync');

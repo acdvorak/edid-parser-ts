@@ -14,7 +14,8 @@ import { ascending } from '../util/sort';
 import { isTruthy } from '../util/truthy';
 import { getVendorInfo } from '../vids/vendor-funcs';
 
-import { parseDisplayIdProductIdentificationDataBlock } from './displayid/displayid-productid-parser';
+import { parseDisplayIdDisplayParametersDataBlock } from './displayid/display-params-block-parser';
+import { parseDisplayIdProductIdentificationDataBlock } from './displayid/product-id-block-parser';
 import type {
   AnyDataBlock,
   AudioDataBlock,
@@ -39,15 +40,12 @@ import type {
   DisplayIdDetailedTiming,
   DisplayIdDisplayInterfaceDataBlock,
   DisplayIdDisplayInterfaceFeaturesDataBlock,
-  DisplayIdDisplayParametersDataBlock,
   DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
   DisplayIdExtensionData,
   DisplayIdInfo,
   DisplayIdInterfaceTypeLabel,
   DisplayIdLuminanceInformationCode,
   DisplayIdLuminanceInformationLabel,
-  DisplayIdNativeColorDepthCode,
-  DisplayIdNativeGammaEotf,
   DisplayIdPrimaryUseCaseCode,
   DisplayIdPrimaryUseCaseLabel,
   DisplayIdPrimaryUseCaseMap,
@@ -3235,7 +3233,7 @@ function parseDisplayIdTimingDataBlock(
 
   return {
     tag,
-    revision,
+    blockRevision: revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType,
@@ -3252,7 +3250,7 @@ function parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
   const maxPixelClockRaw = readU24Le(payload, 3);
   return {
     tag,
-    revision,
+    blockRevision: revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'dynamic_video_timing_range_limits',
@@ -3299,7 +3297,7 @@ function parseDisplayIdAdaptiveSyncDataBlock(
 
   return {
     tag,
-    revision,
+    blockRevision: revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'adaptive_sync',
@@ -3332,97 +3330,6 @@ function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
   return ((rshift?.(value) ?? value) & mask) as IntClosedRange<0, TMask>;
 }
 
-function parseDisplayIdDisplayParametersDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayIdDisplayParametersDataBlock {
-  const imageWidthTenthsMm = readU16Le(payload, 0);
-  const imageHeightTenthsMm = readU16Le(payload, 2);
-
-  /** Feature Flags byte */
-  const ffb = payload[8];
-  const scanOrientationCode = bitMaskOf(ffb, 0x07);
-  const audioSpeakerInformationCode = bitMaskOf(ffb, (b) => b >> 3, 0x01);
-  const colorInformationCode = bitMaskOf(ffb, (b) => b >> 4, 0x03);
-  const luminanceInformationCode = bitMaskOf(ffb, (b) => b >> 6, 0x03);
-
-  /** Display Device Features byte */
-  const ddfb = payload[27];
-  const nativeColorDepthCode = bitMaskOf(
-    ddfb,
-    0x0f,
-  ) as DisplayIdNativeColorDepthCode;
-  const displayDeviceTechnologyCode = bitMaskOf(ddfb, (b) => b >> 4, 0x03);
-  const displayDeviceThemePreferenceCode = bitMaskOf(ddfb, (b) => b >> 6, 0x03);
-
-  const primary1 = decodeDisplayIdColorPoint(payload, 9);
-  const primary2 = decodeDisplayIdColorPoint(payload, 12);
-  const primary3 = decodeDisplayIdColorPoint(payload, 15);
-  const whitePoint = decodeDisplayIdColorPoint(payload, 18);
-
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    blockType: 'display_parameters',
-    imageWidthMm:
-      imageWidthTenthsMm !== undefined ? imageWidthTenthsMm / 10 : undefined,
-    imageHeightMm:
-      imageHeightTenthsMm !== undefined ? imageHeightTenthsMm / 10 : undefined,
-    nativeHorizontalPixels: readU16Le(payload, 4),
-    nativeVerticalPixels: readU16Le(payload, 6),
-    featureFlagsByte: ffb,
-    scanOrientationCode,
-    scanOrientationLabel:
-      decodeDisplayIdScanOrientationLabel(scanOrientationCode),
-    luminanceInformationCode,
-    luminanceInformationLabel: decodeDisplayIdLuminanceInformationLabel(
-      luminanceInformationCode,
-    ),
-    colorInformationCode,
-    colorInformationLabel:
-      decodeDisplayIdColorInformationLabel(colorInformationCode),
-    audioSpeakerInformationCode,
-    audioSpeakerInformationLabel: decodeDisplayIdAudioSpeakerInformationLabel(
-      audioSpeakerInformationCode,
-    ),
-    nativeColorChromaticity: {
-      redXCoords: primary1?.x,
-      redYCoords: primary1?.y,
-      greenXCoords: primary2?.x,
-      greenYCoords: primary2?.y,
-      blueXCoords: primary3?.x,
-      blueYCoords: primary3?.y,
-      whiteXCoords: whitePoint?.x,
-      whiteYCoords: whitePoint?.y,
-    },
-    nativeMaximumLuminanceFullCoverageCdPerM2: readF16Le(payload, 21),
-    nativeMaximumLuminance10PercentRectangularCoverageCdPerM2: readF16Le(
-      payload,
-      23,
-    ),
-    nativeMinimumLuminanceCdPerM2: readF16Le(payload, 25),
-    nativeColorDepthCode,
-    nativeColorDepthBitsPerColor:
-      decodeDisplayIdNativeColorDepthBpc(nativeColorDepthCode),
-    displayDeviceTechnologyCode,
-    displayDeviceTechnologyLabel: decodeDisplayIdDisplayDeviceTechnologyLabel(
-      displayDeviceTechnologyCode,
-    ),
-    displayDeviceThemePreferenceCode,
-    displayDeviceThemePreferenceLabel:
-      decodeDisplayIdDisplayDeviceThemePreferenceLabel(
-        displayDeviceThemePreferenceCode,
-      ),
-    nativeGammaEotf:
-      payload[28] !== undefined
-        ? (((payload[28] + 100) / 100) as DisplayIdNativeGammaEotf)
-        : undefined,
-  };
-}
-
 function parseDisplayIdDisplayInterfaceDataBlock(
   tag: number,
   revision: number,
@@ -3446,7 +3353,7 @@ function parseDisplayIdDisplayInterfaceDataBlock(
 
   return {
     tag,
-    revision,
+    blockRevision: revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'display_interface',
@@ -3471,7 +3378,7 @@ function parseDisplayIdColorCharacteristicsDataBlock(
   const flags = payload[0] ?? 0;
   return {
     tag,
-    revision,
+    blockRevision: revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'color_characteristics',
@@ -3497,7 +3404,7 @@ function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
 
   return {
     tag,
-    revision,
+    blockRevision: revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'display_interface_features',
@@ -3613,7 +3520,7 @@ function parseDisplayIdCta861DataBlock(
 ): DisplayIdCta861DataBlock {
   return {
     tag,
-    revision,
+    blockRevision: revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'cta_861',
@@ -3738,7 +3645,7 @@ function parseDisplayIdDataBlocks(
     } else {
       parsedDataBlock = {
         tag,
-        revision,
+        blockRevision: revision,
         payloadLength: payload.length,
         rawPayload: payload,
         blockType: 'unknown',
@@ -4052,17 +3959,19 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
   let primaryUseCaseLabel: DisplayIdPrimaryUseCaseLabel | undefined = undefined;
   const minRefreshRateHz = new Set<number>();
   const maxRefreshRateHz = new Set<number>();
-  let productCode: number | undefined = undefined;
+  let productIdCodeLe: number | undefined = undefined;
+  let serialNumberLe: number | undefined = undefined;
   let manufactureYear: number | undefined = undefined;
   let productId: string | undefined = undefined;
-  let imageWidthMm: number | undefined = undefined;
-  let imageHeightMm: number | undefined = undefined;
-  let nativeHorizontalPixels: number | undefined = undefined;
-  let nativeVerticalPixels: number | undefined = undefined;
-  let nativeColorChromaticity: ChromaticityCoordinates | undefined = undefined;
-  let nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
+  const imageWidthMm: number | undefined = undefined;
+  const imageHeightMm: number | undefined = undefined;
+  const nativeHorizontalPixels: number | undefined = undefined;
+  const nativeVerticalPixels: number | undefined = undefined;
+  const nativeColorChromaticity: ChromaticityCoordinates | undefined =
     undefined;
-  let displayDeviceTechnologyLabel: DisplayDeviceTechnologyLabel | undefined =
+  const nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
+    undefined;
+  const displayDeviceTechnologyLabel: DisplayDeviceTechnologyLabel | undefined =
     undefined;
   let interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined = undefined;
   const supportedRgbBitsPerColor = new Set<ColorChannelBitDepth>();
@@ -4096,29 +4005,15 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
       }
 
       if (dataBlock.blockType === 'product_identification') {
-        productCode ||= dataBlock.productIdCodeLe;
+        productIdCodeLe ||= dataBlock.productIdCodeLe;
         manufactureYear ||= dataBlock.manufactureYear;
         productId ||= dataBlock.productNameAscii;
+        serialNumberLe ||= dataBlock.serialNumberLe;
         continue;
       }
 
       if (dataBlock.blockType === 'display_parameters') {
-        imageWidthMm ||= dataBlock.imageWidthMm;
-        imageHeightMm ||= dataBlock.imageHeightMm;
-        nativeHorizontalPixels ||= dataBlock.nativeHorizontalPixels;
-        nativeVerticalPixels ||= dataBlock.nativeVerticalPixels;
-        const chromaticity = dataBlock.nativeColorChromaticity;
-        if (
-          chromaticity &&
-          (chromaticity.redXCoords !== undefined ||
-            chromaticity.greenXCoords !== undefined ||
-            chromaticity.blueXCoords !== undefined ||
-            chromaticity.whiteXCoords !== undefined)
-        ) {
-          nativeColorChromaticity ||= chromaticity;
-        }
-        nativeColorDepthBitsPerColor ||= dataBlock.nativeColorDepthBitsPerColor;
-        displayDeviceTechnologyLabel ||= dataBlock.displayDeviceTechnologyLabel;
+        // TODO(acdvorak): Implement
         continue;
       }
 
@@ -4150,9 +4045,9 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
     primaryUseCaseLabel,
     minRefreshRatesHz: ascending(minRefreshRateHz),
     maxRefreshRatesHz: ascending(maxRefreshRateHz),
-    productCode,
+    productIdCodeLe,
     manufactureYear,
-    productId,
+    productIdAscii: productId,
     imageWidthMm,
     imageHeightMm,
     nativeHorizontalPixels,

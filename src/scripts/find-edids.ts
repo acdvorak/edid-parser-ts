@@ -157,28 +157,7 @@ class DisplayIdProductVisitor implements EdidVisitor {
             block.supportedRgbBitsPerColorCode,
           );
         } else if (block.blockType === 'display_parameters') {
-          this.add(
-            'audioSpeakerInformationCode',
-            block.audioSpeakerInformationCode,
-          );
-          this.add('colorInformationCode', block.colorInformationCode);
-          this.add(
-            'displayDeviceTechnologyCode',
-            block.displayDeviceTechnologyCode,
-          );
-          this.add(
-            'displayDeviceThemePreferenceCode',
-            block.displayDeviceThemePreferenceCode,
-          );
-          this.add('featureFlagsByte', block.featureFlagsByte);
-          this.add('luminanceInformationCode', block.luminanceInformationCode);
-          this.add(
-            'nativeColorDepthBitsPerColor',
-            block.nativeColorDepthBitsPerColor,
-          );
-          this.add('nativeColorDepthCode', block.nativeColorDepthCode);
-          this.add('nativeGammaEotf', block.nativeGammaEotf);
-          this.add('scanOrientationCode', block.scanOrientationCode);
+          // TODO(acdvorak)
         } else if (block.blockType === 'product_identification') {
           this.add('manufactureYear', block.manufactureYear);
           this.add('ouiString', block.ouiString);

@@ -368,13 +368,16 @@ export function parseDisplayIdProductIdentificationDataBlock(
   }
 
   return {
-    tag,
-    revision,
-    payloadLength: payload.byteLength,
     blockType: 'product_identification',
+
+    tag,
+    blockRevision: revision,
+    payloadLength: payload.byteLength,
     rawPayload: payload,
+
     manufactureYear,
     manufactureWeek: weekOfManufacture,
+
     ouiString,
     productIdCodeLe,
     serialNumberLe,
