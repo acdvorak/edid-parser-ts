@@ -1994,6 +1994,48 @@ export interface ParsedEdid {
    * NOTE: Not necessarily the highest resolution!
    */
   nativeResolution?: NativeResolution;
+
+  displayIdInfo?: DisplayIdInfo;
+}
+
+export interface DisplayIdInfo {
+  // TODO: Aggregate the following existing data from DisplayID extension blocks
+  // and add them here. An EDID can contain multiple DisplayID extension blocks,
+  // so all of these fields should be arrays, not scalars.
+  //
+  // DisplayIdExtensionData:
+  // - displayProductTypeCode
+  // - displayProductTypeLabel
+  // - primaryUseCaseCode
+  // - primaryUseCaseLabel
+  //
+  // DisplayIdAdaptiveSyncDescriptor:
+  // - minRefreshRateHz
+  // - maxRefreshRateHz
+  //
+  // DisplayIdProductIdentificationDataBlock:
+  // - productCode
+  // - manufactureYear
+  // - productId
+  //
+  // DisplayIdDisplayParametersDataBlock:
+  // - imageWidthMm
+  // - imageHeightMm
+  // - nativeHorizontalPixels
+  // - nativeVerticalPixels
+  // - nativeColorChromaticity
+  // - nativeColorDepthBitsPerColor
+  // - displayDeviceTechnologyLabel
+  //
+  // DisplayIdDisplayInterfaceDataBlock:
+  // - interfaceTypeLabel
+  // - supportedRgbBitsPerColor
+  // - supportedYCbCr444BitsPerColor
+  // - supportedYCbCr422BitsPerColor
+  // - contentProtectionCode
+  //
+  // DisplayIdDisplayInterfaceFeaturesDataBlock:
+  // - supportedRgbBitsPerColor
 }
 
 export interface ProductInfo {
