@@ -1638,7 +1638,7 @@ export interface DisplayIdDataBlockBase {
   tag: number;
 
   /** DisplayID Data Block revision byte. */
-  blockRevision: number;
+  revision: number;
 
   /** DisplayID Data Block payload length (bytes). */
   payloadLength: number;

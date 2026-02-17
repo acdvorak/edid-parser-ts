@@ -104,7 +104,7 @@ export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
   tag: 0x21;
 
   /** bits 2:0 of offset 0x01 (0..7) */
-  blockRevision: number;
+  revision: number;
 
   /** offset 0x02 (expected 0x1D for this block) */
   payloadLength: number;

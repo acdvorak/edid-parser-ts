@@ -67,7 +67,7 @@ export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
   tag: 0x02;
 
   /** Block revision from the header (lower 3 bits of byte 1). */
-  blockRevision: number;
+  revision: number;
 
   /** Coordinate system used for all points in this block. */
   coordinateSystemValue: ColorCoordinateSystem;

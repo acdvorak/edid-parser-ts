@@ -305,7 +305,7 @@ export function parseProductIdBlock(
     blockType: 'product_identification',
 
     tag,
-    blockRevision: revision,
+    revision,
     payloadLength: payload.byteLength,
     rawPayload: payload,
 

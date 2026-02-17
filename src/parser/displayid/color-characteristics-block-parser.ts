@@ -138,7 +138,7 @@ function parseColorCharacteristicsBlockImpl(
   return {
     blockType: 'color_characteristics',
     tag: 0x02,
-    blockRevision: revision,
+    revision,
     payloadLength,
     rawPayload: bytes.slice(blockOffset + 3),
     coordinateSystemValue: coordinateSystem,

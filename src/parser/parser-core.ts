@@ -3001,7 +3001,7 @@ function parseDisplayIdTimingDataBlock(
 
   return {
     tag,
-    blockRevision: revision,
+    revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType,
@@ -3018,7 +3018,7 @@ function parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
   const maxPixelClockRaw = readU24LE(payload, 3);
   return {
     tag,
-    blockRevision: revision,
+    revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'dynamic_video_timing_range_limits',
@@ -3065,7 +3065,7 @@ function parseDisplayIdAdaptiveSyncDataBlock(
 
   return {
     tag,
-    blockRevision: revision,
+    revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'adaptive_sync',
@@ -3121,7 +3121,7 @@ function parseDisplayIdDisplayInterfaceDataBlock(
 
   return {
     tag,
-    blockRevision: revision,
+    revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'display_interface',
@@ -3151,7 +3151,7 @@ function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
 
   return {
     tag,
-    blockRevision: revision,
+    revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'display_interface_features',
@@ -3267,7 +3267,7 @@ function parseDisplayIdCta861DataBlock(
 ): DisplayIdCta861DataBlock {
   return {
     tag,
-    blockRevision: revision,
+    revision,
     payloadLength: payload.length,
     rawPayload: payload,
     blockType: 'cta_861',
@@ -3387,7 +3387,7 @@ function parseDisplayIdDataBlocks(
     } else {
       parsedDataBlock = {
         tag,
-        blockRevision: revision,
+        revision,
         payloadLength: payload.length,
         rawPayload: payload,
         blockType: 'unknown',

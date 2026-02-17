@@ -126,7 +126,7 @@ function parseDisplayParamsBlockImpl(
   }
 
   const revAndOther = blockBytes[0x01]! >>> 0;
-  const blockRevision = revAndOther & 0x07;
+  const revision = revAndOther & 0x07;
   const imageSizeMultiplier = ((revAndOther >>> 7) & 0x01) as 0 | 1;
 
   const payloadByteCount = blockBytes[0x02]! >>> 0;
@@ -184,7 +184,7 @@ function parseDisplayParamsBlockImpl(
     blockType: 'display_parameters',
 
     tag,
-    blockRevision,
+    revision,
     imageSizeMultiplier,
     payloadLength: payloadByteCount,
     rawPayload: blockBytes.slice(3),
