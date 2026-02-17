@@ -6,6 +6,10 @@
 
 import { readU16LE } from '../parser-utils';
 
+import type { Stereo3dSupport } from './common';
+
+export const DISPLAYID_TAG_TYPE_7_TIMING_DETAILED = 0x22 as const;
+
 /**
  * DisplayID 2.0 Type VII Timing - Detailed Timing Data Block (tag 0x22).
  *
@@ -13,7 +17,7 @@ import { readU16LE } from '../parser-utils';
  */
 export interface Type7DetailedTimingBlock {
   /** Data block tag byte. Always 0x22. */
-  readonly tag: 0x22;
+  readonly tag: typeof DISPLAYID_TAG_TYPE_7_TIMING_DETAILED;
 
   /** Block revision (bits 2:0 of byte 0x01). */
   readonly revision: number;
@@ -48,18 +52,6 @@ export enum AspectRatio {
    * (Spec: 0x8 means "calculated".)
    */
   CalculatedFromActivePixels = 0x8,
-}
-
-/** 3D stereo support flags (byte 3, bits 6:5). */
-export enum Stereo3dSupport {
-  /** Always mono. */
-  AlwaysMono = 0b00,
-  /** Always stereo. */
-  AlwaysStereo = 0b01,
-  /** Mono or stereo depending on user action. */
-  MonoOrStereoUserSelectable = 0b10,
-  /** Reserved value. */
-  Reserved = 0b11,
 }
 
 /**
@@ -113,13 +105,6 @@ export interface Type7DetailedTimingDescriptor {
 
   /** Vertical sync polarity (byte 17, bit 7). True = positive. */
   readonly verticalSyncPolarityPositive: boolean;
-}
-
-export interface ParsedBlock<TBlock> {
-  /** Parsed block object. */
-  readonly block: TBlock;
-  /** Total length in bytes including 3-byte header. */
-  readonly byteLength: number;
 }
 
 function parseType7DetailedTimingDescriptor(
@@ -187,9 +172,9 @@ function parseType7DetailedTimingDescriptor(
 export function parseType7DetailedTimingBlock(
   bytes: Uint8ClampedArray,
   offset = 0,
-): ParsedBlock<Type7DetailedTimingBlock> {
+): Type7DetailedTimingBlock {
   const tag = bytes[offset]!;
-  if (tag !== 0x22) {
+  if (tag !== DISPLAYID_TAG_TYPE_7_TIMING_DETAILED) {
     throw new Error(
       `Type VII tag mismatch: expected 0x22, got 0x${tag.toString(16)}`,
     );
@@ -199,7 +184,6 @@ export function parseType7DetailedTimingBlock(
   const revision = revOther & 0b111;
 
   const payloadLength = bytes[offset + 2]!;
-  const byteLength = 3 + payloadLength;
 
   if (payloadLength < 20 || payloadLength > 240 || payloadLength % 20 !== 0) {
     throw new Error(`Type VII payloadLength invalid: ${payloadLength}`);
@@ -215,12 +199,9 @@ export function parseType7DetailedTimingBlock(
   }
 
   return {
-    block: {
-      tag: 0x22,
-      revision,
-      payloadLength,
-      descriptors,
-    },
-    byteLength,
+    tag: DISPLAYID_TAG_TYPE_7_TIMING_DETAILED,
+    revision,
+    payloadLength,
+    descriptors,
   };
 }

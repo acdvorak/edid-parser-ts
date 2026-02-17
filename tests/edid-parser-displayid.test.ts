@@ -2,9 +2,15 @@ import { readFileSync } from 'node:fs';
 
 import { describe, expect, it } from 'vitest';
 
-import type { ColorCharacteristicsBlock } from '../src/parser/displayid/color-characteristics-block-types';
-import type { DisplayParamsBlock } from '../src/parser/displayid/display-params-block-types';
-import type { ProductIdBlock } from '../src/parser/displayid/product-id-block-types';
+import type {
+  ColorCharacteristicsBlock,
+  DisplayDeviceTechnologyKind,
+  DisplayParamsBlock,
+  LuminanceInformationKind,
+  NativeColorDepthKind,
+  ProductIdBlock,
+  ScanOrientationKind,
+} from '../src/parser/displayid';
 import { parseEdid } from '../src/parser/parser-core';
 import type {
   DisplayIdAdaptiveSyncDataBlock,
@@ -402,12 +408,12 @@ describe('DisplayID Parsing', () => {
     expect(parametersBlock.verticalImageSizeMm).toBeCloseTo(242.4, 1);
     expect(parametersBlock.nativeHorizontalPixelCount).toBe(3840);
     expect(parametersBlock.nativeVerticalPixelCount).toBe(2400);
-    expect(parametersBlock.scanOrientationKind).toBe(
-      'LEFT_TO_RIGHT_TOP_TO_BOTTOM',
+    expect(parametersBlock.scanOrientationKind).toBe<ScanOrientationKind>(
+      'left_to_right_top_to_bottom',
     );
-    expect(parametersBlock.luminanceInformationKind).toBe(
-      'GUIDANCE_FOR_SOURCE_DEVICE',
-    );
+    expect(
+      parametersBlock.luminanceInformationKind,
+    ).toBe<LuminanceInformationKind>('guidance_for_source_device');
     expect(parametersBlock.colorInformationUsesCie1976UvPrime).toBe(false);
     expect(parametersBlock.audioSpeakersIntegrated).toBe(false);
     expect(parametersBlock.nativeMaxLuminanceFullCoverage.cdM2).toBeCloseTo(
@@ -419,10 +425,12 @@ describe('DisplayID Parsing', () => {
       3,
     );
     expect(parametersBlock.nativeMinLuminance.cdM2).toBeCloseTo(0.416016, 5);
-    expect(parametersBlock.nativeColorDepthKind).toBe('BPC_10');
-    expect(parametersBlock.displayDeviceTechnologyKind).toBe(
-      'ACTIVE_MATRIX_LCD',
+    expect(parametersBlock.nativeColorDepthKind).toBe<NativeColorDepthKind>(
+      'bpc_10',
     );
+    expect(
+      parametersBlock.displayDeviceTechnologyKind,
+    ).toBe<DisplayDeviceTechnologyKind>('active_matrix_lcd');
     expect(parametersBlock.nativeGammaEotf.gamma).toBeCloseTo(2.2, 2);
 
     const adaptiveSyncBlock = dataBlocks.find(isAdaptiveSyncBlock);

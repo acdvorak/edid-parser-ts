@@ -4,18 +4,167 @@
  * @fileoverview DisplayID 2.0 spec, section 4.2: Display Parameters Data Block
  */
 
-import type {
-  Chromaticity,
-  DisplayParamsBlock,
-  LuminanceField,
-  NativeGammaEotf,
-} from './display-params-block-types';
-import {
-  DeviceTechnologyCode,
-  LuminanceInfoMode,
-  NativeColorDepthCode,
-  ScanOrientation,
-} from './display-params-block-types';
+import type { DisplayIdDataBlockBase } from '../parser-types';
+
+export enum ScanOrientation {
+  left_to_right_top_to_bottom = 0,
+  right_to_left_top_to_bottom = 1,
+  top_to_bottom_right_to_left = 2,
+  bottom_to_top_right_to_left = 3,
+  right_to_left_bottom_to_top = 4,
+  left_to_right_bottom_to_top = 5,
+  bottom_to_top_left_to_right = 6,
+  top_to_bottom_left_to_right = 7,
+}
+
+export enum LuminanceInfoMode {
+  minimum_guaranteed_value = 0,
+  guidance_for_source_device = 1,
+  reserved_2 = 2,
+  reserved_3 = 3,
+}
+
+/**
+ * NOTE: Enum values match the behavior of `edid-decode`, the canonical
+ * reference parser, which uses 0-indexed values.
+ *
+ * This differs from the official DisplayID 2.0 specification, which uses
+ * 1-indexed values:
+ *
+ * > **Native Color Depth**
+ * >
+ * > Value shall be selected based on the Sink device's ability to use
+ * > all available bits per component (bpc) for display output rendering.
+ * >
+ * > - `000b` = `Not defined`. Source device shall apply display interface-specific rules.
+ * > - `001b` = `6bpc`.
+ * > - `010b` = `8bpc`.
+ * > - `011b` = `10bpc`.
+ * > - `100b` = `12bpc`.
+ * > - `101b` = `16bpc`.
+ * > - `110b` and `111b` = `RESERVED`.
+ */
+export enum NativeColorDepthCode {
+  bpc_6 = 0,
+  bpc_8 = 1,
+  bpc_10 = 2,
+  bpc_12 = 3,
+  bpc_14 = 4,
+  bpc_16 = 5,
+  reserved_6 = 6,
+  reserved_7 = 7,
+}
+
+export enum DeviceTechnologyCode {
+  not_specified = 0,
+  active_matrix_lcd = 1,
+  organic_led = 2,
+  reserved_3 = 3,
+  reserved_4 = 4,
+  reserved_5 = 5,
+  reserved_6 = 6,
+  reserved_7 = 7,
+}
+
+export interface Chromaticity {
+  /* raw packed bytes as stored */
+  raw: { b0: number; b1: number; b2: number };
+
+  /* unpacked 12-bit fraction integers (0..4095) */
+  x12: number;
+  y12: number;
+
+  /* decoded fractions: x12/4096 and y12/4096 */
+  x: number;
+  y: number;
+}
+
+export interface LuminanceField {
+  /* raw u16 as stored (little-endian) */
+  rawU16: number;
+
+  /*
+    If rawU16 is 0x8000, spec indicates "-0" (negative zero) meaning "no valid data".
+    Otherwise value is IEEE 754 binary16 (half float). If negative but not -0, it's reserved.
+  */
+  isNegativeZeroNoData: boolean;
+  isReservedNegative: boolean;
+
+  /* decoded cd/m^2 (null if no-data or reserved-negative) */
+  cdM2: number | null;
+}
+
+export interface NativeGammaEotf {
+  raw: number; // 0x00..0xFF
+  /*
+    If raw is 0xFF: no gamma information provided.
+    Else gamma = (raw + 100) / 100, representing 1.00..3.54 (nominally).
+  */
+  gamma: number | null;
+  isNoGammaInfo: boolean;
+}
+
+export type ScanOrientationKind = keyof typeof ScanOrientation;
+export type LuminanceInformationKind = keyof typeof LuminanceInfoMode;
+export type NativeColorDepthKind = keyof typeof NativeColorDepthCode;
+export type DisplayDeviceTechnologyKind = keyof typeof DeviceTechnologyCode;
+
+export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
+  blockType: 'display_parameters';
+
+  tag: 0x21;
+
+  /** bits 2:0 of offset 0x01 (0..7) */
+  revision: number;
+
+  /** offset 0x02 (expected 0x1D for this block) */
+  payloadLength: number;
+
+  /** bit 7 of offset 0x01 */
+  imageSizeMultiplier: 0 | 1;
+
+  /*
+    If raw is 0 -> unknown.
+    Units depend on imageSizeMultiplier:
+    - 0: 0.1 mm units => mm = raw / 10
+    - 1: 1.0 mm units => mm = raw
+  */
+  horizontalImageSizeMm: number | null;
+  verticalImageSizeMm: number | null;
+
+  /* native pixel format */
+  nativeHorizontalPixelCount: number | null; // null if 0
+  nativeVerticalPixelCount: number | null; // null if 0
+
+  /* feature support flags (offset 0x0B) */
+  featureSupportFlagsRaw: number;
+  scanOrientationValue: ScanOrientation;
+  scanOrientationKind: ScanOrientationKind;
+  luminanceInformationValue: LuminanceInfoMode;
+  luminanceInformationKind: LuminanceInformationKind;
+  colorInformationUsesCie1976UvPrime: boolean; // bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y)
+  audioSpeakersIntegrated: boolean; // bit 7: 0 => integrated, 1 => not integrated
+
+  /* native color chromaticity */
+  primary1: Chromaticity; // offsets 0x0C..0x0E
+  primary2: Chromaticity; // offsets 0x0F..0x11
+  primary3: Chromaticity; // offsets 0x12..0x14
+  whitePoint: Chromaticity; // offsets 0x15..0x17
+
+  /* native luminance fields (binary16) */
+  nativeMaxLuminanceFullCoverage: LuminanceField; // offsets 0x18..0x19
+  nativeMaxLuminance10PercentRect: LuminanceField; // offsets 0x1A..0x1B
+  nativeMinLuminance: LuminanceField; // offsets 0x1C..0x1D
+
+  /* native color depth + display tech (offset 0x1E) */
+  nativeColorDepthValue: NativeColorDepthCode;
+  nativeColorDepthKind: NativeColorDepthKind;
+  displayDeviceTechnologyValue: DeviceTechnologyCode;
+  displayDeviceTechnologyKind: DisplayDeviceTechnologyKind;
+
+  /* gamma EOTF (offset 0x1F) */
+  nativeGammaEotf: NativeGammaEotf;
+}
 
 /* DisplayID 2.0 - Display Parameters Data Block (tag 0x21) */
 

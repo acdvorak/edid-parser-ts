@@ -6,6 +6,10 @@
 
 import { readU16LE } from '../parser-utils';
 
+import type { Stereo3dSupport } from './common';
+
+export const DISPLAYID_TAG_TYPE_9_TIMING_FORMULA = 0x24 as const;
+
 /**
  * DisplayID 2.0 Type IX Timing - Formula-based Data Block (tag 0x24).
  *
@@ -13,7 +17,7 @@ import { readU16LE } from '../parser-utils';
  */
 export interface Type9FormulaBasedTimingBlock {
   /** Data block tag byte. Always 0x24. */
-  readonly tag: 0x24;
+  readonly tag: typeof DISPLAYID_TAG_TYPE_9_TIMING_FORMULA;
 
   /** Block revision (bits 2:0 of byte 0x01). */
   readonly revision: number;
@@ -33,18 +37,6 @@ export enum TimingFormulaAlgorithm {
   Cvt11OrHigherReducedBlanking = 0b001,
   /** CVT v1.2+ reduced blanking. */
   Cvt12OrHigherReducedBlanking = 0b010,
-}
-
-/** 3D stereo support flags (descriptor byte 0, bits 6:5). */
-export enum Stereo3dSupport {
-  /** Always mono. */
-  AlwaysMono = 0b00,
-  /** Always stereo. */
-  AlwaysStereo = 0b01,
-  /** Mono or stereo depending on user action. */
-  MonoOrStereoUserSelectable = 0b10,
-  /** Reserved value. */
-  Reserved = 0b11,
 }
 
 /** One 6-byte Type IX formula-based timing descriptor. */
@@ -75,60 +67,6 @@ export interface Type9FormulaBasedTimingDescriptor {
   readonly refreshRateRaw: number;
 }
 
-export interface ParsedBlock<TBlock> {
-  /** Parsed block object. */
-  readonly block: TBlock;
-  /** Total length in bytes including 3-byte header. */
-  readonly byteLength: number;
-}
-
-/**
- * Parse a Type IX Formula-based Data Block (tag 0x24).
- *
- * @param bytes Full DisplayID byte array.
- * @param offset Offset to the start of the block tag byte.
- */
-export function parseType9FormulaBasedTimingBlock(
-  bytes: Uint8ClampedArray,
-  offset = 0,
-): ParsedBlock<Type9FormulaBasedTimingBlock> {
-  const tag = bytes[offset];
-  if (tag !== 0x24) {
-    throw new Error(
-      `Type IX tag mismatch: expected 0x24, got 0x${tag?.toString(16)}`,
-    );
-  }
-
-  const revOther = bytes[offset + 1]!;
-  const revision = revOther & 0b111;
-
-  const payloadLength = bytes[offset + 2]!;
-  const byteLength = 3 + payloadLength;
-
-  if (payloadLength < 6 || payloadLength > 246 || payloadLength % 6 !== 0) {
-    throw new Error(`Type IX payloadLength invalid: ${payloadLength}`);
-  }
-
-  const descCount = payloadLength / 6;
-  const descriptors: Type9FormulaBasedTimingDescriptor[] = [];
-
-  let p = offset + 3;
-  for (let i = 0; i < descCount; i++) {
-    descriptors.push(parseType9FormulaBasedTimingDescriptor(bytes, p));
-    p += 6;
-  }
-
-  return {
-    block: {
-      tag: 0x24,
-      revision,
-      payloadLength,
-      descriptors,
-    },
-    byteLength,
-  };
-}
-
 function parseType9FormulaBasedTimingDescriptor(
   bytes: Uint8ClampedArray,
   offset: number,
@@ -152,5 +90,48 @@ function parseType9FormulaBasedTimingDescriptor(
     verticalActiveLines: vActive,
     refreshRateHz,
     refreshRateRaw,
+  };
+}
+
+/**
+ * Parse a Type IX Formula-based Data Block (tag 0x24).
+ *
+ * @param bytes Full DisplayID byte array.
+ * @param offset Offset to the start of the block tag byte.
+ */
+export function parseType9FormulaBasedTimingBlock(
+  bytes: Uint8ClampedArray,
+  offset = 0,
+): Type9FormulaBasedTimingBlock {
+  const tag = bytes[offset];
+  if (tag !== DISPLAYID_TAG_TYPE_9_TIMING_FORMULA) {
+    throw new Error(
+      `Type IX tag mismatch: expected 0x24, got 0x${tag?.toString(16)}`,
+    );
+  }
+
+  const revOther = bytes[offset + 1]!;
+  const revision = revOther & 0b111;
+
+  const payloadLength = bytes[offset + 2]!;
+
+  if (payloadLength < 6 || payloadLength > 246 || payloadLength % 6 !== 0) {
+    throw new Error(`Type IX payloadLength invalid: ${payloadLength}`);
+  }
+
+  const descCount = payloadLength / 6;
+  const descriptors: Type9FormulaBasedTimingDescriptor[] = [];
+
+  let p = offset + 3;
+  for (let i = 0; i < descCount; i++) {
+    descriptors.push(parseType9FormulaBasedTimingDescriptor(bytes, p));
+    p += 6;
+  }
+
+  return {
+    tag: DISPLAYID_TAG_TYPE_9_TIMING_FORMULA,
+    revision,
+    payloadLength,
+    descriptors,
   };
 }

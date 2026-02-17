@@ -4,6 +4,8 @@
  * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
  */
 
+export const DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED = 0x23 as const;
+
 /**
  * DisplayID 2.0 Type VIII Timing - Enumerated Timing Code Data Block (tag 0x23).
  *
@@ -11,7 +13,7 @@
  */
 export interface Type8EnumeratedTimingCodeBlock {
   /** Data block tag byte. Always 0x23. */
-  readonly tag: 0x23;
+  readonly tag: typeof DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED;
 
   /** Block revision (bits 2:0 of byte 0x01). */
   readonly revision: number;
@@ -71,13 +73,6 @@ export interface TimingCode {
   readonly valueU16LE?: number;
 }
 
-export interface ParsedBlock<TBlock> {
-  /** Parsed block object. */
-  readonly block: TBlock;
-  /** Total length in bytes including 3-byte header. */
-  readonly byteLength: number;
-}
-
 /**
  * Parse a Type VIII Enumerated Timing Code Data Block (tag 0x23).
  *
@@ -87,9 +82,9 @@ export interface ParsedBlock<TBlock> {
 export function parseType8EnumeratedTimingCodeBlock(
   bytes: Uint8ClampedArray,
   offset = 0,
-): ParsedBlock<Type8EnumeratedTimingCodeBlock> {
+): Type8EnumeratedTimingCodeBlock {
   const tag = bytes[offset];
-  if (tag !== 0x23) {
+  if (tag !== DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED) {
     throw new Error(
       `Type VIII tag mismatch: expected 0x23, got 0x${tag?.toString(16)}`,
     );
@@ -102,7 +97,6 @@ export function parseType8EnumeratedTimingCodeBlock(
   const timingCodeType = ((revOther >> 6) & 0b11) as TimingCodeType;
 
   const payloadLength = bytes[offset + 2]!;
-  const byteLength = 3 + payloadLength;
 
   if (payloadLength < 1 || payloadLength > 248) {
     throw new Error(`Type VIII payloadLength invalid: ${payloadLength}`);
@@ -140,14 +134,11 @@ export function parseType8EnumeratedTimingCodeBlock(
   }
 
   return {
-    block: {
-      tag: 0x23,
-      revision,
-      timingCodeSize,
-      timingCodeType,
-      payloadLength,
-      timingCodes,
-    },
-    byteLength,
+    tag: DISPLAYID_TAG_TYPE_8_TIMING_ENUMERATED,
+    revision,
+    timingCodeSize,
+    timingCodeType,
+    payloadLength,
+    timingCodes,
   };
 }

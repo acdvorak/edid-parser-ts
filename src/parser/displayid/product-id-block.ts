@@ -5,14 +5,77 @@
  * @fileoverview DisplayID 2.0 spec, section 4.1: Product Identification Data Block
  */
 
-import type { DisplayIdProductIdKnownOuiString } from '../parser-types';
+import type {
+  DisplayIdDataBlockBase,
+  DisplayIdProductIdKnownOuiString,
+} from '../parser-types';
 import { readU16LE, readU32LE } from '../parser-utils';
 
-import type {
-  ManufactureInfo,
-  ParseProductIdOptions,
-  ProductIdBlock,
-} from './product-id-block-types';
+export interface ProductIdBlock extends DisplayIdDataBlockBase {
+  blockType: 'product_identification';
+  tag: 0x20;
+  ouiString?: DisplayIdProductIdKnownOuiString;
+  productIdCodeLe?: number;
+  manufactureYear?: number;
+  manufactureWeek?: number;
+  productNameAscii?: string;
+  serialNumberLe?: number;
+}
+
+export type ManufactureInfo =
+  | {
+      kind: 'manufacture-date';
+
+      /** 1..52 */
+      weekOfManufacture?: number;
+
+      /** Gregorian year (2000 + raw) */
+      yearOfManufacture?: number;
+
+      modelYear?: undefined;
+    }
+  | {
+      kind: 'model-year';
+
+      weekOfManufacture?: undefined;
+      yearOfManufacture?: undefined;
+
+      /** Gregorian year (2000 + raw) */
+      modelYear?: number;
+    }
+  | {
+      kind: 'unspecified';
+
+      weekOfManufacture?: undefined;
+      yearOfManufacture?: undefined;
+      modelYear?: undefined;
+    };
+
+export interface ParseProductIdOptions {
+  /**
+   * If true, enforce that the tag is 0x20 (throw otherwise).
+   * Default: true
+   */
+  strictTag?: boolean;
+
+  /**
+   * If true, enforce that payloadLength is at least 12 (throw otherwise).
+   * Default: true
+   */
+  strictMinPayloadLength?: boolean;
+
+  /**
+   * If true, enforce that reserved bits in byte1 (bits 7:3) are 0 (throw otherwise).
+   * Default: false (some real-world blobs are sloppy)
+   */
+  strictReservedBits?: boolean;
+
+  /**
+   * If true, enforce that productNameLength fits in the block (throw otherwise).
+   * Default: true
+   */
+  strictNameBounds?: boolean;
+}
 
 interface InternalProductIdBlock {
   /* Header (common DisplayID data block header layout) */
