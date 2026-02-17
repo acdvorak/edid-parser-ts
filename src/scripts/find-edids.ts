@@ -7,11 +7,10 @@ import type { Entries, Tagged } from 'type-fest';
 import { parseEdid } from '../parser/parser-core';
 import type {
   DisplayIdExtensionData,
-  DisplayIdPrimaryUseCaseCode,
-  DisplayIdProductTypeCode,
   ParsedEdid,
 } from '../parser/parser-types';
-import { caseInsensitive } from '../util/strings';
+import { ascending } from '../util/sort';
+import { insensitive } from '../util/strings';
 import { isTruthy } from '../util/truthy';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
@@ -25,10 +24,6 @@ type RelativeFilePath = Tagged<string, 'RelativeFilePath'>;
 interface EdidVisitor {
   visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void;
   print(): void;
-}
-
-function toHex2(num: number): `0x${string}` {
-  return `0x${num.toString(16).padStart(2, '0')}`;
 }
 
 function getDisplayIdBlocks(parsed: ParsedEdid): DisplayIdExtensionData[] {
@@ -113,20 +108,33 @@ class DisplayIdLargestBytesVisitor implements EdidVisitor {
 }
 
 class DisplayIdProductVisitor implements EdidVisitor {
-  private readonly values: Record<string, Set<string | number>> = {};
+  private readonly strings: Record<string, Set<string>> = {};
+  private readonly numbers: Record<string, Set<number>> = {};
 
   private add(key: string, value: string | number | undefined): void {
     if (value == null) {
       return;
     }
-    if (!this.values[key]) {
-      this.values[key] = new Set<string | number>();
+    if (typeof value === 'string') {
+      if (!this.strings[key]) {
+        this.strings[key] = new Set<string>();
+      }
+      this.strings[key].add(value);
+    } else {
+      if (!this.numbers[key]) {
+        this.numbers[key] = new Set<number>();
+      }
+      this.numbers[key].add(value);
     }
-    this.values[key].add(value);
   }
 
   visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void {
+    if (parsed.displayIdInfo && Object.keys(parsed.displayIdInfo).length > 1) {
+      console.log(relativePath, parsed.displayIdInfo);
+    }
+
     const dids = getDisplayIdBlocks(parsed);
+
     for (const did of dids) {
       this.add('displayProductTypeCode', did.displayProductTypeCode);
       this.add('primaryUseCaseCode', did.primaryUseCaseCode);
@@ -173,11 +181,9 @@ class DisplayIdProductVisitor implements EdidVisitor {
           this.add('scanOrientationCode', block.scanOrientationCode);
         } else if (block.blockType === 'product_identification') {
           this.add('manufactureYear', block.manufactureYear);
-          this.add('oui', block.oui);
           this.add('ouiString', block.ouiString);
-          this.add('productCode', block.productCode);
-          this.add('productId', block.productId);
-          this.add('productIdScheme', block.productIdScheme);
+          this.add('productIdCodeLe', block.productIdCodeLe);
+          this.add('productNameAscii', block.productNameAscii);
         } else if (
           block.blockType === 'video_timing_type_1' ||
           block.blockType === 'video_timing_type_7'
@@ -192,10 +198,21 @@ class DisplayIdProductVisitor implements EdidVisitor {
   }
 
   print(): void {
-    for (const [key, values] of Object.entries(this.values).sort(([a], [b]) =>
-      caseInsensitive(a, b),
-    )) {
-      console.log(key, [...values].sort());
+    const strings: Array<[string, string[]]> = Object.entries(this.strings).map(
+      ([key, values]) => [key, ascending(values)],
+    );
+
+    const numbers: Array<[string, number[]]> = Object.entries(this.numbers).map(
+      ([key, values]) => [key, ascending(values)],
+    );
+
+    const entries: Array<[string, string[] | number[]]> = [
+      ...strings,
+      ...numbers,
+    ].sort(([a], [b]) => insensitive(a, b));
+
+    for (const [key, values] of entries) {
+      console.log(key, values);
     }
   }
 }

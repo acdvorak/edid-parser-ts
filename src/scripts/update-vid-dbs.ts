@@ -9,7 +9,7 @@ import { sortJsonc } from 'sort-jsonc';
 import toTitleCase from 'titlecase';
 
 import { sanitizeName } from '../util/names';
-import { caseInsensitive } from '../util/strings';
+import { insensitive } from '../util/strings';
 import { isTruthy } from '../util/truthy';
 import { NOTABLE_VENDORS } from '../vids/notable-const';
 
@@ -70,11 +70,11 @@ function makeMapsAndTypes(
   typesTs: string;
 } {
   const vids: string[] = [...new Set<string>(entries.map(([vid]) => vid))].sort(
-    caseInsensitive,
+    insensitive,
   );
   const names: string[] = [
     ...new Set<string>(entries.map(([, name]) => name)),
-  ].sort(caseInsensitive);
+  ].sort(insensitive);
 
   const upper = dataset.toUpperCase();
   const pascal = toTitleCase(dataset);
@@ -86,13 +86,13 @@ export const ${upper}_VENDOR_MAP = ${constJson} as const;
 
   const vidLines = [...vids]
     .filter(isTruthy)
-    .sort(caseInsensitive)
+    .sort(insensitive)
     .map((vid) => `  | ${escape(vid)}`)
     .join('\n');
 
   const nameLines = [...names]
     .filter(isTruthy)
-    .sort(caseInsensitive)
+    .sort(insensitive)
     .map((name) => `  | ${escape(name)}`)
     .join('\n');
 
@@ -347,7 +347,7 @@ async function updateLinuxhwDb(): Promise<void> {
   for await (const filePath of glob('data/*_brands.json', { cwd: ROOT_DIR })) {
     allBrandFilePaths.push(filePath);
   }
-  allBrandFilePaths.sort(caseInsensitive);
+  allBrandFilePaths.sort(insensitive);
 
   const dataSets: Array<Record<string, string[]>> = await Promise.all(
     allBrandFilePaths.map(async (filePath) => {

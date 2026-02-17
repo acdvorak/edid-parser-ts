@@ -7,12 +7,14 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { IntClosedRange } from 'type-fest';
+import type { Entries, IntClosedRange } from 'type-fest';
 
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
+import { ascending } from '../util/sort';
 import { isTruthy } from '../util/truthy';
 import { getVendorInfo } from '../vids/vendor-funcs';
 
+import { parseDisplayIdProductIdentificationDataBlock } from './displayid/displayid-productid-parser';
 import type {
   AnyDataBlock,
   AudioDataBlock,
@@ -40,18 +42,17 @@ import type {
   DisplayIdDisplayParametersDataBlock,
   DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
   DisplayIdExtensionData,
+  DisplayIdInfo,
   DisplayIdInterfaceTypeLabel,
   DisplayIdLuminanceInformationCode,
   DisplayIdLuminanceInformationLabel,
   DisplayIdNativeColorDepthCode,
   DisplayIdNativeGammaEotf,
   DisplayIdPrimaryUseCaseCode,
+  DisplayIdPrimaryUseCaseLabel,
   DisplayIdPrimaryUseCaseMap,
-  DisplayIdProductIdentificationDataBlock,
-  DisplayIdProductIdKnownOuiNumber,
-  DisplayIdProductIdKnownOuiString,
-  DisplayIdProductIdScheme,
   DisplayIdProductTypeCode,
+  DisplayIdProductTypeLabel,
   DisplayIdProductTypeMap,
   DisplayIdScanOrientationCode,
   DisplayIdScanOrientationLabel,
@@ -3306,83 +3307,6 @@ function parseDisplayIdAdaptiveSyncDataBlock(
   };
 }
 
-function parseDisplayIdProductIdentificationDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-  fallbackManufactureYear?: number,
-): DisplayIdProductIdentificationDataBlock {
-  const oui =
-    payload[0] !== undefined &&
-    payload[1] !== undefined &&
-    payload[2] !== undefined
-      ? (((payload[0] << 16) |
-          (payload[1] << 8) |
-          payload[2]) as DisplayIdProductIdKnownOuiNumber)
-      : undefined;
-  const productCode = readU16Le(payload, 3);
-
-  const yearCode = payload[10];
-  const manufactureYear = (() => {
-    if (yearCode === undefined || yearCode <= 0) {
-      return undefined;
-    }
-
-    const yearFromOffset = 2000 + yearCode;
-    const bcdTens = (yearCode >> 4) & 0x0f;
-    const bcdOnes = yearCode & 0x0f;
-    const hasValidBcdDigits = bcdTens <= 9 && bcdOnes <= 9;
-
-    const plausibleFutureYear = new Date().getUTCFullYear() + 2;
-
-    if (yearFromOffset <= plausibleFutureYear) {
-      return yearFromOffset;
-    }
-
-    if (hasValidBcdDigits) {
-      const yearFromBcd = 2000 + bcdTens * 10 + bcdOnes;
-      if (yearFromBcd <= plausibleFutureYear) {
-        return yearFromBcd;
-      }
-    }
-
-    if (
-      fallbackManufactureYear !== undefined &&
-      fallbackManufactureYear > 0 &&
-      fallbackManufactureYear <= plausibleFutureYear
-    ) {
-      return fallbackManufactureYear;
-    }
-
-    return yearFromOffset;
-  })();
-
-  const productIdScheme = payload[11] as DisplayIdProductIdScheme;
-
-  const productIdBytes = payload.slice(12);
-  const productId = productIdBytes.length
-    ? String.fromCharCode(...productIdBytes)
-        .replace(/\r?\n/g, '')
-        .split('\u0000')
-        .join('')
-        .trim()
-    : undefined;
-
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    blockType: 'product_identification',
-    oui,
-    ouiString: formatOui(oui) as DisplayIdProductIdKnownOuiString | undefined,
-    productCode,
-    manufactureYear,
-    productIdScheme,
-    productId: productId && productId.length > 0 ? productId : undefined,
-  };
-}
-
 function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
   value: number | null | undefined,
   mask: TMask,
@@ -3465,10 +3389,14 @@ function parseDisplayIdDisplayParametersDataBlock(
       audioSpeakerInformationCode,
     ),
     nativeColorChromaticity: {
-      primary1,
-      primary2,
-      primary3,
-      whitePoint,
+      redXCoords: primary1?.x,
+      redYCoords: primary1?.y,
+      greenXCoords: primary2?.x,
+      greenYCoords: primary2?.y,
+      blueXCoords: primary3?.x,
+      blueYCoords: primary3?.y,
+      whiteXCoords: whitePoint?.x,
+      whiteYCoords: whitePoint?.y,
     },
     nativeMaximumLuminanceFullCoverageCdPerM2: readF16Le(payload, 21),
     nativeMaximumLuminance10PercentRectangularCoverageCdPerM2: readF16Le(
@@ -3773,7 +3701,6 @@ function parseDisplayIdDataBlocks(
         tag,
         revision,
         payload,
-        fallbackManufactureYear,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_PARAMETERS) {
       parsedDataBlock = parseDisplayIdDisplayParametersDataBlock(
@@ -3998,7 +3925,7 @@ function parseExtensions(
   return extensions;
 }
 
-function inferColorGamut(
+function inferColorGamutFromChromaticity(
   chromaticity: ChromaticityCoordinates | undefined,
 ): ColorGamut | undefined {
   const redX = chromaticity?.redXCoords;
@@ -4119,11 +4046,152 @@ function maxDisplayIdVersion(
   return current === undefined || next > current ? next : current;
 }
 
+function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
+  let displayProductTypeLabel: DisplayIdProductTypeLabel | undefined =
+    undefined;
+  let primaryUseCaseLabel: DisplayIdPrimaryUseCaseLabel | undefined = undefined;
+  const minRefreshRateHz = new Set<number>();
+  const maxRefreshRateHz = new Set<number>();
+  let productCode: number | undefined = undefined;
+  let manufactureYear: number | undefined = undefined;
+  let productId: string | undefined = undefined;
+  let imageWidthMm: number | undefined = undefined;
+  let imageHeightMm: number | undefined = undefined;
+  let nativeHorizontalPixels: number | undefined = undefined;
+  let nativeVerticalPixels: number | undefined = undefined;
+  let nativeColorChromaticity: ChromaticityCoordinates | undefined = undefined;
+  let nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
+    undefined;
+  let displayDeviceTechnologyLabel: DisplayDeviceTechnologyLabel | undefined =
+    undefined;
+  let interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined = undefined;
+  const supportedRgbBitsPerColor = new Set<ColorChannelBitDepth>();
+  const supportedYCbCr444BitsPerColor = new Set<ColorChannelBitDepth>();
+  const supportedYCbCr422BitsPerColor = new Set<ColorChannelBitDepth>();
+  let contentProtectionCode: DisplayIdContentProtectionCode | undefined =
+    undefined;
+
+  for (const ext of extensions) {
+    const displayId = ext.displayId;
+    if (!displayId) {
+      continue;
+    }
+
+    if (displayId.displayProductTypeLabel !== 'no_product_type') {
+      displayProductTypeLabel ||= displayId.displayProductTypeLabel;
+    }
+    primaryUseCaseLabel ||= displayId.primaryUseCaseLabel;
+
+    for (const dataBlock of displayId.dataBlocks) {
+      if (dataBlock.blockType === 'adaptive_sync') {
+        for (const descriptor of dataBlock.descriptors) {
+          if (descriptor.minRefreshRateHz) {
+            minRefreshRateHz.add(descriptor.minRefreshRateHz);
+          }
+          if (descriptor.maxRefreshRateHz) {
+            maxRefreshRateHz.add(descriptor.maxRefreshRateHz);
+          }
+        }
+        continue;
+      }
+
+      if (dataBlock.blockType === 'product_identification') {
+        productCode ||= dataBlock.productIdCodeLe;
+        manufactureYear ||= dataBlock.manufactureYear;
+        productId ||= dataBlock.productNameAscii;
+        continue;
+      }
+
+      if (dataBlock.blockType === 'display_parameters') {
+        imageWidthMm ||= dataBlock.imageWidthMm;
+        imageHeightMm ||= dataBlock.imageHeightMm;
+        nativeHorizontalPixels ||= dataBlock.nativeHorizontalPixels;
+        nativeVerticalPixels ||= dataBlock.nativeVerticalPixels;
+        const chromaticity = dataBlock.nativeColorChromaticity;
+        if (
+          chromaticity &&
+          (chromaticity.redXCoords !== undefined ||
+            chromaticity.greenXCoords !== undefined ||
+            chromaticity.blueXCoords !== undefined ||
+            chromaticity.whiteXCoords !== undefined)
+        ) {
+          nativeColorChromaticity ||= chromaticity;
+        }
+        nativeColorDepthBitsPerColor ||= dataBlock.nativeColorDepthBitsPerColor;
+        displayDeviceTechnologyLabel ||= dataBlock.displayDeviceTechnologyLabel;
+        continue;
+      }
+
+      if (dataBlock.blockType === 'display_interface') {
+        interfaceTypeLabel ||= dataBlock.interfaceTypeLabel;
+        for (const bpc of dataBlock.supportedRgbBitsPerColor || []) {
+          supportedRgbBitsPerColor.add(bpc);
+        }
+        for (const bpc of dataBlock.supportedYCbCr444BitsPerColor || []) {
+          supportedYCbCr444BitsPerColor.add(bpc);
+        }
+        for (const bpc of dataBlock.supportedYCbCr422BitsPerColor || []) {
+          supportedYCbCr422BitsPerColor.add(bpc);
+        }
+        contentProtectionCode ||= dataBlock.contentProtectionCode;
+        continue;
+      }
+
+      if (dataBlock.blockType === 'display_interface_features') {
+        for (const bpc of dataBlock.supportedRgbBitsPerColor || []) {
+          supportedRgbBitsPerColor.add(bpc);
+        }
+      }
+    }
+  }
+
+  const info: DisplayIdInfo = {
+    productTypeLabel: displayProductTypeLabel,
+    primaryUseCaseLabel,
+    minRefreshRatesHz: ascending(minRefreshRateHz),
+    maxRefreshRatesHz: ascending(maxRefreshRateHz),
+    productCode,
+    manufactureYear,
+    productId,
+    imageWidthMm,
+    imageHeightMm,
+    nativeHorizontalPixels,
+    nativeVerticalPixels,
+    nativeColorChromaticity,
+    nativeColorDepthBitsPerColor,
+    displayDeviceTechnologyLabel,
+    interfaceTypeLabel,
+    supportedRgbBitsPerColor: ascending(supportedRgbBitsPerColor),
+    supportedYCbCr444BitsPerColor: ascending(supportedYCbCr444BitsPerColor),
+    supportedYCbCr422BitsPerColor: ascending(supportedYCbCr422BitsPerColor),
+    contentProtectionCode,
+  };
+
+  const entries = Object.entries(info) as Entries<DisplayIdInfo>;
+  for (const [key, value] of entries) {
+    if (value == null) {
+      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+      delete info[key];
+    }
+    if (Array.isArray(value)) {
+      if (value.length === 0) {
+        // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
+        delete info[key];
+      } else {
+        // info[key] = value.sort();
+      }
+    }
+  }
+
+  return info;
+}
+
 function buildFeatureSupport(
   baseBlock: ParsedBaseEdidBlock,
   extensions: ParsedExtensionBlock[],
   basicDisplayParams: BasicDisplayParams | undefined,
   nativeResolution: NativeResolution | undefined,
+  displayIdInfo: DisplayIdInfo | undefined,
 ): FeatureSupport {
   const colorGamuts = new Set<ColorGamut>();
 
@@ -4131,9 +4199,17 @@ function buildFeatureSupport(
     colorGamuts.add('srgb');
   }
 
-  const inferredGamut = inferColorGamut(baseBlock.chromaticity);
-  if (inferredGamut) {
-    colorGamuts.add(inferredGamut);
+  const inferredGamutFromBaseBlock: ColorGamut | undefined =
+    inferColorGamutFromChromaticity(baseBlock.chromaticity);
+  if (inferredGamutFromBaseBlock) {
+    colorGamuts.add(inferredGamutFromBaseBlock);
+    colorGamuts.add('srgb');
+  }
+
+  const inferredGamutFromDisplayId: ColorGamut | undefined =
+    inferColorGamutFromChromaticity(displayIdInfo?.nativeColorChromaticity);
+  if (inferredGamutFromDisplayId) {
+    colorGamuts.add(inferredGamutFromDisplayId);
     colorGamuts.add('srgb');
   }
 
@@ -4563,11 +4639,13 @@ export function parseEdid(
 
   const isHeaderValid = baseBlock.isHeaderValid;
   const isChecksumValid = baseBlock.isChecksumValid;
+  const displayIdInfo = buildDisplayIdInfo(extensions);
   const featureSupport = buildFeatureSupport(
     baseBlock,
     extensions,
     basicDisplayParams,
     nativeResolution,
+    displayIdInfo,
   );
 
   return {
@@ -4583,6 +4661,7 @@ export function parseEdid(
     productInfo,
     basicDisplayParams,
     nativeResolution,
+    displayIdInfo,
   };
 }
 

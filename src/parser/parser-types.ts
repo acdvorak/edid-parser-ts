@@ -927,25 +927,25 @@ export interface ChromaticityCoordinates {
   /** Blue primary x coordinate (raw 10-bit EDID value, 0-1023). */
   blueX?: number;
 
-  /** Blue primary x coordinate normalized to 0–1 (raw / 1024). */
+  /** Blue primary x coordinate normalized to 0-1 (raw / 1024). */
   blueXCoords?: number;
 
-  /** Blue primary y coordinate (raw 10-bit EDID value, 0–1023). */
+  /** Blue primary y coordinate (raw 10-bit EDID value, 0-1023). */
   blueY?: number;
 
-  /** Blue primary y coordinate normalized to 0–1 (raw / 1024). */
+  /** Blue primary y coordinate normalized to 0-1 (raw / 1024). */
   blueYCoords?: number;
 
-  /** White point x coordinate (raw 10-bit EDID value, 0–1023). */
+  /** White point x coordinate (raw 10-bit EDID value, 0-1023). */
   whiteX?: number;
 
-  /** White point x coordinate normalized to 0–1 (raw / 1024). */
+  /** White point x coordinate normalized to 0-1 (raw / 1024). */
   whiteXCoords?: number;
 
-  /** White point y coordinate (raw 10-bit EDID value, 0–1023). */
+  /** White point y coordinate (raw 10-bit EDID value, 0-1023). */
   whiteY?: number;
 
-  /** White point y coordinate normalized to 0–1 (raw / 1024). */
+  /** White point y coordinate normalized to 0-1 (raw / 1024). */
   whiteYCoords?: number;
 }
 
@@ -1669,23 +1669,6 @@ export interface DisplayIdAdaptiveSyncDataBlock extends DisplayIdDataBlockBase {
   descriptors: DisplayIdAdaptiveSyncDescriptor[];
 }
 
-export type DisplayIdProductIdScheme = 0 | 4 | 7 | 12 | 13;
-
-export type DisplayIdProductIdKnownOuiNumber =
-  | 0x0012fb
-  | 0x0e7700
-  | 0x38ec11
-  | 0x3ce624
-  | 0x4c8300
-  | 0x4f5541
-  | 0x848a59
-  | 0x8c5219
-  | 0x940bd5
-  | 0x9a0e00
-  | 0xba4159
-  | 0xe40e00
-  | 0xf68b40;
-
 export type DisplayIdProductIdKnownOuiString =
   | '00-12-FB'
   | '0E-77-00'
@@ -1703,12 +1686,12 @@ export type DisplayIdProductIdKnownOuiString =
 
 export interface DisplayIdProductIdentificationDataBlock extends DisplayIdDataBlockBase {
   blockType: 'product_identification';
-  oui?: DisplayIdProductIdKnownOuiNumber;
   ouiString?: DisplayIdProductIdKnownOuiString;
-  productCode?: number;
+  productIdCodeLe?: number;
   manufactureYear?: number;
-  productIdScheme?: DisplayIdProductIdScheme;
-  productId?: string;
+  manufactureWeek?: number;
+  productNameAscii?: string;
+  serialNumberLe?: number;
 }
 
 export type DisplayIdScanOrientationCode = 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7;
@@ -1772,12 +1755,7 @@ export interface DisplayIdDisplayParametersDataBlock extends DisplayIdDataBlockB
   colorInformationLabel?: DisplayIdColorInformationLabel;
   audioSpeakerInformationCode?: DisplayIdAudioSpeakerInformationCode;
   audioSpeakerInformationLabel?: DisplayIdAudioSpeakerInformationLabel;
-  nativeColorChromaticity?: {
-    primary1?: DisplayIdXyPoint;
-    primary2?: DisplayIdXyPoint;
-    primary3?: DisplayIdXyPoint;
-    whitePoint?: DisplayIdXyPoint;
-  };
+  nativeColorChromaticity?: ChromaticityCoordinates;
   nativeMaximumLuminanceFullCoverageCdPerM2?: number;
   nativeMaximumLuminance10PercentRectangularCoverageCdPerM2?: number;
   nativeMinimumLuminanceCdPerM2?: number;
@@ -1999,43 +1977,29 @@ export interface ParsedEdid {
 }
 
 export interface DisplayIdInfo {
-  // TODO: Aggregate the following existing data from DisplayID extension blocks
-  // and add them here. An EDID can contain multiple DisplayID extension blocks,
-  // so all of these fields should be arrays, not scalars.
-  //
-  // DisplayIdExtensionData:
-  // - displayProductTypeCode
-  // - displayProductTypeLabel
-  // - primaryUseCaseCode
-  // - primaryUseCaseLabel
-  //
-  // DisplayIdAdaptiveSyncDescriptor:
-  // - minRefreshRateHz
-  // - maxRefreshRateHz
-  //
-  // DisplayIdProductIdentificationDataBlock:
-  // - productCode
-  // - manufactureYear
-  // - productId
-  //
-  // DisplayIdDisplayParametersDataBlock:
-  // - imageWidthMm
-  // - imageHeightMm
-  // - nativeHorizontalPixels
-  // - nativeVerticalPixels
-  // - nativeColorChromaticity
-  // - nativeColorDepthBitsPerColor
-  // - displayDeviceTechnologyLabel
-  //
-  // DisplayIdDisplayInterfaceDataBlock:
-  // - interfaceTypeLabel
-  // - supportedRgbBitsPerColor
-  // - supportedYCbCr444BitsPerColor
-  // - supportedYCbCr422BitsPerColor
-  // - contentProtectionCode
-  //
-  // DisplayIdDisplayInterfaceFeaturesDataBlock:
-  // - supportedRgbBitsPerColor
+  productTypeLabel?: DisplayIdProductTypeLabel;
+  primaryUseCaseLabel?: DisplayIdPrimaryUseCaseLabel;
+
+  minRefreshRatesHz?: number[];
+  maxRefreshRatesHz?: number[];
+
+  productCode?: number;
+  manufactureYear?: number;
+  productId?: string;
+
+  imageWidthMm?: number;
+  imageHeightMm?: number;
+  nativeHorizontalPixels?: number;
+  nativeVerticalPixels?: number;
+  nativeColorChromaticity?: ChromaticityCoordinates;
+  nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
+  displayDeviceTechnologyLabel?: DisplayDeviceTechnologyLabel;
+
+  interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
+  supportedRgbBitsPerColor?: ColorChannelBitDepth[];
+  supportedYCbCr444BitsPerColor?: ColorChannelBitDepth[];
+  supportedYCbCr422BitsPerColor?: ColorChannelBitDepth[];
+  contentProtectionCode?: DisplayIdContentProtectionCode;
 }
 
 export interface ProductInfo {

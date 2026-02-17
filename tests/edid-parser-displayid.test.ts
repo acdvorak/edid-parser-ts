@@ -295,7 +295,7 @@ describe('DisplayID Parsing', () => {
       throw new Error('Expected a DisplayID product identification block.');
     }
 
-    expect(productBlock.productCode).toBe(16927);
+    expect(productBlock.productIdCodeLe).toBe(16927);
     expect(productBlock.manufactureYear).toBe(2024);
     expect(productBlock.ouiString).toBe('00-12-FB');
 
@@ -331,7 +331,7 @@ describe('DisplayID Parsing', () => {
     expect(parsed.featureSupport.colorGamuts).toContain('rec_2020');
   });
 
-  it('falls back to base EDID manufacture year for implausible DisplayID product year', () => {
+  it('omits implausible DisplayID product year', () => {
     const bytes = loadEdidBytesFromDecodedDump(
       'submodules/linuxhw-edid/Digital/Samsung/SDC41B6/529300E32015',
     );
@@ -347,7 +347,7 @@ describe('DisplayID Parsing', () => {
       throw new Error('Expected a DisplayID product identification block.');
     }
 
-    expect(productBlock.manufactureYear).toBe(2024);
+    expect(productBlock.manufactureYear).toBe(undefined);
   });
 
   it('parses DisplayID 2.0 product identification and dynamic timing fields', () => {
@@ -366,9 +366,9 @@ describe('DisplayID Parsing', () => {
     }
 
     expect(productBlock.ouiString).toBe('3C-E6-24');
-    expect(productBlock.productCode).toBe(1924);
+    expect(productBlock.productIdCodeLe).toBe(1924);
     expect(productBlock.manufactureYear).toBe(2023);
-    expect(productBlock.productId).toBe('160WQG');
+    expect(productBlock.productNameAscii).toBe('160WQG');
 
     const dynamicRangeBlock = dataBlocks.find(isDynamicRangeBlock);
     expect(dynamicRangeBlock?.blockType).toBe(
