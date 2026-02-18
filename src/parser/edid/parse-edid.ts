@@ -443,7 +443,7 @@ function getBasicDisplayParams(reader: BlockReader): BasicDisplayParams {
 
 function getChromaticityCoordinates(
   reader: BlockReader,
-): ChromaticityCoordinates {
+): ChromaticityCoordinates | undefined {
   const chromaticity: ChromaticityCoordinates = {};
   const TWO_BIT_MASK = 0x03;
   const TWO_BIT_OFF = 2;
@@ -501,6 +501,10 @@ function getChromaticityCoordinates(
     (reader.u8OrZero(WHITE_Y_MSB) << TWO_BIT_OFF) |
     (blueWhiteLsb & TWO_BIT_MASK);
   chromaticity.whiteYCoords = chromaticity.whiteY / 1024;
+
+  if (Object.values(chromaticity).every((value) => value === 0)) {
+    return undefined;
+  }
 
   return chromaticity;
 }
@@ -1504,10 +1508,10 @@ function getDtdRefreshRateHz(dtd: Dtd): number | undefined {
 }
 
 function maxBitDepth(
-  current: ColorChannelBitDepth,
+  current: ColorChannelBitDepth | undefined,
   next: ColorChannelBitDepth,
-): ColorChannelBitDepth {
-  return next > current ? next : current;
+): ColorChannelBitDepth | undefined {
+  return next > (current || 0) ? next : current;
 }
 
 function maxHdmiVersion(
@@ -1698,7 +1702,7 @@ function buildFeatureSupport(
     colorGamuts.add('srgb');
   }
 
-  let maxInputSignalBitDepth: ColorChannelBitDepth = 8;
+  let maxInputSignalBitDepth: ColorChannelBitDepth | undefined = undefined;
   let supportsHDR10 = false;
   let supportsHDR10Plus = false;
   let supportsDolbyVision = false;
@@ -1761,12 +1765,15 @@ function buildFeatureSupport(
   };
 
   addSrrRate(nativeResolution?.refreshRateHz);
+
   for (const mode of baseBlock.standardDisplayModes ?? []) {
     addSrrRate(mode.vertFreqHz);
   }
+
   for (const dtd of baseBlock.dtds ?? []) {
     addSrrRate(getDtdRefreshRateHz(dtd));
   }
+
   for (const ext of extensions) {
     if (ext.extTagByte === DISPLAYID_EXTENSION_TAG) {
       const version = parseDisplayIdVersionFromRevision(ext.revisionNumber);
@@ -1797,26 +1804,9 @@ function buildFeatureSupport(
           continue;
         }
 
-        if (dataBlock.kind === 'display_interface_features') {
-          // TODO(acdvorak)
-          // for (const depth of dataBlock.rgbColorDepth ?? []) {
-          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          // }
-          continue;
-        }
-
-        if (dataBlock.kind === 'display_interface') {
-          // TODO(acdvorak)
-          // for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
-          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          // }
-          // for (const depth of dataBlock.supportedYCbCr444BitsPerColor ?? []) {
-          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          // }
-          // for (const depth of dataBlock.supportedYCbCr422BitsPerColor ?? []) {
-          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          // }
-        }
+        // TODO(acdvorak): Aggregate values from all other `dataBlock.kind` types
+        // and populate the function-scoped variables above
+        // (maxInputSignalBitDepth, supportsHDR10, minVrrHz, etc.)
       }
     }
 
@@ -1844,12 +1834,16 @@ function buildFeatureSupport(
             dataBlock.hdmiForumFeatures !== undefined ||
             (dataBlock.maxFixedRateLink !== undefined &&
               dataBlock.maxFixedRateLink !== 'Not Supported');
-          addHdmiVersion(isHdmi21Signaled ? 2.1 : 2);
+          addHdmiVersion(isHdmi21Signaled ? 2.1 : 2.0);
         }
+
+        // TODO(acdvorak): Inspect other `dataBlock.ieeeOui` types and extract
+        // info from them too.
 
         if (dataBlock.supportsDolbyVision) {
           supportsDolbyVision = true;
         }
+
         if (dataBlock.supportsGameContentType) {
           supportsGameMode = true;
         }
@@ -1860,12 +1854,14 @@ function buildFeatureSupport(
         ) {
           maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, 10);
         }
+
         if (
           dataBlock.supportsDeepColor36 ||
           dataBlock.supportsDeepColorY420_36
         ) {
           maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, 12);
         }
+
         if (
           dataBlock.supportsDeepColor48 ||
           dataBlock.supportsDeepColorY420_48
@@ -1876,9 +1872,11 @@ function buildFeatureSupport(
         if (dataBlock.hdmiForumFeatures?.supports10bpcCompressedVideo) {
           maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, 10);
         }
+
         if (dataBlock.hdmiForumFeatures?.supports12bpcCompressedVideo) {
           maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, 12);
         }
+
         if (dataBlock.hdmiForumFeatures?.supports16bpcCompressedVideo) {
           maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, 16);
         }
@@ -1889,9 +1887,11 @@ function buildFeatureSupport(
         ) {
           supportsVRR = true;
         }
+
         if (dataBlock.hdmiForumFeatures?.supportsALLM) {
           supportsALLM = true;
         }
+
         if (
           dataBlock.vrrMinHz !== undefined ||
           dataBlock.vrrMaxHz !== undefined ||
@@ -1900,18 +1900,23 @@ function buildFeatureSupport(
         ) {
           supportsVRR = true;
         }
+
         const vendorVrrMinHz = dataBlock.vrrMinHz;
         const vendorVrrMaxHz = dataBlock.vrrMaxHz;
         const amdMinRefreshRateHz = dataBlock.amdMinRefreshRateHz;
         const amdMaxRefreshRateHz = dataBlock.amdMaxRefreshRateHz;
+
         addVrrMin(vendorVrrMinHz);
         addVrrMax(vendorVrrMaxHz);
+
         if (amdMinRefreshRateHz !== vendorVrrMinHz) {
           addVrrMin(amdMinRefreshRateHz);
         }
+
         if (amdMaxRefreshRateHz !== vendorVrrMaxHz) {
           addVrrMax(amdMaxRefreshRateHz);
         }
+
         continue;
       }
 
@@ -1938,9 +1943,11 @@ function buildFeatureSupport(
       if (dataBlock.supportsHDR10) {
         supportsHDR10 = true;
       }
+
       if (dataBlock.supportsHDR10Plus) {
         supportsHDR10Plus = true;
       }
+
       if (dataBlock.supportsDolbyVision) {
         supportsDolbyVision = true;
       }
@@ -1948,6 +1955,7 @@ function buildFeatureSupport(
       if (dataBlock.supportsAdobeRGB) {
         colorGamuts.add('adobe_rgb');
       }
+
       if (
         dataBlock.supportsBT2020RGB ||
         dataBlock.supportsBT2020YCC ||
@@ -1963,15 +1971,18 @@ function buildFeatureSupport(
       ) {
         supportsVRR = true;
       }
+
       if (dataBlock.supportsALLM || dataBlock.hdmiForumFeatures?.supportsALLM) {
         supportsALLM = true;
       }
+
       if (
         dataBlock.vrrMinHz !== undefined ||
         dataBlock.vrrMaxHz !== undefined
       ) {
         supportsVRR = true;
       }
+
       addVrrMin(dataBlock.vrrMinHz);
       addVrrMax(dataBlock.vrrMaxHz);
     }

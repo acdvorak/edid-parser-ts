@@ -10,8 +10,10 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
+import type { EdidVendorId, EdidVendorName, ParsedEdid } from '../../../src';
 import { isVendorBlock } from '../../../src/parser/edid/edid-parser-utils-internal';
 import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
@@ -33,6 +35,24 @@ function buildBlock(prefix: number[]): number[] {
 }
 
 describe('EDID Error Handling and Edge Cases', () => {
+  describe('Empty or Invalid Bytes', () => {
+    it('should return a mostly-empty object when empty bytes are passed', () => {
+      const parsed = parseEdid([]);
+      expect(parsed).toMatchObject<PartialDeep<ParsedEdid>>({
+        bytes: new Uint8Array([]),
+        vendorInfo: {
+          // TODO(acdvorak): Add these invalid values to the type unions?
+          vid: '000' as EdidVendorId,
+          goodName: '000' as EdidVendorName,
+        },
+        featureSupport: {
+          maxInputSignalBitDepth: undefined,
+          colorGamuts: [],
+        },
+      });
+    });
+  });
+
   describe('Invalid EDID Headers', () => {
     it('should handle completely invalid header', () => {
       const invalidEdid = buildBlock([

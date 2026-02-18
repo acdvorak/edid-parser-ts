@@ -53,7 +53,7 @@ export interface FeatureSupport {
    * - 10-bit = practical "deep color" baseline (common for HDR)
    * - 12-bit = higher-precision input (less commonly end-to-end)
    */
-  maxInputSignalBitDepth: ColorChannelBitDepth;
+  maxInputSignalBitDepth?: ColorChannelBitDepth;
 
   supportsHDR10: boolean;
   supportsHDR10Plus: boolean;

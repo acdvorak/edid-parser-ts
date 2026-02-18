@@ -882,12 +882,7 @@ export interface IeeeOuiTypeMap {
     readonly string: 'HDMI14';
     readonly value: 0x000c03;
   };
-  // TODO(acdvorak): Why are there two duplicate values?
-  readonly HDMI20: {
-    readonly string: 'HDMI20';
-    readonly value: 0xc45dd8;
-  };
-  // TODO(acdvorak): Why are there two duplicate values?
+  /** HDMI 2.0 and later. */
   readonly HDMI_FORUM: {
     readonly string: 'HDMI FORUM';
     readonly value: 0xc45dd8;
