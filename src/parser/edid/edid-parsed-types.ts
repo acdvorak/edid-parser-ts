@@ -3,7 +3,7 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { MergedVendorId } from '../../../gen/vids/merged-vid-types';
+import type { EdidVendorId } from '../../../gen/vids/merged-vid-types';
 import type { VendorInfo } from '../../vendor/vendor-types';
 import type * as DisplayId from '../displayid/index';
 
@@ -141,7 +141,7 @@ export interface ParsedBaseEdidBlock {
   headerValidity?: 'OK' | 'ERROR';
 
   /** 3-letter manufacturer/vendor ID decoded from EDID (e.g. "SAM", "DEL"). */
-  vendorId: MergedVendorId;
+  vendorId: EdidVendorId;
 
   /** EDID major version (typically 1). */
   edidVersion?: number;

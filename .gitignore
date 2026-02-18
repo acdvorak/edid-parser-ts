@@ -9,3 +9,5 @@ out/
 sysinfo*.json
 
 /dumps
+
+src/import-public-api-test.ts

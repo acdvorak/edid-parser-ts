@@ -9,7 +9,7 @@
 
 import type { Entries } from 'type-fest';
 
-import type { MergedVendorId } from '../../../gen/vids/merged-vid-types';
+import type { EdidVendorId } from '../../../gen/vids/merged-vid-types';
 import { ascending } from '../../util/sort';
 import { isTruthy } from '../../util/truthy';
 import { getVendorInfo } from '../../vendor/get-vendor-info';
@@ -294,7 +294,7 @@ function getEdidRevision(reader: BlockReader): number {
  * "SAM" // Samsung
  * "SNY" // Sony
  */
-function getVendorId(reader: BlockReader): MergedVendorId {
+function getVendorId(reader: BlockReader): EdidVendorId {
   const FIVE_BIT_LETTER_MASK = 0x1f;
   const EISA_ID_BYTE1 = 8;
   const EISA_ID_BYTE2 = 9;
@@ -319,7 +319,7 @@ function getVendorId(reader: BlockReader): MergedVendorId {
     intToAscii(secondLetter) +
     intToAscii(thirdLetter);
 
-  return vid as MergedVendorId;
+  return vid as EdidVendorId;
 }
 
 function getProductCode(reader: BlockReader): number {

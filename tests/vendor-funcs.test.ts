@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { HWDATA_VENDOR_MAP } from '../gen/vids/hwdata-const';
 import { LANSWEEPER_VENDOR_MAP } from '../gen/vids/lansweeper-const';
 import { LINUXHW_VENDOR_MAP } from '../gen/vids/linuxhw-const';
-import type { MergedVendorId } from '../gen/vids/merged-vid-types';
+import type { EdidVendorId } from '../gen/vids/merged-vid-types';
 import { getVendorInfo } from '../src/vendor/get-vendor-info';
 import { NOTABLE_VENDORS } from '../src/vendor/notable-const-internal';
 
@@ -73,7 +73,7 @@ describe('getVendorInfo', () => {
       const lansweeperName = MAPS.lansweeper[vid] ?? null;
       const hwdataName = MAPS.hwdata[vid] ?? null;
 
-      const info = getVendorInfo(vid as MergedVendorId);
+      const info = getVendorInfo(vid as EdidVendorId);
       const expectedGoodName =
         notableShortName || linuxhwName || lansweeperName || hwdataName || vid;
 
@@ -82,7 +82,7 @@ describe('getVendorInfo', () => {
   );
 
   it('returns the VID itself for unknown/invalid values', () => {
-    const info = getVendorInfo('XXX' as MergedVendorId);
+    const info = getVendorInfo('XXX' as EdidVendorId);
 
     expect(info).toEqual({
       vid: 'XXX',

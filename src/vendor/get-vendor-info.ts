@@ -17,14 +17,14 @@ import type {
   LinuxhwVendorName,
 } from '../../gen/vids/linuxhw-types';
 import type {
-  MergedVendorId,
-  MergedVendorName,
+  EdidVendorId,
+  EdidVendorName,
 } from '../../gen/vids/merged-vid-types';
 
 import { NOTABLE_VENDORS } from './notable-const-internal';
 import type { VendorInfo } from './vendor-types';
 
-export function getVendorInfo(vid: MergedVendorId): VendorInfo {
+export function getVendorInfo(vid: EdidVendorId): VendorInfo {
   const notable = NOTABLE_VENDORS.find((vendor) => vendor.vid === vid) || null;
 
   const linuxhwName: LinuxhwVendorName | null =
@@ -34,7 +34,7 @@ export function getVendorInfo(vid: MergedVendorId): VendorInfo {
   const hwdataName: HwdataVendorName | null =
     HWDATA_VENDOR_MAP[vid as HwdataVendorId] || null;
 
-  const goodName: MergedVendorName =
+  const goodName: EdidVendorName =
     notable?.shortName || linuxhwName || lansweeperName || hwdataName || vid;
   const shortBrandName: AcdVendorName | null = notable?.shortName || null;
 

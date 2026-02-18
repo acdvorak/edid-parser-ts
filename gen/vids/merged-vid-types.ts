@@ -1,5 +1,5 @@
 /** Vendor IDs from the "merged" dataset. */
-export type MergedVendorId =
+export type EdidVendorId =
   | "AAA"
   | "AAE"
   | "AAM"
@@ -2735,7 +2735,7 @@ export type MergedVendorId =
 ;
 
 /** Vendor names from the "merged" dataset. */
-export type MergedVendorName =
+export type EdidVendorName =
   | "2-Tel BV"
   | "21st Century Entertainment"
   | "3Com Corp."

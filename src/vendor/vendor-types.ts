@@ -3,8 +3,8 @@ import type { HwdataVendorName } from '../../gen/vids/hwdata-types';
 import type { LansweeperVendorName } from '../../gen/vids/lansweeper-types';
 import type { LinuxhwVendorName } from '../../gen/vids/linuxhw-types';
 import type {
-  MergedVendorId,
-  MergedVendorName,
+  EdidVendorId,
+  EdidVendorName,
 } from '../../gen/vids/merged-vid-types';
 
 export type * from '../../gen/vids/acd-types';
@@ -17,7 +17,7 @@ export interface VendorInfo {
   /**
    * 3-letter EDID Vendor ID, aka PNP ID.
    */
-  vid: MergedVendorId;
+  vid: EdidVendorId;
 
   /**
    * Highest-quality name selected from the available datasets:
@@ -27,7 +27,7 @@ export interface VendorInfo {
    * 3. {@link lansweeperName}
    * 4. {@link hwdataName} (⚠️ lowest quality)
    */
-  goodName: MergedVendorName;
+  goodName: EdidVendorName;
 
   /**
    * Short, UI-friendly brand name according to me (Andrew C. Dvorak).
