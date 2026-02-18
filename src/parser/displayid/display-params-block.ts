@@ -8,7 +8,7 @@ import type { DisplayIdDataBlockBase } from '../parser-types';
 export const DISPLAYID_DISPLAY_PARAMS_TAG = 0x21 as const;
 
 export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
-  blockType: 'display_parameters';
+  kind: 'display_parameters';
 
   tag: typeof DISPLAYID_DISPLAY_PARAMS_TAG;
 
@@ -322,7 +322,7 @@ function parseDisplayParamsBlockImpl(
   const nativeGammaEotf = decodeGammaEotf(blockBytes[0x1f]! >>> 0);
 
   return {
-    blockType: 'display_parameters',
+    kind: 'display_parameters',
 
     tag,
     revision,

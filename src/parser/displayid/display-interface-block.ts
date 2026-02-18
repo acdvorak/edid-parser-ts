@@ -15,7 +15,7 @@ const TOTAL_BLOCK_BYTE_LENGTH = 3 + PAYLOAD_BYTE_LENGTH;
 
 /** Parsed Display Interface Data Block (DisplayID v1.3). */
 export interface DisplayInterfaceDataBlock {
-  blockType: 'display_interface';
+  kind: 'display_interface';
 
   /** Block tag code (must be 0x0F). */
   tag: typeof DISPLAYID_DISPLAY_INTERFACE_DATA_TAG;
@@ -471,7 +471,7 @@ export function parseDisplayInterfaceDataBlock(
   const rawBytes = bytes.slice(offset, offset + TOTAL_BLOCK_BYTE_LENGTH);
 
   const out: DisplayInterfaceDataBlock = {
-    blockType: 'display_interface',
+    kind: 'display_interface',
     tag,
     revision,
 

@@ -11,7 +11,7 @@ import { readU16LE, readU32LE } from '../parser-utils';
 export const DISPLAYID_PRODUCT_ID_TAG = 0x20 as const;
 
 export interface ProductIdBlock extends DisplayIdDataBlockBase {
-  blockType: 'product_identification';
+  kind: 'product_identification';
   tag: typeof DISPLAYID_PRODUCT_ID_TAG;
   ouiString?: DisplayIdProductIdKnownOuiString;
   productIdCodeLe?: number;
@@ -363,7 +363,7 @@ export function parseProductIdBlock(
   }
 
   return {
-    blockType: 'product_identification',
+    kind: 'product_identification',
 
     tag,
     revision,

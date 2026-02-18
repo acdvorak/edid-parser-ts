@@ -1648,12 +1648,12 @@ export interface DisplayIdDataBlockBase {
 }
 
 export interface DisplayIdTimingDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'video_timing_type_1' | 'video_timing_type_7';
+  kind: 'video_timing_type_1' | 'video_timing_type_7';
   detailedTimings: DisplayIdDetailedTiming[];
 }
 
 export interface DisplayIdDynamicVideoTimingRangeLimitsDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'dynamic_video_timing_range_limits';
+  kind: 'dynamic_video_timing_range_limits';
   minPixelClockKhz?: number;
   maxPixelClockKhz?: number;
   minVerticalRefreshRateHz?: number;
@@ -1662,7 +1662,7 @@ export interface DisplayIdDynamicVideoTimingRangeLimitsDataBlock extends Display
 }
 
 export interface DisplayIdAdaptiveSyncDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'adaptive_sync';
+  kind: 'adaptive_sync';
   descriptors: DisplayIdAdaptiveSyncDescriptor[];
 }
 
@@ -1705,7 +1705,7 @@ export type DisplayIdContentProtectionCode = 0 | 1;
 export type DisplayIdSpreadSpectrumCode = 32 | 34 | 35;
 
 export interface DisplayIdDisplayInterfaceDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'display_interface';
+  kind: 'display_interface';
   interfaceTypeCode?: DisplayIdInterfaceTypeCode;
   interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
   numberOfLinks?: number;
@@ -1727,7 +1727,7 @@ export interface DisplayIdDisplayInterfaceDataBlock extends DisplayIdDataBlockBa
 export type DisplayIdSupportedRgbBitsPerColorCode = 2 | 4 | 6 | 7;
 
 export interface DisplayIdDisplayInterfaceFeaturesDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'display_interface_features';
+  kind: 'display_interface_features';
 
   /**
    * Bit mask:
@@ -1744,12 +1744,12 @@ export interface DisplayIdDisplayInterfaceFeaturesDataBlock extends DisplayIdDat
 }
 
 export interface DisplayIdCta861DataBlock extends DisplayIdDataBlockBase {
-  blockType: 'cta_861';
+  kind: 'cta_861';
   ctaDataBlocks: AnyDataBlock[];
 }
 
 export interface DisplayIdUnknownDataBlock extends DisplayIdDataBlockBase {
-  blockType: 'unknown';
+  kind: 'unknown';
 }
 
 export type DisplayIdDataBlock =

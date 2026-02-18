@@ -10,7 +10,7 @@ export const DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG = 0x25 as const;
  * Parsed representation of the DisplayID 2.0 Dynamic Video Timing Range Limits Data Block.
  */
 export interface DynamicVideoTimingRangeLimitsDataBlock {
-  blockType: 'dynamic_video_timing_range_limits';
+  kind: 'dynamic_video_timing_range_limits';
 
   /**
    * Data block tag byte. Must be 0x25.
@@ -203,7 +203,7 @@ export function parseDynamicVideoTimingRangeLimitsDataBlock(
       : SeamlessDynamicVideoTimingSupportEnum.not_supported;
 
   return {
-    blockType: 'dynamic_video_timing_range_limits',
+    kind: 'dynamic_video_timing_range_limits',
     tag: DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG,
     revision,
     reserved_7_3,

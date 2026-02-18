@@ -5,13 +5,17 @@ export const DISPLAYID_TYPE_3_TIMING_SHORT_TAG = 0x05 as const;
 
 /** A Type III Timing Data Block payload: 1..82 descriptors. */
 export interface Type3TimingShortBlock {
-  blockType: 'type_3_timing_short';
+  kind: 'type_3_timing_short';
+
   /** Block tag. Always 0x05. */
   tag: typeof DISPLAYID_TYPE_3_TIMING_SHORT_TAG;
+
   /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
+
   /** Payload length from header byte 0x02. */
   payloadLength: number;
+
   /** Descriptors in priority order. */
   descriptors: Type3ShortTimingDescriptor[];
 }
@@ -131,7 +135,7 @@ export function parseType3TimingShortBlock(
   }
 
   return {
-    blockType: 'type_3_timing_short',
+    kind: 'type_3_timing_short',
     tag: DISPLAYID_TYPE_3_TIMING_SHORT_TAG,
     revision,
     payloadLength,

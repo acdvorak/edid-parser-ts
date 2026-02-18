@@ -65,12 +65,12 @@ function patchAmdVsdbRefreshRange(
 
 function isTimingType1Block(
   block: unknown,
-): block is DisplayIdTimingDataBlock & { blockType: 'video_timing_type_1' } {
+): block is DisplayIdTimingDataBlock & { kind: 'video_timing_type_1' } {
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'video_timing_type_1'
+    'kind' in block &&
+    block.kind === 'video_timing_type_1'
   );
 }
 
@@ -80,8 +80,8 @@ function isDynamicRangeBlock(
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'dynamic_video_timing_range_limits'
+    'kind' in block &&
+    block.kind === 'dynamic_video_timing_range_limits'
   );
 }
 
@@ -91,8 +91,8 @@ function isDisplayInterfaceBlock(
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'display_interface'
+    'kind' in block &&
+    block.kind === 'display_interface'
   );
 }
 
@@ -102,8 +102,8 @@ function isColorCharacteristicsBlock(
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'color_characteristics'
+    'kind' in block &&
+    block.kind === 'color_characteristics'
   );
 }
 
@@ -113,8 +113,8 @@ function isDisplayInterfaceFeaturesBlock(
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'display_interface_features'
+    'kind' in block &&
+    block.kind === 'display_interface_features'
   );
 }
 
@@ -122,8 +122,8 @@ function isProductIdentificationBlock(block: unknown): block is ProductIdBlock {
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'product_identification'
+    'kind' in block &&
+    block.kind === 'product_identification'
   );
 }
 
@@ -131,8 +131,8 @@ function isDisplayParametersBlock(block: unknown): block is DisplayParamsBlock {
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'display_parameters'
+    'kind' in block &&
+    block.kind === 'display_parameters'
   );
 }
 
@@ -140,8 +140,8 @@ function isCta861Block(block: unknown): block is DisplayIdCta861DataBlock {
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'cta_861'
+    'kind' in block &&
+    block.kind === 'cta_861'
   );
 }
 
@@ -182,8 +182,8 @@ function isAdaptiveSyncBlock(
   return (
     typeof block === 'object' &&
     block !== null &&
-    'blockType' in block &&
-    block.blockType === 'adaptive_sync'
+    'kind' in block &&
+    block.kind === 'adaptive_sync'
   );
 }
 
@@ -205,7 +205,7 @@ describe('DisplayID Parsing', () => {
 
     const timingBlock =
       extension.displayId?.dataBlocks.find(isTimingType1Block);
-    expect(timingBlock?.blockType).toBe('video_timing_type_1');
+    expect(timingBlock?.kind).toBe('video_timing_type_1');
     if (!timingBlock) {
       throw new Error('Expected a DisplayID Type 1 timing block.');
     }
@@ -231,7 +231,7 @@ describe('DisplayID Parsing', () => {
     );
     const rangeBlock = dataBlocks.find(isDynamicRangeBlock);
 
-    expect(rangeBlock?.blockType).toBe('dynamic_video_timing_range_limits');
+    expect(rangeBlock?.kind).toBe('dynamic_video_timing_range_limits');
     if (!rangeBlock) {
       throw new Error(
         'Expected a DisplayID dynamic timing range limits block.',
@@ -260,7 +260,7 @@ describe('DisplayID Parsing', () => {
     const interfaceBlock = extension?.displayId?.dataBlocks.find(
       isDisplayInterfaceBlock,
     );
-    expect(interfaceBlock?.blockType).toBe('display_interface');
+    expect(interfaceBlock?.kind).toBe('display_interface');
     if (!interfaceBlock) {
       throw new Error('Expected a DisplayID display interface block.');
     }
@@ -273,7 +273,7 @@ describe('DisplayID Parsing', () => {
     const colorBlock = extension?.displayId?.dataBlocks.find(
       isColorCharacteristicsBlock,
     );
-    expect(colorBlock?.blockType).toBe('color_characteristics');
+    expect(colorBlock?.kind).toBe('color_characteristics');
     if (!colorBlock) {
       throw new Error('Expected a DisplayID color characteristics block.');
     }
@@ -293,7 +293,7 @@ describe('DisplayID Parsing', () => {
     const productBlock = parsed.extensions
       .flatMap((ext) => ext.displayId?.dataBlocks ?? [])
       .find(isProductIdentificationBlock);
-    expect(productBlock?.blockType).toBe('product_identification');
+    expect(productBlock?.kind).toBe('product_identification');
     if (!productBlock) {
       throw new Error('Expected a DisplayID product identification block.');
     }
@@ -305,7 +305,7 @@ describe('DisplayID Parsing', () => {
     const parametersBlock = parsed.extensions
       .flatMap((ext) => ext.displayId?.dataBlocks ?? [])
       .find(isDisplayParametersBlock);
-    expect(parametersBlock?.blockType).toBe('display_parameters');
+    expect(parametersBlock?.kind).toBe('display_parameters');
     if (!parametersBlock) {
       throw new Error('Expected a DisplayID display parameters block.');
     }
@@ -318,7 +318,7 @@ describe('DisplayID Parsing', () => {
     const adaptiveSyncBlock = parsed.extensions
       .flatMap((ext) => ext.displayId?.dataBlocks ?? [])
       .find(isAdaptiveSyncBlock);
-    expect(adaptiveSyncBlock?.blockType).toBe('adaptive_sync');
+    expect(adaptiveSyncBlock?.kind).toBe('adaptive_sync');
     if (!adaptiveSyncBlock) {
       throw new Error('Expected a DisplayID adaptive-sync block.');
     }
@@ -345,7 +345,7 @@ describe('DisplayID Parsing', () => {
     const productBlock = parsed.extensions
       .flatMap((ext) => ext.displayId?.dataBlocks ?? [])
       .find(isProductIdentificationBlock);
-    expect(productBlock?.blockType).toBe('product_identification');
+    expect(productBlock?.kind).toBe('product_identification');
     if (!productBlock) {
       throw new Error('Expected a DisplayID product identification block.');
     }
@@ -363,7 +363,7 @@ describe('DisplayID Parsing', () => {
     );
 
     const productBlock = dataBlocks.find(isProductIdentificationBlock);
-    expect(productBlock?.blockType).toBe('product_identification');
+    expect(productBlock?.kind).toBe('product_identification');
     if (!productBlock) {
       throw new Error('Expected a DisplayID product identification block.');
     }
@@ -374,9 +374,7 @@ describe('DisplayID Parsing', () => {
     expect(productBlock.productNameAscii).toBe('160WQG');
 
     const dynamicRangeBlock = dataBlocks.find(isDynamicRangeBlock);
-    expect(dynamicRangeBlock?.blockType).toBe(
-      'dynamic_video_timing_range_limits',
-    );
+    expect(dynamicRangeBlock?.kind).toBe('dynamic_video_timing_range_limits');
     if (!dynamicRangeBlock) {
       throw new Error(
         'Expected a DisplayID dynamic timing range limits data block.',
@@ -400,7 +398,7 @@ describe('DisplayID Parsing', () => {
     );
 
     const parametersBlock = dataBlocks.find(isDisplayParametersBlock);
-    expect(parametersBlock?.blockType).toBe('display_parameters');
+    expect(parametersBlock?.kind).toBe('display_parameters');
     if (!parametersBlock) {
       throw new Error('Expected a DisplayID display parameters block.');
     }
@@ -435,7 +433,7 @@ describe('DisplayID Parsing', () => {
     expect(parametersBlock.nativeGammaEotf.gamma).toBeCloseTo(2.2, 2);
 
     const adaptiveSyncBlock = dataBlocks.find(isAdaptiveSyncBlock);
-    expect(adaptiveSyncBlock?.blockType).toBe('adaptive_sync');
+    expect(adaptiveSyncBlock?.kind).toBe('adaptive_sync');
     if (!adaptiveSyncBlock) {
       throw new Error('Expected a DisplayID adaptive-sync block.');
     }
@@ -443,7 +441,7 @@ describe('DisplayID Parsing', () => {
     expect(adaptiveSyncBlock.descriptors[1]?.maxRefreshRateHz).toBe(120);
 
     const ctaBlock = dataBlocks.find(isCta861Block);
-    expect(ctaBlock?.blockType).toBe('cta_861');
+    expect(ctaBlock?.kind).toBe('cta_861');
     if (!ctaBlock) {
       throw new Error('Expected a DisplayID CTA-861 block.');
     }
@@ -495,9 +493,7 @@ describe('DisplayID Parsing', () => {
     const interfaceFeaturesBlock = dataBlocks.find(
       isDisplayInterfaceFeaturesBlock,
     );
-    expect(interfaceFeaturesBlock?.blockType).toBe(
-      'display_interface_features',
-    );
+    expect(interfaceFeaturesBlock?.kind).toBe('display_interface_features');
     if (!interfaceFeaturesBlock) {
       throw new Error(
         'Expected a DisplayID display interface features data block.',
@@ -511,7 +507,7 @@ describe('DisplayID Parsing', () => {
     ]);
 
     const ctaBlock = dataBlocks.find(isCta861Block);
-    expect(ctaBlock?.blockType).toBe('cta_861');
+    expect(ctaBlock?.kind).toBe('cta_861');
     if (!ctaBlock) {
       throw new Error('Expected a DisplayID CTA-861 block.');
     }
@@ -562,9 +558,7 @@ describe('DisplayID Parsing', () => {
     const interfaceFeaturesBlock = dataBlocks.find(
       isDisplayInterfaceFeaturesBlock,
     );
-    expect(interfaceFeaturesBlock?.blockType).toBe(
-      'display_interface_features',
-    );
+    expect(interfaceFeaturesBlock?.kind).toBe('display_interface_features');
     if (!interfaceFeaturesBlock) {
       throw new Error(
         'Expected a DisplayID display interface features data block.',
@@ -588,7 +582,7 @@ describe('DisplayID Parsing', () => {
     );
 
     const hasUnknown2a = extensionWithUseCase?.displayId?.dataBlocks.some(
-      (block) => block.blockType === 'unknown' && block.tag === 0x2a,
+      (block) => block.kind === 'unknown' && block.tag === 0x2a,
     );
     expect(hasUnknown2a).toBe(true);
   });

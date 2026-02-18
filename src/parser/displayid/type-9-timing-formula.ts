@@ -14,7 +14,7 @@ export const DISPLAYID_TYPE_9_TIMING_FORMULA_TAG = 0x24 as const;
  * Parses one block containing N 6-byte formula-based timing descriptors.
  */
 export interface Type9FormulaBasedTimingBlock {
-  blockType: 'type_9_timing_formula';
+  kind: 'type_9_timing_formula';
 
   /** Data block tag byte. Always 0x24. */
   tag: typeof DISPLAYID_TYPE_9_TIMING_FORMULA_TAG;
@@ -134,7 +134,7 @@ export function parseType9FormulaBasedTimingBlock(
   }
 
   return {
-    blockType: 'type_9_timing_formula',
+    kind: 'type_9_timing_formula',
     tag: DISPLAYID_TYPE_9_TIMING_FORMULA_TAG,
     revision,
     payloadLength,

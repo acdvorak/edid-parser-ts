@@ -13,7 +13,7 @@ export const DISPLAYID_CTA_861_TAG = 0x81 as const;
  * inside a DisplayID data block payload.
  */
 export interface Cta861DisplayIdDataBlock {
-  blockType: 'cta_861_displayid';
+  kind: 'cta_861_displayid';
 
   /** DisplayID block identification code. Always 0x81. */
   tag: typeof DISPLAYID_CTA_861_TAG;
@@ -142,7 +142,7 @@ export function parseCta861DataBlock(
   );
 
   return {
-    blockType: 'cta_861_displayid',
+    kind: 'cta_861_displayid',
     tag: DISPLAYID_CTA_861_TAG,
     revision,
     reserved,

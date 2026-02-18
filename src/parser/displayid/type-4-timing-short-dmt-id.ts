@@ -5,7 +5,7 @@ export const DISPLAYID_TYPE_4_TIMING_SHORT_TAG = 0x06 as const;
 
 /** A Type IV Timing Data Block payload: 1..248 timing codes. */
 export interface Type4TimingShortBlock {
-  blockType: 'type_4_timing_short';
+  kind: 'type_4_timing_short';
 
   /** Block tag. Always 0x06. */
   tag: typeof DISPLAYID_TYPE_4_TIMING_SHORT_TAG;
@@ -73,7 +73,7 @@ export function parseType4TimingShortBlock(
   }
 
   return {
-    blockType: 'type_4_timing_short',
+    kind: 'type_4_timing_short',
     tag: DISPLAYID_TYPE_4_TIMING_SHORT_TAG,
     revision,
     codeType: enumOf(Type4TimingCodeTypeEnum, codeType),

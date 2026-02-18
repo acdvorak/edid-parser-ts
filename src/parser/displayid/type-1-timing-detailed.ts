@@ -7,14 +7,17 @@ export const DISPLAYID_TYPE_1_TIMING_DETAILED_TAG = 0x03 as const;
 
 /** A Type I Timing Data Block payload: 1..12 descriptors. */
 export interface Type1TimingDetailedBlock {
-  blockType: 'type_1_timing_detailed';
+  kind: 'type_1_timing_detailed';
 
   /** Block tag. Always 0x03. */
   tag: typeof DISPLAYID_TYPE_1_TIMING_DETAILED_TAG;
+
   /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
+
   /** Payload length from header byte 0x02. */
   payloadLength: number;
+
   /** Descriptors in priority order. */
   descriptors: Type1DetailedTimingDescriptor[];
 }
@@ -184,7 +187,7 @@ export function parseType1TimingDetailedBlock(
   }
 
   return {
-    blockType: 'type_1_timing_detailed',
+    kind: 'type_1_timing_detailed',
     tag: DISPLAYID_TYPE_1_TIMING_DETAILED_TAG,
     revision,
     payloadLength,

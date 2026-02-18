@@ -5,7 +5,7 @@ export const DISPLAYID_TYPE_6_TIMING_DETAILED_TAG = 0x13 as const;
 
 /** A Type VI Timing Data Block containing mixed 14-byte and 17-byte descriptors. */
 export interface Type5TimingDetailedBlock {
-  blockType: 'type_5_timing_detailed';
+  kind: 'type_6_timing_detailed';
 
   /** Block tag. Always 0x13. */
   tag: typeof DISPLAYID_TYPE_6_TIMING_DETAILED_TAG;
@@ -239,7 +239,7 @@ export function parseType5TimingDetailedBlock(
   }
 
   return {
-    blockType: 'type_5_timing_detailed',
+    kind: 'type_6_timing_detailed',
     tag: DISPLAYID_TYPE_6_TIMING_DETAILED_TAG,
     revision,
     payloadLength,

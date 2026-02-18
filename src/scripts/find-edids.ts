@@ -140,14 +140,14 @@ class DisplayIdProductVisitor implements EdidVisitor {
       this.add('primaryUseCaseCode', did.primaryUseCaseCode);
 
       did.dataBlocks.forEach((block) => {
-        if (block.blockType === 'adaptive_sync') {
+        if (block.kind === 'adaptive_sync') {
           // TODO
           // block.descriptors.map((desc) => desc.maxRefreshRateHz);
-        } else if (block.blockType === 'display_interface') {
+        } else if (block.kind === 'display_interface') {
           this.add('interfaceTypeCode', block.interfaceTypeCode);
           this.add('contentProtectionCode', block.contentProtectionCode);
           this.add('spreadSpectrumCode', block.spreadSpectrumCode);
-        } else if (block.blockType === 'display_interface_features') {
+        } else if (block.kind === 'display_interface_features') {
           this.add(
             'colorSpaceEotfCombinationBitmap',
             block.colorSpaceEotfCombinationBitmap,
@@ -156,16 +156,16 @@ class DisplayIdProductVisitor implements EdidVisitor {
             'supportedRgbBitsPerColorCode',
             block.supportedRgbBitsPerColorCode,
           );
-        } else if (block.blockType === 'display_parameters') {
+        } else if (block.kind === 'display_parameters') {
           // TODO(acdvorak)
-        } else if (block.blockType === 'product_identification') {
+        } else if (block.kind === 'product_identification') {
           this.add('manufactureYear', block.manufactureYear);
           this.add('ouiString', block.ouiString);
           this.add('productIdCodeLe', block.productIdCodeLe);
           this.add('productNameAscii', block.productNameAscii);
         } else if (
-          block.blockType === 'video_timing_type_1' ||
-          block.blockType === 'video_timing_type_7'
+          block.kind === 'video_timing_type_1' ||
+          block.kind === 'video_timing_type_7'
         ) {
           block.detailedTimings.forEach((timing) => {
             this.add('detailedTimings.aspectRatioCode', timing.aspectRatioCode);

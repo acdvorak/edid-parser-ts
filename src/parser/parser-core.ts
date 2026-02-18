@@ -2975,12 +2975,12 @@ function parseDisplayIdTimingDataBlock(
   revision: number,
   payload: Uint8ClampedArray,
 ): DisplayIdTimingDataBlock {
-  const blockType =
+  const kind =
     tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_1
       ? 'video_timing_type_1'
       : 'video_timing_type_7';
   const pixelClockDivisor =
-    blockType === 'video_timing_type_1'
+    kind === 'video_timing_type_1'
       ? 100 // 10 kHz units
       : 1000; // 1 kHz units
 
@@ -3004,7 +3004,7 @@ function parseDisplayIdTimingDataBlock(
     revision,
     payloadLength: payload.length,
     rawPayload: payload,
-    blockType,
+    kind,
     detailedTimings,
   };
 }
@@ -3021,7 +3021,7 @@ function parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
     revision,
     payloadLength: payload.length,
     rawPayload: payload,
-    blockType: 'dynamic_video_timing_range_limits',
+    kind: 'dynamic_video_timing_range_limits',
     minPixelClockKhz:
       minPixelClockRaw !== undefined ? minPixelClockRaw + 1 : undefined,
     maxPixelClockKhz:
@@ -3068,7 +3068,7 @@ function parseDisplayIdAdaptiveSyncDataBlock(
     revision,
     payloadLength: payload.length,
     rawPayload: payload,
-    blockType: 'adaptive_sync',
+    kind: 'adaptive_sync',
     descriptors,
   };
 }
@@ -3124,7 +3124,7 @@ function parseDisplayIdDisplayInterfaceDataBlock(
     revision,
     payloadLength: payload.length,
     rawPayload: payload,
-    blockType: 'display_interface',
+    kind: 'display_interface',
     interfaceTypeCode,
     interfaceTypeLabel,
     numberOfLinks,
@@ -3154,7 +3154,7 @@ function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
     revision,
     payloadLength: payload.length,
     rawPayload: payload,
-    blockType: 'display_interface_features',
+    kind: 'display_interface_features',
     supportedRgbBitsPerColorCode,
     supportedRgbBitsPerColor: decodeDisplayIdInterfaceFeaturesBpc(
       supportedRgbBitsPerColorCode,
@@ -3270,7 +3270,7 @@ function parseDisplayIdCta861DataBlock(
     revision,
     payloadLength: payload.length,
     rawPayload: payload,
-    blockType: 'cta_861',
+    kind: 'cta_861',
     ctaDataBlocks: parseCtaDataBlocksFromDisplayIdPayload(
       payload,
       reader,
@@ -3386,7 +3386,7 @@ function parseDisplayIdDataBlocks(
         payload,
       );
     } else if (tag === DISPLAYID_DATA_BLOCK_TAG.CTA_861) {
-      // TODO(acdvorak): ⚠️ ⚠️ ⚠️
+      // ✅
       parsedDataBlock = parseDisplayIdCta861DataBlock(
         tag,
         revision,
@@ -3401,7 +3401,7 @@ function parseDisplayIdDataBlocks(
         revision,
         payloadLength: payload.length,
         rawPayload: payload,
-        blockType: 'unknown',
+        kind: 'unknown',
       };
     }
 
@@ -3741,7 +3741,7 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
     primaryUseCaseLabel ||= did.primaryUseCaseLabel;
 
     for (const dataBlock of did.dataBlocks) {
-      if (dataBlock.blockType === 'adaptive_sync') {
+      if (dataBlock.kind === 'adaptive_sync') {
         for (const descriptor of dataBlock.descriptors) {
           if (descriptor.minRefreshRateHz) {
             minRefreshRateHz.add(descriptor.minRefreshRateHz);
@@ -3753,7 +3753,7 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
         continue;
       }
 
-      if (dataBlock.blockType === 'product_identification') {
+      if (dataBlock.kind === 'product_identification') {
         productIdCodeLe ||= dataBlock.productIdCodeLe;
         manufactureYear ||= dataBlock.manufactureYear;
         productId ||= dataBlock.productNameAscii;
@@ -3761,12 +3761,12 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
         continue;
       }
 
-      if (dataBlock.blockType === 'display_parameters') {
+      if (dataBlock.kind === 'display_parameters') {
         // TODO(acdvorak): Implement
         continue;
       }
 
-      if (dataBlock.blockType === 'display_interface') {
+      if (dataBlock.kind === 'display_interface') {
         interfaceTypeLabel ||= dataBlock.interfaceTypeLabel;
         for (const bpc of dataBlock.supportedRgbBitsPerColor || []) {
           supportedRgbBitsPerColor.add(bpc);
@@ -3781,7 +3781,7 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
         continue;
       }
 
-      if (dataBlock.blockType === 'display_interface_features') {
+      if (dataBlock.kind === 'display_interface_features') {
         for (const bpc of dataBlock.supportedRgbBitsPerColor || []) {
           supportedRgbBitsPerColor.add(bpc);
         }
@@ -3936,7 +3936,7 @@ function buildFeatureSupport(
 
     if (ext.displayId?.dataBlocks) {
       for (const dataBlock of ext.displayId.dataBlocks) {
-        if (dataBlock.blockType === 'adaptive_sync') {
+        if (dataBlock.kind === 'adaptive_sync') {
           for (const descriptor of dataBlock.descriptors) {
             addVrrMin(descriptor.minRefreshRateHz);
             addVrrMax(descriptor.maxRefreshRateHz);
@@ -3950,20 +3950,20 @@ function buildFeatureSupport(
           continue;
         }
 
-        if (dataBlock.blockType === 'dynamic_video_timing_range_limits') {
+        if (dataBlock.kind === 'dynamic_video_timing_range_limits') {
           addSrrRate(dataBlock.minVerticalRefreshRateHz);
           addSrrRate(dataBlock.maxVerticalRefreshRateHz);
           continue;
         }
 
-        if (dataBlock.blockType === 'display_interface_features') {
+        if (dataBlock.kind === 'display_interface_features') {
           for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
             maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
           }
           continue;
         }
 
-        if (dataBlock.blockType === 'display_interface') {
+        if (dataBlock.kind === 'display_interface') {
           for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
             maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
           }

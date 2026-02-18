@@ -10,7 +10,7 @@ export const DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG = 0x26 as const;
  * Parsed Display Interface Features Data Block payload and header.
  */
 export interface DisplayInterfaceFeaturesDataBlock {
-  blockType: 'display_interface_features';
+  kind: 'display_interface_features';
 
   /** Data block tag; must be 0x26 for this block. */
   tag: typeof DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG;
@@ -477,7 +477,7 @@ export function parseDisplayInterfaceFeaturesDataBlock(
   }
 
   const block: DisplayInterfaceFeaturesDataBlock = {
-    blockType: 'display_interface_features',
+    kind: 'display_interface_features',
     tag: DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG,
     revision,
     revisionByteRaw,

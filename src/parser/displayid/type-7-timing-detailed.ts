@@ -14,7 +14,7 @@ export const DISPLAYID_TYPE_7_TIMING_DETAILED_TAG = 0x22 as const;
  * Parses one block containing N 20-byte detailed timing descriptors.
  */
 export interface Type7DetailedTimingBlock {
-  blockType: 'type_7_timing_detailed';
+  kind: 'type_7_timing_detailed';
 
   /** Data block tag byte. Always 0x22. */
   tag: typeof DISPLAYID_TYPE_7_TIMING_DETAILED_TAG;
@@ -204,7 +204,7 @@ export function parseType7DetailedTimingBlock(
   }
 
   return {
-    blockType: 'type_7_timing_detailed',
+    kind: 'type_7_timing_detailed',
     tag: DISPLAYID_TYPE_7_TIMING_DETAILED_TAG,
     revision,
     payloadLength,

@@ -12,7 +12,7 @@ export const DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG = 0x23 as const;
  * Parses one block containing a sequence of timing codes of uniform size (1 or 2 bytes).
  */
 export interface Type8EnumeratedTimingCodeBlock {
-  blockType: 'type_7_timing_enumerated';
+  kind: 'type_8_timing_enumerated';
 
   /** Data block tag byte. Always 0x23. */
   tag: typeof DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG;
@@ -136,7 +136,7 @@ export function parseType8EnumeratedTimingCodeBlock(
   }
 
   return {
-    blockType: 'type_7_timing_enumerated',
+    kind: 'type_8_timing_enumerated',
     tag: DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG,
     revision,
     timingCodeSize: enumOf(TimingCodeSizeEnum, timingCodeSize),

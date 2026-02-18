@@ -12,7 +12,7 @@ export const DISPLAYID_COLOR_CHARACTERISTICS_TAG = 0x02 as const;
  * Parsed Color Characteristics (tag 0x02) data block.
  */
 export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
-  blockType: 'color_characteristics';
+  kind: 'color_characteristics';
 
   tag: typeof DISPLAYID_COLOR_CHARACTERISTICS_TAG;
 
@@ -243,7 +243,7 @@ function parseColorCharacteristicsBlockImpl(
   }
 
   return {
-    blockType: 'color_characteristics',
+    kind: 'color_characteristics',
     tag: DISPLAYID_COLOR_CHARACTERISTICS_TAG,
     revision,
     payloadLength,
