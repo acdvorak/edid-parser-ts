@@ -229,12 +229,12 @@ export default defineConfig([
         },
         // default export of anything
         {
-          selector: 'ExportDefaultDeclaration',
+          selector: "ExportDefaultDeclaration[exportKind!='type']",
           message: 'types files may only export types',
         },
-        // export * from './foo'
+        // export * from './foo' (but allow type-only export-all)
         {
-          selector: 'ExportAllDeclaration',
+          selector: "ExportAllDeclaration[exportKind!='type']",
           message: 'types files may only export types',
         },
         // export const/let/var/class/function or non-type declarations
