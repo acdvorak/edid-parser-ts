@@ -4,7 +4,7 @@ import {
   DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
   parseDynamicVideoTimingsBlock,
   pixelClockMPsFromKHz,
-} from '../../src/parser/displayid';
+} from '../../../src/parser/displayid';
 
 describe('parseDynamicVideoTimingsBlock', () => {
   it('parses dynamic timing range limits and seamless support', () => {

@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_CTA_861_TAG,
   parseCta861DisplayIdBlock,
-} from '../../src/parser/displayid';
+} from '../../../src/parser/displayid';
 
 describe('parseCta861DisplayIdBlock', () => {
   it('parses encapsulated CTA child blocks and offsets', () => {

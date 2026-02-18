@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
   parseType5ShortTimingBlock,
-} from '../../src/parser/displayid';
+} from '../../../src/parser/displayid';
 
 describe('parseType5ShortTimingBlock', () => {
   it('parses one type v short timing descriptor', () => {

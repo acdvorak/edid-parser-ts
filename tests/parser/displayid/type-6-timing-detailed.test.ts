@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_TYPE_6_DETAILED_TIMING_TAG,
   parseType6DetailedTimingBlock,
-} from '../../src/parser/displayid';
+} from '../../../src/parser/displayid';
 
 describe('parseType6DetailedTimingBlock', () => {
   it('parses one type vi descriptor with aspect/size fields', () => {

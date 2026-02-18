@@ -3,19 +3,19 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
-import type { ParsedExtensionBlock } from '../../src';
+import type { ParsedExtensionBlock } from '../../../src';
 import type {
   Type1DetailedTimingBlock,
   Type1DetailedTimingDescriptor,
   Type7DetailedTimingBlock,
-} from '../../src/parser/displayid';
-import { parseEdid } from '../../src/parser/parser-core';
+} from '../../../src/parser/displayid';
+import { parseEdid } from '../../../src/parser/parser-core';
 import {
   BOE_CQ_NE173QHM_NZ1_BYTES, // DisplayID 1.3
   BOE_NJ_NE160QDM_NYC_BYTES, // DisplayID 1.2
   LG_31MU97_BYTES, // DisplayID 1.1
   SAMSUNG_ODYSSEY_G75F_BYTES, // DisplayID 2.0
-} from '../edid-test-data';
+} from '../../edid-test-data';
 
 const getDisplayIdExtensions = (bytes: Uint8Array): ParsedExtensionBlock[] => {
   return parseEdid(bytes).extensions.filter((extension) => {

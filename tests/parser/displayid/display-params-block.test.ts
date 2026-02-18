@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_DISPLAY_PARAMS_TAG,
   parseDisplayParamsBlock,
-} from '../../src/parser/displayid';
+} from '../../../src/parser/displayid';
 
 describe('parseDisplayParamsBlock', () => {
   it('parses dimensions, pixel counts, chromaticity, luminance, depth, and gamma', () => {
