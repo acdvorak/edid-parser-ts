@@ -9,13 +9,13 @@
 
 import type { Entries } from 'type-fest';
 
-import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
-import { ascending } from '../util/sort';
-import { isTruthy } from '../util/truthy';
-import { getVendorInfo } from '../vids/vendor-funcs';
+import type { MergedVendorId } from '../../../gen/vids/merged-vid-types';
+import { ascending } from '../../util/sort';
+import { isTruthy } from '../../util/truthy';
+import { getVendorInfo } from '../../vids/vendor-funcs';
 
-import type * as DisplayId from './displayid/index';
-import * as displayId from './displayid/index';
+import type * as DisplayId from '../displayid/index';
+import * as displayId from '../displayid/index';
 import type {
   AnyDataBlock,
   AudioDataBlock,
@@ -57,7 +57,13 @@ import type {
   VideoDataBlock,
   VideoFormatPreference,
   XyPixelRatio,
-} from './parser-types';
+} from './types';
+import { parseDataBlockCollection as parseCtaDataBlockCollection } from './cta';
+import {
+  DISPLAYID_PRIMARY_USE_CASE_LABELS as DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID,
+  DISPLAYID_PRODUCT_TYPE_LABELS as DISPLAYID_PRODUCT_TYPE_LABELS_FROM_DISPLAYID,
+  parseDisplayIdDataBlocks as parseDisplayIdDataBlocksFromDisplayId,
+} from './displayid';
 import {
   computeDiagonalInches,
   computeDiagonalMm,
@@ -67,7 +73,7 @@ import {
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
   isVendorBlock,
-} from './parser-utils';
+} from '../parser-utils';
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -2781,7 +2787,7 @@ function parseCtaExtension(
   };
 
   if (dtdStart !== 4) {
-    extBlock.dataBlockCollection = parseDataBlockCollection(
+    extBlock.dataBlockCollection = parseCtaDataBlockCollection(
       reader,
       extBlock,
       context,
@@ -2992,14 +2998,16 @@ function parseDisplayIdExtension(
   if (version !== undefined && version >= 2) {
     const code = headerByte3 as DisplayIdPrimaryUseCaseCode;
     did.primaryUseCaseCode = code;
-    did.primaryUseCaseLabel = DISPLAYID_PRIMARY_USE_CASE_LABELS[code];
+    did.primaryUseCaseLabel =
+      DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID[code];
   } else {
     const code = headerByte3 as DisplayIdProductTypeCode;
     did.displayProductTypeCode = code;
-    did.displayProductTypeLabel = DISPLAYID_PRODUCT_TYPE_LABELS[code];
+    did.displayProductTypeLabel =
+      DISPLAYID_PRODUCT_TYPE_LABELS_FROM_DISPLAYID[code];
   }
 
-  const parsedData = parseDisplayIdDataBlocks(
+  const parsedData = parseDisplayIdDataBlocksFromDisplayId(
     reader,
     payloadLength,
     ctx.warnings,

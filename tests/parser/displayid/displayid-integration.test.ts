@@ -7,7 +7,7 @@ import type {
   Type1DetailedTimingDescriptor,
   Type7DetailedTimingBlock,
 } from '../../../src/parser/displayid';
-import { parseEdid } from '../../../src/parser/parser-core';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
   BOE_CQ_NE173QHM_NZ1_BYTES, // DisplayID 1.3
   BOE_NJ_NE160QDM_NYC_BYTES, // DisplayID 1.2

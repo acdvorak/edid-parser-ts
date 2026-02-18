@@ -8,8 +8,8 @@ import { inspect } from 'node:util';
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../src/parser/parser-core';
-import type { ParsedEdid, ParsedEdidWarning } from '../src/parser/parser-types';
+import { parseEdid } from '../src/parser/edid/parse-edid';
+import type { ParsedEdid, ParsedEdidWarning } from '../src/parser/edid/types';
 import { nukeBytes } from '../src/util/bytes';
 
 import {

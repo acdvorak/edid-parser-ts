@@ -13,7 +13,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/parser-core';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import { calculateChecksum } from '../../edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;

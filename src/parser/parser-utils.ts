@@ -18,7 +18,7 @@ import type {
   VendorDataBlock,
   VideoDataBlock,
   XyPixelRatio,
-} from './parser-types';
+} from './edid/types';
 
 export const EDID_BLOCK_LENGTH = 128;
 

@@ -12,11 +12,11 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/parser-core';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import type {
   ParsedEdid,
   VendorDataBlock,
-} from '../../../src/parser/parser-types';
+} from '../../../src/parser/edid/types';
 import { isVendorBlock } from '../../../src/parser/parser-utils';
 import {
   calculateChecksum,

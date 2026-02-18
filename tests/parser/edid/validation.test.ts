@@ -13,7 +13,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/parser-core';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import { isVendorBlock, isVideoBlock } from '../../../src/parser/parser-utils';
 import {
   calculateChecksum,
