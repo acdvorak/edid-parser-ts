@@ -1,3 +1,4 @@
+export * from './adaptive-sync-block';
 export * from './color-characteristics-block';
 export * from './common';
 export * from './cta-861-displayid-block';
