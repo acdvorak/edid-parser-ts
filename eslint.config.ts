@@ -11,7 +11,8 @@ import type { CustomESLintConfigObjects, TSLintRuleMap } from './eslint-types';
 
 const ext = `{ts,cts,mts,tsx,js,cjs,mjs}`;
 const allFiles = [`**/*.${ext}`];
-const parserFiles = [`src/parser/**/*.${ext}`];
+const parserSrcFiles = [`src/parser/**/*.${ext}`];
+const parserTestFiles = [`tests/parser/**/*.${ext}`];
 const rootFiles = [`*.${ext}`];
 
 export default defineConfig([
@@ -171,7 +172,7 @@ export default defineConfig([
   },
 
   {
-    files: parserFiles,
+    files: [...parserSrcFiles, ...parserTestFiles],
     rules: {
       '@typescript-eslint/no-non-null-assertion': 'off',
     },
