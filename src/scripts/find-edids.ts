@@ -2,10 +2,25 @@ import { glob, readFile, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
+import _ from 'lodash';
+import { sortJsonc } from 'sort-jsonc';
 import type { Entries, Tagged } from 'type-fest';
 
+import type {
+  ProductIdBlock,
+  Type1DetailedTimingDescriptor,
+  Type2DetailedTimingDescriptor,
+  Type3ShortTimingDescriptor,
+  Type4ShortTimingDescriptor,
+  Type5ShortTimingDescriptor,
+  Type6DetailedTimingDescriptor,
+  Type7DetailedTimingDescriptor,
+  Type8EnumeratedTimingBlock,
+  Type9FormulaTimingDescriptor,
+} from '../parser/displayid';
 import type { DisplayIdExtensionData, ParsedEdid } from '../parser/edid/index';
 import { parseEdid } from '../parser/edid/parse-edid';
+import { nukeBytes } from '../util/bytes';
 import { ascending } from '../util/sort';
 import { insensitive } from '../util/strings';
 import { isTruthy } from '../util/truthy';
@@ -20,7 +35,7 @@ type RelativeFilePath = Tagged<string, 'RelativeFilePath'>;
 
 interface EdidVisitor {
   visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void;
-  print(): void;
+  printAggregateValues(): void;
 }
 
 function getDisplayIdBlocks(parsed: ParsedEdid): DisplayIdExtensionData[] {
@@ -61,7 +76,7 @@ class DisplayIdLargestBytesVisitor implements EdidVisitor {
     }
   }
 
-  print(): void {
+  printAggregateValues(): void {
     this.printTop10Entries(this.v11_all);
     this.printTop10Entries(this.v12_all);
     this.printTop10Entries(this.v13_all);
@@ -104,11 +119,49 @@ class DisplayIdLargestBytesVisitor implements EdidVisitor {
   }
 }
 
-class DisplayIdProductVisitor implements EdidVisitor {
-  private readonly strings: Record<string, Set<string>> = {};
-  private readonly numbers: Record<string, Set<number>> = {};
+type AnyKey = string;
 
-  private add(key: string, value: string | number | undefined): void {
+class DebugInfoForOneFile {
+  private readonly data: Record<AnyKey, unknown> = {};
+
+  add(key: string, value: unknown): void {
+    if (value == null) {
+      return;
+    }
+
+    if (Array.isArray(this.data[key])) {
+      if (!this.data[key].includes(value)) {
+        this.data[key].push(value);
+      }
+    } else {
+      this.data[key] = [value];
+    }
+  }
+
+  print(relativePath: string): void {
+    nukeBytes(this.data);
+
+    if (Object.keys(this.data).length > 0) {
+      const json = sortJsonc(JSON.stringify(this.data, null, 2), { spaces: 2 });
+      console.log();
+      console.log('----------------------------------------------------------');
+      console.log();
+      console.log(relativePath);
+      console.log();
+      console.log(json);
+      console.log();
+    }
+  }
+}
+
+class DisplayIdProductVisitor implements EdidVisitor {
+  private readonly strings: Record<AnyKey, Set<string>> = {};
+  private readonly numbers: Record<AnyKey, Set<number>> = {};
+
+  aggregateKnownPrimitiveValues(
+    key: string,
+    value: string | number | undefined,
+  ): void {
     if (value == null) {
       return;
     }
@@ -126,46 +179,259 @@ class DisplayIdProductVisitor implements EdidVisitor {
   }
 
   visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void {
+    const edidDebugInfo = new DebugInfoForOneFile();
+    const dispDebugInfo = new DebugInfoForOneFile();
+
     if (parsed.displayIdInfo && Object.keys(parsed.displayIdInfo).length > 1) {
-      console.log(relativePath, parsed.displayIdInfo);
+      // TODO(acdvorak)
+      // console.log(relativePath, parsed.displayIdInfo);
     }
 
     const dids = getDisplayIdBlocks(parsed);
 
-    for (const did of dids) {
-      this.add('displayProductTypeCode', did.displayProductTypeCode);
-      this.add('primaryUseCaseCode', did.primaryUseCaseCode);
+    const appendDid = (key: string, value: unknown): void => {
+      dispDebugInfo.add(key, value);
 
-      did.dataBlocks.forEach((block) => {
-        if (block.kind === 'adaptive_sync') {
-          // TODO
-          // block.descriptors.map((desc) => desc.maxRefreshRateHz);
-        } else if (block.kind === 'display_interface') {
-          // this.add('interfaceTypeCode', block.interfaceTypeCode);
-          // this.add('contentProtectionCode', block.contentProtectionCode);
-          // this.add('spreadSpectrumCode', block.spreadSpectrumCode);
-        } else if (block.kind === 'display_interface_features') {
-          // this.add(
-          //   'colorSpaceEotfCombinationBitmap',
-          //   block.colorSpaceEotfCombinationBitmap,
-          // );
-          // this.add(
-          //   'supportedRgbBitsPerColorCode',
-          //   block.supportedRgbBitsPerColorCode,
-          // );
-        } else if (block.kind === 'display_parameters') {
-          // TODO(acdvorak)
-        } else if (block.kind === 'product_identification') {
-          this.add('manufactureYear', block.manufactureYear);
-          this.add('ouiString', block.ouiString);
-          this.add('productIdCodeLe', block.productIdCodeLe);
-          this.add('productNameAscii', block.productNameAscii);
+      if (typeof value === 'string' || typeof value === 'number') {
+        this.aggregateKnownPrimitiveValues(key, value);
+      }
+    };
+
+    for (const did of dids) {
+      for (const block of did.dataBlocks) {
+        switch (block.kind) {
+          case 'adaptive_sync':
+            for (const desc of block.descriptors) {
+              // Useful: ✅
+              // appendDid(
+              //   'adaptive_sync.maxRefreshRateHz',
+              //   desc.maxRefreshRateHz,
+              // );
+              // appendDid(
+              //   'adaptive_sync.minRefreshRateHz',
+              //   desc.minRefreshRateHz,
+              // );
+            }
+            break;
+          case 'color_characteristics':
+            // Not found in any real-world EDIDs ❌
+            //
+            // appendDid(
+            //   'color_characteristics.standardColorSpaceId',
+            //   block.standardColorSpaceId?.name,
+            // );
+            break;
+          case 'cta_861_displayid':
+            // TODO(acdvorak): Is there anything interesting in here?
+            break;
+          case 'display_interface':
+            // appendDid('display_interface', block);
+            //
+            // Useful: ✅
+            //
+            // - physicalInterfaceType     --> DisplayPort 1.4
+            // - interfaceStandardRevision --> DisplayPort 1.4
+            // - interfaceStandardVersion  --> DisplayPort 1.4
+            //
+            // - contentProtectionScheme           --> HDCP 2.0
+            // - contentProtectionStandardRevision --> HDCP 2.0
+            // - contentProtectionStandardVersion  --> HDCP 2.0
+            //
+            // - colorDepthRgb      --> bpc6, bpc8, bpc10, bpc12, bpc14, bpc16
+            // - colorDepthYcbcr422 --> bpc6, bpc8, bpc10, bpc12, bpc14, bpc16
+            // - colorDepthYcbcr444 --> bpc6, bpc8, bpc10, bpc12, bpc14, bpc16
+            break;
+          case 'display_interface_features':
+            // appendDid('display_interface_features', block);
+            //
+            // Useful: ✅
+            //
+            // - rgbColorDepth
+            // - standardColorSpaceEotfCombo1
+            // - ycbcr420ColorDepth
+            // - ycbcr422ColorDepth
+            // - ycbcr444ColorDepth
+            //
+            // "rgbColorDepth": {
+            //   "encoding": "rgb",
+            //   "rgbOr444": {
+            //     "bpc10": true,
+            //     "bpc12": false,
+            //     "bpc14": false,
+            //     "bpc16": false,
+            //     "bpc6": true,
+            //     "bpc8": true
+            //   }
+            // },
+            // "standardColorSpaceEotfCombo1": {
+            //   "adobeRgb": false,
+            //   "bt2020": false,
+            //   "bt2020St2084": true,
+            //   "bt601": false,
+            //   "bt709Bt1886": false,
+            //   "dciP3": true,
+            //   "srgb": false
+            // },
+            // "ycbcr420ColorDepth": {
+            //   "encoding": "ycbcr_420",
+            //   "ycbcr422Or420": {
+            //     "bpc10": false,
+            //     "bpc12": false,
+            //     "bpc14": false,
+            //     "bpc16": false,
+            //     "bpc8": false
+            //   }
+            // },
+            // "ycbcr422ColorDepth": {
+            //   "encoding": "ycbcr_422",
+            //   "ycbcr422Or420": {
+            //     "bpc10": true,
+            //     "bpc12": false,
+            //     "bpc14": false,
+            //     "bpc16": false,
+            //     "bpc8": true
+            //   }
+            // },
+            // "ycbcr444ColorDepth": {
+            //   "encoding": "ycbcr_444",
+            //   "rgbOr444": {
+            //     "bpc10": true,
+            //     "bpc12": false,
+            //     "bpc14": false,
+            //     "bpc16": false,
+            //     "bpc6": true,
+            //     "bpc8": true
+            //   }
+            // }
+            break;
+          case 'display_parameters':
+            // appendDid('display_parameters', block);
+            //
+            // Useful: ✅
+            //
+            // - audioSpeakersIntegrated
+            //
+            // - nativeHorizontalPixelCount
+            // - nativeVerticalPixelCount
+            //
+            // - displayDeviceTechnology --> "organic_led"
+            // - nativeColorDepth        --> "bpc_12"
+            //
+            // - nativeMaxLuminance10PercentRect
+            // - nativeMaxLuminanceFullCoverage
+            // - nativeMinLuminance
+            //
+            // - primary1
+            // - primary2
+            // - primary3
+            // - whitePoint
+            //
+            break;
+          case 'dynamic_video_timing_range_limits':
+            // Nothing interesting in here
+            break;
+          case 'product_identification':
+            {
+              const allEntries = Object.entries(
+                block,
+              ) as Entries<ProductIdBlock>;
+
+              const goodEntries = allEntries.filter(([key, value]) => {
+                if (
+                  key === 'bytes' ||
+                  key === 'kind' ||
+                  key === 'revision' ||
+                  key === 'tag'
+                ) {
+                  return false;
+                }
+                return !!value;
+              });
+
+              if (goodEntries.length) {
+                // appendDid(
+                //   'product_identification',
+                //   Object.fromEntries(goodEntries),
+                // );
+              }
+
+              // Useful: ✅
+              //
+              // - ouiString
+              // - productIdCodeLe
+              // - serialNumberLe
+            }
+            break;
+
+          // Only Type 1, Type 7, and Type 9 appear in the wild.
+          case 'type_1_detailed_timing':
+          case 'type_7_detailed_timing':
+          case 'type_9_timing_formula':
+            {
+              for (const desc of block.descriptors) {
+                const keys = [
+                  'algorithm',
+                  'aspectRatio',
+                  'horizontalActivePixels',
+                  'isInterlaced',
+                  'isPreferred',
+                  'refreshRateHz',
+                  'stereo3dSupport',
+                  'supportsVideoOptimizedRefreshRate',
+                  'verticalActiveLines',
+                ] satisfies Array<
+                  | keyof Type1DetailedTimingDescriptor
+                  | keyof Type7DetailedTimingDescriptor
+                  | keyof Type9FormulaTimingDescriptor
+                >;
+
+                const props = _.pick(desc, keys);
+
+                if (Object.values(props).length) {
+                  // appendDid(`${block.kind}.descriptors`, props);
+                }
+
+                // Useful: ✅
+                //
+                // - horizontalActivePixels
+                // - verticalActiveLines
+                //
+                // - isPreferred
+                //
+                // - refreshRateHz
+                // - supportsVideoOptimizedRefreshRate
+              }
+            }
+            break;
         }
-      });
+      }
+
+      if (
+        did.displayProductTypeLabel === 'direct_drive_monitor' ||
+        did.displayProductTypeLabel === 'display_panel_or_other_transducer' ||
+        did.displayProductTypeLabel === 'extension_section'
+      ) {
+        // Useful (but rare) ✅
+        // dispDebugInfo.add(
+        //   'displayProductTypeLabel',
+        //   did.displayProductTypeLabel,
+        // );
+      }
+
+      if (
+        did.primaryUseCaseLabel === 'desktop_gaming_display' ||
+        did.primaryUseCaseLabel === 'head_mounted_virtual_reality_display' ||
+        did.primaryUseCaseLabel === 'presentation_display'
+      ) {
+        // Useful (but rare) ✅
+        // dispDebugInfo.add('primaryUseCaseLabel', did.primaryUseCaseLabel);
+      }
     }
+
+    dispDebugInfo.print(relativePath);
   }
 
-  print(): void {
+  printAggregateValues(): void {
     const strings: Array<[string, string[]]> = Object.entries(this.strings).map(
       ([key, values]) => [key, ascending(values)],
     );
@@ -287,7 +553,7 @@ export async function findInterestingEdids(
   }
 
   for (const visitor of visitors) {
-    visitor.print();
+    visitor.printAggregateValues();
   }
 }
 
