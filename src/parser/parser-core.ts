@@ -274,8 +274,8 @@ function createBlockReader(
       readU8(ctx, blockOffset + offset, blockIndex, offset),
     u8OrZero: (offset: number): number =>
       readU8(ctx, blockOffset + offset, blockIndex, offset) ?? 0,
-    slice: (offset: number, length: number): Uint8Array => {
-      return ctx.bytes.slice(blockOffset + offset, length);
+    slice: (offset: number, endOffset: number): Uint8Array => {
+      return ctx.bytes.slice(blockOffset + offset, blockOffset + endOffset);
     },
   };
 }
@@ -368,7 +368,7 @@ interface BlockReader {
   blockOffset: number;
   u8: (offset: number) => number | undefined;
   u8OrZero: (offset: number) => number;
-  slice: (offset: number, length: number) => Uint8Array;
+  slice: (offset: number, endOffset: number) => Uint8Array;
 }
 
 interface ExtensionParseContext {
