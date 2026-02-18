@@ -41,7 +41,7 @@ describe('parseDisplayInterfaceFeaturesBlock', () => {
     expect(block.audioSampleRates.hz44100).toBe(true);
     expect(block.audioSampleRates.hz48000).toBe(true);
     expect(block.standardColorSpaceEotfCombo1.srgb).toBe(true);
-    expect(block.standardColorSpaceEotfCombo1.bt2020St2084).toBe(true);
+    expect(block.standardColorSpaceEotfCombo1.bt_2020_st_2084).toBe(true);
     expect(block.additionalCombinationCount).toBe(2);
     expect(block.additionalCombinations[0]?.colorSpace.name).toBe('bt_2020');
     expect(block.additionalCombinations[0]?.eotf.name).toBe('st_2084');

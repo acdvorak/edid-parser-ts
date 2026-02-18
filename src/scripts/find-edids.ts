@@ -264,12 +264,12 @@ class DisplayIdProductVisitor implements EdidVisitor {
             //   }
             // },
             // "standardColorSpaceEotfCombo1": {
-            //   "adobeRgb": false,
+            //   "adobe_rgb": false,
             //   "bt2020": false,
-            //   "bt2020St2084": true,
+            //   "bt2020_st2084": true,
             //   "bt601": false,
-            //   "bt709Bt1886": false,
-            //   "dciP3": true,
+            //   "bt709_bt1886": false,
+            //   "dci_p3": true,
             //   "srgb": false
             // },
             // "ycbcr420ColorDepth": {
@@ -388,15 +388,16 @@ class DisplayIdProductVisitor implements EdidVisitor {
                 const props = _.pick(desc, keys);
 
                 if (Object.values(props).length) {
-                  // appendDid(`${block.kind}.descriptors`, props);
+                  appendDid(`${block.kind}.descriptors`, props);
                 }
 
                 // Useful: ✅
                 //
+                // - isPreferred
+                // - isInterlaced
+                //
                 // - horizontalActivePixels
                 // - verticalActiveLines
-                //
-                // - isPreferred
                 //
                 // - refreshRateHz
                 // - supportsVideoOptimizedRefreshRate

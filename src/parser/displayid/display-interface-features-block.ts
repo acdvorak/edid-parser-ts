@@ -220,22 +220,22 @@ export interface SupportedStandardColorSpaceEotfCombination1 {
   srgb: boolean;
 
   /** ITU-R BT.601 color space and EOTF. */
-  bt601: boolean;
+  bt_601: boolean;
 
   /** ITU-R BT.709 color space + ITU-R BT.1886 EOTF. */
-  bt709Bt1886: boolean;
+  bt_709_bt_1886: boolean;
 
   /** Adobe RGB color space and EOTF. */
-  adobeRgb: boolean;
+  adobe_rgb: boolean;
 
   /** DCI-P3 (SMPTE RP 431-2) color space and EOTF. */
-  dciP3: boolean;
+  dci_p3: boolean;
 
   /** ITU-R BT.2020 color space and EOTF. */
-  bt2020: boolean;
+  bt_2020: boolean;
 
   /** ITU-R BT.2020 color space + SMPTE ST 2084 (PQ) EOTF. */
-  bt2020St2084: boolean;
+  bt_2020_st_2084: boolean;
 }
 
 /**
@@ -419,12 +419,12 @@ function parseStandardCombo1Byte(
   return {
     rawByte,
     srgb: (rawByte & (1 << 0)) !== 0,
-    bt601: (rawByte & (1 << 1)) !== 0,
-    bt709Bt1886: (rawByte & (1 << 2)) !== 0,
-    adobeRgb: (rawByte & (1 << 3)) !== 0,
-    dciP3: (rawByte & (1 << 4)) !== 0,
-    bt2020: (rawByte & (1 << 5)) !== 0,
-    bt2020St2084: (rawByte & (1 << 6)) !== 0,
+    bt_601: (rawByte & (1 << 1)) !== 0,
+    bt_709_bt_1886: (rawByte & (1 << 2)) !== 0,
+    adobe_rgb: (rawByte & (1 << 3)) !== 0,
+    dci_p3: (rawByte & (1 << 4)) !== 0,
+    bt_2020: (rawByte & (1 << 5)) !== 0,
+    bt_2020_st_2084: (rawByte & (1 << 6)) !== 0,
   };
 }
 
