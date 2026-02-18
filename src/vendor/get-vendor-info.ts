@@ -21,7 +21,7 @@ import type {
   MergedVendorName,
 } from '../../gen/vids/merged-vid-types';
 
-import { NOTABLE_VENDORS } from './notable-const';
+import { NOTABLE_VENDORS } from './notable-const-internal';
 import type { VendorInfo } from './vendor-types';
 
 export function getVendorInfo(vid: MergedVendorId): VendorInfo {

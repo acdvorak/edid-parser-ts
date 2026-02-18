@@ -7,6 +7,12 @@ import type {
   MergedVendorName,
 } from '../../gen/vids/merged-vid-types';
 
+export type * from '../../gen/vids/acd-types';
+export type * from '../../gen/vids/hwdata-types';
+export type * from '../../gen/vids/lansweeper-types';
+export type * from '../../gen/vids/linuxhw-types';
+export type * from '../../gen/vids/merged-vid-types';
+
 export interface VendorInfo {
   /**
    * 3-letter EDID Vendor ID, aka PNP ID.

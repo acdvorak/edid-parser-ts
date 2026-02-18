@@ -5,10 +5,10 @@
 
 import type { ValueOf } from 'type-fest';
 
-import type * as DisplayId from '../../displayid/index';
+import type * as DisplayId from '../displayid/index';
 
-import type { ChromaticityCoordinates } from './base';
-import type { ColorChannelBitDepth } from './common';
+import type { ChromaticityCoordinates } from './edid-base-types';
+import type { ColorChannelBitDepth } from './edid-common-types';
 
 /** DisplayID product types from the extension header (DisplayID 1.x). */
 export interface DisplayIdProductTypeMap {

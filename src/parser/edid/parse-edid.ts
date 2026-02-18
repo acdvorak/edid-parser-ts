@@ -12,8 +12,48 @@ import type { Entries } from 'type-fest';
 import type { MergedVendorId } from '../../../gen/vids/merged-vid-types';
 import { ascending } from '../../util/sort';
 import { isTruthy } from '../../util/truthy';
-import { getVendorInfo } from '../../vids/vendor-funcs';
+import { getVendorInfo } from '../../vendor/get-vendor-info';
 import type * as DisplayId from '../displayid/index';
+
+import { parseCta861Extensions as parseCtaDataBlockCollection } from './cta-861-ext-parser-internal';
+import type { Cta861VideoBlock } from './cta-861-ext-types';
+import {
+  DISPLAYID_PRIMARY_USE_CASE_LABELS as DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID,
+  DISPLAYID_PRODUCT_TYPE_LABELS as DISPLAYID_PRODUCT_TYPE_LABELS_FROM_DISPLAYID,
+  parseDisplayIdDataBlocks as parseDisplayIdDataBlocksFromDisplayId,
+} from './displayid-ext-parser-internal';
+import type {
+  DisplayIdExtensionData,
+  DisplayIdInfo,
+  DisplayIdPrimaryUseCaseCode,
+  DisplayIdPrimaryUseCaseLabel,
+  DisplayIdProductTypeCode,
+  DisplayIdProductTypeLabel,
+} from './displayid-ext-types';
+import type {
+  BasicDisplayParams,
+  ChromaticityCoordinates,
+  Dtd,
+  NativeResolution,
+  SpwgData,
+  StandardDisplayMode,
+} from './edid-base-types';
+import type {
+  ColorChannelBitDepth,
+  ColorGamut,
+  DisplayIdVersion,
+  EdidVersion,
+  HdmiVersion,
+  ParsedEdidWarning,
+  ParsedEdidWarningCode,
+} from './edid-common-types';
+import type {
+  FeatureSupport,
+  ParsedBaseEdidBlock,
+  ParsedEdid,
+  ParsedExtensionBlock,
+  ProductInfo,
+} from './edid-parsed-types';
 import {
   computeDiagonalInches,
   computeDiagonalMm,
@@ -22,41 +62,8 @@ import {
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
   isVendorBlock,
-} from '../parser-utils';
-
-import { parseDataBlockCollection as parseCtaDataBlockCollection } from './cta';
-import {
-  DISPLAYID_PRIMARY_USE_CASE_LABELS as DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID,
-  DISPLAYID_PRODUCT_TYPE_LABELS as DISPLAYID_PRODUCT_TYPE_LABELS_FROM_DISPLAYID,
-  parseDisplayIdDataBlocks as parseDisplayIdDataBlocksFromDisplayId,
-} from './displayid';
-import type {
-  BasicDisplayParams,
-  ChromaticityCoordinates,
-  ColorChannelBitDepth,
-  ColorGamut,
-  DisplayIdExtensionData,
-  DisplayIdInfo,
-  DisplayIdPrimaryUseCaseCode,
-  DisplayIdPrimaryUseCaseLabel,
-  DisplayIdProductTypeCode,
-  DisplayIdProductTypeLabel,
-  DisplayIdVersion,
-  Dtd,
-  EdidVersion,
-  FeatureSupport,
-  HdmiVersion,
-  NativeResolution,
-  ParsedBaseEdidBlock,
-  ParsedEdid,
-  ParsedEdidWarning,
-  ParsedEdidWarningCode,
-  ParsedExtensionBlock,
-  ProductInfo,
-  SpwgData,
-  StandardDisplayMode,
-  VideoDataBlock,
-} from './types';
+  readU8WithCtx,
+} from './edid-parser-utils-internal';
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -140,29 +147,6 @@ function warn(
   addWarning(warnings, { code, message, blockIndex, offset, detail });
 }
 
-function readU8(
-  ctx: ReadContext,
-  absoluteOffset: number,
-  blockIndex?: number,
-  relativeOffset?: number,
-): number | undefined {
-  if (absoluteOffset < 0 || absoluteOffset >= ctx.bytes.length) {
-    warn(
-      ctx.warnings,
-      'out_of_range_read',
-      'Attempted to read beyond available EDID bytes.',
-      blockIndex,
-      relativeOffset ?? absoluteOffset,
-      {
-        absoluteOffset,
-        length: ctx.bytes.length,
-      },
-    );
-    return undefined;
-  }
-  return ctx.bytes[absoluteOffset];
-}
-
 function createBlockReader(
   ctx: ReadContext,
   blockIndex: number,
@@ -171,10 +155,12 @@ function createBlockReader(
   return {
     blockIndex,
     blockOffset,
-    u8: (offset: number): number | undefined =>
-      readU8(ctx, blockOffset + offset, blockIndex, offset),
-    u8OrZero: (offset: number): number =>
-      readU8(ctx, blockOffset + offset, blockIndex, offset) ?? 0,
+    u8: (offset: number): number | undefined => {
+      return readU8WithCtx(ctx, blockOffset + offset, blockIndex, offset);
+    },
+    u8OrZero: (offset: number): number => {
+      return readU8WithCtx(ctx, blockOffset + offset, blockIndex, offset) ?? 0;
+    },
     slice: (offset: number, endOffset: number): Uint8Array => {
       return ctx.bytes.slice(blockOffset + offset, blockOffset + endOffset);
     },
@@ -242,7 +228,12 @@ function validChecksum(
   blockIndexForWarning: number,
 ): boolean | undefined {
   const checksumOffset = (block + 1) * EDID_BLOCK_LENGTH - 1;
-  const checksum = readU8(ctx, checksumOffset, blockIndexForWarning, 127);
+  const checksum = readU8WithCtx(
+    ctx,
+    checksumOffset,
+    blockIndexForWarning,
+    127,
+  );
   if (checksum === undefined) {
     return undefined;
   }
@@ -273,7 +264,7 @@ interface BlockReader {
 }
 
 interface ExtensionParseContext {
-  lastVideoBlock?: VideoDataBlock;
+  lastVideoBlock?: Cta861VideoBlock;
 }
 
 interface ParsedMonitorDescriptors {
@@ -1220,7 +1211,7 @@ function parseBaseBlock(
   };
 }
 
-function parseCtaExtension(
+function parseCta861Extension(
   reader: BlockReader,
   ctx: ReadContext,
   extIndex: number,
@@ -1413,7 +1404,7 @@ function parseExtensions(
 
     try {
       if (extTag === CTA_EXTENSION_TAG) {
-        extensions.push(parseCtaExtension(reader, ctx, extIndex, context));
+        extensions.push(parseCta861Extension(reader, ctx, extIndex, context));
       } else if (extTag === DISPLAYID_EXTENSION_TAG) {
         extensions.push(parseDisplayIdExtension(reader, ctx, extIndex));
       } else {

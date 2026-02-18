@@ -3,17 +3,18 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import { warn } from 'console';
+
 import type * as DisplayId from '../displayid/index';
 import * as displayId from '../displayid/index';
 
-import type { BlockReader } from './shared';
-import { warn } from './shared';
+import type { AnyCta861DataBlock } from './cta-861-ext-types';
 import type {
-  AnyDataBlock,
   DisplayIdPrimaryUseCaseMap,
   DisplayIdProductTypeMap,
-  ParsedEdidWarning,
-} from './types';
+} from './displayid-ext-types';
+import type { ParsedEdidWarning } from './edid-common-types';
+import type { BlockReader } from './edid-parser-utils-internal';
 
 export const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
   0x00: 'no_product_type',
@@ -40,11 +41,11 @@ export function parseDisplayIdDataBlocks(
 ): {
   dataBlocks: DisplayId.AnyDisplayIdBlock[];
   timingDescriptors: DisplayId.AnyDisplayIdTimingDescriptor[];
-  ctaDataBlocks: AnyDataBlock[];
+  ctaDataBlocks: AnyCta861DataBlock[];
 } {
   const dataBlocks: DisplayId.AnyDisplayIdBlock[] = [];
   const timingDescriptors: DisplayId.AnyDisplayIdTimingDescriptor[] = [];
-  const ctaDataBlocks: AnyDataBlock[] = [];
+  const ctaDataBlocks: AnyCta861DataBlock[] = [];
 
   const payloadEnd = Math.min(127, 5 + payloadLength);
   let dataBlockOffset = 5;

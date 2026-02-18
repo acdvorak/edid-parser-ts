@@ -3,10 +3,15 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { MergedVendorId } from '../../../../gen/vids/merged-vid-types';
-import type { VendorInfo } from '../../../vids/vendor-types';
-import type * as DisplayId from '../../displayid/index';
+import type { MergedVendorId } from '../../../gen/vids/merged-vid-types';
+import type { VendorInfo } from '../../vendor/vendor-types';
+import type * as DisplayId from '../displayid/index';
 
+import type { AnyCta861DataBlock } from './cta-861-ext-types';
+import type {
+  DisplayIdExtensionData,
+  DisplayIdInfo,
+} from './displayid-ext-types';
 import type {
   BasicDisplayParams,
   ChromaticityCoordinates,
@@ -14,7 +19,7 @@ import type {
   NativeResolution,
   SpwgData,
   StandardDisplayMode,
-} from './base';
+} from './edid-base-types';
 import type {
   ColorChannelBitDepth,
   ColorGamut,
@@ -22,9 +27,7 @@ import type {
   EdidVersion,
   HdmiVersion,
   ParsedEdidWarning,
-} from './common';
-import type { AnyDataBlock } from './cta';
-import type { DisplayIdExtensionData, DisplayIdInfo } from './displayid';
+} from './edid-common-types';
 
 export interface FeatureSupport {
   /**
@@ -214,7 +217,7 @@ export interface BaseExtensionBlock {
   supportsYCbCr422: boolean;
 
   /** Parsed CTA Data Block Collection entries (audio/video/HDR/vendor, etc). */
-  dataBlockCollection?: Array<AnyDataBlock | undefined>;
+  dataBlockCollection?: Array<AnyCta861DataBlock | undefined>;
 
   /** Detailed Timing Descriptors contained in this extension block. */
   dtds: Array<Dtd | DisplayId.AnyDisplayIdTimingDescriptor>;

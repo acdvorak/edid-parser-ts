@@ -3,7 +3,7 @@
  */
 
 import { type Enum, enumOf } from '../../util/enums';
-import { readU8 } from '../parser-utils';
+import { readU8 } from '../edid/edid-parser-utils-internal';
 
 import type { DisplayIdBlockBase } from './common';
 

@@ -12,18 +12,18 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import type {
-  AnyDataBlock,
-  ExtendedTagDataBlock,
+  AnyCta861DataBlock,
+  Cta861ExtendedTagBlock,
   ParsedEdid,
-} from '../../../src/parser/edid/types';
+} from '../../../src/parser/edid';
 import {
   isAudioBlock,
   isExtendedTagBlock,
   isSpeakerBlock,
   isVideoBlock,
-} from '../../../src/parser/parser-utils';
+} from '../../../src/parser/edid/edid-parser-utils-internal';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
   calculateChecksum,
   createFullEdidArray,
@@ -60,13 +60,15 @@ function buildDataBlock(tagCode: number, payload: number[]): number[] {
   return [(tagCode << 5) + payload.length, ...payload];
 }
 
-function getDataBlocks(parsed: ParsedEdid, index = 0): AnyDataBlock[] {
+function getDataBlocks(parsed: ParsedEdid, index = 0): AnyCta861DataBlock[] {
   return (parsed.extensions[index]?.dataBlockCollection ?? []).filter(
-    (block): block is AnyDataBlock => Boolean(block),
+    (block): block is AnyCta861DataBlock => Boolean(block),
   );
 }
 
-function getExtendedTagValue(block: ExtendedTagDataBlock): number | undefined {
+function getExtendedTagValue(
+  block: Cta861ExtendedTagBlock,
+): number | undefined {
   if (typeof block.extendedTag === 'number') {
     return block.extendedTag;
   }
@@ -229,7 +231,7 @@ describe('CTA-861 Extension Parsing', () => {
 
       const videoCapBlock = extendedBlocks.find((block) => {
         return (
-          getExtendedTagValue(block as ExtendedTagDataBlock) === 0 &&
+          getExtendedTagValue(block as Cta861ExtendedTagBlock) === 0 &&
           block.tag.value === 7
         );
       });
@@ -237,7 +239,7 @@ describe('CTA-861 Extension Parsing', () => {
 
       const colorimetryBlock = extendedBlocks.find((block) => {
         return (
-          getExtendedTagValue(block as ExtendedTagDataBlock) === 5 &&
+          getExtendedTagValue(block as Cta861ExtendedTagBlock) === 5 &&
           block.tag.value === 7
         );
       });

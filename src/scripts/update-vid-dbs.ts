@@ -11,7 +11,7 @@ import toTitleCase from 'titlecase';
 import { sanitizeName } from '../util/names';
 import { insensitive } from '../util/strings';
 import { isTruthy } from '../util/truthy';
-import { NOTABLE_VENDORS } from '../vids/notable-const';
+import { NOTABLE_VENDORS } from '../vendor/notable-const-internal';
 
 const __filename = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(__filename, '../../');

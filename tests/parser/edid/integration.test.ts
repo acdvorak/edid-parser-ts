@@ -13,17 +13,17 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
-import type {
-  AnyDataBlock,
-  ExtendedTagDataBlock,
-  ParsedEdid,
-} from '../../../src/parser/edid/types';
 import {
   isExtendedTagBlock,
   isVendorBlock,
   isVideoBlock,
-} from '../../../src/parser/parser-utils';
+} from '../../../src/parser/edid/edid-parser-utils-internal';
+import type {
+  AnyCta861DataBlock,
+  Cta861ExtendedTagBlock,
+  ParsedEdid,
+} from '../../../src/parser/edid/index';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
   createFullEdidArray,
   FAKE_ACER_8K120_GAMING,
@@ -32,13 +32,15 @@ import {
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
 } from '../../edid-test-data';
 
-function getDataBlocks(parsed: ParsedEdid): AnyDataBlock[] {
+function getDataBlocks(parsed: ParsedEdid): AnyCta861DataBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(
-    (block): block is AnyDataBlock => Boolean(block),
+    (block): block is AnyCta861DataBlock => Boolean(block),
   );
 }
 
-function getExtendedTagValue(block: ExtendedTagDataBlock): number | undefined {
+function getExtendedTagValue(
+  block: Cta861ExtendedTagBlock,
+): number | undefined {
   if (typeof block.extendedTag === 'number') {
     return block.extendedTag;
   }

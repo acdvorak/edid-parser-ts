@@ -12,12 +12,12 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
+import { isVendorBlock } from '../../../src/parser/edid/edid-parser-utils-internal';
 import type {
+  Cta861VendorBlock,
   ParsedEdid,
-  VendorDataBlock,
-} from '../../../src/parser/edid/types';
-import { isVendorBlock } from '../../../src/parser/parser-utils';
+} from '../../../src/parser/edid/index';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
   calculateChecksum,
   createFullEdidArray,
@@ -54,7 +54,7 @@ function buildDataBlock(tagCode: number, payload: number[]): number[] {
   return [(tagCode << 5) + payload.length, ...payload];
 }
 
-function getVendorBlocks(parsed: ParsedEdid): VendorDataBlock[] {
+function getVendorBlocks(parsed: ParsedEdid): Cta861VendorBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(
     isVendorBlock,
   );

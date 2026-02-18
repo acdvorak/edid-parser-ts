@@ -4,8 +4,8 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import type { Entries, Tagged } from 'type-fest';
 
+import type { DisplayIdExtensionData, ParsedEdid } from '../parser/edid/index';
 import { parseEdid } from '../parser/edid/parse-edid';
-import type { DisplayIdExtensionData, ParsedEdid } from '../parser/edid/types';
 import { ascending } from '../util/sort';
 import { insensitive } from '../util/strings';
 import { isTruthy } from '../util/truthy';

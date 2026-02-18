@@ -13,18 +13,18 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
-import type {
-  AnyDataBlock,
-  EotfLabel,
-  ExtendedTagDataBlock,
-  ParsedEdid,
-} from '../../../src/parser/edid/types';
 import {
   isExtendedTagBlock,
   isVendorBlock,
   isVideoBlock,
-} from '../../../src/parser/parser-utils';
+} from '../../../src/parser/edid/edid-parser-utils-internal';
+import type {
+  AnyCta861DataBlock,
+  Cta861ExtendedTagBlock,
+  EotfLabel,
+  ParsedEdid,
+} from '../../../src/parser/edid/index';
+import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
   calculateChecksum,
   createFullEdidArray,
@@ -61,13 +61,15 @@ function buildDataBlock(tagCode: number, payload: number[]): number[] {
   return [(tagCode << 5) + payload.length, ...payload];
 }
 
-function getDataBlocks(parsed: ParsedEdid): AnyDataBlock[] {
+function getDataBlocks(parsed: ParsedEdid): AnyCta861DataBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(
-    (block): block is AnyDataBlock => Boolean(block),
+    (block): block is AnyCta861DataBlock => Boolean(block),
   );
 }
 
-function getExtendedTagValue(block: ExtendedTagDataBlock): number | undefined {
+function getExtendedTagValue(
+  block: Cta861ExtendedTagBlock,
+): number | undefined {
   if (typeof block.extendedTag === 'number') {
     return block.extendedTag;
   }

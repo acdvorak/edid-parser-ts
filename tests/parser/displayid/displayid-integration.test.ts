@@ -1,12 +1,12 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
-import type { ParsedExtensionBlock } from '../../../src';
 import type {
   Type1DetailedTimingBlock,
   Type1DetailedTimingDescriptor,
   Type7DetailedTimingBlock,
 } from '../../../src/parser/displayid';
+import type { ParsedExtensionBlock } from '../../../src/parser/edid';
 import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
   BOE_CQ_NE173QHM_NZ1_BYTES, // DisplayID 1.3

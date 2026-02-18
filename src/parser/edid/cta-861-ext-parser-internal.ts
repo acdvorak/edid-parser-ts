@@ -3,31 +3,31 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import type {
+  AnyCta861DataBlock,
+  Cta861AudioBlock,
+  Cta861ExtendedTagBlock,
+  Cta861ShortAudioDescriptor,
+  Cta861ShortVideoDescriptor,
+  Cta861SpeakerBlock,
+  Cta861UnknownExtendedBlockTypeValue,
+  Cta861VendorBlock,
+  Cta861VideoBlock,
+  Cta861VideoFormatPreference,
+  EotfLabel,
+  StaticMetaDescLabel,
+} from './cta-861-ext-types';
+import type { ParsedEdidWarning } from './edid-common-types';
+import type { BaseExtensionBlock } from './edid-parsed-types';
 import {
+  type BlockReader,
   DATA_BLOCK_TYPE,
   EXTENDED_DATA_BLOCK_TYPE,
+  type ExtensionParseContext,
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
-} from '../parser-utils';
-
-import type { BlockReader, ExtensionParseContext } from './shared';
-import { warn } from './shared';
-import type {
-  AnyDataBlock,
-  AudioDataBlock,
-  BaseExtensionBlock,
-  EotfLabel,
-  ExtendedTagDataBlock,
-  ParsedEdidWarning,
-  ShortAudioDescriptor,
-  ShortVideoDescriptor,
-  SpeakerDataBlock,
-  StaticMetaDescLabel,
-  UnknownExtendedDataBlockTypeValue,
-  VendorDataBlock,
-  VideoDataBlock,
-  VideoFormatPreference,
-} from './types';
+  warn,
+} from './edid-parser-utils-internal';
 
 const OVERSCAN_BEHAVIOR = [
   'No data',
@@ -53,8 +53,8 @@ function parseAudioDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-): AudioDataBlock {
-  const audioBlock: AudioDataBlock = {
+): Cta861AudioBlock {
+  const audioBlock: Cta861AudioBlock = {
     tag: DATA_BLOCK_TYPE.AUDIO,
     dataLength: blockLength,
     shortAudioDescriptors: [],
@@ -71,7 +71,7 @@ function parseAudioDataBlock(
   const SAMPLE_RATE_MASK = 0x7f;
 
   while (shortAudDescIndex < numberShortAudioDescriptors) {
-    const shortAudDesc: ShortAudioDescriptor = {};
+    const shortAudDesc: Cta861ShortAudioDescriptor = {};
     const byte0 = reader.u8OrZero(index);
     const byte1 = reader.u8OrZero(index + 1);
     const byte2 = reader.u8OrZero(index + 2);
@@ -120,8 +120,8 @@ function parseVideoDataBlock(
   startAddress: number,
   blockLength: number,
   context: ExtensionParseContext,
-): VideoDataBlock {
-  const videoBlock: VideoDataBlock = {
+): Cta861VideoBlock {
+  const videoBlock: Cta861VideoBlock = {
     tag: DATA_BLOCK_TYPE.VIDEO,
     dataLength: blockLength,
     shortVideoDescriptors: [],
@@ -139,7 +139,7 @@ function parseVideoDataBlock(
     if (dataByte === undefined) {
       break;
     }
-    const shortVideoDescriptor: ShortVideoDescriptor = { vic: 0 };
+    const shortVideoDescriptor: Cta861ShortVideoDescriptor = { vic: 0 };
     if ((dataByte & CEA861F_VIC_MASK) > 0) {
       shortVideoDescriptor.vic = dataByte & HIGH_VIC_MASK;
       shortVideoDescriptor.isNativeResolution = false;
@@ -160,8 +160,8 @@ function parseVendorDataBlockHDMI14(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  vendorBlock: VendorDataBlock,
-): VendorDataBlock {
+  vendorBlock: Cta861VendorBlock,
+): Cta861VendorBlock {
   const vsdbAddress = startAddress - 1;
 
   const PHYSICAL_ADDRESS_1 = 4;
@@ -266,8 +266,8 @@ function parseVendorDataBlockHDMI20(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  vendorBlock: VendorDataBlock,
-): VendorDataBlock {
+  vendorBlock: Cta861VendorBlock,
+): Cta861VendorBlock {
   const vsdbAddress = startAddress - 1;
 
   let FIELD_ADDRESS = 0;
@@ -334,8 +334,8 @@ function parseVendorDataBlockHDMIForum(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  vendorBlock: VendorDataBlock,
-): VendorDataBlock {
+  vendorBlock: Cta861VendorBlock,
+): Cta861VendorBlock {
   vendorBlock.hdmiForumFeatures = {};
 
   if (blockLength < 8) {
@@ -467,8 +467,8 @@ function parseVendorDataBlockAMD(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  vendorBlock: VendorDataBlock,
-): VendorDataBlock {
+  vendorBlock: Cta861VendorBlock,
+): Cta861VendorBlock {
   if (blockLength < 11) {
     vendorBlock.error = 'AMD VSDB too short';
     return vendorBlock;
@@ -517,8 +517,8 @@ function parseVendorDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-): VendorDataBlock {
-  const vendorBlock: VendorDataBlock = {
+): Cta861VendorBlock {
+  const vendorBlock: Cta861VendorBlock = {
     tag: DATA_BLOCK_TYPE.VENDOR_SPECIFIC,
     dataLength: blockLength,
   };
@@ -579,8 +579,8 @@ function parseVendorSpecificVideoDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.VENDOR_SPECIFIC_VIDEO;
 
   if (blockLength < 4) {
@@ -611,8 +611,8 @@ function parseVideoCapabilityDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.VIDEO_CAPABILITY;
 
   let FIELD_ADDRESS = 0;
@@ -690,8 +690,8 @@ function parseColorimetryDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.COLORIMETRY;
 
   let FIELD_ADDRESS = 0;
@@ -786,8 +786,8 @@ function parseYCbCr420VideoDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.YCBCR420_VIDEO;
 
   const NATIVE_RESOLUTION_MASK = 0x80;
@@ -802,7 +802,7 @@ function parseYCbCr420VideoDataBlock(
     if (dataByte === undefined) {
       break;
     }
-    const shortVideoDescriptor: ShortVideoDescriptor = { vic: 0 };
+    const shortVideoDescriptor: Cta861ShortVideoDescriptor = { vic: 0 };
     if ((dataByte & CEA861F_VIC_MASK) > 0) {
       shortVideoDescriptor.vic = dataByte & HIGH_VIC_MASK;
       shortVideoDescriptor.isNativeResolution = false;
@@ -822,9 +822,9 @@ function parseYCbCr420CapabilityMapDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
+  extendedTagBlock: Cta861ExtendedTagBlock,
   context: ExtensionParseContext,
-): ExtendedTagDataBlock {
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag =
     EXTENDED_DATA_BLOCK_TYPE.YCBCR420_CAPABILITY_MAP;
 
@@ -865,8 +865,8 @@ function parseSpeakerDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-): SpeakerDataBlock {
-  const speakerBlock: SpeakerDataBlock = {
+): Cta861SpeakerBlock {
+  const speakerBlock: Cta861SpeakerBlock = {
     tag: DATA_BLOCK_TYPE.SPEAKER_ALLOCATION,
     dataLength: blockLength,
     layoutBitmask: 0,
@@ -884,8 +884,8 @@ function parseHDRStaticMetadataDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.HDR_STATIC_METADATA;
 
   if (blockLength < 2) {
@@ -968,8 +968,8 @@ function parseHDRDynamicMetadataDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.HDR_DYNAMIC_METADATA;
 
   if (blockLength < 3) {
@@ -1030,8 +1030,8 @@ function parseVideoFormatPreferenceDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag =
     EXTENDED_DATA_BLOCK_TYPE.VIDEO_FORMAT_PREFERENCE;
 
@@ -1043,7 +1043,7 @@ function parseVideoFormatPreferenceDataBlock(
   extendedTagBlock.videoFormatPreferences = [];
 
   for (let i = 1; i < blockLength; i++) {
-    const preference: VideoFormatPreference = { svrCode: 0, frrCode: 0 };
+    const preference: Cta861VideoFormatPreference = { svrCode: 0, frrCode: 0 };
     const dataByte = reader.u8OrZero(startAddress + i);
 
     preference.svrCode = dataByte & 0x3f;
@@ -1059,8 +1059,8 @@ function parseRoomConfigurationDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.ROOM_CONFIGURATION;
 
   if (blockLength < 1) {
@@ -1088,8 +1088,8 @@ function parseHDMIForumSCDB(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: ExtendedTagDataBlock,
-): ExtendedTagDataBlock {
+  extendedTagBlock: Cta861ExtendedTagBlock,
+): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.HDMI_FORUM_SCDB;
 
   if (blockLength < 3) {
@@ -1224,8 +1224,8 @@ function parseExtendedTagDataBlock(
   startAddress: number,
   blockLength: number,
   context: ExtensionParseContext,
-): ExtendedTagDataBlock {
-  const extendedTagBlock: ExtendedTagDataBlock = {
+): Cta861ExtendedTagBlock {
+  const extendedTagBlock: Cta861ExtendedTagBlock = {
     tag: DATA_BLOCK_TYPE.EXTENDED_TAG,
     dataLength: blockLength,
   };
@@ -1331,7 +1331,7 @@ function parseExtendedTagDataBlock(
     );
   } else {
     extendedTagBlock.extendedTag =
-      extendedBlockTagCode as UnknownExtendedDataBlockTypeValue;
+      extendedBlockTagCode as Cta861UnknownExtendedBlockTypeValue;
   }
 
   return extendedTagBlock;
@@ -1356,12 +1356,12 @@ function decodeCtaMinLuminanceCodeToCdPerM2(
   return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
 }
 
-export function parseDataBlockCollection(
+export function parseCta861Extensions(
   reader: BlockReader,
   extBlock: BaseExtensionBlock,
   context: ExtensionParseContext,
   warnings: ParsedEdidWarning[],
-): Array<AnyDataBlock | undefined> {
+): AnyCta861DataBlock[] {
   const START_DATA_BLOCK = 4;
   const startAddress = START_DATA_BLOCK;
   const dataBlockLength = extBlock.dtdStart - START_DATA_BLOCK;
@@ -1377,14 +1377,14 @@ export function parseDataBlockCollection(
     return [];
   }
   const endAddress = startAddress + dataBlockLength;
-  const dataBlockCollection: Array<AnyDataBlock | undefined> = [];
+  const dataBlockCollection: AnyCta861DataBlock[] = [];
 
   const TAG_CODE_MASK = 0x07;
   const TAG_CODE_OFFSET = 5;
   const DATA_BLOCK_LENGTH_MASK = 0x1f;
   let index = startAddress;
   let numberDataBlocks = 0;
-  let primaryVideoBlock: VideoDataBlock | undefined;
+  let primaryVideoBlock: Cta861VideoBlock | undefined;
   while (index < endAddress) {
     const headerByte = reader.u8(index);
     if (headerByte === undefined) {
@@ -1393,7 +1393,7 @@ export function parseDataBlockCollection(
     const blockTagCode = (headerByte >> TAG_CODE_OFFSET) & TAG_CODE_MASK;
     const blockLength = headerByte & DATA_BLOCK_LENGTH_MASK;
 
-    let dataBlock: AnyDataBlock | undefined;
+    let dataBlock: AnyCta861DataBlock | undefined;
 
     if (blockTagCode === DATA_BLOCK_TYPE.AUDIO.value) {
       dataBlock = parseAudioDataBlock(reader, index + 1, blockLength);
@@ -1438,7 +1438,10 @@ export function parseDataBlockCollection(
       );
     }
 
-    dataBlockCollection[numberDataBlocks] = dataBlock;
+    if (dataBlock) {
+      dataBlockCollection[numberDataBlocks] = dataBlock;
+    }
+
     index += blockLength + 1;
     numberDataBlocks++;
   }

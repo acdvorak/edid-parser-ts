@@ -5,7 +5,7 @@
 
 import type { Tagged, ValueOf } from 'type-fest';
 
-import type * as DisplayId from '../../displayid/index';
+import type * as DisplayId from '../displayid/index';
 
 /**
  * CTA-861 Short Video Descriptor (SVD).
@@ -13,7 +13,7 @@ import type * as DisplayId from '../../displayid/index';
  * Represents a single supported video mode, primarily identified by a VIC, with
  * optional human-friendly labels derived by the parser.
  */
-export interface ShortVideoDescriptor {
+export interface Cta861ShortVideoDescriptor {
   /** CTA-861 Video Identification Code (VIC) identifying a standard video timing. */
   vic: number;
 
@@ -42,7 +42,7 @@ export interface ShortVideoDescriptor {
  * Represents a single supported audio format entry, including channel count and
  * sampling/bit-depth capabilities.
  */
-export interface ShortAudioDescriptor {
+export interface Cta861ShortAudioDescriptor {
   /** CTA-861 audio format code (codec identifier). */
   standardCodecId?: number;
 
@@ -68,7 +68,7 @@ export interface ShortAudioDescriptor {
   codecProfileOrLevel?: number;
 }
 
-export interface HdmiForumFeatures {
+export interface Cta861HdmiForumFeatures {
   /** Indicates SCDC is present/supported (HDMI 2.0+ link management). */
   isScdcPresent?: boolean;
 
@@ -156,7 +156,7 @@ export interface HdmiForumFeatures {
  *
  * Encodes an SVR/FRR pairing used to express preferred video format ordering.
  */
-export interface VideoFormatPreference {
+export interface Cta861VideoFormatPreference {
   /** Short Video Reference (SVR) code identifying the referenced video format. */
   svrCode: number;
 
@@ -169,7 +169,7 @@ export interface VideoFormatPreference {
  *
  * Used when an EDID CTA extension contains a tag the spec doesn't define.
  */
-export interface ReservedDataBlock {
+export interface Cta861ReservedBlock {
   tag: { string: 'RESERVED'; value: 0 };
 }
 
@@ -177,9 +177,9 @@ export interface ReservedDataBlock {
  * CTA-861 Audio Data Block (ADB) from an EDID CTA extension.
  *
  * Describes the display's supported audio formats and capabilities via
- * {@link ShortAudioDescriptor} entries.
+ * {@link Cta861ShortAudioDescriptor} entries.
  */
-export interface AudioDataBlock {
+export interface Cta861AudioBlock {
   tag: { string: 'AUDIO'; value: 1 };
 
   /**
@@ -192,21 +192,21 @@ export interface AudioDataBlock {
    * Audio formats and channel/sampling capabilities the display advertises it
    * can accept.
    */
-  shortAudioDescriptors: ShortAudioDescriptor[];
+  shortAudioDescriptors: Cta861ShortAudioDescriptor[];
 }
 
 /**
  * CTA-861 Video Data Block (VDB) from an EDID CTA extension.
  *
- * Lists supported video timings using {@link ShortVideoDescriptor} (VIC-based)
+ * Lists supported video timings using {@link Cta861ShortVideoDescriptor} (VIC-based)
  * entries.
  */
-export interface VideoDataBlock {
+export interface Cta861VideoBlock {
   tag: { string: 'VIDEO'; value: 2 };
 
   /**
    * Length of the Video Data Block payload in bytes (each byte is one
-   * {@link ShortVideoDescriptor} / VIC entry).
+   * {@link Cta861ShortVideoDescriptor} / VIC entry).
    */
   dataLength: number;
 
@@ -214,7 +214,7 @@ export interface VideoDataBlock {
    * Video modes the display advertises via CTA-861 Video Identification Codes
    * (VICs).
    */
-  shortVideoDescriptors: ShortVideoDescriptor[];
+  shortVideoDescriptors: Cta861ShortVideoDescriptor[];
 }
 
 /**
@@ -223,7 +223,7 @@ export interface VideoDataBlock {
  * A bitfield describing which speaker positions are supported for multichannel
  * audio (e.g. front/center/LFE/surround).
  */
-export interface SpeakerDataBlock {
+export interface Cta861SpeakerBlock {
   tag: { string: 'SPEAKER ALLOCATION'; value: 4 };
 
   /** Length of the Speaker Allocation Data Block payload in bytes. */
@@ -242,7 +242,7 @@ export interface SpeakerDataBlock {
  * Most commonly used for HDMI/HDMI Forum signaling (deep color, TMDS rates,
  * latency fields, VRR/QMS, SCDC, etc).
  */
-export interface VendorDataBlock {
+export interface Cta861VendorBlock {
   tag: { string: 'VENDOR SPECIFIC'; value: 3 };
 
   /** Length of the Vendor Specific Data Block payload in bytes. */
@@ -390,7 +390,7 @@ export interface VendorDataBlock {
    * Decoded HDMI Forum feature flags (QMS/VRR/ALLM/DSC, etc) when an HDMI Forum
    * payload is present.
    */
-  hdmiForumFeatures?: HdmiForumFeatures;
+  hdmiForumFeatures?: Cta861HdmiForumFeatures;
 
   /**
    * HDMI Forum vendor payload version (raw byte value).
@@ -457,8 +457,8 @@ export interface VendorDataBlock {
    * (`0x00d046`) vendor-specific payload.
    *
    * A display can advertise support for Dolby Vision in two different places:
-   * the {@link VendorDataBlock} and
-   * {@link ExtendedTagDataBlock.supportsDolbyVision}.
+   * the {@link Cta861VendorBlock} and
+   * {@link Cta861ExtendedTagBlock.supportsDolbyVision}.
    */
   supportsDolbyVision?: boolean;
 
@@ -471,7 +471,7 @@ export interface VendorDataBlock {
  *
  * Keeps "unknown" tag values type-distinct from known {@link ExtendedDataBlockType}s.
  */
-export type UnknownExtendedDataBlockTypeValue = Tagged<
+export type Cta861UnknownExtendedBlockTypeValue = Tagged<
   number,
   'UnknownExtendedDataBlockTypeValue'
 >;
@@ -481,7 +481,7 @@ export type UnknownExtendedDataBlockTypeValue = Tagged<
  *
  * Used for building discriminated unions and for readable parser output.
  */
-export interface DataBlockTypeMap {
+export interface Cta861DataBlockTypeMap {
   readonly RESERVED: {
     readonly string: 'RESERVED';
     readonly value: 0;
@@ -514,7 +514,7 @@ export interface DataBlockTypeMap {
  * Extended tags are used inside the CTA-861 Extended Tag Data Block (tag 7) to
  * indicate what kind of payload follows (HDR, colorimetry, VRR, etc).
  */
-export interface ExtendedDataBlockTypeMap {
+export interface Cta861ExtendedDataBlockTypeMap {
   readonly VIDEO_CAPABILITY: {
     readonly string: 'VIDEO CAPABILITY';
     readonly value: 0;
@@ -599,9 +599,9 @@ export interface ExtendedDataBlockTypeMap {
 
 /**
  * Union of the known CTA-861 extended-tag descriptors in
- * {@link ExtendedDataBlockTypeMap}.
+ * {@link Cta861ExtendedDataBlockTypeMap}.
  */
-export type ExtendedDataBlockType = ValueOf<ExtendedDataBlockTypeMap>;
+export type ExtendedDataBlockType = ValueOf<Cta861ExtendedDataBlockTypeMap>;
 
 /**
  * Human-friendly label for an Electro-Optical Transfer Function (EOTF).
@@ -628,7 +628,7 @@ export type StaticMetaDescLabel = 'Static Metadata Type 1';
  * This type is a superset of fields used by several extended-tag payloads;
  * which fields are meaningful depends on {@link extendedTag}.
  */
-export interface ExtendedTagDataBlock {
+export interface Cta861ExtendedTagBlock {
   tag: { string: 'EXTENDED TAG'; value: 7 };
 
   /**
@@ -641,7 +641,7 @@ export interface ExtendedTagDataBlock {
    * Identifies what kind of extended payload this is (HDR, colorimetry, VRR,
    * etc).
    */
-  extendedTag?: ExtendedDataBlockType | UnknownExtendedDataBlockTypeValue;
+  extendedTag?: ExtendedDataBlockType | Cta861UnknownExtendedBlockTypeValue;
 
   /** Human-readable parse error (when the payload is malformed). */
   error?: string;
@@ -756,8 +756,8 @@ export interface ExtendedTagDataBlock {
    * (`0x00d046`) vendor-specific video payload.
    *
    * A display can advertise support for Dolby Vision in two different places:
-   * the {@link ExtendedTagDataBlock} and
-   * {@link VendorDataBlock.supportsDolbyVision}.
+   * the {@link Cta861ExtendedTagBlock} and
+   * {@link Cta861VendorBlock.supportsDolbyVision}.
    */
   supportsDolbyVision?: boolean;
 
@@ -766,7 +766,7 @@ export interface ExtendedTagDataBlock {
    * subsampling (a bandwidth-saving mode used for high-res/high-refresh
    * timings).
    */
-  YCbCr420OnlyShortVideoDescriptors?: ShortVideoDescriptor[];
+  YCbCr420OnlyShortVideoDescriptors?: Cta861ShortVideoDescriptor[];
 
   /**
    * Video modes that can optionally be sent as YCbCr 4:2:0.
@@ -775,7 +775,7 @@ export interface ExtendedTagDataBlock {
    * include `undefined` entries where a corresponding VIC is not 4:2:0-capable.
    */
   YCbCr420CapableShortVideoDescriptors?: Array<
-    ShortVideoDescriptor | undefined
+    Cta861ShortVideoDescriptor | undefined
   >;
 
   /** HDR transfer functions (EOTFs) the display claims it can handle (PQ, HLG, etc). */
@@ -829,7 +829,7 @@ export interface ExtendedTagDataBlock {
    * Raw CTA-861 video format preference ordering, used to express which formats
    * should be chosen first when multiple are available.
    */
-  videoFormatPreferences?: VideoFormatPreference[];
+  videoFormatPreferences?: Cta861VideoFormatPreference[];
 
   /** Number of speakers indicated by the Room Configuration block (when present). */
   speakerCount?: number;
@@ -841,7 +841,7 @@ export interface ExtendedTagDataBlock {
   roomTypeString?: string;
 
   /** Decoded HDMI Forum feature flags when the HDMI Forum SCDB payload is present. */
-  hdmiForumFeatures?: HdmiForumFeatures;
+  hdmiForumFeatures?: Cta861HdmiForumFeatures;
 
   /** HDMI Forum SCDB version (raw byte value). */
   hfSCDBVersion?: number;
@@ -862,13 +862,13 @@ export interface ExtendedTagDataBlock {
 /**
  * Union of all CTA-861 Data Block shapes currently modeled by this parser.
  */
-export type AnyDataBlock =
-  | ReservedDataBlock
-  | AudioDataBlock
-  | VideoDataBlock
-  | VendorDataBlock
-  | SpeakerDataBlock
-  | ExtendedTagDataBlock
+export type AnyCta861DataBlock =
+  | Cta861ReservedBlock
+  | Cta861AudioBlock
+  | Cta861VideoBlock
+  | Cta861VendorBlock
+  | Cta861SpeakerBlock
+  | Cta861ExtendedTagBlock
   | DisplayId.Cta861DisplayIdChildBlock;
 
 /**
