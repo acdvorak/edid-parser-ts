@@ -1413,7 +1413,7 @@ export interface FeatureSupport {
  */
 export interface ParsedBaseEdidBlock {
   /** Raw 128-byte EDID base block (bytes 0-127). */
-  rawBytes: Uint8Array;
+  bytes: Uint8Array;
 
   /** True if the EDID header bytes match the expected signature. */
   isHeaderValid?: boolean;
@@ -1615,7 +1615,7 @@ export interface DisplayIdExtensionData {
  */
 export interface ParsedExtensionBlock extends BaseExtensionBlock {
   /** Raw 128-byte extension block bytes. */
-  rawBytes: Uint8Array;
+  bytes: Uint8Array;
 
   /** True if this extension block's checksum validates. */
   isChecksumValid?: boolean;

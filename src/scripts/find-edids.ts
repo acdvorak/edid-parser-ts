@@ -82,11 +82,11 @@ class DisplayIdLargestBytesVisitor implements EdidVisitor {
         (ext) => ext.extTagByte === DISPLAYID_EXTENSION_TAG,
       );
       const aByteCount = aExtensions.reduce(
-        (prev, cur) => prev + cur.rawBytes.byteLength,
+        (prev, cur) => prev + cur.bytes.byteLength,
         0,
       );
       const bByteCount = bExtensions.reduce(
-        (prev, cur) => prev + cur.rawBytes.byteLength,
+        (prev, cur) => prev + cur.bytes.byteLength,
         0,
       );
       return bByteCount - aByteCount;

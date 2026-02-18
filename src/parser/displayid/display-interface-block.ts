@@ -71,9 +71,6 @@ export interface DisplayInterfaceBlock extends DisplayIdBlockBase {
 
   /** Interface type-dependent attributes derived from bytes 11 and 12. */
   interfaceAttributes: InterfaceTypeDependentAttributes;
-
-  /** Raw bytes for this block (tag through last payload byte). */
-  rawBytes: Uint8Array;
 }
 
 /** Display interface type codes (upper nibble of byte 3). */
@@ -473,8 +470,6 @@ export function parseDisplayInterfaceBlock(
 
   const interfaceAttributes = parseInterfaceAttributes(interfaceType, b0b, b0c);
 
-  const rawBytes = bytes.slice(offset, offset + TOTAL_BLOCK_BYTE_LENGTH);
-
   const out: DisplayInterfaceBlock = {
     kind: 'display_interface',
     tag: DISPLAYID_DISPLAY_INTERFACE_DATA_TAG,
@@ -507,7 +502,6 @@ export function parseDisplayInterfaceBlock(
     spreadSpectrumReservedBits54,
 
     interfaceAttributes,
-    rawBytes,
   };
 
   return out;

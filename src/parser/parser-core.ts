@@ -2691,7 +2691,7 @@ function parseBaseBlock(
 
   const baseBlock: ParsedBaseEdidBlock = {
     vendorId: vid,
-    rawBytes: ctx.bytes.slice(0, EDID_BLOCK_LENGTH),
+    bytes: ctx.bytes.slice(0, EDID_BLOCK_LENGTH),
   };
 
   if (monitorDescriptors.spwg) {
@@ -2773,7 +2773,7 @@ function parseCtaExtension(
     supportsYCbCr422: ycbcr422,
     dtds: [],
     checksum: 0,
-    rawBytes: ctx.bytes.slice(
+    bytes: ctx.bytes.slice(
       reader.blockOffset,
       reader.blockOffset + EDID_BLOCK_LENGTH,
     ),
@@ -2972,7 +2972,7 @@ function parseDisplayIdExtension(
     supportsYCbCr422: false,
     dtds: [],
     checksum: 0,
-    rawBytes: ctx.bytes.slice(
+    bytes: ctx.bytes.slice(
       reader.blockOffset,
       reader.blockOffset + EDID_BLOCK_LENGTH,
     ),
@@ -3045,7 +3045,7 @@ function parseUnknownExtension(
     supportsYCbCr422: ycbcr422,
     dtds: [],
     checksum: 0,
-    rawBytes: ctx.bytes.slice(
+    bytes: ctx.bytes.slice(
       reader.blockOffset,
       reader.blockOffset + EDID_BLOCK_LENGTH,
     ),

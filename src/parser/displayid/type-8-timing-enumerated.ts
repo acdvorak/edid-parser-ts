@@ -56,7 +56,7 @@ export enum TimingCodeTypeEnum {
  * One timing code entry.
  *
  * For 2-byte codes, this parser exposes:
- * - rawBytes: the two bytes in on-wire order
+ * - bytes: the two bytes in on-wire order
  * - valueU16LE: interpreted as little-endian (common for DisplayID numeric fields)
  */
 export interface TimingCode {
@@ -64,7 +64,7 @@ export interface TimingCode {
   sizeBytes: 1 | 2;
 
   /** Raw bytes for this code, as they appear in the block. */
-  rawBytes: number[];
+  bytes: number[];
 
   /** Numeric value for 1-byte codes. */
   valueU8?: number;
@@ -117,7 +117,7 @@ export function parseType8EnumeratedTimingBlock(
       const v = bytes[p]!;
       timingCodes.push({
         sizeBytes: 1,
-        rawBytes: [v],
+        bytes: [v],
         valueU8: v,
       });
       p += 1;
@@ -126,7 +126,7 @@ export function parseType8EnumeratedTimingBlock(
       const b1 = bytes[p + 1]!;
       timingCodes.push({
         sizeBytes: 2,
-        rawBytes: [b0, b1],
+        bytes: [b0, b1],
         valueU16LE: (b0 << 0) | (b1 << 8),
       });
       p += 2;
