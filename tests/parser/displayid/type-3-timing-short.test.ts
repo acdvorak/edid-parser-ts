@@ -22,7 +22,7 @@ describe('parseType3ShortTimingBlock', () => {
     expect(descriptor.options.isPreferred).toBe(true);
     expect(descriptor.options.formulaTag.value).toBe(1);
     expect(descriptor.options.aspectRatioTag.value).toBe(4);
-    expect(descriptor.hActivePx).toBe(1920);
+    expect(descriptor.horizontalActivePixels).toBe(1920);
     expect(descriptor.isInterlaced).toBe(true);
     expect(descriptor.refreshRateHz).toBe(120);
   });

@@ -41,12 +41,12 @@ describe('parseType1DetailedTimingBlock', () => {
     expect(descriptor.flags.isPreferred).toBe(true);
     expect(descriptor.flags.stereoSupport).toBe(2);
     expect(descriptor.flags.aspectRatioTag.value).toBe(4);
-    expect(descriptor.hActivePx).toBe(1920);
+    expect(descriptor.horizontalActivePixels).toBe(1920);
     expect(descriptor.hBlankPx).toBe(280);
     expect(descriptor.hFrontPorchPx).toBe(88);
     expect(descriptor.hSyncWidthPx).toBe(44);
     expect(descriptor.hSyncPolarity).toBe('positive');
-    expect(descriptor.vActiveLines).toBe(1080);
+    expect(descriptor.verticalActiveLines).toBe(1080);
     expect(descriptor.vBlankLines).toBe(45);
     expect(descriptor.vFrontPorchLines).toBe(4);
     expect(descriptor.vSyncWidthLines).toBe(5);

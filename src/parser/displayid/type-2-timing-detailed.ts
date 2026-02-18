@@ -41,7 +41,7 @@ export interface Type2DetailedTimingDescriptor {
   flags: Type2TimingFlags;
 
   /** Horizontal active pixels. */
-  hActivePx: number;
+  horizontalActivePixels: number;
   /** Horizontal blank pixels. */
   hBlankPx: number;
   /** Horizontal front porch (sync offset) in pixels. */
@@ -50,7 +50,7 @@ export interface Type2DetailedTimingDescriptor {
   hSyncWidthPx: number;
 
   /** Vertical active lines. */
-  vActiveLines: number;
+  verticalActiveLines: number;
   /** Vertical blank lines. */
   vBlankLines: number;
   /** Vertical front porch (sync offset) in lines. */
@@ -96,7 +96,7 @@ export function parseType2DetailedTimingDescriptor(
   // Horizontal active: (chars - 1) is 9-bit value (byte4 + byte5 bit7).
   const hActiveCharsMinus1 =
     bytes[offset + 4]! | (((bytes[offset + 5]! >> 7) & 0x1) << 8);
-  const hActivePx = (hActiveCharsMinus1 + 1) * 8;
+  const horizontalActivePixels = (hActiveCharsMinus1 + 1) * 8;
 
   // Horizontal blank: (chars - 1) is 7-bit value in byte5 bits 6-0.
   const hBlankCharsMinus1 = bytes[offset + 5]! & 0x7f;
@@ -111,7 +111,7 @@ export function parseType2DetailedTimingDescriptor(
 
   // Vertical active: 12-bit (byte7 + byte8 low nibble), encoded as value-1.
   const vActiveMinus1 = bytes[offset + 7]! | ((bytes[offset + 8]! & 0x0f) << 8);
-  const vActiveLines = vActiveMinus1 + 1;
+  const verticalActiveLines = vActiveMinus1 + 1;
 
   // Vertical blank: byte9 encoded as value-1.
   const vBlankLines = bytes[offset + 9]! + 1;
@@ -124,11 +124,11 @@ export function parseType2DetailedTimingDescriptor(
   return {
     pixelClockMPps,
     flags,
-    hActivePx,
+    horizontalActivePixels,
     hBlankPx,
     hFrontPorchPx,
     hSyncWidthPx,
-    vActiveLines,
+    verticalActiveLines,
     vBlankLines,
     vFrontPorchLines,
     vSyncWidthLines,

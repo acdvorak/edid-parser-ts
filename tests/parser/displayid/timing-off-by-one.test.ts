@@ -35,8 +35,8 @@ describe('DisplayID timing 1-based field decoding', () => {
     const block = parseType5ShortTimingBlock(bytes);
     const descriptor = block.descriptors[0]!;
 
-    expect(descriptor.hActivePx).toBe(1);
-    expect(descriptor.vActiveLines).toBe(1);
+    expect(descriptor.horizontalActivePixels).toBe(1);
+    expect(descriptor.verticalActiveLines).toBe(1);
     expect(descriptor.refreshRateHz).toBe(1);
   });
 
@@ -64,8 +64,8 @@ describe('DisplayID timing 1-based field decoding', () => {
     const block = parseType6DetailedTimingBlock(bytes);
     const descriptor = block.descriptors[0]!;
 
-    expect(descriptor.hActivePx).toBe(1);
-    expect(descriptor.vActiveLines).toBe(1);
+    expect(descriptor.horizontalActivePixels).toBe(1);
+    expect(descriptor.verticalActiveLines).toBe(1);
     expect(descriptor.hBlankPx).toBe(1);
     expect(descriptor.hFrontPorchPx).toBe(1);
     expect(descriptor.hSyncWidthPx).toBe(1);

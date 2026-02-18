@@ -52,8 +52,8 @@ describe('DisplayID integration', () => {
       expect(timingBlock.descriptors[0]).toMatchObject<
         PartialDeep<Type1DetailedTimingDescriptor>
       >({
-        hActivePx: 4096,
-        vActiveLines: 2160,
+        horizontalActivePixels: 4096,
+        verticalActiveLines: 2160,
         flags: {
           isPreferred: true,
           isInterlaced: false,
@@ -100,8 +100,8 @@ describe('DisplayID integration', () => {
       expect(timingBlock.revision).toBe(1);
       expect(timingBlock.descriptors).toHaveLength(1);
       expect(timingBlock.descriptors[0]).toMatchObject({
-        hActivePx: 2560,
-        vActiveLines: 1600,
+        horizontalActivePixels: 2560,
+        verticalActiveLines: 1600,
         hFrontPorchPx: 48,
         hSyncWidthPx: 32,
         flags: {
@@ -143,8 +143,8 @@ describe('DisplayID integration', () => {
       expect(timingBlock.revision).toBe(1);
       expect(timingBlock.descriptors).toHaveLength(1);
       expect(timingBlock.descriptors[0]).toMatchObject({
-        hActivePx: 2560,
-        vActiveLines: 1440,
+        horizontalActivePixels: 2560,
+        verticalActiveLines: 1440,
         hFrontPorchPx: 48,
         hSyncWidthPx: 32,
         flags: {

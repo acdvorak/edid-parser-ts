@@ -7,7 +7,7 @@ export const DISPLAYID_TYPE_3_SHORT_TIMING_TAG = 0x05 as const;
 
 /** A Type III Timing Data Block payload: 1..82 descriptors. */
 export interface Type3ShortTimingBlock extends DisplayIdBlockBase {
-  kind: 'type_3_SHORT_TIMING';
+  kind: 'type_3_short_timing';
 
   /** Block tag. Always 0x05. */
   tag: typeof DISPLAYID_TYPE_3_SHORT_TIMING_TAG;
@@ -24,7 +24,7 @@ export interface Type3ShortTimingDescriptor {
   options: Type3TimingOptions;
 
   /** Horizontal active pixels. */
-  hActivePx: number;
+  horizontalActivePixels: number;
 
   /** True if field-interlaced timing, false if progressive. */
   isInterlaced: boolean;
@@ -86,7 +86,7 @@ export function parseType3ShortTimingDescriptor(
 
   // Byte1: (pixels/8)-1, 00->FF maps to 1..256 chars.
   const hActiveCharsMinus1 = bytes[offset + 1]!;
-  const hActivePx = (hActiveCharsMinus1 + 1) * 8;
+  const horizontalActivePixels = (hActiveCharsMinus1 + 1) * 8;
 
   // Byte2: bit7 interlaced flag, bits6-0 refresh rate encoded as value-1.
   const b2 = bytes[offset + 2]!;
@@ -94,7 +94,7 @@ export function parseType3ShortTimingDescriptor(
   const refreshMinus1 = b2 & 0x7f;
   const refreshRateHz = refreshMinus1 + 1;
 
-  return { options, hActivePx, isInterlaced, refreshRateHz };
+  return { options, horizontalActivePixels, isInterlaced, refreshRateHz };
 }
 
 /**
@@ -133,7 +133,7 @@ export function parseType3ShortTimingBlock(
   }
 
   return {
-    kind: 'type_3_SHORT_TIMING',
+    kind: 'type_3_short_timing',
     tag: DISPLAYID_TYPE_3_SHORT_TIMING_TAG,
     revision,
     bytes,

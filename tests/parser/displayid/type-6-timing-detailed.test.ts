@@ -40,11 +40,11 @@ describe('parseType6DetailedTimingBlock', () => {
     expect(descriptor.flags.stereoSupport).toBe(2);
     expect(descriptor.flags.hSyncPolarity).toBe('positive');
     expect(descriptor.flags.vSyncPolarity).toBe('negative');
-    expect(descriptor.hActivePx).toBe(3840);
+    expect(descriptor.horizontalActivePixels).toBe(3840);
     expect(descriptor.hBlankPx).toBe(560);
     expect(descriptor.hFrontPorchPx).toBe(48);
     expect(descriptor.hSyncWidthPx).toBe(32);
-    expect(descriptor.vActiveLines).toBe(2160);
+    expect(descriptor.verticalActiveLines).toBe(2160);
     expect(descriptor.vBlankLines).toBe(90);
     expect(descriptor.vFrontPorchLines).toBe(8);
     expect(descriptor.vSyncWidthLines).toBe(10);

@@ -32,11 +32,11 @@ describe('parseType2DetailedTimingBlock', () => {
     expect(descriptor.flags.isInterlaced).toBe(true);
     expect(descriptor.flags.hSyncPolarity).toBe('positive');
     expect(descriptor.flags.vSyncPolarity).toBe('positive');
-    expect(descriptor.hActivePx).toBe(1360);
+    expect(descriptor.horizontalActivePixels).toBe(1360);
     expect(descriptor.hBlankPx).toBe(160);
     expect(descriptor.hFrontPorchPx).toBe(32);
     expect(descriptor.hSyncWidthPx).toBe(40);
-    expect(descriptor.vActiveLines).toBe(768);
+    expect(descriptor.verticalActiveLines).toBe(768);
     expect(descriptor.vBlankLines).toBe(28);
     expect(descriptor.vFrontPorchLines).toBe(3);
     expect(descriptor.vSyncWidthLines).toBe(5);

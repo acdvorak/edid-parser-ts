@@ -27,7 +27,7 @@ export interface Type1DetailedTimingDescriptor {
   flags: Type1TimingFlags;
 
   /** Horizontal active image pixels. */
-  hActivePx: number;
+  horizontalActivePixels: number;
   /** Horizontal blank pixels. */
   hBlankPx: number;
 
@@ -39,7 +39,7 @@ export interface Type1DetailedTimingDescriptor {
   hSyncPolarity: 'negative' | 'positive';
 
   /** Vertical active image lines. */
-  vActiveLines: number;
+  verticalActiveLines: number;
   /** Vertical blank lines. */
   vBlankLines: number;
 
@@ -115,7 +115,7 @@ export function parseType1DetailedTimingDescriptor(
   const flagsByte = bytes[offset + 3]!;
   const flags = parseType1Flags(flagsByte);
 
-  const hActivePx = u16le(bytes, offset + 4) + 1;
+  const horizontalActivePixels = u16le(bytes, offset + 4) + 1;
   const hBlankPx = u16le(bytes, offset + 6) + 1;
 
   const hOffsetWord = u16le(bytes, offset + 8);
@@ -124,7 +124,7 @@ export function parseType1DetailedTimingDescriptor(
 
   const hSyncWidthPx = (u16le(bytes, offset + 10) & 0x7fff) + 1;
 
-  const vActiveLines = u16le(bytes, offset + 12) + 1;
+  const verticalActiveLines = u16le(bytes, offset + 12) + 1;
   const vBlankLines = u16le(bytes, offset + 14) + 1;
 
   const vOffsetWord = u16le(bytes, offset + 16);
@@ -136,12 +136,12 @@ export function parseType1DetailedTimingDescriptor(
   return {
     pixelClockMPps,
     flags,
-    hActivePx,
+    horizontalActivePixels,
     hBlankPx,
     hFrontPorchPx,
     hSyncWidthPx,
     hSyncPolarity,
-    vActiveLines,
+    verticalActiveLines,
     vBlankLines,
     vFrontPorchLines,
     vSyncWidthLines,

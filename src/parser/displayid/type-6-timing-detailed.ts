@@ -28,7 +28,7 @@ export interface Type6DetailedTimingDescriptor {
   flags: Type6TimingFlags;
 
   /** Horizontal active image pixels. */
-  hActivePx: number;
+  horizontalActivePixels: number;
   /** Horizontal blank pixels. */
   hBlankPx: number;
   /** Horizontal front porch (sync offset) in pixels. */
@@ -37,7 +37,7 @@ export interface Type6DetailedTimingDescriptor {
   hSyncWidthPx: number;
 
   /** Vertical active image lines. */
-  vActiveLines: number;
+  verticalActiveLines: number;
   /** Vertical blank lines. */
   vBlankLines: number;
   /** Vertical front porch (sync offset) in lines. */
@@ -104,14 +104,14 @@ export function parseType6DetailedTimingDescriptor(
   const hActiveLow = bytes[offset + 3]!;
   const b4 = bytes[offset + 4]!;
   const hActiveHigh6 = b4 & 0x3f;
-  const hActivePx = (hActiveLow | (hActiveHigh6 << 8)) + 1;
+  const horizontalActivePixels = (hActiveLow | (hActiveHigh6 << 8)) + 1;
   const hSyncPolarity = parsePolarityBit((b4 >>> 7) & 0x1);
 
   // Vertical active: 14 bits across bytes 5 and 6 low 6 bits.
   const vActiveLow = bytes[offset + 5]!;
   const b6 = bytes[offset + 6]!;
   const vActiveHigh6 = b6 & 0x3f;
-  const vActiveLines = (vActiveLow | (vActiveHigh6 << 8)) + 1;
+  const verticalActiveLines = (vActiveLow | (vActiveHigh6 << 8)) + 1;
   const vSyncPolarity = parsePolarityBit((b6 >>> 7) & 0x1);
 
   // Horizontal blank: 12 bits (byte7 low + byte9 high nibble).
@@ -173,11 +173,11 @@ export function parseType6DetailedTimingDescriptor(
     descriptorLength,
     pixelClockMPps,
     flags,
-    hActivePx,
+    horizontalActivePixels,
     hBlankPx,
     hFrontPorchPx,
     hSyncWidthPx,
-    vActiveLines,
+    verticalActiveLines,
     vBlankLines,
     vFrontPorchLines,
     vSyncWidthLines,

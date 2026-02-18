@@ -7,7 +7,7 @@ export const DISPLAYID_TYPE_5_SHORT_TIMING_TAG = 0x11 as const;
 
 /** A Type V Timing Data Block payload: 1..53 descriptors. */
 export interface Type5ShortTimingBlock extends DisplayIdBlockBase {
-  kind: 'type_5_SHORT_TIMING';
+  kind: 'type_5_short_timing';
 
   /** Block tag. Always 0x11. */
   tag: typeof DISPLAYID_TYPE_5_SHORT_TIMING_TAG;
@@ -48,10 +48,10 @@ export interface Type5ShortTimingDescriptor {
   options: Type5TimingOptions;
 
   /** Horizontal active image pixels. */
-  hActivePx: number;
+  horizontalActivePixels: number;
 
   /** Vertical active image lines. */
-  vActiveLines: number;
+  verticalActiveLines: number;
 
   /** Refresh rate in Hz. */
   refreshRateHz: number;
@@ -85,13 +85,18 @@ export function parseType5ShortTimingDescriptor(
 
   const options = parseType5Options(b0, b1);
 
-  const hActivePx = u16le(bytes, offset + 2) + 1;
-  const vActiveLines = u16le(bytes, offset + 4) + 1;
+  const horizontalActivePixels = u16le(bytes, offset + 2) + 1;
+  const verticalActiveLines = u16le(bytes, offset + 4) + 1;
 
   // Byte6: 00->FF maps to 1..256 Hz.
   const refreshRateHz = bytes[offset + 6]! + 1;
 
-  return { options, hActivePx, vActiveLines, refreshRateHz };
+  return {
+    options,
+    horizontalActivePixels,
+    verticalActiveLines,
+    refreshRateHz,
+  };
 }
 
 /**
@@ -128,7 +133,7 @@ export function parseType5ShortTimingBlock(
   }
 
   return {
-    kind: 'type_5_SHORT_TIMING',
+    kind: 'type_5_short_timing',
     tag: DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
     revision,
     bytes,

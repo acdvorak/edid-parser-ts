@@ -27,8 +27,8 @@ describe('parseType5ShortTimingBlock', () => {
     expect(descriptor.options.stereoSupport).toBe(1);
     expect(descriptor.options.supports1000Over1001).toBe(true);
     expect(descriptor.options.formulaTag.value).toBe(1);
-    expect(descriptor.hActivePx).toBe(2560);
-    expect(descriptor.vActiveLines).toBe(1440);
+    expect(descriptor.horizontalActivePixels).toBe(2560);
+    expect(descriptor.verticalActiveLines).toBe(1440);
     expect(descriptor.refreshRateHz).toBe(144);
   });
 });

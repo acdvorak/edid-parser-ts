@@ -7,7 +7,7 @@ export const DISPLAYID_TYPE_4_SHORT_TIMING_TAG = 0x06 as const;
 
 /** A Type IV Timing Data Block payload: 1..248 timing codes. */
 export interface Type4ShortTimingBlock extends DisplayIdBlockBase {
-  kind: 'type_4_SHORT_TIMING';
+  kind: 'type_4_short_timing';
 
   /** Block tag. Always 0x06. */
   tag: typeof DISPLAYID_TYPE_4_SHORT_TIMING_TAG;
@@ -71,7 +71,7 @@ export function parseType4ShortTimingBlock(
   }
 
   return {
-    kind: 'type_4_SHORT_TIMING',
+    kind: 'type_4_short_timing',
     tag: DISPLAYID_TYPE_4_SHORT_TIMING_TAG,
     revision,
     bytes,
