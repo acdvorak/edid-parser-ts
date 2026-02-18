@@ -144,18 +144,18 @@ class DisplayIdProductVisitor implements EdidVisitor {
           // TODO
           // block.descriptors.map((desc) => desc.maxRefreshRateHz);
         } else if (block.kind === 'display_interface') {
-          this.add('interfaceTypeCode', block.interfaceTypeCode);
-          this.add('contentProtectionCode', block.contentProtectionCode);
-          this.add('spreadSpectrumCode', block.spreadSpectrumCode);
+          // this.add('interfaceTypeCode', block.interfaceTypeCode);
+          // this.add('contentProtectionCode', block.contentProtectionCode);
+          // this.add('spreadSpectrumCode', block.spreadSpectrumCode);
         } else if (block.kind === 'display_interface_features') {
-          this.add(
-            'colorSpaceEotfCombinationBitmap',
-            block.colorSpaceEotfCombinationBitmap,
-          );
-          this.add(
-            'supportedRgbBitsPerColorCode',
-            block.supportedRgbBitsPerColorCode,
-          );
+          // this.add(
+          //   'colorSpaceEotfCombinationBitmap',
+          //   block.colorSpaceEotfCombinationBitmap,
+          // );
+          // this.add(
+          //   'supportedRgbBitsPerColorCode',
+          //   block.supportedRgbBitsPerColorCode,
+          // );
         } else if (block.kind === 'display_parameters') {
           // TODO(acdvorak)
         } else if (block.kind === 'product_identification') {
@@ -163,14 +163,6 @@ class DisplayIdProductVisitor implements EdidVisitor {
           this.add('ouiString', block.ouiString);
           this.add('productIdCodeLe', block.productIdCodeLe);
           this.add('productNameAscii', block.productNameAscii);
-        } else if (
-          block.kind === 'video_timing_type_1' ||
-          block.kind === 'video_timing_type_7'
-        ) {
-          block.detailedTimings.forEach((timing) => {
-            this.add('detailedTimings.aspectRatioCode', timing.aspectRatioCode);
-            this.add('detailedTimings.stereoModeCode', timing.stereoModeCode);
-          });
         }
       });
     }

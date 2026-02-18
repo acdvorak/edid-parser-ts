@@ -4,12 +4,14 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
+import type { DisplayIdBlockBase } from './common';
+
 export const DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG = 0x26 as const;
 
 /**
  * Parsed Display Interface Features Data Block payload and header.
  */
-export interface DisplayInterfaceFeaturesDataBlock {
+export interface DisplayInterfaceFeaturesBlock extends DisplayIdBlockBase {
   kind: 'display_interface_features';
 
   /** Data block tag; must be 0x26 for this block. */
@@ -314,7 +316,7 @@ export interface AdditionalColorSpaceEotfCombination {
   eotfNibble: number;
 }
 
-function u8(bytes: Uint8ClampedArray, index: number): number {
+function u8(bytes: Uint8Array, index: number): number {
   const v = bytes[index];
   if (v === undefined) {
     throw new RangeError(`Out of range at index ${index}`);
@@ -429,10 +431,10 @@ function parseAdditionalCombinationByte(
  * @throws RangeError if the block is truncated.
  * @throws Error if the tag is not 0x26.
  */
-export function parseDisplayInterfaceFeaturesDataBlock(
-  bytes: Uint8ClampedArray,
+export function parseDisplayInterfaceFeaturesBlock(
+  bytes: Uint8Array,
   start = 0,
-): DisplayInterfaceFeaturesDataBlock {
+): DisplayInterfaceFeaturesBlock {
   const tag = u8(bytes, start + 0);
   if (tag !== DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG) {
     throw new Error(
@@ -476,11 +478,13 @@ export function parseDisplayInterfaceFeaturesDataBlock(
     additionalCombinations.push(parseAdditionalCombinationByte(b));
   }
 
-  const block: DisplayInterfaceFeaturesDataBlock = {
+  const block: DisplayInterfaceFeaturesBlock = {
     kind: 'display_interface_features',
     tag: DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG,
     revision,
     revisionByteRaw,
+    bytes,
+
     payloadLength,
 
     rgbColorDepth: parseRgbOr444ColorDepthByte(
@@ -522,7 +526,7 @@ export function parseDisplayInterfaceFeaturesDataBlock(
  *
  * @param tagByte DisplayID data block tag.
  */
-export function isDisplayInterfaceFeaturesDataBlockTag(
+export function isDisplayInterfaceFeaturesBlock(
   tagByte: number,
 ): tagByte is typeof DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG {
   return (tagByte & 0xff) === DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG;

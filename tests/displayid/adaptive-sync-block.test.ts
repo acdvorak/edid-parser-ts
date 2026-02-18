@@ -7,12 +7,12 @@ import type {
 import {
   AdaptiveSyncBlockRevision,
   DISPLAYID_ADAPTIVE_SYNC_TAG,
-  parseAdaptiveBlock,
+  parseAdaptiveSyncBlock,
 } from '../../src/parser/displayid/adaptive-sync-block';
 
 describe('parseAdaptiveBlock', () => {
   it('parses a revision 0 block with two descriptors', () => {
-    const bytes = new Uint8ClampedArray([
+    const bytes = new Uint8Array([
       DISPLAYID_ADAPTIVE_SYNC_TAG,
       AdaptiveSyncBlockRevision.rev_0,
       5,
@@ -33,7 +33,7 @@ describe('parseAdaptiveBlock', () => {
       0x02,
     ]);
 
-    const parsed = parseAdaptiveBlock(bytes);
+    const parsed = parseAdaptiveSyncBlock(bytes);
 
     expect(parsed.tag).toBe(DISPLAYID_ADAPTIVE_SYNC_TAG);
     expect(parsed.revision).toBe(AdaptiveSyncBlockRevision.rev_0);
@@ -70,15 +70,13 @@ describe('parseAdaptiveBlock', () => {
   });
 
   it('throws on invalid tag', () => {
-    const bytes = new Uint8ClampedArray([
-      0x00, 0x00, 0x05, 0x01, 0, 0, 0, 0, 0, 0,
-    ]);
+    const bytes = new Uint8Array([0x00, 0x00, 0x05, 0x01, 0, 0, 0, 0, 0, 0]);
 
-    expect(() => parseAdaptiveBlock(bytes)).toThrow(/tag mismatch/i);
+    expect(() => parseAdaptiveSyncBlock(bytes)).toThrow(/tag mismatch/i);
   });
 
   it('throws on truncated descriptor bytes', () => {
-    const bytes = new Uint8ClampedArray([
+    const bytes = new Uint8Array([
       DISPLAYID_ADAPTIVE_SYNC_TAG,
       AdaptiveSyncBlockRevision.rev_0,
       5,
@@ -90,6 +88,6 @@ describe('parseAdaptiveBlock', () => {
       0x00,
     ]);
 
-    expect(() => parseAdaptiveBlock(bytes)).toThrow(/truncated/i);
+    expect(() => parseAdaptiveSyncBlock(bytes)).toThrow(/truncated/i);
   });
 });

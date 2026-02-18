@@ -83,9 +83,7 @@ describe('HDMI Vendor Specific Data Block Parsing', () => {
         ),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdmi14Edid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdmi14Edid.concat(ctaExtension)));
       const hdmiBlock = getVendorBlocks(parsed).find(
         (block) => block.ieeeOui === 0x000c03,
       );
@@ -122,9 +120,7 @@ describe('HDMI Vendor Specific Data Block Parsing', () => {
         buildDataBlock(3, [0xd8, 0x5d, 0xc4, 0x01, 0x78, 0x44, 0x00]),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdmi20Edid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdmi20Edid.concat(ctaExtension)));
       const hdmiBlock = getVendorBlocks(parsed).find(
         (block) => block.ieeeOui === 0xc45dd8,
       );
@@ -161,9 +157,7 @@ describe('HDMI Vendor Specific Data Block Parsing', () => {
         ),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdmi21Edid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdmi21Edid.concat(ctaExtension)));
 
       const hdmiBlock = getVendorBlocks(parsed).find(
         (block) => block.ieeeOui === 0xc45dd8,
@@ -202,7 +196,7 @@ describe('HDMI Vendor Specific Data Block Parsing', () => {
       ]);
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(dualHdmiEdid.concat(ctaExtension)),
+        new Uint8Array(dualHdmiEdid.concat(ctaExtension)),
       );
 
       const hdmiBlocks = getVendorBlocks(parsed).filter((block) =>
@@ -242,9 +236,7 @@ describe('HDMI Vendor Specific Data Block Parsing', () => {
         ...buildDataBlock(3, [0x12, 0x34, 0x56, 0x78, 0x9a, 0xbc]),
       ]);
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(errorEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(errorEdid.concat(ctaExtension)));
 
       const hdmiBlocks = getVendorBlocks(parsed).filter(
         (block) => block.ieeeOui === 0x000c03,
@@ -272,7 +264,7 @@ describe('HDMI Vendor Specific Data Block Parsing', () => {
     it('should parse Samsung Q800T HDMI capabilities', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const hdmiBlocks = getVendorBlocks(parsed).filter((block) =>
@@ -291,9 +283,7 @@ describe('HDMI Vendor Specific Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(
-          createFullEdidArray(dellData).concat(ctaExtension),
-        ),
+        new Uint8Array(createFullEdidArray(dellData).concat(ctaExtension)),
       );
 
       const hdmiBlock = getVendorBlocks(parsed).find(

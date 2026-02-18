@@ -3,15 +3,16 @@
  */
 
 import { type Enum, enumOf } from '../../util/enums';
-import type { DisplayIdDataBlockBase } from '../parser-types';
 import { readU8 } from '../parser-utils';
+
+import type { DisplayIdBlockBase } from './common';
 
 export const DISPLAYID_COLOR_CHARACTERISTICS_TAG = 0x02 as const;
 
 /**
  * Parsed Color Characteristics (tag 0x02) data block.
  */
-export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
+export interface ColorCharacteristicsBlock extends DisplayIdBlockBase {
   kind: 'color_characteristics';
 
   tag: typeof DISPLAYID_COLOR_CHARACTERISTICS_TAG;
@@ -129,7 +130,7 @@ function decode12BitFraction(raw12: number): ColorCoordinate12 {
  * - byte2: b bits 11..4
  */
 function parseColorPoint(
-  bytes: Uint8ClampedArray,
+  bytes: Uint8Array,
   offset: number,
   system: ColorCoordinateSystem,
 ): { point: ColorPoint; nextOffset: number } {
@@ -155,19 +156,18 @@ function parseColorPoint(
  *
  * The input must begin at the block tag byte (offset 0 of the block).
  */
-function parseColorCharacteristicsBlockImpl(
-  bytes: Uint8ClampedArray,
-  blockOffset = 0,
+export function parseColorCharacteristicsBlock(
+  bytes: Uint8Array,
 ): ColorCharacteristicsBlock {
-  const tag = readU8(bytes, blockOffset + 0);
+  const tag = readU8(bytes, 0);
   if (tag !== DISPLAYID_COLOR_CHARACTERISTICS_TAG) {
     throw new Error(
       `Not a Color Characteristics block: tag=0x${tag.toString(16)}`,
     );
   }
 
-  const b1 = readU8(bytes, blockOffset + 1);
-  const payloadLength = readU8(bytes, blockOffset + 2);
+  const b1 = readU8(bytes, 1);
+  const payloadLength = readU8(bytes, 2);
 
   const revision = b1 & 0x07;
   const coordinateSystem =
@@ -176,7 +176,7 @@ function parseColorCharacteristicsBlockImpl(
       : ColorCoordinateSystem.xy1931;
   const transferCharacteristicId = (b1 >>> 3) & 0x07;
 
-  const info = readU8(bytes, blockOffset + 3);
+  const info = readU8(bytes, 3);
   const colorProduction =
     (info & 0x80) !== 0
       ? ColorProductionMode.temporal
@@ -185,14 +185,14 @@ function parseColorCharacteristicsBlockImpl(
   const numWhitePoints = info & 0x0f;
 
   const blockTotalLen = 3 + payloadLength;
-  const blockEnd = blockOffset + blockTotalLen;
+  const blockEnd = blockTotalLen;
   if (blockEnd > bytes.length) {
     throw new RangeError(
       `Block overruns buffer: need ${blockEnd} bytes, have ${bytes.length}`,
     );
   }
 
-  let cursor = blockOffset + 4;
+  let cursor = 4;
 
   let standardColorSpaceIdValue: StandardColorSpaceIdEnum | number | undefined;
   if (numPrimaries === 0) {
@@ -246,8 +246,7 @@ function parseColorCharacteristicsBlockImpl(
     kind: 'color_characteristics',
     tag: DISPLAYID_COLOR_CHARACTERISTICS_TAG,
     revision,
-    payloadLength,
-    rawPayload: bytes.slice(blockOffset + 3),
+    bytes,
     coordinateSystem,
     transferCharacteristicId,
     colorProduction,
@@ -259,18 +258,8 @@ function parseColorCharacteristicsBlockImpl(
   };
 }
 
-export function parseColorCharacteristicsBlock(
-  tag: typeof DISPLAYID_COLOR_CHARACTERISTICS_TAG,
-  revision: number,
-  payload: Uint8ClampedArray,
-): ColorCharacteristicsBlock {
-  const bytes = new Uint8ClampedArray(payload.byteLength + 3);
-  bytes[0] = tag;
-  bytes[1] = revision;
-  bytes[2] = payload.byteLength;
-  bytes.set(payload, 3);
-
-  const parsed = parseColorCharacteristicsBlockImpl(bytes);
-
-  return parsed;
+export function isColorCharacteristicsBlock(
+  tag: number,
+): tag is typeof DISPLAYID_COLOR_CHARACTERISTICS_TAG {
+  return tag === DISPLAYID_COLOR_CHARACTERISTICS_TAG;
 }

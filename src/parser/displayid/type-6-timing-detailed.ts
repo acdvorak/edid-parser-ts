@@ -1,27 +1,23 @@
-import type { Stereo3dSupportEnum } from './common';
+import type { DisplayIdBlockBase, Stereo3dSupportEnum } from './common';
 
 /** DisplayID 1.3: Video Timing Modes - Type VI Timing (Detailed), tag 0x13. */
-export const DISPLAYID_TYPE_6_TIMING_DETAILED_TAG = 0x13 as const;
+export const DISPLAYID_TYPE_6_DETAILED_TIMING_TAG = 0x13 as const;
 
 /** A Type VI Timing Data Block containing mixed 14-byte and 17-byte descriptors. */
-export interface Type5TimingDetailedBlock {
-  kind: 'type_6_timing_detailed';
+export interface Type6DetailedTimingBlock extends DisplayIdBlockBase {
+  kind: 'type_6_detailed_timing';
 
   /** Block tag. Always 0x13. */
-  tag: typeof DISPLAYID_TYPE_6_TIMING_DETAILED_TAG;
+  tag: typeof DISPLAYID_TYPE_6_DETAILED_TIMING_TAG;
 
-  /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
 
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
-
   /** Descriptors in priority order. */
-  descriptors: Type5DetailedTimingDescriptor[];
+  descriptors: Type6DetailedTimingDescriptor[];
 }
 
 /** A single Type VI detailed timing descriptor (14 or 17 bytes). */
-export interface Type5DetailedTimingDescriptor {
+export interface Type6DetailedTimingDescriptor {
   /** Descriptor byte length: 14 or 17. */
   descriptorLength: 14 | 17;
 
@@ -29,7 +25,7 @@ export interface Type5DetailedTimingDescriptor {
   pixelClockMPps: number;
 
   /** Flags decoded from the descriptor flag bits. */
-  flags: Type5TimingFlags;
+  flags: Type6TimingFlags;
 
   /** Horizontal active image pixels. */
   hActivePx: number;
@@ -50,11 +46,11 @@ export interface Type5DetailedTimingDescriptor {
   vSyncWidthLines: number;
 
   /** Optional aspect and size info (only for 17-byte descriptors). */
-  aspectAndSize?: Type5AspectAndSizeInfo;
+  aspectAndSize?: Type6AspectAndSizeInfo;
 }
 
 /** Parsed flags for a Type VI detailed timing descriptor. */
-export interface Type5TimingFlags {
+export interface Type6TimingFlags {
   /** True if this timing is marked preferred. */
   isPreferred: boolean;
   /** True if aspect and vertical image size fields are included (17-byte form). */
@@ -70,7 +66,7 @@ export interface Type5TimingFlags {
 }
 
 /** Optional aspect and size fields (present only in 17-byte form). */
-export interface Type5AspectAndSizeInfo {
+export interface Type6AspectAndSizeInfo {
   /** Raw aspect multiplier (0..255). */
   aspectMultiplier: number;
   /** Computed aspect ratio value: multiplier * 3 / 256 (0..2.99). */
@@ -89,10 +85,10 @@ function parsePolarityBit(polarityBit: number): 'negative' | 'positive' {
 }
 
 /** Parse a single Type VI detailed timing descriptor starting at `offset`. */
-export function parseType5DetailedTimingDescriptor(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): Type5DetailedTimingDescriptor {
+export function parseType6DetailedTimingDescriptor(
+  bytes: Uint8Array,
+  offset = 0,
+): Type6DetailedTimingDescriptor {
   // Pixel clock: 22 bits, bytes 0-1 + byte2 bits 5-0, divided by 1000.
   const clkLow = bytes[offset + 0]!;
   const clkMid = bytes[offset + 1]!;
@@ -137,7 +133,7 @@ export function parseType5DetailedTimingDescriptor(
   const isInterlaced = (b13 & 0x80) !== 0;
   const stereoSupport = ((b13 >> 5) & 0x03) as Stereo3dSupportEnum;
 
-  const flags: Type5TimingFlags = {
+  const flags: Type6TimingFlags = {
     isPreferred,
     includesAspectAndSize,
     isInterlaced,
@@ -148,7 +144,7 @@ export function parseType5DetailedTimingDescriptor(
 
   const descriptorLength: 14 | 17 = includesAspectAndSize ? 17 : 14;
 
-  let aspectAndSize: Type5AspectAndSizeInfo | undefined;
+  let aspectAndSize: Type6AspectAndSizeInfo | undefined;
   if (includesAspectAndSize) {
     const aspectMultiplier = bytes[offset + 14]!;
     const aspectRatioValue = (aspectMultiplier * 3) / 256;
@@ -193,12 +189,12 @@ export function parseType5DetailedTimingDescriptor(
  * Parse a Type VI Timing (Detailed) Data Block at `offset`.
  * Returns the parsed block and the total byte length consumed (3 + payloadLength).
  */
-export function parseType5TimingDetailedBlock(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): Type5TimingDetailedBlock {
+export function parseType6DetailedTimingBlock(
+  bytes: Uint8Array,
+  offset = 0,
+): Type6DetailedTimingBlock {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TYPE_6_TIMING_DETAILED_TAG) {
+  if (tag !== DISPLAYID_TYPE_6_DETAILED_TIMING_TAG) {
     throw new Error(
       `Type VI block tag mismatch: expected 0x13, got 0x${tag?.toString(16)}`,
     );
@@ -209,7 +205,7 @@ export function parseType5TimingDetailedBlock(
 
   const payloadLength = bytes[offset + 2]!;
 
-  const descriptors: Type5DetailedTimingDescriptor[] = [];
+  const descriptors: Type6DetailedTimingDescriptor[] = [];
   let o = offset + 3;
   const end = o + payloadLength;
 
@@ -227,7 +223,7 @@ export function parseType5TimingDetailedBlock(
       throw new Error('Type VI payload ends mid-descriptor');
     }
 
-    const d = parseType5DetailedTimingDescriptor(bytes, o);
+    const d = parseType6DetailedTimingDescriptor(bytes, o);
     descriptors.push(d);
     o += len;
   }
@@ -239,10 +235,16 @@ export function parseType5TimingDetailedBlock(
   }
 
   return {
-    kind: 'type_6_timing_detailed',
-    tag: DISPLAYID_TYPE_6_TIMING_DETAILED_TAG,
+    kind: 'type_6_detailed_timing',
+    tag: DISPLAYID_TYPE_6_DETAILED_TIMING_TAG,
     revision,
-    payloadLength,
+    bytes,
     descriptors,
   };
+}
+
+export function isType6DetailedTimingBlock(
+  tag: number,
+): tag is typeof DISPLAYID_TYPE_6_DETAILED_TIMING_TAG {
+  return tag === DISPLAYID_TYPE_6_DETAILED_TIMING_TAG;
 }

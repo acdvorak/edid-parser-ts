@@ -51,7 +51,7 @@ describe('EDID Parser Integration Tests', () => {
     it('should parse complete EDID without errors', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       expect(parsed.baseBlock.headerValidity).toBe('OK');
@@ -61,7 +61,7 @@ describe('EDID Parser Integration Tests', () => {
     it('should detect all modern display capabilities', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       expect(parsed.baseBlock.vendorId).toBe('SAM');
@@ -73,7 +73,7 @@ describe('EDID Parser Integration Tests', () => {
     it('should parse 8K video capabilities', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const videoBlock = getDataBlocks(parsed).find(isVideoBlock);
@@ -89,7 +89,7 @@ describe('EDID Parser Integration Tests', () => {
     it('should detect HDR capabilities', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const hdrBlock = getDataBlocks(parsed)
@@ -103,7 +103,7 @@ describe('EDID Parser Integration Tests', () => {
     it.skip('should detect HDMI 2.1 gaming features', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const hdmiForumBlock = getDataBlocks(parsed)
@@ -117,7 +117,7 @@ describe('EDID Parser Integration Tests', () => {
     it('should detect wide color gamut support', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const colorimetryBlock = getDataBlocks(parsed)
@@ -132,9 +132,7 @@ describe('EDID Parser Integration Tests', () => {
   describe('Gaming Monitor Integration', () => {
     it('should detect high refresh rate capabilities', () => {
       const gamingData = fixChecksums(FAKE_ACER_8K120_GAMING);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(gamingData)),
-      );
+      const parsed = parseEdid(new Uint8Array(createFullEdidArray(gamingData)));
 
       const videoBlock = getDataBlocks(parsed).find(isVideoBlock);
       expect(videoBlock).toBeDefined();
@@ -149,9 +147,7 @@ describe('EDID Parser Integration Tests', () => {
 
     it('should detect VRR range information', () => {
       const gamingData = fixChecksums(FAKE_ACER_8K120_GAMING);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(gamingData)),
-      );
+      const parsed = parseEdid(new Uint8Array(createFullEdidArray(gamingData)));
 
       const hdmiForumScdb = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -173,9 +169,7 @@ describe('EDID Parser Integration Tests', () => {
     // TODO(acdvorak): Implement parser support
     it.skip('should detect gaming-optimized features', () => {
       const gamingData = fixChecksums(FAKE_ACER_8K120_GAMING);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(gamingData)),
-      );
+      const parsed = parseEdid(new Uint8Array(createFullEdidArray(gamingData)));
 
       const videoCapBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -188,9 +182,7 @@ describe('EDID Parser Integration Tests', () => {
   describe('Professional OLED Integration', () => {
     it('should detect OLED-specific capabilities', () => {
       const lgData = fixChecksums(LG_C9_4K60_HDMI21_GAMING);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(lgData)),
-      );
+      const parsed = parseEdid(new Uint8Array(createFullEdidArray(lgData)));
 
       expect(parsed.baseBlock.headerValidity).toBe('OK');
       expect(parsed.baseBlock.numberOfExtensions).toBe(1);
@@ -199,9 +191,7 @@ describe('EDID Parser Integration Tests', () => {
     // TODO(acdvorak): Implement parser support
     it.skip('should detect premium HDR support', () => {
       const lgData = fixChecksums(LG_C9_4K60_HDMI21_GAMING);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(lgData)),
-      );
+      const parsed = parseEdid(new Uint8Array(createFullEdidArray(lgData)));
 
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -217,9 +207,7 @@ describe('EDID Parser Integration Tests', () => {
     // TODO(acdvorak): Implement parser support
     it.skip('should detect cinema-grade color support', () => {
       const lgData = fixChecksums(LG_C9_4K60_HDMI21_GAMING);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(lgData)),
-      );
+      const parsed = parseEdid(new Uint8Array(createFullEdidArray(lgData)));
 
       const colorimetryBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -242,9 +230,7 @@ describe('EDID Parser Integration Tests', () => {
 
       for (const displayData of testDisplays) {
         const fixed = fixChecksums(displayData);
-        const parsed = parseEdid(
-          new Uint8ClampedArray(createFullEdidArray(fixed)),
-        );
+        const parsed = parseEdid(new Uint8Array(createFullEdidArray(fixed)));
 
         expect(parsed.baseBlock.headerValidity).toBe('OK');
         expect(parsed.baseBlock.numberOfExtensions).toBe(1);
@@ -261,9 +247,7 @@ describe('EDID Parser Integration Tests', () => {
 
       for (const displayData of testDisplays) {
         const fixed = fixChecksums(displayData);
-        const parsed = parseEdid(
-          new Uint8ClampedArray(createFullEdidArray(fixed)),
-        );
+        const parsed = parseEdid(new Uint8Array(createFullEdidArray(fixed)));
 
         expect(parsed.baseBlock.isChecksumValid).toBe(true);
         expect(parsed.extensions[0]?.isChecksumValid).toBe(true);
@@ -275,7 +259,7 @@ describe('EDID Parser Integration Tests', () => {
     it('should accurately identify display generation', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const allBlocks = getDataBlocks(parsed);
@@ -309,9 +293,7 @@ describe('EDID Parser Integration Tests', () => {
 
       for (const display of allDisplays) {
         const fixed = fixChecksums(display);
-        const parsed = parseEdid(
-          new Uint8ClampedArray(createFullEdidArray(fixed)),
-        );
+        const parsed = parseEdid(new Uint8Array(createFullEdidArray(fixed)));
 
         const allBlocks = getDataBlocks(parsed);
         const vendorBlocks = allBlocks.filter(isVendorBlock);

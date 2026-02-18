@@ -3,11 +3,12 @@
  */
 
 import { type Enum, enumOf } from '../../util/enums';
-import type { DisplayIdDataBlockBase } from '../parser-types';
+
+import type { DisplayIdBlockBase } from './common';
 
 export const DISPLAYID_DISPLAY_PARAMS_TAG = 0x21 as const;
 
-export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
+export interface DisplayParamsBlock extends DisplayIdBlockBase {
   kind: 'display_parameters';
 
   tag: typeof DISPLAYID_DISPLAY_PARAMS_TAG;
@@ -16,7 +17,7 @@ export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
   revision: number;
 
   /** offset 0x02 (expected 0x1D for this block) */
-  payloadLength: number;
+  payloadLength: 0x1d;
 
   /** bit 7 of offset 0x01 */
   imageSizeMultiplier: 0 | 1;
@@ -159,14 +160,11 @@ export interface NativeGammaEotf {
   isNoGammaInfo: boolean;
 }
 
-function u16le(bytes: Uint8ClampedArray, off: number): number {
+function u16le(bytes: Uint8Array, off: number): number {
   return (bytes[off]! | (bytes[off + 1]! << 8)) >>> 0;
 }
 
-function decodeChromaticity3(
-  bytes: Uint8ClampedArray,
-  off: number,
-): Chromaticity {
+function decodeChromaticity3(bytes: Uint8Array, off: number): Chromaticity {
   const b0 = bytes[off + 0]! >>> 0;
   const b1 = bytes[off + 1]! >>> 0;
   const b2 = bytes[off + 2]! >>> 0;
@@ -221,10 +219,7 @@ function halfToNumber(u16: number): number {
   return sign ? -v : v;
 }
 
-function parseLuminanceField(
-  bytes: Uint8ClampedArray,
-  off: number,
-): LuminanceField {
+function parseLuminanceField(bytes: Uint8Array, off: number): LuminanceField {
   const rawU16 = u16le(bytes, off);
   const isNegativeZeroNoData = rawU16 === 0x8000;
 
@@ -249,38 +244,36 @@ function decodeGammaEotf(raw: number): NativeGammaEotf {
   };
 }
 
-function parseDisplayParamsBlockImpl(
-  blockBytes: Uint8ClampedArray,
-): DisplayParamsBlock {
-  if (blockBytes.length < 0x20) {
+export function parseDisplayParamsBlock(bytes: Uint8Array): DisplayParamsBlock {
+  if (bytes.length < 0x20) {
     throw new Error(
-      `DisplayID 0x21 block too short: need at least 0x20 bytes, got ${blockBytes.length}`,
+      `DisplayID 0x21 block too short: need at least 0x20 bytes, got ${bytes.length}`,
     );
   }
 
-  const tag = blockBytes[0x00]! >>> 0;
+  const tag = bytes[0x00]! >>> 0;
   if (tag !== DISPLAYID_DISPLAY_PARAMS_TAG) {
     throw new Error(
       `Not a Display Parameters Data Block: expected tag 0x21, got 0x${tag.toString(16)}`,
     );
   }
 
-  const revAndOther = blockBytes[0x01]! >>> 0;
+  const revAndOther = bytes[0x01]! >>> 0;
   const revision = revAndOther & 0x07;
   const imageSizeMultiplier = ((revAndOther >>> 7) & 0x01) as 0 | 1;
 
-  const payloadByteCount = blockBytes[0x02]! >>> 0;
+  const payloadLength = bytes[0x02]! >>> 0;
 
   // Total block length should be 3 + payloadByteCount; for this block payload is 0x1D -> total 0x20.
-  const expectedTotalLen = 3 + payloadByteCount;
-  if (blockBytes.length < expectedTotalLen) {
+  const expectedTotalLen = 3 + payloadLength;
+  if (bytes.length < expectedTotalLen) {
     throw new Error(
-      `DisplayID 0x21 block truncated: header says ${payloadByteCount} payload bytes (total ${expectedTotalLen}), got ${blockBytes.length}`,
+      `DisplayID 0x21 block truncated: header says ${payloadLength} payload bytes (total ${expectedTotalLen}), got ${bytes.length}`,
     );
   }
 
-  const horizontalImageSizeRaw = u16le(blockBytes, 0x03);
-  const verticalImageSizeRaw = u16le(blockBytes, 0x05);
+  const horizontalImageSizeRaw = u16le(bytes, 0x03);
+  const verticalImageSizeRaw = u16le(bytes, 0x05);
 
   const sizeUnitMm = imageSizeMultiplier === 0 ? 0.1 : 1.0;
   const horizontalImageSizeMm =
@@ -288,15 +281,15 @@ function parseDisplayParamsBlockImpl(
   const verticalImageSizeMm =
     verticalImageSizeRaw === 0 ? null : verticalImageSizeRaw * sizeUnitMm;
 
-  const horizontalPixelCountRaw = u16le(blockBytes, 0x07);
-  const verticalPixelCountRaw = u16le(blockBytes, 0x09);
+  const horizontalPixelCountRaw = u16le(bytes, 0x07);
+  const verticalPixelCountRaw = u16le(bytes, 0x09);
 
   const nativeHorizontalPixelCount =
     horizontalPixelCountRaw === 0 ? null : horizontalPixelCountRaw;
   const nativeVerticalPixelCount =
     verticalPixelCountRaw === 0 ? null : verticalPixelCountRaw;
 
-  const featureSupportFlagsRaw = blockBytes[0x0b]! >>> 0;
+  const featureSupportFlagsRaw = bytes[0x0b]! >>> 0;
   const scanOrientation = (featureSupportFlagsRaw &
     0x07) as ScanOrientationEnum;
   const luminanceInformation = ((featureSupportFlagsRaw >>> 3) &
@@ -305,30 +298,30 @@ function parseDisplayParamsBlockImpl(
     ((featureSupportFlagsRaw >>> 6) & 0x01) === 1;
   const audioSpeakersIntegrated = ((featureSupportFlagsRaw >>> 7) & 0x01) === 0;
 
-  const primary1 = decodeChromaticity3(blockBytes, 0x0c);
-  const primary2 = decodeChromaticity3(blockBytes, 0x0f);
-  const primary3 = decodeChromaticity3(blockBytes, 0x12);
-  const whitePoint = decodeChromaticity3(blockBytes, 0x15);
+  const primary1 = decodeChromaticity3(bytes, 0x0c);
+  const primary2 = decodeChromaticity3(bytes, 0x0f);
+  const primary3 = decodeChromaticity3(bytes, 0x12);
+  const whitePoint = decodeChromaticity3(bytes, 0x15);
 
-  const nativeMaxLuminanceFullCoverage = parseLuminanceField(blockBytes, 0x18);
-  const nativeMaxLuminance10PercentRect = parseLuminanceField(blockBytes, 0x1a);
-  const nativeMinLuminance = parseLuminanceField(blockBytes, 0x1c);
+  const nativeMaxLuminanceFullCoverage = parseLuminanceField(bytes, 0x18);
+  const nativeMaxLuminance10PercentRect = parseLuminanceField(bytes, 0x1a);
+  const nativeMinLuminance = parseLuminanceField(bytes, 0x1c);
 
-  const depthAndTech = blockBytes[0x1e]! >>> 0;
+  const depthAndTech = bytes[0x1e]! >>> 0;
   const nativeColorDepth = (depthAndTech & 0x0f) as NativeColorDepthEnum;
   const displayDeviceTechnology = ((depthAndTech >>> 4) &
     0x0f) as DeviceTechnologyEnum;
 
-  const nativeGammaEotf = decodeGammaEotf(blockBytes[0x1f]! >>> 0);
+  const nativeGammaEotf = decodeGammaEotf(bytes[0x1f]! >>> 0);
 
   return {
     kind: 'display_parameters',
-
-    tag,
+    tag: DISPLAYID_DISPLAY_PARAMS_TAG,
     revision,
+    bytes,
+
     imageSizeMultiplier,
-    payloadLength: payloadByteCount,
-    rawPayload: blockBytes.slice(3),
+    payloadLength: payloadLength as 0x1d,
 
     horizontalImageSizeMm,
     verticalImageSizeMm,
@@ -362,15 +355,8 @@ function parseDisplayParamsBlockImpl(
   };
 }
 
-export function parseDisplayParamsBlock(
-  tag: typeof DISPLAYID_DISPLAY_PARAMS_TAG,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayParamsBlock {
-  const bytes = new Uint8ClampedArray(payload.byteLength + 3);
-  bytes[0] = tag;
-  bytes[1] = revision;
-  bytes[2] = payload.byteLength;
-  bytes.set(payload, 3);
-  return parseDisplayParamsBlockImpl(bytes);
+export function isDisplayParamsBlock(
+  tag: number,
+): tag is typeof DISPLAYID_DISPLAY_PARAMS_TAG {
+  return tag === DISPLAYID_DISPLAY_PARAMS_TAG;
 }

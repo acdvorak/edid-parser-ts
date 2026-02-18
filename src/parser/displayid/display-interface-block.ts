@@ -4,6 +4,8 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
+import type { DisplayIdBlockBase } from './common';
+
 /** The DisplayID tag code for the Display Interface Data Block. */
 export const DISPLAYID_DISPLAY_INTERFACE_DATA_TAG = 0x0f as const;
 
@@ -14,7 +16,7 @@ const PAYLOAD_BYTE_LENGTH = 0x0a as const;
 const TOTAL_BLOCK_BYTE_LENGTH = 3 + PAYLOAD_BYTE_LENGTH;
 
 /** Parsed Display Interface Data Block (DisplayID v1.3). */
-export interface DisplayInterfaceDataBlock {
+export interface DisplayInterfaceBlock extends DisplayIdBlockBase {
   kind: 'display_interface';
 
   /** Block tag code (must be 0x0F). */
@@ -24,7 +26,7 @@ export interface DisplayInterfaceDataBlock {
   revision: number;
 
   /** Physical interface type (upper nibble of byte 3). */
-  interfaceType: Enum<typeof DisplayInterfaceTypeEnum>;
+  physicalInterfaceType: Enum<typeof PhysicalInterfaceTypeEnum>;
 
   /**
    * Number of links/channels (lower nibble of byte 3), unless interfaceType is Analog.
@@ -41,14 +43,14 @@ export interface DisplayInterfaceDataBlock {
   interfaceStandardRevision: number;
 
   /** Supported color depths for RGB encoding (byte 5). */
-  colorDepthRgb: SupportedColorDepthRgbOr444;
+  colorDepthRgb: ColorDepthRgbOr444Support;
   /** Supported color depths for YCbCr 4:4:4 encoding (byte 6). */
-  colorDepthYcbcr444: SupportedColorDepthRgbOr444;
+  colorDepthYcbcr444: ColorDepthRgbOr444Support;
   /** Supported color depths for YCbCr 4:2:2 encoding (byte 7). */
-  colorDepthYcbcr422: SupportedColorDepth422;
+  colorDepthYcbcr422: ColorDepth422Support;
 
   /** Supported content protection scheme (byte 8). */
-  contentProtection: ContentProtectionSchemeEnum;
+  contentProtectionScheme: Enum<typeof ContentProtectionSchemeEnum>;
 
   /** Content protection standard version (upper nibble of byte 9). */
   contentProtectionStandardVersion: number;
@@ -71,11 +73,11 @@ export interface DisplayInterfaceDataBlock {
   interfaceAttributes: InterfaceTypeDependentAttributes;
 
   /** Raw bytes for this block (tag through last payload byte). */
-  rawBytes: Uint8ClampedArray;
+  rawBytes: Uint8Array;
 }
 
 /** Display interface type codes (upper nibble of byte 3). */
-export enum DisplayInterfaceTypeEnum {
+export enum PhysicalInterfaceTypeEnum {
   /** Analog interface (lower nibble is an analog sub-type, not link count). */
   analog = 0x0,
   /** LVDS (generic). */
@@ -211,7 +213,7 @@ export enum ShiftClockDataStrobeEdgeEnum {
 }
 
 /** Supported per-primary color depths for RGB and YCbCr 4:4:4 encodings. */
-export interface SupportedColorDepthRgbOr444 {
+export interface ColorDepthRgbOr444Support {
   /** True if 6 bits per primary is supported. */
   bpc6: boolean;
   /** True if 8 bits per primary is supported. */
@@ -229,7 +231,7 @@ export interface SupportedColorDepthRgbOr444 {
 }
 
 /** Supported per-primary color depths for YCbCr 4:2:2 encoding. */
-export interface SupportedColorDepth422 {
+export interface ColorDepth422Support {
   /** True if 8 bits per primary is supported. */
   bpc8: boolean;
   /** True if 10 bits per primary is supported. */
@@ -282,6 +284,7 @@ export interface LvdsGenericAttributes {
 export interface ProprietaryDigitalAttributes {
   /** Discriminator for the parsed attribute variant. */
   kind: 'proprietary_digital';
+
   /** Byte 11 raw value. */
   rawByte0b: number;
   /** Byte 12 raw value. */
@@ -302,8 +305,10 @@ export interface ProprietaryDigitalAttributes {
 export interface ReservedInterfaceAttributes {
   /** Discriminator for the parsed attribute variant. */
   kind: 'reserved';
+
   /** Byte 11 raw value. */
   rawByte0b: number;
+
   /** Byte 12 raw value. */
   rawByte0c: number;
 }
@@ -314,7 +319,7 @@ export type InterfaceTypeDependentAttributes =
   | ProprietaryDigitalAttributes
   | ReservedInterfaceAttributes;
 
-function parseColorDepthRgbOr444(byte: number): SupportedColorDepthRgbOr444 {
+function parseColorDepthRgbOr444(byte: number): ColorDepthRgbOr444Support {
   return {
     reservedBits76: (byte >>> 6) & 0x03,
     bpc16: ((byte >>> 5) & 0x01) === 1,
@@ -326,7 +331,7 @@ function parseColorDepthRgbOr444(byte: number): SupportedColorDepthRgbOr444 {
   };
 }
 
-function parseColorDepth422(byte: number): SupportedColorDepth422 {
+function parseColorDepth422(byte: number): ColorDepth422Support {
   return {
     reservedBits75: (byte >>> 5) & 0x07,
     bpc16: ((byte >>> 4) & 0x01) === 1,
@@ -349,11 +354,11 @@ function parseTimingSignalSettings(byte: number): {
 }
 
 function parseInterfaceAttributes(
-  interfaceType: DisplayInterfaceTypeEnum,
+  interfaceType: PhysicalInterfaceTypeEnum,
   byte0b: number,
   byte0c: number,
 ): InterfaceTypeDependentAttributes {
-  if (interfaceType === DisplayInterfaceTypeEnum.lvds_generic) {
+  if (interfaceType === PhysicalInterfaceTypeEnum.lvds_generic) {
     const reservedBits0b75 = (byte0b >>> 5) & 0x07;
     const colorMapping = ((byte0b >>> 4) & 0x01) as LvdsColorMappingEnum;
 
@@ -382,7 +387,7 @@ function parseInterfaceAttributes(
     };
   }
 
-  if (interfaceType === DisplayInterfaceTypeEnum.proprietary_digital) {
+  if (interfaceType === PhysicalInterfaceTypeEnum.proprietary_digital) {
     const reservedBits0b73 = (byte0b >>> 3) & 0x1f;
     const timing = parseTimingSignalSettings(byte0b);
 
@@ -405,10 +410,10 @@ function parseInterfaceAttributes(
  *
  * Throws if the header tag, revision, or payload size do not match the fixed-format v1.3 definition.
  */
-export function parseDisplayInterfaceDataBlock(
-  bytes: Uint8ClampedArray,
+export function parseDisplayInterfaceBlock(
+  bytes: Uint8Array,
   offset = 0,
-): DisplayInterfaceDataBlock {
+): DisplayInterfaceBlock {
   if (offset < 0 || offset > bytes.length) {
     throw new RangeError(`offset out of range: ${offset}`);
   }
@@ -440,7 +445,7 @@ export function parseDisplayInterfaceDataBlock(
   const interfaceTypeNibble = (b3 >>> 4) & 0x0f;
   const lowNibble = b3 & 0x0f;
 
-  const interfaceType = interfaceTypeNibble as DisplayInterfaceTypeEnum;
+  const interfaceType = interfaceTypeNibble as PhysicalInterfaceTypeEnum;
 
   const b4 = bytes[offset + 4]!;
   const interfaceStandardVersion = (b4 >>> 4) & 0x0f;
@@ -451,7 +456,7 @@ export function parseDisplayInterfaceDataBlock(
   const b7 = bytes[offset + 7]!;
 
   const b8 = bytes[offset + 8]!;
-  const contentProtection = (b8 & 0x07) as ContentProtectionSchemeEnum;
+  const contentProtectionScheme = (b8 & 0x07) as ContentProtectionSchemeEnum;
 
   const b9 = bytes[offset + 9]!;
   const contentProtectionStandardVersion = (b9 >>> 4) & 0x0f;
@@ -470,15 +475,16 @@ export function parseDisplayInterfaceDataBlock(
 
   const rawBytes = bytes.slice(offset, offset + TOTAL_BLOCK_BYTE_LENGTH);
 
-  const out: DisplayInterfaceDataBlock = {
+  const out: DisplayInterfaceBlock = {
     kind: 'display_interface',
-    tag,
+    tag: DISPLAYID_DISPLAY_INTERFACE_DATA_TAG,
     revision,
+    bytes,
 
-    interfaceType: enumOf(DisplayInterfaceTypeEnum, interfaceType),
+    physicalInterfaceType: enumOf(PhysicalInterfaceTypeEnum, interfaceType),
 
     linkCountOrSubtype: lowNibble,
-    ...(interfaceType === DisplayInterfaceTypeEnum.analog
+    ...(interfaceType === PhysicalInterfaceTypeEnum.analog
       ? { analogSubtype: lowNibble as AnalogInterfaceSubtypeEnum }
       : null),
 
@@ -489,7 +495,10 @@ export function parseDisplayInterfaceDataBlock(
     colorDepthYcbcr444: parseColorDepthRgbOr444(b6),
     colorDepthYcbcr422: parseColorDepth422(b7),
 
-    contentProtection,
+    contentProtectionScheme: enumOf(
+      ContentProtectionSchemeEnum,
+      contentProtectionScheme,
+    ),
     contentProtectionStandardVersion,
     contentProtectionStandardRevision,
 
@@ -502,4 +511,10 @@ export function parseDisplayInterfaceDataBlock(
   };
 
   return out;
+}
+
+export function isDisplayInterfaceBlock(
+  tag: number,
+): tag is typeof DISPLAYID_DISPLAY_INTERFACE_DATA_TAG {
+  return tag === DISPLAYID_DISPLAY_INTERFACE_DATA_TAG;
 }

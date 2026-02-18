@@ -87,9 +87,7 @@ describe('CTA-861 Extension Parsing', () => {
       const ctaExtension = buildCtaExtension(dataBlocks);
 
       ctaEdid[127] = calculateChecksum(ctaEdid);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(ctaEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(ctaEdid.concat(ctaExtension)));
 
       const extension = parsed.extensions[0];
       expect(extension?.extTagByte).toBe(0x02);
@@ -126,9 +124,7 @@ describe('CTA-861 Extension Parsing', () => {
         0x0c, 0x00, 0x10, 0x00,
       ]);
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(videoEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(videoEdid.concat(ctaExtension)));
 
       const videoBlock = getDataBlocks(parsed).find(isVideoBlock);
       expect(videoBlock).toBeDefined();
@@ -162,9 +158,7 @@ describe('CTA-861 Extension Parsing', () => {
         buildDataBlock(1, [0x09, 0x07, 0x07]),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(audioEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(audioEdid.concat(ctaExtension)));
 
       const audioBlock = getDataBlocks(parsed).find(isAudioBlock);
       expect(audioBlock).toBeDefined();
@@ -197,7 +191,7 @@ describe('CTA-861 Extension Parsing', () => {
       ]);
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(speakerEdid.concat(ctaExtension)),
+        new Uint8Array(speakerEdid.concat(ctaExtension)),
       );
 
       const speakerBlock = getDataBlocks(parsed).find(isSpeakerBlock);
@@ -226,7 +220,7 @@ describe('CTA-861 Extension Parsing', () => {
       ]);
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(extendedEdid.concat(ctaExtension)),
+        new Uint8Array(extendedEdid.concat(ctaExtension)),
       );
 
       const extendedBlocks = getDataBlocks(parsed).filter(
@@ -272,9 +266,7 @@ describe('CTA-861 Extension Parsing', () => {
         ...buildDataBlock(7, [0x0f, 0x80, 0x01]),
       ]);
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(ycbcrEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(ycbcrEdid.concat(ctaExtension)));
 
       const ycbcr420Block = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -305,7 +297,7 @@ describe('CTA-861 Extension Parsing', () => {
       });
       const fullEdid = createFullEdidArray(simpleEdid).concat(ctaExtension);
 
-      const parsed = parseEdid(new Uint8ClampedArray(fullEdid));
+      const parsed = parseEdid(new Uint8Array(fullEdid));
       expect(parsed.extensions[0]?.isChecksumValid).toBe(true);
     });
   });
@@ -314,7 +306,7 @@ describe('CTA-861 Extension Parsing', () => {
     it('should parse Samsung Q800T CTA extension successfully', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       expect(parsed.baseBlock.numberOfExtensions).toBe(1);
@@ -325,7 +317,7 @@ describe('CTA-861 Extension Parsing', () => {
     it('should detect modern video capabilities', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const videoBlock = getDataBlocks(parsed).find(isVideoBlock);

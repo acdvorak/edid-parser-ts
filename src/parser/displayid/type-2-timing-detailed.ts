@@ -1,22 +1,18 @@
 import { type Enum, enumOf } from '../../util/enums';
 
-import { Stereo3dSupportEnum } from './common';
+import { type DisplayIdBlockBase, Stereo3dSupportEnum } from './common';
 
 /** DisplayID 1.3: Video Timing Modes - Type II Timing (Detailed), tag 0x04. */
-export const DISPLAYID_TYPE_2_TIMING_DETAILED_TAG = 0x04 as const;
+export const DISPLAYID_TYPE_2_DETAILED_TIMING_TAG = 0x04 as const;
 
 /** A Type II Timing Data Block payload: 1..22 descriptors. */
-export interface Type2TimingDetailedBlock {
-  kind: 'type_2_timing_detailed';
+export interface Type2DetailedTimingBlock extends DisplayIdBlockBase {
+  kind: 'type_2_detailed_timing';
 
   /** Block tag. Always 0x04. */
-  tag: typeof DISPLAYID_TYPE_2_TIMING_DETAILED_TAG;
+  tag: typeof DISPLAYID_TYPE_2_DETAILED_TIMING_TAG;
 
-  /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
-
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
 
   /** Descriptors in priority order. */
   descriptors: Type2DetailedTimingDescriptor[];
@@ -63,7 +59,7 @@ export interface Type2DetailedTimingDescriptor {
   vSyncWidthLines: number;
 }
 
-function u24le(bytes: Uint8ClampedArray, o: number): number {
+function u24le(bytes: Uint8Array, o: number): number {
   return bytes[o]! | (bytes[o + 1]! << 8) | (bytes[o + 2]! << 16);
 }
 
@@ -88,8 +84,8 @@ function parseType2Flags(b: number): Type2TimingFlags {
 
 /** Parse a single 11-byte Type II detailed timing descriptor. */
 export function parseType2DetailedTimingDescriptor(
-  bytes: Uint8ClampedArray,
-  offset: number,
+  bytes: Uint8Array,
+  offset = 0,
 ): Type2DetailedTimingDescriptor {
   const pixelClockRaw = u24le(bytes, offset + 0);
   const pixelClockMPps = pixelClockRaw / 10000;
@@ -143,12 +139,12 @@ export function parseType2DetailedTimingDescriptor(
  * Parse a Type II Timing (Detailed) Data Block at `offset`.
  * Returns the parsed block and the total byte length consumed (3 + payloadLength).
  */
-export function parseType2TimingDetailedBlock(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): Type2TimingDetailedBlock {
+export function parseType2DetailedTimingBlock(
+  bytes: Uint8Array,
+  offset = 0,
+): Type2DetailedTimingBlock {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TYPE_2_TIMING_DETAILED_TAG) {
+  if (tag !== DISPLAYID_TYPE_2_DETAILED_TIMING_TAG) {
     throw new Error(
       `Type II block tag mismatch: expected 0x04, got 0x${tag?.toString(16)}`,
     );
@@ -175,10 +171,16 @@ export function parseType2TimingDetailedBlock(
   }
 
   return {
-    kind: 'type_2_timing_detailed',
-    tag: DISPLAYID_TYPE_2_TIMING_DETAILED_TAG,
+    kind: 'type_2_detailed_timing',
+    tag: DISPLAYID_TYPE_2_DETAILED_TIMING_TAG,
     revision,
-    payloadLength,
+    bytes,
     descriptors,
   };
+}
+
+export function isType2DetailedTimingBlock(
+  tag: number,
+): tag is typeof DISPLAYID_TYPE_2_DETAILED_TIMING_TAG {
+  return tag === DISPLAYID_TYPE_2_DETAILED_TIMING_TAG;
 }

@@ -4,29 +4,25 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
-import { Stereo3dSupportEnum } from './common';
+import { type DisplayIdBlockBase, Stereo3dSupportEnum } from './common';
 
-export const DISPLAYID_TYPE_9_TIMING_FORMULA_TAG = 0x24 as const;
+export const DISPLAYID_TYPE_9_FORMULA_TIMING_TAG = 0x24 as const;
 
 /**
  * DisplayID 2.0 Type IX Timing - Formula-based Data Block (tag 0x24).
  *
  * Parses one block containing N 6-byte formula-based timing descriptors.
  */
-export interface Type9FormulaBasedTimingBlock {
+export interface Type9FormulaTimingBlock extends DisplayIdBlockBase {
   kind: 'type_9_timing_formula';
 
   /** Data block tag byte. Always 0x24. */
-  tag: typeof DISPLAYID_TYPE_9_TIMING_FORMULA_TAG;
+  tag: typeof DISPLAYID_TYPE_9_FORMULA_TIMING_TAG;
 
-  /** Block revision (bits 2:0 of byte 0x01). */
   revision: number;
 
-  /** Payload length in bytes (byte 0x02). */
-  payloadLength: number;
-
   /** Formula-based timing descriptors in priority order. */
-  descriptors: Type9FormulaBasedTimingDescriptor[];
+  descriptors: Type9FormulaTimingDescriptor[];
 }
 
 /** Formula/algorithm selector (descriptor byte 0, bits 2:0). */
@@ -40,7 +36,7 @@ export enum TimingFormulaAlgorithmEnum {
 }
 
 /** One 6-byte Type IX formula-based timing descriptor. */
-export interface Type9FormulaBasedTimingDescriptor {
+export interface Type9FormulaTimingDescriptor {
   /** Timing formula/algorithm. */
   algorithm: Enum<typeof TimingFormulaAlgorithmEnum>;
 
@@ -68,14 +64,14 @@ export interface Type9FormulaBasedTimingDescriptor {
 }
 
 /** Parse a little-endian 16-bit value. */
-function u16le(bytes: Uint8ClampedArray, o: number): number {
+function u16le(bytes: Uint8Array, o: number): number {
   return bytes[o]! | (bytes[o + 1]! << 8);
 }
 
-function parseType9FormulaBasedTimingDescriptor(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): Type9FormulaBasedTimingDescriptor {
+function parseType9FormulaTimingDescriptor(
+  bytes: Uint8Array,
+  offset = 0,
+): Type9FormulaTimingDescriptor {
   const opts = bytes[offset + 0]!;
   const algorithm = opts & 0b0000_0111;
   const supportsVideoOptimizedRefreshRate = (opts & 0b0001_0000) !== 0;
@@ -104,12 +100,12 @@ function parseType9FormulaBasedTimingDescriptor(
  * @param bytes Full DisplayID byte array.
  * @param offset Offset to the start of the block tag byte.
  */
-export function parseType9FormulaBasedTimingBlock(
-  bytes: Uint8ClampedArray,
+export function parseType9FormulaTimingBlock(
+  bytes: Uint8Array,
   offset = 0,
-): Type9FormulaBasedTimingBlock {
+): Type9FormulaTimingBlock {
   const tag = bytes[offset];
-  if (tag !== DISPLAYID_TYPE_9_TIMING_FORMULA_TAG) {
+  if (tag !== DISPLAYID_TYPE_9_FORMULA_TIMING_TAG) {
     throw new Error(
       `Type IX tag mismatch: expected 0x24, got 0x${tag?.toString(16)}`,
     );
@@ -125,19 +121,25 @@ export function parseType9FormulaBasedTimingBlock(
   }
 
   const descCount = payloadLength / 6;
-  const descriptors: Type9FormulaBasedTimingDescriptor[] = [];
+  const descriptors: Type9FormulaTimingDescriptor[] = [];
 
   let p = offset + 3;
   for (let i = 0; i < descCount; i++) {
-    descriptors.push(parseType9FormulaBasedTimingDescriptor(bytes, p));
+    descriptors.push(parseType9FormulaTimingDescriptor(bytes, p));
     p += 6;
   }
 
   return {
     kind: 'type_9_timing_formula',
-    tag: DISPLAYID_TYPE_9_TIMING_FORMULA_TAG,
+    tag: DISPLAYID_TYPE_9_FORMULA_TIMING_TAG,
     revision,
-    payloadLength,
+    bytes,
     descriptors,
   };
+}
+
+export function isType9FormulaTimingBlock(
+  tag: number,
+): tag is typeof DISPLAYID_TYPE_9_FORMULA_TIMING_TAG {
+  return tag === DISPLAYID_TYPE_9_FORMULA_TIMING_TAG;
 }

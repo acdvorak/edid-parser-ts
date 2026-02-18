@@ -94,9 +94,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
         buildDataBlock(7, [0x06, 0x0c, 0x01, 0x78, 0x5a, 0x1e]),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdrEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdrEdid.concat(ctaExtension)));
 
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -124,9 +122,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
         buildDataBlock(7, [0x06, 0x0c, 0x01, 0x78, 0x5a, 0x1e]),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdrEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdrEdid.concat(ctaExtension)));
 
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -161,9 +157,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
         buildDataBlock(7, [0x06, 0x0c, 0x01, 0x78, 0x5a, 0x1e]),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdrEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdrEdid.concat(ctaExtension)));
 
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -193,9 +187,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
         buildDataBlock(7, [0x06, 0x08, 0x01]),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdrEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdrEdid.concat(ctaExtension)));
 
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -222,9 +214,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
         buildDataBlock(7, [0x06, 0x0c, 0x01, 0x78, 0x5a, 0x1e]),
       );
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(hdrEdid.concat(ctaExtension)),
-      );
+      const parsed = parseEdid(new Uint8Array(hdrEdid.concat(ctaExtension)));
 
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -257,7 +247,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       ]);
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(colorimetryEdid.concat(ctaExtension)),
+        new Uint8Array(colorimetryEdid.concat(ctaExtension)),
       );
 
       const colorimetryBlock = getDataBlocks(parsed)
@@ -288,7 +278,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       ]);
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(colorimetryEdid.concat(ctaExtension)),
+        new Uint8Array(colorimetryEdid.concat(ctaExtension)),
       );
 
       const extendedBlocks = getDataBlocks(parsed).filter(isExtendedTagBlock);
@@ -329,7 +319,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(dynamicHdrEdid.concat(ctaExtension)),
+        new Uint8Array(dynamicHdrEdid.concat(ctaExtension)),
       );
 
       const dynamicHdrBlock = getDataBlocks(parsed)
@@ -357,7 +347,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(dynamicHdrEdid.concat(ctaExtension)),
+        new Uint8Array(dynamicHdrEdid.concat(ctaExtension)),
       );
 
       const dynamicHdrBlock = getDataBlocks(parsed)
@@ -388,7 +378,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(dynamicHdrEdid.concat(ctaExtension)),
+        new Uint8Array(dynamicHdrEdid.concat(ctaExtension)),
       );
 
       const dynamicHdrBlock = getDataBlocks(parsed)
@@ -422,7 +412,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(hdr10PlusEdid.concat(ctaExtension)),
+        new Uint8Array(hdr10PlusEdid.concat(ctaExtension)),
       );
 
       const hdr10PlusBlock = getDataBlocks(parsed)
@@ -452,7 +442,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(nonHdr10PlusEdid.concat(ctaExtension)),
+        new Uint8Array(nonHdr10PlusEdid.concat(ctaExtension)),
       );
 
       const vendorSpecificVideoBlock = getDataBlocks(parsed)
@@ -487,7 +477,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(dolbyVisionEdid.concat(ctaExtension)),
+        new Uint8Array(dolbyVisionEdid.concat(ctaExtension)),
       );
 
       const dolbyBlock = getDataBlocks(parsed)
@@ -520,7 +510,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(dolbyVisionEdid.concat(ctaExtension)),
+        new Uint8Array(dolbyVisionEdid.concat(ctaExtension)),
       );
 
       const dolbyBlock = getDataBlocks(parsed)
@@ -555,7 +545,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       ]);
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(gamingHdrEdid.concat(ctaExtension)),
+        new Uint8Array(gamingHdrEdid.concat(ctaExtension)),
       );
 
       const hdrBlock = getDataBlocks(parsed)
@@ -589,7 +579,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       );
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(gamingHdrEdid.concat(ctaExtension)),
+        new Uint8Array(gamingHdrEdid.concat(ctaExtension)),
       );
 
       const videoBlock = getDataBlocks(parsed).find(isVideoBlock);
@@ -621,7 +611,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       const ctaExtension = buildCtaExtension(buildDataBlock(7, [0x06]));
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(errorHdrEdid.concat(ctaExtension)),
+        new Uint8Array(errorHdrEdid.concat(ctaExtension)),
       );
 
       const hdrBlock = getDataBlocks(parsed)
@@ -647,7 +637,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       const ctaExtension = buildCtaExtension(buildDataBlock(7, [0xff, 0x00]));
 
       const parsed = parseEdid(
-        new Uint8ClampedArray(errorHdrEdid.concat(ctaExtension)),
+        new Uint8Array(errorHdrEdid.concat(ctaExtension)),
       );
 
       expect(getDataBlocks(parsed).length).toBeGreaterThan(0);
@@ -666,9 +656,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       };
 
       const fixedData = fixChecksums(lgData);
-      const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(fixedData)),
-      );
+      const parsed = parseEdid(new Uint8Array(createFullEdidArray(fixedData)));
 
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
@@ -680,7 +668,7 @@ describe('HDR Static Metadata Data Block Parsing', () => {
     it('should identify premium HDR displays', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const parsed = parseEdid(
-        new Uint8ClampedArray(createFullEdidArray(samsungData)),
+        new Uint8Array(createFullEdidArray(samsungData)),
       );
 
       const extendedBlocks = getDataBlocks(parsed).filter(isExtendedTagBlock);

@@ -32,7 +32,7 @@ describe('EDID Parser', () => {
     it('should validate correct EDID header', () => {
       const validHeader = [0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00];
       const base = buildBaseEdid(validHeader);
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
 
       expect(parsed.baseBlock.isHeaderValid).toBe(true);
       expect(
@@ -43,7 +43,7 @@ describe('EDID Parser', () => {
     it('should reject invalid EDID header', () => {
       const invalidHeader = [0x01, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00];
       const base = buildBaseEdid(invalidHeader);
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
 
       expect(parsed.baseBlock.isHeaderValid).toBe(false);
       expect(
@@ -53,7 +53,7 @@ describe('EDID Parser', () => {
 
     it('should reject incomplete header', () => {
       const incompleteHeader = [0x00, 0xff, 0xff];
-      const parsed = parseEdid(new Uint8ClampedArray(incompleteHeader));
+      const parsed = parseEdid(new Uint8Array(incompleteHeader));
 
       expect(parsed.baseBlock.isHeaderValid).toBe(false);
       expect(
@@ -69,7 +69,7 @@ describe('EDID Parser', () => {
         0x00, 0x00, 0x00, 0x00,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(samsungEdid));
+      const parsed = parseEdid(new Uint8Array(samsungEdid));
       expect(parsed.baseBlock.vendorId).toBe('SAM');
     });
   });
@@ -81,7 +81,7 @@ describe('EDID Parser', () => {
         0xbc, 0x9a, 0x78, 0x56,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(productEdid));
+      const parsed = parseEdid(new Uint8Array(productEdid));
       expect(parsed.productInfo.productCode).toBe(0x1234);
     });
 
@@ -91,7 +91,7 @@ describe('EDID Parser', () => {
         0xbc, 0x9a, 0x78, 0x56,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(productEdid));
+      const parsed = parseEdid(new Uint8Array(productEdid));
       expect(parsed.productInfo.serialNumberInt).toBe(0x56789abc);
     });
   });
@@ -103,7 +103,7 @@ describe('EDID Parser', () => {
         0x00, 0x00, 0x00, 0x00, 0x19, 0x21,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(dateEdid));
+      const parsed = parseEdid(new Uint8Array(dateEdid));
       expect(parsed.productInfo.manufactureWeek).toBe(25);
     });
 
@@ -113,7 +113,7 @@ describe('EDID Parser', () => {
         0x00, 0x00, 0x00, 0x00, 0x19, 0x21,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(dateEdid));
+      const parsed = parseEdid(new Uint8Array(dateEdid));
       expect(parsed.productInfo.manufactureYear).toBe(2023);
     });
   });
@@ -125,7 +125,7 @@ describe('EDID Parser', () => {
         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x04,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(versionEdid));
+      const parsed = parseEdid(new Uint8Array(versionEdid));
       expect(parsed.baseBlock.edidVersion).toBe(1);
     });
 
@@ -135,12 +135,12 @@ describe('EDID Parser', () => {
         0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x01, 0x04,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(versionEdid));
+      const parsed = parseEdid(new Uint8Array(versionEdid));
       expect(parsed.baseBlock.edidRevision).toBe(4);
     });
 
     it('should preserve EDID v1.19 and warn about unknown minor version', () => {
-      const edidV119 = new Uint8ClampedArray([
+      const edidV119 = new Uint8Array([
         0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x30, 0xe4, 0x01, 0x46,
         0x00, 0x00, 0x00, 0x00, 0x00, 0x12, 0x01, 0x13, 0x90, 0x1d, 0x12, 0x78,
         0x0a, 0x1e, 0x85, 0x96, 0x5a, 0x55, 0x8c, 0x26, 0x1f, 0x50, 0x54, 0x00,
@@ -183,7 +183,7 @@ describe('EDID Parser', () => {
         0x0e,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(displayEdid));
+      const parsed = parseEdid(new Uint8Array(displayEdid));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.isDigital).toBe(true);
     });
@@ -195,7 +195,7 @@ describe('EDID Parser', () => {
         0x0e,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(displayEdid));
+      const parsed = parseEdid(new Uint8Array(displayEdid));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.isVesaDfpCompatible).toBe(true);
     });
@@ -207,7 +207,7 @@ describe('EDID Parser', () => {
         0x0e,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(displayEdid));
+      const parsed = parseEdid(new Uint8Array(displayEdid));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.physicalWidthInMm).toBe(600);
       expect(bdp?.physicalHeightInMm).toBe(340);
@@ -220,7 +220,7 @@ describe('EDID Parser', () => {
         0x0e,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(displayEdid));
+      const parsed = parseEdid(new Uint8Array(displayEdid));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.displayGamma).toBeCloseTo(2.2, 1);
     });
@@ -232,7 +232,7 @@ describe('EDID Parser', () => {
         0x0e,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(displayEdid));
+      const parsed = parseEdid(new Uint8Array(displayEdid));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.supportsDpmsStandby).toBe(false);
       expect(bdp?.supportsDpmsSuspend).toBe(false);
@@ -246,7 +246,7 @@ describe('EDID Parser', () => {
         0x0e,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(displayEdid));
+      const parsed = parseEdid(new Uint8Array(displayEdid));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.isStandardSRgb).toBe(true);
     });
@@ -258,7 +258,7 @@ describe('EDID Parser', () => {
         0x0e,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(displayEdid));
+      const parsed = parseEdid(new Uint8Array(displayEdid));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.isPreferredTiming).toBe(true);
     });
@@ -272,7 +272,7 @@ describe('EDID Parser', () => {
         0x0e, 0x91, 0xa3, 0x54, 0x4c, 0x99, 0x26, 0x0f, 0x50, 0x54,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(chromEdid));
+      const parsed = parseEdid(new Uint8Array(chromEdid));
       const chrom = parsed.baseBlock.chromaticity;
       expect(chrom?.redXCoords).toBeCloseTo(0.3301, 3);
       expect(chrom?.redYCoords).toBeCloseTo(0.2979, 3);
@@ -294,7 +294,7 @@ describe('EDID Parser', () => {
         0x00,
       ]);
 
-      const parsed = parseEdid(new Uint8ClampedArray(timingEdid));
+      const parsed = parseEdid(new Uint8Array(timingEdid));
       expect(parsed.baseBlock.timingBitmap).toBe(0x80000);
     });
   });
@@ -313,7 +313,7 @@ describe('EDID Parser', () => {
       testEdid[8] = 0x01;
       testEdid[127] = calculateChecksum(testEdid);
 
-      const parsed = parseEdid(new Uint8ClampedArray(testEdid));
+      const parsed = parseEdid(new Uint8Array(testEdid));
       expect(parsed.baseBlock.checksum).toBe(testEdid[127]);
       expect(parsed.baseBlock.isChecksumValid).toBe(true);
     });
@@ -331,7 +331,7 @@ describe('EDID Parser', () => {
       testEdid[8] = 0x01;
       testEdid[127] = calculateChecksum(testEdid);
 
-      const parsed = parseEdid(new Uint8ClampedArray(testEdid));
+      const parsed = parseEdid(new Uint8Array(testEdid));
       expect(parsed.baseBlock.isChecksumValid).toBe(true);
     });
 
@@ -348,7 +348,7 @@ describe('EDID Parser', () => {
       testEdid[8] = 0x01;
       testEdid[127] = 0xff;
 
-      const parsed = parseEdid(new Uint8ClampedArray(testEdid));
+      const parsed = parseEdid(new Uint8Array(testEdid));
       expect(parsed.baseBlock.isChecksumValid).toBe(false);
       expect(
         parsed.warnings.some((warning) => warning.code === 'checksum_failed'),
@@ -370,7 +370,7 @@ describe('EDID Parser', () => {
       extEdid[126] = 0x02;
       extEdid[127] = calculateChecksum(extEdid);
 
-      const parsed = parseEdid(new Uint8ClampedArray(extEdid));
+      const parsed = parseEdid(new Uint8Array(extEdid));
       expect(parsed.baseBlock.numberOfExtensions).toBe(2);
       expect(parsed.expectedExtensionCount).toBe(2);
     });
@@ -396,7 +396,7 @@ describe('EDID Parser', () => {
       const fullEdidWithChecksum = fullEdid.slice();
       fullEdidWithChecksum[127] = checksum;
 
-      const parsed = parseEdid(new Uint8ClampedArray(fullEdidWithChecksum));
+      const parsed = parseEdid(new Uint8Array(fullEdidWithChecksum));
       expect(parsed.baseBlock.headerValidity).toBe('OK');
       expect(parsed.baseBlock.vendorId).toBe('SAM');
       expect(parsed.productInfo.productCode).toBe(0x7040);
@@ -423,7 +423,7 @@ describe('EDID Parser', () => {
       const fullEdidWithChecksum = fullEdid.slice();
       fullEdidWithChecksum[127] = calculateChecksum(fullEdidWithChecksum);
 
-      const parsed = parseEdid(new Uint8ClampedArray(fullEdidWithChecksum));
+      const parsed = parseEdid(new Uint8Array(fullEdidWithChecksum));
       expect(parsed.baseBlock.dtds?.length).toBeGreaterThan(0);
 
       const dtd = parsed.baseBlock.dtds?.[0];

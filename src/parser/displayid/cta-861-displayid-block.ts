@@ -4,6 +4,8 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
+import type { DisplayIdBlockBase } from './common';
+
 export const DISPLAYID_CTA_861_TAG = 0x81 as const;
 
 /**
@@ -12,7 +14,7 @@ export const DISPLAYID_CTA_861_TAG = 0x81 as const;
  * Identification code 0x81 describes how to encapsulate CTA-861 data blocks
  * inside a DisplayID data block payload.
  */
-export interface Cta861DisplayIdDataBlock {
+export interface Cta861DisplayIdBlock extends DisplayIdBlockBase {
   kind: 'cta_861_displayid';
 
   /** DisplayID block identification code. Always 0x81. */
@@ -22,10 +24,10 @@ export interface Cta861DisplayIdDataBlock {
   revision: number;
 
   /** Reserved bits (must be 0 per spec). */
-  reserved: number;
+  reserved: 0;
 
   /** Parsed CTA data blocks contained in the payload. */
-  ctaBlocks: Cta861DataBlock[];
+  ctaBlocks: Cta861DisplayIdChildBlock[];
 }
 
 /**
@@ -35,21 +37,22 @@ export interface Cta861DisplayIdDataBlock {
  * - 1 byte header: bits 7:5 tagCode, bits 4:0 length (L)
  * - L bytes: descriptors/payload (format depends on CTA-861 tag and content)
  */
-export interface Cta861DataBlock {
+export interface Cta861DisplayIdChildBlock {
   /**
    * DisplayID 2.0 does not redefine the meaning of this field; it references
    * CTA-861 for interpretation.
    */
-  tagCode: Enum<typeof Cta861DataBlockTagCodeEnum>;
+  tag: Enum<typeof Cta861DisplayIdChildBlockTagCodeEnum>;
 
   /** Descriptor byte count for this CTA block (0..31). */
   length: number;
 
   /**
    * The CTA block descriptor bytes (exactly `length` bytes).
+   *
    * Interpretation depends on CTA-861 for the given tag.
    */
-  descriptors: Uint8ClampedArray;
+  descriptors: Uint8Array;
 
   /** Byte offset of this CTA block header within the DisplayID block. */
   byteOffset: number;
@@ -61,7 +64,7 @@ export interface Cta861DataBlock {
  * DisplayID 2.0 does not redefine the meaning of these values; it references
  * CTA-861 for interpretation. This enum models the full 0..7 range.
  */
-export enum Cta861DataBlockTagCodeEnum {
+export enum Cta861DisplayIdChildBlockTagCodeEnum {
   /** Tag code value 0 (meaning defined by CTA-861). */
   tag_0 = 0,
   /** Tag code value 1 (meaning defined by CTA-861). */
@@ -86,10 +89,10 @@ export enum Cta861DataBlockTagCodeEnum {
  * `bytes` must begin at the CTA DisplayID Data Block's first byte (offset 0x00
  * in the spec table for this block), where bytes[offset + 0] is 0x81.
  */
-export function parseCta861DataBlock(
-  bytes: Uint8ClampedArray,
+export function parseCta861DisplayIdBlock(
+  bytes: Uint8Array,
   offset = 0,
-): Cta861DisplayIdDataBlock {
+): Cta861DisplayIdBlock {
   const requireAvailable = (need: number, what: string): void => {
     const have = bytes.length - offset;
     if (have < need) {
@@ -102,7 +105,7 @@ export function parseCta861DataBlock(
   requireAvailable(3, 'header (bytes 0x00..0x02)');
 
   const identificationCode = bytes[offset + 0]!;
-  if (identificationCode !== 0x81) {
+  if (identificationCode !== DISPLAYID_CTA_861_TAG) {
     throw new RangeError(
       `Not a CTA DisplayID Data Block: expected identificationCode=0x81, got 0x${identificationCode
         .toString(16)
@@ -112,7 +115,9 @@ export function parseCta861DataBlock(
 
   const revAndOther = bytes[offset + 1]!;
   const revision = revAndOther & 0x07; // bits 2:0
-  const reserved = (revAndOther >>> 3) & 0x1f; // bits 7:3
+
+  /** Must be `0` per spec. */
+  const reserved = ((revAndOther >>> 3) & 0x1f) as 0; // bits 7:3
 
   const numberOfPayloadBytes = bytes[offset + 2]!;
   if (numberOfPayloadBytes > 0xf8) {
@@ -135,7 +140,7 @@ export function parseCta861DataBlock(
     );
   }
 
-  const ctaBlocks = parseCta861DataBlocks(
+  const ctaBlocks = parseCta861DisplayIdBlocks(
     bytes,
     payloadStart,
     numberOfPayloadBytes,
@@ -145,6 +150,7 @@ export function parseCta861DataBlock(
     kind: 'cta_861_displayid',
     tag: DISPLAYID_CTA_861_TAG,
     revision,
+    bytes,
     reserved,
     ctaBlocks,
   };
@@ -156,12 +162,12 @@ export function parseCta861DataBlock(
  * `payloadOffset` points at the first CTA block header byte (DisplayID byte 0x03).
  * `payloadLength` is the number of payload bytes declared at DisplayID byte 0x02.
  */
-export function parseCta861DataBlocks(
-  bytes: Uint8ClampedArray,
+export function parseCta861DisplayIdBlocks(
+  bytes: Uint8Array,
   payloadOffset: number,
   payloadLength: number,
-): Cta861DataBlock[] {
-  const blocks: Cta861DataBlock[] = [];
+): Cta861DisplayIdChildBlock[] {
+  const blocks: Cta861DisplayIdChildBlock[] = [];
   const end = payloadOffset + payloadLength;
 
   let p = payloadOffset;
@@ -187,7 +193,7 @@ export function parseCta861DataBlocks(
     const descriptors = bytes.subarray(descStart, descEnd);
 
     blocks.push({
-      tagCode: enumOf(Cta861DataBlockTagCodeEnum, tagCode),
+      tag: enumOf(Cta861DisplayIdChildBlockTagCodeEnum, tagCode),
       length,
       descriptors,
       byteOffset: p,
@@ -197,4 +203,10 @@ export function parseCta861DataBlocks(
   }
 
   return blocks;
+}
+
+export function isCta861DisplayIdBlock(
+  tag: number,
+): tag is typeof DISPLAYID_CTA_861_TAG {
+  return tag === DISPLAYID_CTA_861_TAG;
 }

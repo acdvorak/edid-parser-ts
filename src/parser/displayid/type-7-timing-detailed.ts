@@ -4,26 +4,22 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
-import { Stereo3dSupportEnum } from './common';
+import { type DisplayIdBlockBase, Stereo3dSupportEnum } from './common';
 
-export const DISPLAYID_TYPE_7_TIMING_DETAILED_TAG = 0x22 as const;
+export const DISPLAYID_TYPE_7_DETAILED_TIMING_TAG = 0x22 as const;
 
 /**
  * DisplayID 2.0 Type VII Timing - Detailed Timing Data Block (tag 0x22).
  *
  * Parses one block containing N 20-byte detailed timing descriptors.
  */
-export interface Type7DetailedTimingBlock {
-  kind: 'type_7_timing_detailed';
+export interface Type7DetailedTimingBlock extends DisplayIdBlockBase {
+  kind: 'type_7_detailed_timing';
 
   /** Data block tag byte. Always 0x22. */
-  tag: typeof DISPLAYID_TYPE_7_TIMING_DETAILED_TAG;
+  tag: typeof DISPLAYID_TYPE_7_DETAILED_TIMING_TAG;
 
-  /** Block revision (bits 2:0 of byte 0x01). */
   revision: number;
-
-  /** Payload length in bytes (byte 0x02). */
-  payloadLength: number;
 
   /** Detailed timing descriptors in priority order. */
   descriptors: Type7DetailedTimingDescriptor[];
@@ -108,13 +104,13 @@ export interface Type7DetailedTimingDescriptor {
 }
 
 /** Parse a little-endian 16-bit value. */
-function u16le(bytes: Uint8ClampedArray, o: number): number {
+function u16le(bytes: Uint8Array, o: number): number {
   return bytes[o]! | (bytes[o + 1]! << 8);
 }
 
 function parseType7DetailedTimingDescriptor(
-  bytes: Uint8ClampedArray,
-  offset: number,
+  bytes: Uint8Array,
+  offset = 0,
 ): Type7DetailedTimingDescriptor {
   const pixelClockKHz =
     (bytes[offset + 0]! << 0) |
@@ -175,11 +171,11 @@ function parseType7DetailedTimingDescriptor(
  * @param offset Offset to the start of the block tag byte.
  */
 export function parseType7DetailedTimingBlock(
-  bytes: Uint8ClampedArray,
+  bytes: Uint8Array,
   offset = 0,
 ): Type7DetailedTimingBlock {
   const tag = bytes[offset]!;
-  if (tag !== DISPLAYID_TYPE_7_TIMING_DETAILED_TAG) {
+  if (tag !== DISPLAYID_TYPE_7_DETAILED_TIMING_TAG) {
     throw new Error(
       `Type VII tag mismatch: expected 0x22, got 0x${tag.toString(16)}`,
     );
@@ -204,10 +200,16 @@ export function parseType7DetailedTimingBlock(
   }
 
   return {
-    kind: 'type_7_timing_detailed',
-    tag: DISPLAYID_TYPE_7_TIMING_DETAILED_TAG,
+    kind: 'type_7_detailed_timing',
+    tag: DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
     revision,
-    payloadLength,
+    bytes,
     descriptors,
   };
+}
+
+export function isType7DetailedTimingBlock(
+  tag: number,
+): tag is typeof DISPLAYID_TYPE_7_DETAILED_TIMING_TAG {
+  return tag === DISPLAYID_TYPE_7_DETAILED_TIMING_TAG;
 }

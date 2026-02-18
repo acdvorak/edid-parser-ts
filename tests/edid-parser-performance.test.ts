@@ -31,7 +31,7 @@ describe('EDID Parser Performance Tests', () => {
       const edidArray = createFullEdidArray(basicData);
 
       const startTime = Date.now();
-      parseEdid(new Uint8ClampedArray(edidArray));
+      parseEdid(new Uint8Array(edidArray));
       const endTime = Date.now();
 
       expect(endTime - startTime).toBeLessThan(1000);
@@ -42,7 +42,7 @@ describe('EDID Parser Performance Tests', () => {
       const edidArray = createFullEdidArray(complexData);
 
       const startTime = Date.now();
-      parseEdid(new Uint8ClampedArray(edidArray));
+      parseEdid(new Uint8Array(edidArray));
       const endTime = Date.now();
 
       expect(endTime - startTime).toBeLessThan(2000);
@@ -62,7 +62,7 @@ describe('EDID Parser Performance Tests', () => {
         for (const display of testDisplays) {
           const displayData = fixChecksums(display);
           const edidArray = createFullEdidArray(displayData);
-          parseEdid(new Uint8ClampedArray(edidArray));
+          parseEdid(new Uint8Array(edidArray));
         }
       }
 
@@ -76,9 +76,9 @@ describe('EDID Parser Performance Tests', () => {
       const testData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const edidArray = createFullEdidArray(testData);
 
-      let parsed = parseEdid(new Uint8ClampedArray(edidArray));
+      let parsed = parseEdid(new Uint8Array(edidArray));
       for (let i = 0; i < 50; i += 1) {
-        parsed = parseEdid(new Uint8ClampedArray(edidArray));
+        parsed = parseEdid(new Uint8Array(edidArray));
         expect(parsed.baseBlock.headerValidity).toBe('OK');
         expect(parsed.baseBlock.numberOfExtensions).toBe(1);
       }
@@ -118,7 +118,7 @@ describe('EDID Parser Performance Tests', () => {
       }
 
       const startTime = Date.now();
-      const parsed = parseEdid(new Uint8ClampedArray(largeEdid));
+      const parsed = parseEdid(new Uint8Array(largeEdid));
       const endTime = Date.now();
 
       expect(endTime - startTime).toBeLessThan(5000);
@@ -131,7 +131,7 @@ describe('EDID Parser Performance Tests', () => {
       const testData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const edidArray = createFullEdidArray(testData);
 
-      const firstParse = parseEdid(new Uint8ClampedArray(edidArray));
+      const firstParse = parseEdid(new Uint8Array(edidArray));
       const firstSummary = {
         vendorId: firstParse.baseBlock.vendorId,
         productCode: firstParse.productInfo.productCode,
@@ -141,7 +141,7 @@ describe('EDID Parser Performance Tests', () => {
       };
 
       for (let i = 0; i < 5; i += 1) {
-        const parsed = parseEdid(new Uint8ClampedArray(edidArray));
+        const parsed = parseEdid(new Uint8Array(edidArray));
         expect(parsed.baseBlock.vendorId).toBe(firstSummary.vendorId);
         expect(parsed.productInfo.productCode).toBe(firstSummary.productCode);
         expect(parsed.baseBlock.numberOfExtensions).toBe(
@@ -165,7 +165,7 @@ describe('EDID Parser Performance Tests', () => {
       const successfulParses = allTestSamples.filter((sample) => {
         const testData = fixChecksums(sample);
         const edidArray = createFullEdidArray(testData);
-        const parsed = parseEdid(new Uint8ClampedArray(edidArray));
+        const parsed = parseEdid(new Uint8Array(edidArray));
         return parsed.baseBlock.headerValidity === 'OK';
       }).length;
 
@@ -184,7 +184,7 @@ describe('EDID Parser Performance Tests', () => {
 
       for (let i = 0; i < iterations; i += 1) {
         const startTime = Date.now();
-        parseEdid(new Uint8ClampedArray(edidArray));
+        parseEdid(new Uint8Array(edidArray));
         const endTime = Date.now();
         times.push(endTime - startTime);
       }

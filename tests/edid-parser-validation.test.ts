@@ -39,7 +39,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
   describe('Header Validation Edge Cases', () => {
     it('should handle partial headers gracefully', () => {
       const partialHeader = [0x00, 0xff, 0xff];
-      const parsed = parseEdid(new Uint8ClampedArray(partialHeader));
+      const parsed = parseEdid(new Uint8Array(partialHeader));
       expect(parsed.baseBlock.isHeaderValid).toBe(false);
     });
 
@@ -51,13 +51,13 @@ describe('EDID Parser Validation and Edge Cases', () => {
       ];
 
       for (const header of corruptedHeaders) {
-        const parsed = parseEdid(new Uint8ClampedArray(buildBlock(header)));
+        const parsed = parseEdid(new Uint8Array(buildBlock(header)));
         expect(parsed.baseBlock.isHeaderValid).toBe(false);
       }
     });
 
     it('should handle empty EDID data', () => {
-      const parsed = parseEdid(new Uint8ClampedArray([]));
+      const parsed = parseEdid(new Uint8Array([]));
       expect(parsed.baseBlock.isHeaderValid).toBe(false);
     });
   });
@@ -75,11 +75,11 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[7] = 0x00;
       baseEdid[127] = calculateChecksum(baseEdid);
 
-      let parsed = parseEdid(new Uint8ClampedArray(baseEdid));
+      let parsed = parseEdid(new Uint8Array(baseEdid));
       expect(parsed.baseBlock.isChecksumValid).toBe(true);
 
       baseEdid[127] ^= 0x01;
-      parsed = parseEdid(new Uint8ClampedArray(baseEdid));
+      parsed = parseEdid(new Uint8Array(baseEdid));
       expect(parsed.baseBlock.isChecksumValid).toBe(false);
     });
 
@@ -101,7 +101,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       block0[127] = calculateChecksum(block0);
       block1[127] = calculateChecksum(block1);
 
-      const parsed = parseEdid(new Uint8ClampedArray(block0.concat(block1)));
+      const parsed = parseEdid(new Uint8Array(block0.concat(block1)));
       expect(parsed.baseBlock.isChecksumValid).toBe(true);
       expect(parsed.extensions[0]?.isChecksumValid).toBe(true);
     });
@@ -121,7 +121,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[126] = 2;
       baseEdid[127] = calculateChecksum(baseEdid);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid));
+      const parsed = parseEdid(new Uint8Array(baseEdid));
       expect(parsed.baseBlock.numberOfExtensions).toBe(2);
       expect(
         parsed.warnings.some(
@@ -148,9 +148,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       unknownExt[127] = calculateChecksum(unknownExt);
 
-      const parsed = parseEdid(
-        new Uint8ClampedArray(baseEdid.concat(unknownExt)),
-      );
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(unknownExt)));
       expect(parsed.extensions.length).toBe(1);
       expect(
         parsed.warnings.some(
@@ -184,7 +182,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       expect(parsed.extensions[0]?.dataBlockCollection).toBeDefined();
     });
 
@@ -211,7 +209,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       expect(parsed.extensions[0]?.dataBlockCollection).toBeDefined();
     });
 
@@ -230,7 +228,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       expect(parsed.extensions[0]?.dataBlockCollection).toBeDefined();
     });
   });
@@ -256,7 +254,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       const videoBlock =
         parsed.extensions[0]?.dataBlockCollection?.find(isVideoBlock);
       expect(videoBlock?.shortVideoDescriptors.length).toBeGreaterThan(0);
@@ -284,7 +282,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       const videoBlock =
         parsed.extensions[0]?.dataBlockCollection?.find(isVideoBlock);
 
@@ -313,7 +311,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       const hdmiBlock = parsed.extensions[0]?.dataBlockCollection
         ?.filter(isVendorBlock)
         .find((block) => block.ieeeOui === 0x000c03);
@@ -340,7 +338,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       const unknownVSDB = parsed.extensions[0]?.dataBlockCollection
         ?.filter(isVendorBlock)
         .find((block) => block.ieeeOui === 0x563412);
@@ -362,7 +360,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[126] = 255;
       baseEdid[127] = calculateChecksum(baseEdid);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid));
+      const parsed = parseEdid(new Uint8Array(baseEdid));
       expect(parsed.baseBlock.numberOfExtensions).toBe(255);
     });
 
@@ -380,7 +378,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       baseEdid[127] = calculateChecksum(baseEdid);
       ctaExt[127] = calculateChecksum(ctaExt);
 
-      const parsed = parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      const parsed = parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       expect(parsed.extensions[0]?.dataBlockCollection).toBeDefined();
     });
   });
@@ -395,7 +393,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       edidArray[50]! ^= 0x01;
       edidArray[150]! ^= 0x80;
 
-      const parsed = parseEdid(new Uint8ClampedArray(edidArray));
+      const parsed = parseEdid(new Uint8Array(edidArray));
       expect(parsed.baseBlock.headerValidity).toBe('OK');
     });
 
@@ -407,7 +405,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       edidArray[20] = edidArray[21]!;
       edidArray[21] = temp;
 
-      const parsed = parseEdid(new Uint8ClampedArray(edidArray));
+      const parsed = parseEdid(new Uint8Array(edidArray));
       expect(parsed.baseBlock.headerValidity).toBe('OK');
     });
 
@@ -415,7 +413,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
 
     it('should provide meaningful error information for corrupted EDIDs', () => {
       const corruptedEdid = new Array<number>(256).fill(0xff);
-      const parsed = parseEdid(new Uint8ClampedArray(corruptedEdid));
+      const parsed = parseEdid(new Uint8Array(corruptedEdid));
 
       expect(parsed.baseBlock.isHeaderValid).toBe(false);
       expect(parsed.warnings.length).toBeGreaterThan(0);
@@ -443,7 +441,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       ctaExt[127] = calculateChecksum(ctaExt);
 
       const startTime = Date.now();
-      parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       const endTime = Date.now();
 
       expect(endTime - startTime).toBeLessThan(1000);
@@ -466,7 +464,7 @@ describe('EDID Parser Validation and Edge Cases', () => {
       ctaExt[127] = calculateChecksum(ctaExt);
 
       const startTime = Date.now();
-      parseEdid(new Uint8ClampedArray(baseEdid.concat(ctaExt)));
+      parseEdid(new Uint8Array(baseEdid.concat(ctaExt)));
       const endTime = Date.now();
 
       expect(endTime - startTime).toBeLessThan(1000);

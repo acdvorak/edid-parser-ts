@@ -2,18 +2,17 @@
  * @fileoverview DisplayID 2.0 spec, section 4.1: Product Identification Data Block
  */
 
-import type {
-  DisplayIdDataBlockBase,
-  DisplayIdProductIdKnownOuiString,
-} from '../parser-types';
 import { readU16LE, readU32LE } from '../parser-utils';
+
+import type { DisplayIdBlockBase } from './common';
 
 export const DISPLAYID_PRODUCT_ID_TAG = 0x20 as const;
 
-export interface ProductIdBlock extends DisplayIdDataBlockBase {
+export interface ProductIdBlock extends DisplayIdBlockBase {
   kind: 'product_identification';
   tag: typeof DISPLAYID_PRODUCT_ID_TAG;
-  ouiString?: DisplayIdProductIdKnownOuiString;
+  revision: number;
+  ouiString?: string;
   productIdCodeLe?: number;
   manufactureYear?: number;
   manufactureWeek?: number;
@@ -149,12 +148,12 @@ interface InternalProductIdBlock {
   /**
    * length == productNameLength
    */
-  productNameBytes?: Uint8ClampedArray;
+  productNameBytes?: Uint8Array;
 
   productNameAscii?: string;
 }
 
-function bytesToAsciiWithEscapes(input: Uint8ClampedArray): string {
+function bytesToAsciiWithEscapes(input: Uint8Array): string {
   let out = '';
   for (const b of input) {
     if (b >= 0x20 && b <= 0x7e) {
@@ -172,7 +171,7 @@ function bytesToAsciiWithEscapes(input: Uint8ClampedArray): string {
  * - byte2: payload length
  */
 function parseProductIdBlockImpl(
-  bytes: Uint8ClampedArray,
+  bytes: Uint8Array,
   startOffset = 0,
   options: ParseProductIdOptions = {},
 ): InternalProductIdBlock {
@@ -284,7 +283,7 @@ function parseProductIdBlockImpl(
 
   // Product Name String length, required; 0 means "no string"
   const productNameLength = bytes[offNameLen]!;
-  let productNameBytes: Uint8ClampedArray | undefined;
+  let productNameBytes: Uint8Array | undefined;
   let productNameAscii: string | undefined;
 
   if (productNameLength !== 0) {
@@ -330,20 +329,11 @@ function parseProductIdBlockImpl(
   };
 }
 
-export function parseProductIdBlock(
-  tag: typeof DISPLAYID_PRODUCT_ID_TAG,
-  revision: number,
-  payload: Uint8ClampedArray,
-): ProductIdBlock {
-  const bytes = new Uint8ClampedArray(payload.byteLength + 3);
-  bytes[0] = tag;
-  bytes[1] = revision;
-  bytes[2] = payload.byteLength;
-  bytes.set(payload, 3);
-
+export function parseProductIdBlock(bytes: Uint8Array): ProductIdBlock {
   const parsed = parseProductIdBlockImpl(bytes);
 
   const {
+    revision,
     manufacture,
     manufacturerOui,
     productIdCodeLe,
@@ -355,7 +345,7 @@ export function parseProductIdBlock(
 
   const ouiString = manufacturerOui.bytes
     .map((b) => b.toString(16).padStart(2, '0').toUpperCase())
-    .join('-') as DisplayIdProductIdKnownOuiString;
+    .join('-');
 
   let manufactureYear = modelYear ?? yearOfManufacture;
   if (manufactureYear && manufactureYear > new Date().getFullYear() + 2) {
@@ -364,11 +354,9 @@ export function parseProductIdBlock(
 
   return {
     kind: 'product_identification',
-
-    tag,
+    tag: DISPLAYID_PRODUCT_ID_TAG,
     revision,
-    payloadLength: payload.byteLength,
-    rawPayload: payload,
+    bytes,
 
     manufactureYear,
     manufactureWeek: weekOfManufacture,
@@ -378,4 +366,10 @@ export function parseProductIdBlock(
     serialNumberLe,
     productNameAscii,
   };
+}
+
+export function isProductIdBlock(
+  tag: number,
+): tag is typeof DISPLAYID_PRODUCT_ID_TAG {
+  return tag === DISPLAYID_PRODUCT_ID_TAG;
 }

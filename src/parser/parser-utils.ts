@@ -95,7 +95,7 @@ export const IEEE_OUI_TYPE: IeeeOuiTypeMap = {
   AMD: { string: 'AMD', value: 0x00001a },
 };
 
-export function readU8(bytes: Uint8ClampedArray, offset: number): number {
+export function readU8(bytes: Uint8Array, offset: number): number {
   const v = bytes[offset];
   if (v === undefined) {
     throw new RangeError(`Out of range read at ${offset}`);
@@ -104,7 +104,7 @@ export function readU8(bytes: Uint8ClampedArray, offset: number): number {
 }
 
 export function readU16LE(
-  bytes: Uint8ClampedArray,
+  bytes: Uint8Array,
   offset: number,
 ): number | undefined {
   const lo = bytes[offset];
@@ -116,7 +116,7 @@ export function readU16LE(
 }
 
 export function readU24LE(
-  bytes: Uint8ClampedArray,
+  bytes: Uint8Array,
   offset: number,
 ): number | undefined {
   const b0 = bytes[offset];
@@ -129,7 +129,7 @@ export function readU24LE(
 }
 
 export function readU32LE(
-  bytes: Uint8ClampedArray,
+  bytes: Uint8Array,
   offset: number,
 ): number | undefined {
   const o0 = bytes[offset];
@@ -151,7 +151,7 @@ export function readU32LE(
 }
 
 export function readF16Le(
-  bytes: Uint8ClampedArray,
+  bytes: Uint8Array,
   offset: number,
 ): number | undefined {
   const raw = readU16LE(bytes, offset);

@@ -718,7 +718,8 @@ export type AnyDataBlock =
   | VideoDataBlock
   | VendorDataBlock
   | SpeakerDataBlock
-  | ExtendedTagDataBlock;
+  | ExtendedTagDataBlock
+  | DisplayId.Cta861DisplayIdChildBlock;
 
 // #endregion - Data Blocks
 
@@ -1412,7 +1413,7 @@ export interface FeatureSupport {
  */
 export interface ParsedBaseEdidBlock {
   /** Raw 128-byte EDID base block (bytes 0-127). */
-  rawBytes: Uint8ClampedArray;
+  rawBytes: Uint8Array;
 
   /** True if the EDID header bytes match the expected signature. */
   isHeaderValid?: boolean;
@@ -1536,7 +1537,7 @@ export interface BaseExtensionBlock {
   dataBlockCollection?: Array<AnyDataBlock | undefined>;
 
   /** Detailed Timing Descriptors contained in this extension block. */
-  dtds: Dtd[];
+  dtds: Array<Dtd | DisplayId.AnyDisplayIdTimingDescriptor>;
 
   /** Extension block checksum byte (byte 127 of the block). */
   checksum: number;
@@ -1575,195 +1576,6 @@ export type DisplayIdPrimaryUseCaseCode = keyof DisplayIdPrimaryUseCaseMap;
 /** DisplayID primary use-case label from the extension header (DisplayID 2.0). */
 export type DisplayIdPrimaryUseCaseLabel = ValueOf<DisplayIdPrimaryUseCaseMap>;
 
-export type DisplayIdAspectRatioCode =
-  | 0
-  | 1
-  | 2
-  | 3
-  | 4
-  | 5
-  | 6
-  | 7
-  | 8
-  | 9
-  | 10
-  | 11
-  | 12
-  | 13
-  | 14
-  | 15;
-
-export interface DisplayIdDetailedTiming extends Dtd {
-  /**
-   * True when this timing is flagged as preferred inside the DisplayID timing
-   * descriptor payload.
-   */
-  isPreferredTiming?: boolean;
-
-  /** Raw aspect-ratio code from the timing descriptor flags byte. */
-  aspectRatioCode?: DisplayIdAspectRatioCode;
-
-  /** Raw 20-byte DisplayID timing descriptor payload. */
-  rawDescriptorBytes: Uint8ClampedArray;
-}
-
-export interface DisplayIdAdaptiveSyncDescriptor {
-  /** Raw first descriptor byte (contains min refresh coding). */
-  descriptorFlagsByte0: number;
-
-  /** Raw second descriptor byte (mode/capability bits). */
-  descriptorFlagsByte1: number;
-
-  /** Raw third descriptor byte. */
-  descriptorFlagsByte2: number;
-
-  /** Raw fourth descriptor byte (contains max refresh coding). */
-  descriptorFlagsByte3: number;
-
-  /** Raw fifth descriptor byte. */
-  descriptorFlagsByte4: number;
-
-  /** Raw sixth descriptor byte. */
-  descriptorFlagsByte5: number;
-
-  /** Parsed minimum adaptive-sync refresh rate in Hz, when available. */
-  minRefreshRateHz?: number;
-
-  /** Parsed maximum adaptive-sync refresh rate in Hz, when available. */
-  maxRefreshRateHz?: number;
-}
-
-export interface DisplayIdDataBlockBase {
-  /** DisplayID Data Block tag byte. */
-  tag: number;
-
-  /** DisplayID Data Block revision byte. */
-  revision: number;
-
-  /** DisplayID Data Block payload length (bytes). */
-  payloadLength: number;
-
-  /** Raw payload bytes (without the 3-byte DisplayID Data Block header). */
-  rawPayload: Uint8ClampedArray;
-}
-
-export interface DisplayIdTimingDataBlock extends DisplayIdDataBlockBase {
-  kind: 'video_timing_type_1' | 'video_timing_type_7';
-  detailedTimings: DisplayIdDetailedTiming[];
-}
-
-export interface DisplayIdDynamicVideoTimingRangeLimitsDataBlock extends DisplayIdDataBlockBase {
-  kind: 'dynamic_video_timing_range_limits';
-  minPixelClockKhz?: number;
-  maxPixelClockKhz?: number;
-  minVerticalRefreshRateHz?: number;
-  maxVerticalRefreshRateHz?: number;
-  supportsSeamlessDynamicVideoTiming?: boolean;
-}
-
-export interface DisplayIdAdaptiveSyncDataBlock extends DisplayIdDataBlockBase {
-  kind: 'adaptive_sync';
-  descriptors: DisplayIdAdaptiveSyncDescriptor[];
-}
-
-export type DisplayIdProductIdKnownOuiString =
-  | '00-12-FB'
-  | '0E-77-00'
-  | '38-EC-11'
-  | '3C-E6-24'
-  | '4C-83-00'
-  | '4F-55-41'
-  | '84-8A-59'
-  | '8C-52-19'
-  | '94-0B-D5'
-  | '9A-0E-00'
-  | 'BA-41-59'
-  | 'E4-0E-00'
-  | 'F6-8B-40';
-
-export type DisplayIdInterfaceTypeCode =
-  | 0
-  | 1
-  | 2
-  | 3
-  | 4
-  | 5
-  | 6
-  | 7
-  | 8
-  | 9
-  | 10
-  | 11
-  | 12
-  | 13
-  | 14
-  | 15;
-export type DisplayIdInterfaceTypeLabel = 'displayport' | `unknown_${string}`;
-
-export type DisplayIdLinkCountCode = 0 | 1 | 2 | 3;
-export type DisplayIdContentProtectionCode = 0 | 1;
-export type DisplayIdSpreadSpectrumCode = 32 | 34 | 35;
-
-export interface DisplayIdDisplayInterfaceDataBlock extends DisplayIdDataBlockBase {
-  kind: 'display_interface';
-  interfaceTypeCode?: DisplayIdInterfaceTypeCode;
-  interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
-  numberOfLinks?: number;
-  interfaceVersionMajor?: number;
-  interfaceVersionMinor?: number;
-  supportedRgbBitsPerColor?: ColorChannelBitDepth[];
-  supportedYCbCr444BitsPerColor?: ColorChannelBitDepth[];
-  supportedYCbCr422BitsPerColor?: ColorChannelBitDepth[];
-  contentProtectionCode?: DisplayIdContentProtectionCode;
-  spreadSpectrumCode?: DisplayIdSpreadSpectrumCode;
-}
-
-/**
- * Bit mask:
- * - 0x01 = 12-bit
- * - 0x02 = 8-bit
- * - 0x03 = 10-bit
- */
-export type DisplayIdSupportedRgbBitsPerColorCode = 2 | 4 | 6 | 7;
-
-export interface DisplayIdDisplayInterfaceFeaturesDataBlock extends DisplayIdDataBlockBase {
-  kind: 'display_interface_features';
-
-  /**
-   * Bit mask:
-   * - 0x01 = 12-bit
-   * - 0x02 = 8-bit
-   * - 0x03 = 10-bit
-   */
-  supportedRgbBitsPerColorCode?: DisplayIdSupportedRgbBitsPerColorCode;
-
-  supportedRgbBitsPerColor?: ColorChannelBitDepth[];
-
-  colorSpaceEotfCombinationBitmap?: number;
-  supportedColorSpaceEotfCombinations?: string[];
-}
-
-export interface DisplayIdCta861DataBlock extends DisplayIdDataBlockBase {
-  kind: 'cta_861';
-  ctaDataBlocks: AnyDataBlock[];
-}
-
-export interface DisplayIdUnknownDataBlock extends DisplayIdDataBlockBase {
-  kind: 'unknown';
-}
-
-export type DisplayIdDataBlock =
-  | DisplayIdTimingDataBlock
-  | DisplayIdDynamicVideoTimingRangeLimitsDataBlock
-  | DisplayIdAdaptiveSyncDataBlock
-  | DisplayId.ProductIdBlock
-  | DisplayId.DisplayParamsBlock
-  | DisplayIdDisplayInterfaceDataBlock
-  | DisplayId.ColorCharacteristicsBlock
-  | DisplayIdDisplayInterfaceFeaturesDataBlock
-  | DisplayIdCta861DataBlock
-  | DisplayIdUnknownDataBlock;
-
 export interface DisplayIdExtensionData {
   /** Payload byte-count from the DisplayID extension header (byte 2). */
   payloadLength: number;
@@ -1792,7 +1604,7 @@ export interface DisplayIdExtensionData {
   extensionCount: number;
 
   /** Parsed DisplayID Data Blocks. */
-  dataBlocks: DisplayIdDataBlock[];
+  dataBlocks: DisplayId.AnyDisplayIdBlock[];
 }
 
 /**
@@ -1803,7 +1615,7 @@ export interface DisplayIdExtensionData {
  */
 export interface ParsedExtensionBlock extends BaseExtensionBlock {
   /** Raw 128-byte extension block bytes. */
-  rawBytes: Uint8ClampedArray;
+  rawBytes: Uint8Array;
 
   /** True if this extension block's checksum validates. */
   isChecksumValid?: boolean;
@@ -1822,7 +1634,7 @@ export interface ParsedExtensionBlock extends BaseExtensionBlock {
  */
 export interface ParsedEdid {
   /** Raw EDID bytes that were parsed. */
-  bytes: Uint8ClampedArray;
+  bytes: Uint8Array;
 
   /** Non-fatal warnings encountered while parsing. */
   warnings: ParsedEdidWarning[];
@@ -1882,13 +1694,15 @@ export interface DisplayIdInfo {
   nativeVerticalPixels?: number;
   nativeColorChromaticity?: ChromaticityCoordinates;
   nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
-  displayDeviceTechnologyLabel?: keyof typeof DisplayId.DeviceTechnologyEnum;
 
-  interfaceTypeLabel?: DisplayIdInterfaceTypeLabel;
+  deviceTechnologyLabel?: keyof typeof DisplayId.DeviceTechnologyEnum;
+  physicalInterfaceTypeLabel?: keyof typeof DisplayId.PhysicalInterfaceTypeEnum;
+
   supportedRgbBitsPerColor?: ColorChannelBitDepth[];
   supportedYCbCr444BitsPerColor?: ColorChannelBitDepth[];
   supportedYCbCr422BitsPerColor?: ColorChannelBitDepth[];
-  contentProtectionCode?: DisplayIdContentProtectionCode;
+
+  contentProtectionSchemeLabel?: keyof typeof DisplayId.ContentProtectionSchemeEnum;
 }
 
 export interface ProductInfo {

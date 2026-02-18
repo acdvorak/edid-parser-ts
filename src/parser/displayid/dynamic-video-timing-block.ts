@@ -4,18 +4,20 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
-export const DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG = 0x25 as const;
+import type { DisplayIdBlockBase } from './common';
+
+export const DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG = 0x25 as const;
 
 /**
  * Parsed representation of the DisplayID 2.0 Dynamic Video Timing Range Limits Data Block.
  */
-export interface DynamicVideoTimingRangeLimitsDataBlock {
+export interface DynamicVideoTimingBlock extends DisplayIdBlockBase {
   kind: 'dynamic_video_timing_range_limits';
 
   /**
    * Data block tag byte. Must be 0x25.
    */
-  tag: typeof DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG;
+  tag: typeof DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG;
 
   /**
    * Block revision (bits 2:0 of offset 0x01). Valid range is 0 through 7.
@@ -108,7 +110,7 @@ export interface DynamicVideoTimingRangeSupportFlags {
 /**
  * Options for parsing.
  */
-export interface ParseDynamicVideoTimingRangeLimitsOptions {
+export interface ParseDynamicVideoTimingsOptions {
   /**
    * If true (default), throws on tag mismatch, unexpected block length, or unexpected payload size.
    * If false, attempts best-effort parsing and emits warnings instead.
@@ -119,7 +121,7 @@ export interface ParseDynamicVideoTimingRangeLimitsOptions {
 /**
  * Read a 24-bit unsigned integer in little-endian byte order.
  */
-function readUint24LE(bytes: Uint8ClampedArray, offset: number): number {
+function readUint24LE(bytes: Uint8Array, offset: number): number {
   const b0 = bytes[offset] ?? 0;
   const b1 = bytes[offset + 1] ?? 0;
   const b2 = bytes[offset + 2] ?? 0;
@@ -138,10 +140,10 @@ export function pixelClockMPsFromKHz(pixelClockKHz: number): number {
  *
  * The input is the full data block starting at offset 0x00 (tag) and including the 3-byte header.
  */
-export function parseDynamicVideoTimingRangeLimitsDataBlock(
-  bytes: Uint8ClampedArray,
-  options: ParseDynamicVideoTimingRangeLimitsOptions = {},
-): DynamicVideoTimingRangeLimitsDataBlock {
+export function parseDynamicVideoTimingsBlock(
+  bytes: Uint8Array,
+  options: ParseDynamicVideoTimingsOptions = {},
+): DynamicVideoTimingBlock {
   const strict = options.strict !== false;
   const warnings: string[] = [];
 
@@ -156,7 +158,7 @@ export function parseDynamicVideoTimingRangeLimitsDataBlock(
   }
 
   const tag = bytes[0];
-  if (tag !== DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG) {
+  if (tag !== DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG) {
     const msg = `DynamicVideoTimingRangeLimits: tag mismatch, expected 0x25, got 0x${tag?.toString(16)}.`;
     if (strict) {
       throw new Error(msg);
@@ -204,14 +206,19 @@ export function parseDynamicVideoTimingRangeLimitsDataBlock(
 
   return {
     kind: 'dynamic_video_timing_range_limits',
-    tag: DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG,
+    tag: DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
     revision,
+    bytes,
+
     reserved_7_3,
     payloadLength,
+
     minimumPixelClockKHz,
     maximumPixelClockKHz,
+
     minimumVerticalRefreshRateHz,
     maximumVerticalRefreshRateHz,
+
     flags: {
       seamlessDynamicVideoTimingSupport: enumOf(
         SeamlessDynamicVideoTimingSupportEnum,
@@ -219,6 +226,13 @@ export function parseDynamicVideoTimingRangeLimitsDataBlock(
       ),
       reserved_6_0: reservedFlags_6_0,
     },
+
     warnings,
   };
+}
+
+export function isDynamicVideoTimingsBlock(
+  tag: number,
+): tag is typeof DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG {
+  return tag === DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG;
 }

@@ -1,22 +1,18 @@
 import { type Enum, enumOf } from '../../util/enums';
 
-import type { Stereo3dSupportEnum } from './common';
+import type { DisplayIdBlockBase, Stereo3dSupportEnum } from './common';
 
 /** DisplayID 1.3: Video Timing Modes - Type V Timing (Short), tag 0x11. */
-export const DISPLAYID_TYPE_5_TIMING_SHORT_TAG = 0x11 as const;
+export const DISPLAYID_TYPE_5_SHORT_TIMING_TAG = 0x11 as const;
 
 /** A Type V Timing Data Block payload: 1..53 descriptors. */
-export interface Type5TimingShortBlock {
-  kind: 'type_5_timing_short';
+export interface Type5ShortTimingBlock extends DisplayIdBlockBase {
+  kind: 'type_5_SHORT_TIMING';
 
   /** Block tag. Always 0x11. */
-  tag: typeof DISPLAYID_TYPE_5_TIMING_SHORT_TAG;
+  tag: typeof DISPLAYID_TYPE_5_SHORT_TIMING_TAG;
 
-  /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
-
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
 
   /** Descriptors in priority order. */
   descriptors: Type5ShortTimingDescriptor[];
@@ -61,7 +57,7 @@ export interface Type5ShortTimingDescriptor {
   refreshRateHz: number;
 }
 
-function u16le(bytes: Uint8ClampedArray, o: number): number {
+function u16le(bytes: Uint8Array, o: number): number {
   return bytes[o]! | (bytes[o + 1]! << 8);
 }
 
@@ -81,8 +77,8 @@ function parseType5Options(b0: number, b1: number): Type5TimingOptions {
 
 /** Parse a single 7-byte Type V short timing descriptor. */
 export function parseType5ShortTimingDescriptor(
-  bytes: Uint8ClampedArray,
-  offset: number,
+  bytes: Uint8Array,
+  offset = 0,
 ): Type5ShortTimingDescriptor {
   const b0 = bytes[offset + 0]!;
   const b1 = bytes[offset + 1]!;
@@ -102,12 +98,12 @@ export function parseType5ShortTimingDescriptor(
  * Parse a Type V Timing (Short) Data Block at `offset`.
  * Returns the parsed block and the total byte length consumed (3 + payloadLength).
  */
-export function parseType5TimingShortBlock(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): Type5TimingShortBlock {
+export function parseType5ShortTimingBlock(
+  bytes: Uint8Array,
+  offset = 0,
+): Type5ShortTimingBlock {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TYPE_5_TIMING_SHORT_TAG) {
+  if (tag !== DISPLAYID_TYPE_5_SHORT_TIMING_TAG) {
     throw new Error(
       `Type V block tag mismatch: expected 0x11, got 0x${tag?.toString(16)}`,
     );
@@ -132,10 +128,16 @@ export function parseType5TimingShortBlock(
   }
 
   return {
-    kind: 'type_5_timing_short',
-    tag: DISPLAYID_TYPE_5_TIMING_SHORT_TAG,
+    kind: 'type_5_SHORT_TIMING',
+    tag: DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
     revision,
-    payloadLength,
+    bytes,
     descriptors,
   };
+}
+
+export function isType5ShortTimingBlock(
+  tag: number,
+): tag is typeof DISPLAYID_TYPE_5_SHORT_TIMING_TAG {
+  return tag === DISPLAYID_TYPE_5_SHORT_TIMING_TAG;
 }

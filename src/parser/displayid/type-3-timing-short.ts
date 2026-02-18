@@ -1,20 +1,18 @@
 import { type Enum, enumOf } from '../../util/enums';
 
+import type { DisplayIdBlockBase } from './common';
+
 /** DisplayID 1.3: Video Timing Modes - Type III Timing (Short), tag 0x05. */
-export const DISPLAYID_TYPE_3_TIMING_SHORT_TAG = 0x05 as const;
+export const DISPLAYID_TYPE_3_SHORT_TIMING_TAG = 0x05 as const;
 
 /** A Type III Timing Data Block payload: 1..82 descriptors. */
-export interface Type3TimingShortBlock {
-  kind: 'type_3_timing_short';
+export interface Type3ShortTimingBlock extends DisplayIdBlockBase {
+  kind: 'type_3_SHORT_TIMING';
 
   /** Block tag. Always 0x05. */
-  tag: typeof DISPLAYID_TYPE_3_TIMING_SHORT_TAG;
+  tag: typeof DISPLAYID_TYPE_3_SHORT_TIMING_TAG;
 
-  /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
-
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
 
   /** Descriptors in priority order. */
   descriptors: Type3ShortTimingDescriptor[];
@@ -80,8 +78,8 @@ function parseType3Options(b: number): Type3TimingOptions {
 
 /** Parse a single 3-byte Type III short timing descriptor. */
 export function parseType3ShortTimingDescriptor(
-  bytes: Uint8ClampedArray,
-  offset: number,
+  bytes: Uint8Array,
+  offset = 0,
 ): Type3ShortTimingDescriptor {
   const b0 = bytes[offset + 0]!;
   const options = parseType3Options(b0);
@@ -103,12 +101,12 @@ export function parseType3ShortTimingDescriptor(
  * Parse a Type III Timing (Short) Data Block at `offset`.
  * Returns the parsed block and the total byte length consumed (3 + payloadLength).
  */
-export function parseType3TimingShortBlock(
-  bytes: Uint8ClampedArray,
-  offset: number,
-): Type3TimingShortBlock {
+export function parseType3ShortTimingBlock(
+  bytes: Uint8Array,
+  offset = 0,
+): Type3ShortTimingBlock {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TYPE_3_TIMING_SHORT_TAG) {
+  if (tag !== DISPLAYID_TYPE_3_SHORT_TIMING_TAG) {
     throw new Error(
       `Type III block tag mismatch: expected 0x05, got 0x${tag?.toString(16)}`,
     );
@@ -135,10 +133,16 @@ export function parseType3TimingShortBlock(
   }
 
   return {
-    kind: 'type_3_timing_short',
-    tag: DISPLAYID_TYPE_3_TIMING_SHORT_TAG,
+    kind: 'type_3_SHORT_TIMING',
+    tag: DISPLAYID_TYPE_3_SHORT_TIMING_TAG,
     revision,
-    payloadLength,
+    bytes,
     descriptors,
   };
+}
+
+export function isType3DetailedTimingBlock(
+  tag: number,
+): tag is typeof DISPLAYID_TYPE_3_SHORT_TIMING_TAG {
+  return tag === DISPLAYID_TYPE_3_SHORT_TIMING_TAG;
 }

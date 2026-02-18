@@ -4,20 +4,21 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
-export const DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG = 0x23 as const;
+import type { DisplayIdBlockBase } from './common';
+
+export const DISPLAYID_TYPE_8_ENUMERATED_TIMING_TAG = 0x23 as const;
 
 /**
  * DisplayID 2.0 Type VIII Timing - Enumerated Timing Code Data Block (tag 0x23).
  *
  * Parses one block containing a sequence of timing codes of uniform size (1 or 2 bytes).
  */
-export interface Type8EnumeratedTimingCodeBlock {
+export interface Type8EnumeratedTimingBlock extends DisplayIdBlockBase {
   kind: 'type_8_timing_enumerated';
 
   /** Data block tag byte. Always 0x23. */
-  tag: typeof DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG;
+  tag: typeof DISPLAYID_TYPE_8_ENUMERATED_TIMING_TAG;
 
-  /** Block revision (bits 2:0 of byte 0x01). */
   revision: number;
 
   /** Timing code size (byte 0x01, bit 3). */
@@ -25,9 +26,6 @@ export interface Type8EnumeratedTimingCodeBlock {
 
   /** Timing code type (byte 0x01, bits 7:6). */
   timingCodeType: Enum<typeof TimingCodeTypeEnum>;
-
-  /** Payload length in bytes (byte 0x02). */
-  payloadLength: number;
 
   /** Timing codes in priority order. */
   timingCodes: TimingCode[];
@@ -81,12 +79,12 @@ export interface TimingCode {
  * @param bytes Full DisplayID byte array.
  * @param offset Offset to the start of the block tag byte.
  */
-export function parseType8EnumeratedTimingCodeBlock(
-  bytes: Uint8ClampedArray,
+export function parseType8EnumeratedTimingBlock(
+  bytes: Uint8Array,
   offset = 0,
-): Type8EnumeratedTimingCodeBlock {
+): Type8EnumeratedTimingBlock {
   const tag = bytes[offset];
-  if (tag !== DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG) {
+  if (tag !== DISPLAYID_TYPE_8_ENUMERATED_TIMING_TAG) {
     throw new Error(
       `Type VIII tag mismatch: expected 0x23, got 0x${tag?.toString(16)}`,
     );
@@ -137,11 +135,17 @@ export function parseType8EnumeratedTimingCodeBlock(
 
   return {
     kind: 'type_8_timing_enumerated',
-    tag: DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG,
+    tag: DISPLAYID_TYPE_8_ENUMERATED_TIMING_TAG,
     revision,
+    bytes,
     timingCodeSize: enumOf(TimingCodeSizeEnum, timingCodeSize),
     timingCodeType: enumOf(TimingCodeTypeEnum, timingCodeType),
-    payloadLength,
     timingCodes,
   };
+}
+
+export function isType8EnumeratedTimingBlock(
+  tag: number,
+): tag is typeof DISPLAYID_TYPE_8_ENUMERATED_TIMING_TAG {
+  return tag === DISPLAYID_TYPE_8_ENUMERATED_TIMING_TAG;
 }

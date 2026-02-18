@@ -109,7 +109,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.isHeaderValid).toBe(true);
       expect(parsed.warnings.some((w) => w.code === 'invalid_header')).toBe(
         false,
@@ -125,7 +125,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.isHeaderValid).toBe(false);
       expect(parsed.warnings.some((w) => w.code === 'invalid_header')).toBe(
         true,
@@ -143,7 +143,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.vendorId).toBe('SAM');
     });
 
@@ -156,7 +156,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.vendorId).toBe('DEL');
     });
   });
@@ -171,7 +171,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.productInfo.productCode).toBe(0x7040);
     });
 
@@ -184,7 +184,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.productInfo.serialNumberInt).toBe(1);
     });
   });
@@ -199,7 +199,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.productInfo.manufactureWeek).toBe(25);
       expect(parsed.productInfo.manufactureYear).toBe(2023);
     });
@@ -215,7 +215,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.edidVersion).toBe(1);
       expect(parsed.baseBlock.edidRevision).toBe(4);
     });
@@ -232,7 +232,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       const bdp = parsed.basicDisplayParams;
       expect(bdp?.isDigital).toBe(true);
       expect(bdp?.physicalWidthInMm).toBe(600);
@@ -253,7 +253,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       const chrom = parsed.baseBlock.chromaticity;
 
       expect(chrom?.redXCoords).toBeCloseTo(0.3301, 3);
@@ -280,7 +280,7 @@ describe('EDID Parser Core Tests', () => {
       base[7] = 0x00;
       base[127] = calculateChecksum(base);
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.isChecksumValid).toBe(true);
     });
 
@@ -296,7 +296,7 @@ describe('EDID Parser Core Tests', () => {
       base[7] = 0x00;
       base[127] = 5;
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.isChecksumValid).toBe(false);
       expect(parsed.warnings.some((w) => w.code === 'checksum_failed')).toBe(
         true,
@@ -319,7 +319,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       const dtds = parsed.baseBlock.dtds ?? [];
       expect(dtds.length).toBeGreaterThan(0);
       const dtd = dtds[0];
@@ -344,7 +344,7 @@ describe('EDID Parser Core Tests', () => {
       setMonitorDescriptor(base, 2, 0xfc, 'PHL 223V5');
       base[127] = calculateChecksum(base);
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
 
       expect(parsed.productInfo.serialNumberStr).toBe('SER1234567');
       expect(parsed.productInfo.unspecifiedStrings).toEqual(['Factory Text']);
@@ -385,7 +385,7 @@ describe('EDID Parser Core Tests', () => {
       );
       base[127] = calculateChecksum(base);
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
 
       expect(parsed.baseBlock.spwg).toEqual({
         moduleRevision: 26,
@@ -414,7 +414,7 @@ describe('EDID Parser Core Tests', () => {
         { extensions: 0 },
       );
 
-      const parsed = parseEdid(new Uint8ClampedArray(base));
+      const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.baseBlock.numberOfExtensions).toBe(0);
     });
 
@@ -429,7 +429,7 @@ describe('EDID Parser Core Tests', () => {
 
       const ext = buildExtensionBlock([0x02, 0x03, 0x04, 0x00]);
 
-      const parsed = parseEdid(new Uint8ClampedArray([...base, ...ext]));
+      const parsed = parseEdid(new Uint8Array([...base, ...ext]));
       expect(parsed.extensions.length).toBe(1);
       const extension = parsed.extensions[0];
       expect(extension?.extTagByte).toBe(0x02);
@@ -441,7 +441,7 @@ describe('EDID Parser Core Tests', () => {
 
   describe('Warnings', () => {
     it('returns warnings for malformed input without throwing', () => {
-      const parsed = parseEdid(new Uint8ClampedArray([0x00, 0xff]));
+      const parsed = parseEdid(new Uint8Array([0x00, 0xff]));
       const warningCodes = parsed.warnings.map((warning) => warning.code);
       expect(warningCodes).toContain('too_short');
       expect(warningCodes).toContain('length_not_multiple_of_128');

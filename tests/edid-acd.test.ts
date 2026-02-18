@@ -117,7 +117,7 @@ describe('EDID Parser - ACD Test Data', () => {
           {
             // TODO: Add comprehensive parser support for DisplayID 1.3, 2.0,
             // and 2.1.
-            extensionType: 'displayid',
+            extensionType: 'unknown',
             isChecksumValid: true,
           },
         ],

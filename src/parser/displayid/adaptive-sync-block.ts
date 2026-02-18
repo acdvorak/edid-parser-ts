@@ -6,6 +6,8 @@
 
 import { type Enum, enumOf } from '../../util/enums';
 
+import type { DisplayIdBlockBase } from './common';
+
 export const DISPLAYID_ADAPTIVE_SYNC_TAG = 0x2b as const;
 
 /**
@@ -15,7 +17,7 @@ export const DISPLAYID_ADAPTIVE_SYNC_TAG = 0x2b as const;
  * - The block carries 1+ "operation mode" descriptors (N).
  * - Each descriptor payload is M bytes; for Revision 0, M is 5 bytes.
  */
-export interface AdaptiveSyncBlock {
+export interface AdaptiveSyncBlock extends DisplayIdBlockBase {
   kind: 'adaptive_sync';
 
   /** Data block format identifier (must be 0x2B). */
@@ -31,7 +33,7 @@ export interface AdaptiveSyncBlock {
   descriptorCount: number;
 
   /** Parsed operation mode descriptors, in on-wire order. */
-  descriptors: AdaptiveSyncOperationModeDescriptor[];
+  descriptors: AdaptiveSyncDescriptor[];
 }
 
 /** Adaptive-Sync Data Block revision. */
@@ -44,7 +46,7 @@ export enum AdaptiveSyncBlockRevision {
  * One Adaptive-Sync "operation mode" descriptor (M bytes).
  * For Revision 0, M = 5 bytes.
  */
-export interface AdaptiveSyncOperationModeDescriptor {
+export interface AdaptiveSyncDescriptor {
   /**
    * Whether the range is the native panel range or a non-native (e.g., scaled)
    * range.
@@ -146,8 +148,8 @@ const REV0_DESCRIPTOR_PAYLOAD_BYTES = 5;
 const REV0_DESCRIPTOR_LENGTH = REV0_DESCRIPTOR_PAYLOAD_BYTES + 1;
 
 function parseAdaptiveSyncDescriptor(
-  descriptor: Uint8ClampedArray,
-): AdaptiveSyncOperationModeDescriptor {
+  descriptor: Uint8Array,
+): AdaptiveSyncDescriptor {
   const flagsByte0 = descriptor[0]!;
   const durationIncreaseByte1 = descriptor[1]!;
   const minRefreshRateByte2 = descriptor[2]!;
@@ -182,9 +184,7 @@ function parseAdaptiveSyncDescriptor(
   };
 }
 
-export function parseAdaptiveBlock(
-  bytes: Uint8ClampedArray,
-): AdaptiveSyncBlock {
+export function parseAdaptiveSyncBlock(bytes: Uint8Array): AdaptiveSyncBlock {
   if (bytes.length < HEADER_LENGTH) {
     throw new RangeError(
       `Adaptive-Sync block truncated: need at least ${HEADER_LENGTH} bytes, got ${bytes.length}`,
@@ -237,7 +237,7 @@ export function parseAdaptiveBlock(
     );
   }
 
-  const descriptors: AdaptiveSyncOperationModeDescriptor[] = [];
+  const descriptors: AdaptiveSyncDescriptor[] = [];
 
   for (let i = 0; i < descriptorCount; i += 1) {
     const offset = HEADER_LENGTH + i * descriptorLength;
@@ -256,8 +256,15 @@ export function parseAdaptiveBlock(
     kind: 'adaptive_sync',
     tag: DISPLAYID_ADAPTIVE_SYNC_TAG,
     revision: AdaptiveSyncBlockRevision.rev_0,
+    bytes,
     payloadBytesPerDescriptor,
     descriptorCount,
     descriptors,
   };
+}
+
+export function isAdaptiveSyncBlock(
+  tag: number,
+): tag is typeof DISPLAYID_ADAPTIVE_SYNC_TAG {
+  return tag === DISPLAYID_ADAPTIVE_SYNC_TAG;
 }

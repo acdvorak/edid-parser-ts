@@ -1,3 +1,7 @@
+export interface DisplayIdBlockBase {
+  bytes: Uint8Array;
+}
+
 /** 3D stereo support flags. */
 export enum Stereo3dSupportEnum {
   /** Always mono. */

@@ -7,7 +7,7 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { Entries, IntClosedRange } from 'type-fest';
+import type { Entries } from 'type-fest';
 
 import type { MergedVendorId } from '../../gen/vids/merged-vid-types';
 import { ascending } from '../util/sort';
@@ -24,26 +24,14 @@ import type {
   ChromaticityCoordinates,
   ColorChannelBitDepth,
   ColorGamut,
-  DisplayIdAdaptiveSyncDataBlock,
-  DisplayIdContentProtectionCode,
-  DisplayIdCta861DataBlock,
-  DisplayIdDataBlock,
-  DisplayIdDetailedTiming,
-  DisplayIdDisplayInterfaceDataBlock,
-  DisplayIdDisplayInterfaceFeaturesDataBlock,
-  DisplayIdDynamicVideoTimingRangeLimitsDataBlock,
   DisplayIdExtensionData,
   DisplayIdInfo,
-  DisplayIdInterfaceTypeLabel,
   DisplayIdPrimaryUseCaseCode,
   DisplayIdPrimaryUseCaseLabel,
   DisplayIdPrimaryUseCaseMap,
   DisplayIdProductTypeCode,
   DisplayIdProductTypeLabel,
   DisplayIdProductTypeMap,
-  DisplayIdSpreadSpectrumCode,
-  DisplayIdSupportedRgbBitsPerColorCode,
-  DisplayIdTimingDataBlock,
   DisplayIdVersion,
   Dtd,
   EdidVersion,
@@ -79,8 +67,6 @@ import {
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
   isVendorBlock,
-  readU16LE,
-  readU24LE,
 } from './parser-utils';
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -288,6 +274,9 @@ function createBlockReader(
       readU8(ctx, blockOffset + offset, blockIndex, offset),
     u8OrZero: (offset: number): number =>
       readU8(ctx, blockOffset + offset, blockIndex, offset) ?? 0,
+    slice: (offset: number, length: number): Uint8Array => {
+      return ctx.bytes.slice(blockOffset + offset, length);
+    },
   };
 }
 
@@ -333,10 +322,7 @@ function getChecksum(reader: BlockReader): number {
   return reader.u8OrZero(CHECKSUM);
 }
 
-function calcChecksum(
-  bytes: Uint8ClampedArray,
-  block: number,
-): number | undefined {
+function calcChecksum(bytes: Uint8Array, block: number): number | undefined {
   const startAddress = block * EDID_BLOCK_LENGTH;
   const endAddress = startAddress + EDID_BLOCK_LENGTH - 1;
   if (bytes.length < endAddress + 1) {
@@ -373,7 +359,7 @@ function validChecksum(
 // #region - Parsing
 
 interface ReadContext {
-  bytes: Uint8ClampedArray;
+  bytes: Uint8Array;
   warnings: ParsedEdidWarning[];
 }
 
@@ -382,6 +368,7 @@ interface BlockReader {
   blockOffset: number;
   u8: (offset: number) => number | undefined;
   u8OrZero: (offset: number) => number;
+  slice: (offset: number, length: number) => Uint8Array;
 }
 
 interface ExtensionParseContext {
@@ -2811,19 +2798,6 @@ function parseCtaExtension(
   return extBlock;
 }
 
-const DISPLAYID_DATA_BLOCK_TAG = {
-  COLOR_CHARACTERISTICS: 0x02,
-  VIDEO_TIMING_TYPE_1: 0x03,
-  DISPLAY_INTERFACE: 0x0f,
-  PRODUCT_IDENTIFICATION: 0x20,
-  DISPLAY_PARAMETERS: 0x21,
-  VIDEO_TIMING_TYPE_7: 0x22,
-  DYNAMIC_VIDEO_TIMING_RANGE_LIMITS: 0x25,
-  DISPLAY_INTERFACE_FEATURES: 0x26,
-  ADAPTIVE_SYNC: 0x2b,
-  CTA_861: 0x81,
-} as const;
-
 // TODO(acdvorak): Refactor
 const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
   0x00: 'no_product_type',
@@ -2862,441 +2836,26 @@ function decodeCtaMinLuminanceCodeToCdPerM2(
   return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
 }
 
-function decodeDisplayIdInterfaceBpcMask(
-  value: number | undefined,
-): ColorChannelBitDepth[] | undefined {
-  // TODO: Change this to a bitmask, and fix the value checks.
-  if (value === 0x0e || value === 0x07) {
-    return [8, 10, 12];
-  }
-  if (value === 0x01) {
-    return [8];
-  }
-  return undefined;
-}
-
-function decodeDisplayIdInterfaceFeaturesBpc(
-  value: number | undefined,
-): ColorChannelBitDepth[] | undefined {
-  if (value == null) {
-    return undefined;
-  }
-
-  const depths: ColorChannelBitDepth[] = [];
-  if (value & 0x02) {
-    depths.push(8);
-  }
-  if (value & 0x04) {
-    depths.push(10);
-  }
-  if (value & 0x01) {
-    depths.push(12);
-  }
-  return depths;
-}
-
-function decodeDisplayIdInterfaceFeaturesColorSpaceEotfCombinations(
-  bitmap: number | undefined,
-): string[] | undefined {
-  if (bitmap === undefined) {
-    return undefined;
-  }
-
-  const combinations: string[] = [];
-  if (bitmap & 0x01) {
-    combinations.push('srgb');
-  }
-  if (bitmap & 0x10) {
-    combinations.push('dci_p3');
-  }
-  if (bitmap & 0x40) {
-    combinations.push('bt_2020_st_2084');
-  }
-
-  return combinations.length > 0 ? combinations : undefined;
-}
-
-function parseDisplayIdDetailedTiming(
-  descriptor: Uint8ClampedArray,
-  pixelClockDivisor: number,
-): DisplayIdDetailedTiming | undefined {
-  if (descriptor.length < 20) {
-    return undefined;
-  }
-
-  const pixelClockRaw = readU24LE(descriptor, 0);
-  const flags = descriptor[3] ?? 0;
-  const horizontalActiveMinus1 = readU16LE(descriptor, 4);
-  const horizontalBlankMinus1 = readU16LE(descriptor, 6);
-  const horizontalSyncOffsetMinus1 = readU16LE(descriptor, 8);
-  const horizontalSyncPulseMinus1 = readU16LE(descriptor, 10);
-  const verticalActiveMinus1 = readU16LE(descriptor, 12);
-  const verticalBlankMinus1 = readU16LE(descriptor, 14);
-  const verticalSyncOffsetMinus1 = descriptor[16];
-  const verticalSyncPulseMinus1 = descriptor[18];
-
-  if (
-    pixelClockRaw === undefined ||
-    horizontalActiveMinus1 === undefined ||
-    horizontalBlankMinus1 === undefined ||
-    horizontalSyncOffsetMinus1 === undefined ||
-    horizontalSyncPulseMinus1 === undefined ||
-    verticalActiveMinus1 === undefined ||
-    verticalBlankMinus1 === undefined ||
-    verticalSyncOffsetMinus1 === undefined ||
-    verticalSyncPulseMinus1 === undefined
-  ) {
-    return undefined;
-  }
-
-  const horizontalSyncFlagsByte = descriptor[9] ?? 0;
-  const verticalSyncFlagsByte = descriptor[17] ?? 0;
-
-  return {
-    pixelClockMhz: pixelClockRaw / pixelClockDivisor,
-    horizontalActivePixels: horizontalActiveMinus1 + 1,
-    horizontalBlankLineCount: horizontalBlankMinus1 + 1,
-    horizontalSyncOffsetPixels: (horizontalSyncOffsetMinus1 & 0x7fff) + 1,
-    horizontalSyncPulsePixels: horizontalSyncPulseMinus1 + 1,
-    verticalActivePixels: verticalActiveMinus1 + 1,
-    verticalBlankLineCount: verticalBlankMinus1 + 1,
-    verticalSyncOffset: (verticalSyncOffsetMinus1 & 0x7f) + 1,
-    verticalSyncPulseLineCount: (verticalSyncPulseMinus1 & 0x7f) + 1,
-    hSyncPolarity: (horizontalSyncFlagsByte & 0x80) !== 0,
-    vSyncPolarity: (verticalSyncFlagsByte & 0x80) !== 0,
-    isPreferredTiming: (flags & 0x80) !== 0,
-    aspectRatioCode: bitMaskOf(flags, 0x0f),
-    rawDescriptorBytes: descriptor,
-  };
-}
-
-function parseDisplayIdTimingDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayIdTimingDataBlock {
-  const kind =
-    tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_1
-      ? 'video_timing_type_1'
-      : 'video_timing_type_7';
-  const pixelClockDivisor =
-    kind === 'video_timing_type_1'
-      ? 100 // 10 kHz units
-      : 1000; // 1 kHz units
-
-  const detailedTimings: DisplayIdDetailedTiming[] = [];
-  const entryLength = 20;
-
-  for (
-    let offset = 0;
-    offset + entryLength <= payload.length;
-    offset += entryLength
-  ) {
-    const descriptor = payload.slice(offset, offset + entryLength);
-    const timing = parseDisplayIdDetailedTiming(descriptor, pixelClockDivisor);
-    if (timing) {
-      detailedTimings.push(timing);
-    }
-  }
-
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    kind,
-    detailedTimings,
-  };
-}
-
-function parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayIdDynamicVideoTimingRangeLimitsDataBlock {
-  const minPixelClockRaw = readU24LE(payload, 0);
-  const maxPixelClockRaw = readU24LE(payload, 3);
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    kind: 'dynamic_video_timing_range_limits',
-    minPixelClockKhz:
-      minPixelClockRaw !== undefined ? minPixelClockRaw + 1 : undefined,
-    maxPixelClockKhz:
-      maxPixelClockRaw !== undefined ? maxPixelClockRaw + 1 : undefined,
-    minVerticalRefreshRateHz: payload[6],
-    maxVerticalRefreshRateHz: payload[7],
-    supportsSeamlessDynamicVideoTiming:
-      payload[8] !== undefined ? (payload[8] & 0x80) !== 0 : undefined,
-  };
-}
-
-function parseDisplayIdAdaptiveSyncDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayIdAdaptiveSyncDataBlock {
-  const descriptors: DisplayIdAdaptiveSyncDataBlock['descriptors'] = [];
-  const descriptorLength = 6;
-
-  for (
-    let offset = 0;
-    offset + descriptorLength <= payload.length;
-    offset += descriptorLength
-  ) {
-    const descriptor = payload.slice(offset, offset + descriptorLength);
-    const minCode = descriptor[2];
-    const maxCode = descriptor[3];
-    descriptors.push({
-      descriptorFlagsByte0: descriptor[0] ?? 0,
-      descriptorFlagsByte1: descriptor[1] ?? 0,
-      descriptorFlagsByte2: descriptor[2] ?? 0,
-      descriptorFlagsByte3: descriptor[3] ?? 0,
-      descriptorFlagsByte4: descriptor[4] ?? 0,
-      descriptorFlagsByte5: descriptor[5] ?? 0,
-      minRefreshRateHz:
-        minCode !== undefined && minCode > 0 ? minCode : undefined,
-      maxRefreshRateHz:
-        maxCode !== undefined && maxCode > 0 ? maxCode + 1 : undefined,
-    });
-  }
-
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    kind: 'adaptive_sync',
-    descriptors,
-  };
-}
-
-function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
-  value: number | null | undefined,
-  mask: TMask,
-): 0 | IntClosedRange<0, TMask> | undefined;
-function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
-  value: number | null | undefined,
-  rshift: (b: number) => number,
-  mask: TMask,
-): 0 | IntClosedRange<0, TMask> | undefined;
-function bitMaskOf<TMask extends 1 | 3 | 5 | 7 | 0x0f>(
-  value: number | null | undefined,
-  two: TMask | ((b: number) => number),
-  three?: TMask | ((b: number) => number),
-): 0 | IntClosedRange<0, TMask> | undefined {
-  if (value == null) {
-    return undefined;
-  }
-  const mask = typeof two === 'number' ? two : (three as TMask);
-  const rshift =
-    typeof two === 'function'
-      ? two
-      : (three as ((b: number) => number) | undefined);
-  return ((rshift?.(value) ?? value) & mask) as IntClosedRange<0, TMask>;
-}
-
-function parseDisplayIdDisplayInterfaceDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayIdDisplayInterfaceDataBlock {
-  const interfaceTypeCode = bitMaskOf(payload[0], 0x0f);
-  const linkCountCode = bitMaskOf(payload[0], (b) => b >> 4, 0x03);
-
-  const interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined =
-    interfaceTypeCode === 0x04
-      ? 'displayport'
-      : interfaceTypeCode !== undefined
-        ? `unknown_${interfaceTypeCode.toString(16).padStart(2, '0')}`
-        : undefined;
-
-  const interfaceVersionMajor = bitMaskOf(payload[1], (b) => b >> 4, 0x0f);
-  const interfaceVersionMinor = bitMaskOf(payload[1], 0x0f);
-
-  const numberOfLinks =
-    linkCountCode !== undefined ? 1 << Math.min(3, linkCountCode) : undefined;
-
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    kind: 'display_interface',
-    interfaceTypeCode,
-    interfaceTypeLabel,
-    numberOfLinks,
-    interfaceVersionMajor,
-    interfaceVersionMinor,
-    supportedRgbBitsPerColor: decodeDisplayIdInterfaceBpcMask(payload[2]),
-    supportedYCbCr444BitsPerColor: decodeDisplayIdInterfaceBpcMask(payload[3]),
-    supportedYCbCr422BitsPerColor: decodeDisplayIdInterfaceBpcMask(payload[4]),
-    contentProtectionCode: payload[5] as DisplayIdContentProtectionCode,
-    spreadSpectrumCode: payload[6] as DisplayIdSpreadSpectrumCode,
-  };
-}
-
-function parseDisplayIdDisplayInterfaceFeaturesDataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-): DisplayIdDisplayInterfaceFeaturesDataBlock {
-  const supportedRgbBitsPerColorCode = payload[0] as
-    | DisplayIdSupportedRgbBitsPerColorCode
-    | undefined;
-
-  const colorSpaceEotfCombinationBitmap = readU24LE(payload, 6);
-
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    kind: 'display_interface_features',
-    supportedRgbBitsPerColorCode,
-    supportedRgbBitsPerColor: decodeDisplayIdInterfaceFeaturesBpc(
-      supportedRgbBitsPerColorCode,
-    ),
-    colorSpaceEotfCombinationBitmap,
-    supportedColorSpaceEotfCombinations:
-      decodeDisplayIdInterfaceFeaturesColorSpaceEotfCombinations(
-        colorSpaceEotfCombinationBitmap,
-      ),
-  };
-}
-
-function parseCtaDataBlocksFromDisplayIdPayload(
-  payload: Uint8ClampedArray,
-  parentReader: BlockReader,
-  warnings: ParsedEdidWarning[],
-): AnyDataBlock[] {
-  const dataBlocks: AnyDataBlock[] = [];
-  const context: ExtensionParseContext = {};
-  const payloadReader: BlockReader = {
-    blockIndex: parentReader.blockIndex,
-    blockOffset: parentReader.blockOffset,
-    u8: (offset: number): number | undefined => payload[offset],
-    u8OrZero: (offset: number): number => payload[offset] ?? 0,
-  };
-
-  let startAddress = 0;
-  while (startAddress < payload.length) {
-    const headerByte = payloadReader.u8(startAddress);
-    if (headerByte === undefined || headerByte === 0x00) {
-      break;
-    }
-
-    const DATA_BLOCK_TAG_CODE_OFF = 5;
-    const DATA_BLOCK_TAG_CODE_MASK = 0x07;
-    const DATA_BLOCK_LENGTH_MASK = 0x1f;
-    const blockTagCode =
-      (headerByte >> DATA_BLOCK_TAG_CODE_OFF) & DATA_BLOCK_TAG_CODE_MASK;
-    const blockLength = headerByte & DATA_BLOCK_LENGTH_MASK;
-    const dataStart = startAddress + 1;
-
-    if (blockLength <= 0) {
-      startAddress += 1;
-      continue;
-    }
-
-    if (dataStart + blockLength > payload.length) {
-      warn(
-        warnings,
-        'parse_error',
-        'Malformed CTA-861 DisplayID payload: block exceeds payload length.',
-        parentReader.blockIndex,
-        dataStart,
-        {
-          startAddress,
-          blockLength,
-          payloadLength: payload.length,
-        },
-      );
-      break;
-    }
-
-    let dataBlock: AnyDataBlock | undefined;
-    if (blockTagCode === DATA_BLOCK_TYPE.AUDIO.value) {
-      dataBlock = parseAudioDataBlock(payloadReader, dataStart, blockLength);
-    } else if (blockTagCode === DATA_BLOCK_TYPE.VIDEO.value) {
-      dataBlock = parseVideoDataBlock(
-        payloadReader,
-        dataStart,
-        blockLength,
-        context,
-      );
-    } else if (blockTagCode === DATA_BLOCK_TYPE.VENDOR_SPECIFIC.value) {
-      dataBlock = parseVendorDataBlock(payloadReader, dataStart, blockLength);
-    } else if (blockTagCode === DATA_BLOCK_TYPE.SPEAKER_ALLOCATION.value) {
-      dataBlock = parseSpeakerDataBlock(payloadReader, dataStart, blockLength);
-    } else if (blockTagCode === DATA_BLOCK_TYPE.EXTENDED_TAG.value) {
-      dataBlock = parseExtendedTagDataBlock(
-        payloadReader,
-        dataStart,
-        blockLength,
-        context,
-      );
-    } else {
-      warn(
-        warnings,
-        'unknown_data_block',
-        'Encountered an unknown CTA data block tag in DisplayID CTA payload.',
-        parentReader.blockIndex,
-        dataStart,
-        { tagCode: blockTagCode, length: blockLength },
-      );
-    }
-
-    if (dataBlock) {
-      dataBlocks.push(dataBlock);
-    }
-    startAddress = dataStart + blockLength;
-  }
-
-  return dataBlocks;
-}
-
-function parseDisplayIdCta861DataBlock(
-  tag: number,
-  revision: number,
-  payload: Uint8ClampedArray,
-  reader: BlockReader,
-  warnings: ParsedEdidWarning[],
-): DisplayIdCta861DataBlock {
-  return {
-    tag,
-    revision,
-    payloadLength: payload.length,
-    rawPayload: payload,
-    kind: 'cta_861',
-    ctaDataBlocks: parseCtaDataBlocksFromDisplayIdPayload(
-      payload,
-      reader,
-      warnings,
-    ),
-  };
-}
-
 function parseDisplayIdDataBlocks(
   reader: BlockReader,
   payloadLength: number,
   warnings: ParsedEdidWarning[],
 ): {
-  dataBlocks: DisplayIdDataBlock[];
-  dtds: Dtd[];
-  ctaDataBlocks: Array<AnyDataBlock | undefined>;
+  dataBlocks: DisplayId.AnyDisplayIdBlock[];
+  timingDescriptors: DisplayId.AnyDisplayIdTimingDescriptor[];
+  ctaDataBlocks: AnyDataBlock[];
 } {
-  const dataBlocks: DisplayIdDataBlock[] = [];
-  const dtds: Dtd[] = [];
-  const ctaDataBlocks: Array<AnyDataBlock | undefined> = [];
+  const dataBlocks: DisplayId.AnyDisplayIdBlock[] = [];
+  const timingDescriptors: DisplayId.AnyDisplayIdTimingDescriptor[] = [];
+  const ctaDataBlocks: AnyDataBlock[] = [];
 
   const payloadEnd = Math.min(127, 5 + payloadLength);
   let dataBlockOffset = 5;
 
   while (dataBlockOffset + 2 < payloadEnd) {
-    const tag = reader.u8OrZero(dataBlockOffset);
+    const tag = reader.u8OrZero(dataBlockOffset) as
+      | DisplayId.DisplayIdBlockTag
+      | 0;
     const revision = reader.u8OrZero(dataBlockOffset + 1);
     const blockLength = reader.u8OrZero(dataBlockOffset + 2);
 
@@ -3306,6 +2865,7 @@ function parseDisplayIdDataBlocks(
 
     const payloadOffset = dataBlockOffset + 3;
     const payloadEndOffset = payloadOffset + blockLength;
+
     if (payloadEndOffset > payloadEnd) {
       warn(
         warnings,
@@ -3323,86 +2883,60 @@ function parseDisplayIdDataBlocks(
       break;
     }
 
-    const payload = new Uint8ClampedArray(blockLength);
-    for (let index = 0; index < blockLength; index++) {
-      payload[index] = reader.u8OrZero(payloadOffset + index);
-    }
+    const bytes = reader.slice(dataBlockOffset, payloadEndOffset);
 
-    let parsedDataBlock: DisplayIdDataBlock;
+    let parsedDataBlock: DisplayId.AnyDisplayIdBlock;
 
-    if (tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_1) {
-      // ✅
-      parsedDataBlock = parseDisplayIdTimingDataBlock(tag, revision, payload);
-      dtds.push(...parsedDataBlock.detailedTimings);
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.VIDEO_TIMING_TYPE_7) {
-      // ✅
-      parsedDataBlock = parseDisplayIdTimingDataBlock(tag, revision, payload);
-      dtds.push(...parsedDataBlock.detailedTimings);
-    } else if (
-      tag === DISPLAYID_DATA_BLOCK_TAG.DYNAMIC_VIDEO_TIMING_RANGE_LIMITS
-    ) {
-      // ✅
-      parsedDataBlock = parseDisplayIdDynamicVideoTimingRangeLimitsDataBlock(
-        tag,
-        revision,
-        payload,
-      );
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.ADAPTIVE_SYNC) {
-      // TODO(acdvorak): ⚠️ ⚠️ ⚠️
-      parsedDataBlock = parseDisplayIdAdaptiveSyncDataBlock(
-        tag,
-        revision,
-        payload,
-      );
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.PRODUCT_IDENTIFICATION) {
-      // ✅
-      parsedDataBlock = displayId.parseProductIdBlock(tag, revision, payload);
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_PARAMETERS) {
-      // ✅
-      parsedDataBlock = displayId.parseDisplayParamsBlock(
-        tag,
-        revision,
-        payload,
-      );
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_INTERFACE) {
-      // ✅
-      parsedDataBlock = parseDisplayIdDisplayInterfaceDataBlock(
-        tag,
-        revision,
-        payload,
-      );
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.COLOR_CHARACTERISTICS) {
-      // ✅
-      parsedDataBlock = displayId.parseColorCharacteristicsBlock(
-        tag,
-        revision,
-        payload,
-      );
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.DISPLAY_INTERFACE_FEATURES) {
-      // ✅
-      parsedDataBlock = parseDisplayIdDisplayInterfaceFeaturesDataBlock(
-        tag,
-        revision,
-        payload,
-      );
-    } else if (tag === DISPLAYID_DATA_BLOCK_TAG.CTA_861) {
-      // ✅
-      parsedDataBlock = parseDisplayIdCta861DataBlock(
-        tag,
-        revision,
-        payload,
-        reader,
-        warnings,
-      );
-      ctaDataBlocks.push(...parsedDataBlock.ctaDataBlocks);
+    if (displayId.isType1DetailedTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType1DetailedTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isType2DetailedTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType2DetailedTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isType3DetailedTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType3ShortTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isType4ShortTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType4ShortTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isType5ShortTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType5ShortTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isType6DetailedTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType6DetailedTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isType7DetailedTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType7DetailedTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isType8EnumeratedTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType8EnumeratedTimingBlock(bytes);
+    } else if (displayId.isType9FormulaTimingBlock(tag)) {
+      parsedDataBlock = displayId.parseType9FormulaTimingBlock(bytes);
+      timingDescriptors.push(...parsedDataBlock.descriptors);
+    } else if (displayId.isAdaptiveSyncBlock(tag)) {
+      parsedDataBlock = displayId.parseAdaptiveSyncBlock(bytes);
+    } else if (displayId.isColorCharacteristicsBlock(tag)) {
+      parsedDataBlock = displayId.parseColorCharacteristicsBlock(bytes);
+    } else if (displayId.isCta861DisplayIdBlock(tag)) {
+      parsedDataBlock = displayId.parseCta861DisplayIdBlock(bytes);
+      ctaDataBlocks.push(...parsedDataBlock.ctaBlocks);
+    } else if (displayId.isDisplayInterfaceBlock(tag)) {
+      parsedDataBlock = displayId.parseDisplayInterfaceBlock(bytes);
+    } else if (displayId.isDisplayInterfaceFeaturesBlock(tag)) {
+      parsedDataBlock = displayId.parseDisplayInterfaceFeaturesBlock(bytes);
+    } else if (displayId.isDisplayParamsBlock(tag)) {
+      parsedDataBlock = displayId.parseDisplayParamsBlock(bytes);
+    } else if (displayId.isDynamicVideoTimingsBlock(tag)) {
+      parsedDataBlock = displayId.parseDynamicVideoTimingsBlock(bytes);
+    } else if (displayId.isProductIdBlock(tag)) {
+      parsedDataBlock = displayId.parseProductIdBlock(bytes);
     } else {
       parsedDataBlock = {
+        kind: 'unknown_displayid_block',
         tag,
         revision,
-        payloadLength: payload.length,
-        rawPayload: payload,
-        kind: 'unknown',
-      };
+        bytes,
+      } satisfies DisplayId.UnknownDisplayIdBlock;
     }
 
     dataBlocks.push(parsedDataBlock);
@@ -3411,7 +2945,7 @@ function parseDisplayIdDataBlocks(
 
   return {
     dataBlocks,
-    dtds,
+    timingDescriptors,
     ctaDataBlocks,
   };
 }
@@ -3472,8 +3006,8 @@ function parseDisplayIdExtension(
   );
   did.dataBlocks = parsedData.dataBlocks;
   extBlock.displayId = did;
-  extBlock.dtds = parsedData.dtds;
-  extBlock.numDtds = parsedData.dtds.length;
+  extBlock.dtds = parsedData.timingDescriptors;
+  extBlock.numDtds = parsedData.timingDescriptors.length;
   if (parsedData.ctaDataBlocks.length > 0) {
     extBlock.dataBlockCollection = parsedData.ctaDataBlocks;
   }
@@ -3719,15 +3253,18 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
     undefined;
   const nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
     undefined;
-  const displayDeviceTechnologyLabel:
+  const deviceTechnologyLabel:
     | keyof typeof DisplayId.DeviceTechnologyEnum
     | undefined = undefined;
-  let interfaceTypeLabel: DisplayIdInterfaceTypeLabel | undefined = undefined;
+  let interfaceTypeLabel:
+    | keyof typeof DisplayId.PhysicalInterfaceTypeEnum
+    | undefined = undefined;
   const supportedRgbBitsPerColor = new Set<ColorChannelBitDepth>();
   const supportedYCbCr444BitsPerColor = new Set<ColorChannelBitDepth>();
   const supportedYCbCr422BitsPerColor = new Set<ColorChannelBitDepth>();
-  let contentProtectionCode: DisplayIdContentProtectionCode | undefined =
-    undefined;
+  let contentProtectionScheme:
+    | keyof typeof DisplayId.ContentProtectionSchemeEnum
+    | undefined = undefined;
 
   for (const ext of extensions) {
     const did = ext.displayId;
@@ -3767,24 +3304,13 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
       }
 
       if (dataBlock.kind === 'display_interface') {
-        interfaceTypeLabel ||= dataBlock.interfaceTypeLabel;
-        for (const bpc of dataBlock.supportedRgbBitsPerColor || []) {
-          supportedRgbBitsPerColor.add(bpc);
-        }
-        for (const bpc of dataBlock.supportedYCbCr444BitsPerColor || []) {
-          supportedYCbCr444BitsPerColor.add(bpc);
-        }
-        for (const bpc of dataBlock.supportedYCbCr422BitsPerColor || []) {
-          supportedYCbCr422BitsPerColor.add(bpc);
-        }
-        contentProtectionCode ||= dataBlock.contentProtectionCode;
+        interfaceTypeLabel ||= dataBlock.physicalInterfaceType.name;
+        contentProtectionScheme ||= dataBlock.contentProtectionScheme.name;
         continue;
       }
 
       if (dataBlock.kind === 'display_interface_features') {
-        for (const bpc of dataBlock.supportedRgbBitsPerColor || []) {
-          supportedRgbBitsPerColor.add(bpc);
-        }
+        // TODO(acdvorak): Log
       }
     }
   }
@@ -3803,12 +3329,12 @@ function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
     nativeVerticalPixels,
     nativeColorChromaticity,
     nativeColorDepthBitsPerColor,
-    displayDeviceTechnologyLabel,
-    interfaceTypeLabel,
+    deviceTechnologyLabel,
+    physicalInterfaceTypeLabel: interfaceTypeLabel,
     supportedRgbBitsPerColor: ascending(supportedRgbBitsPerColor),
     supportedYCbCr444BitsPerColor: ascending(supportedYCbCr444BitsPerColor),
     supportedYCbCr422BitsPerColor: ascending(supportedYCbCr422BitsPerColor),
-    contentProtectionCode,
+    contentProtectionSchemeLabel: contentProtectionScheme,
   };
 
   const entries = Object.entries(info) as Entries<DisplayIdInfo>;
@@ -3941,8 +3467,8 @@ function buildFeatureSupport(
             addVrrMin(descriptor.minRefreshRateHz);
             addVrrMax(descriptor.maxRefreshRateHz);
             if (
-              descriptor.minRefreshRateHz !== undefined ||
-              descriptor.maxRefreshRateHz !== undefined
+              descriptor.minRefreshRateHz > 0 ||
+              descriptor.maxRefreshRateHz > 0
             ) {
               supportsVRR = true;
             }
@@ -3951,34 +3477,37 @@ function buildFeatureSupport(
         }
 
         if (dataBlock.kind === 'dynamic_video_timing_range_limits') {
-          addSrrRate(dataBlock.minVerticalRefreshRateHz);
-          addSrrRate(dataBlock.maxVerticalRefreshRateHz);
+          addSrrRate(dataBlock.minimumVerticalRefreshRateHz);
+          addSrrRate(dataBlock.maximumVerticalRefreshRateHz);
           continue;
         }
 
         if (dataBlock.kind === 'display_interface_features') {
-          for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
-            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          }
+          // TODO(acdvorak)
+          // for (const depth of dataBlock.rgbColorDepth ?? []) {
+          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          // }
           continue;
         }
 
         if (dataBlock.kind === 'display_interface') {
-          for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
-            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          }
-          for (const depth of dataBlock.supportedYCbCr444BitsPerColor ?? []) {
-            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          }
-          for (const depth of dataBlock.supportedYCbCr422BitsPerColor ?? []) {
-            maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
-          }
+          // TODO(acdvorak)
+          // for (const depth of dataBlock.supportedRgbBitsPerColor ?? []) {
+          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          // }
+          // for (const depth of dataBlock.supportedYCbCr444BitsPerColor ?? []) {
+          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          // }
+          // for (const depth of dataBlock.supportedYCbCr422BitsPerColor ?? []) {
+          //   maxInputSignalBitDepth = maxBitDepth(maxInputSignalBitDepth, depth);
+          // }
         }
       }
     }
 
-    for (const dtd of ext.dtds) {
-      addSrrRate(getDtdRefreshRateHz(dtd));
+    for (const _dtd of ext.dtds) {
+      // TODO(acdvorak)
+      // addSrrRate(getDtdRefreshRateHz(_dtd));
     }
 
     const dataBlocks = ext.dataBlockCollection;
@@ -4200,9 +3729,9 @@ function buildFeatureSupport(
 // #region - Public API
 
 export function parseEdid(
-  data: number[] | Uint8Array | Uint8ClampedArray | ArrayBuffer,
+  data: number[] | Uint8Array | ArrayBuffer,
 ): ParsedEdid {
-  const bytes = new Uint8ClampedArray(data);
+  const bytes = new Uint8Array(data);
   const warnings: ParsedEdidWarning[] = [];
   const ctx: ReadContext = { bytes, warnings };
 
