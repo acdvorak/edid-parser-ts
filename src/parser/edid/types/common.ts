@@ -90,4 +90,3 @@ export type EdidVersion = LiteralUnion<1.0 | 1.1 | 1.2 | 1.3 | 1.4, number>;
  * (extension tag value of 0x70).
  */
 export type DisplayIdVersion = LiteralUnion<1.1 | 1.2 | 1.3 | 2.0, number>;
-

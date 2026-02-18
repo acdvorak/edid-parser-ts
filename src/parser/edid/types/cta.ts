@@ -871,7 +871,6 @@ export type AnyDataBlock =
   | ExtendedTagDataBlock
   | DisplayId.Cta861DisplayIdChildBlock;
 
-
 /**
  * Known IEEE OUI values used in CTA-861 Vendor Specific Data Blocks.
  *

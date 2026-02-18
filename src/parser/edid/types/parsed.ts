@@ -3,10 +3,9 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import type { MergedVendorId } from '../../../../gen/vids/merged-vid-types';
+import type { VendorInfo } from '../../../vids/vendor-types';
 import type * as DisplayId from '../../displayid/index';
-
-import type { MergedVendorId } from '../../../gen/vids/merged-vid-types';
-import type { VendorInfo } from '../../vids/vendor-types';
 
 import type {
   BasicDisplayParams,
@@ -16,7 +15,6 @@ import type {
   SpwgData,
   StandardDisplayMode,
 } from './base';
-import type { AnyDataBlock } from './cta';
 import type {
   ColorChannelBitDepth,
   ColorGamut,
@@ -25,6 +23,7 @@ import type {
   HdmiVersion,
   ParsedEdidWarning,
 } from './common';
+import type { AnyDataBlock } from './cta';
 import type { DisplayIdExtensionData, DisplayIdInfo } from './displayid';
 
 export interface FeatureSupport {

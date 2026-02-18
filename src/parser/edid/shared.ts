@@ -3,8 +3,13 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { ParsedEdidWarning, ParsedEdidWarningCode, VideoDataBlock } from './types';
 import { EDID_BLOCK_LENGTH } from '../parser-utils';
+
+import type {
+  ParsedEdidWarning,
+  ParsedEdidWarningCode,
+  VideoDataBlock,
+} from './types';
 
 export function addWarning(
   warnings: ParsedEdidWarning[],
@@ -101,7 +106,10 @@ export function getChecksum(reader: BlockReader): number {
   return reader.u8OrZero(CHECKSUM);
 }
 
-export function calcChecksum(bytes: Uint8Array, block: number): number | undefined {
+export function calcChecksum(
+  bytes: Uint8Array,
+  block: number,
+): number | undefined {
   const startAddress = block * EDID_BLOCK_LENGTH;
   const endAddress = startAddress + EDID_BLOCK_LENGTH - 1;
   if (bytes.length < endAddress + 1) {

@@ -6,15 +6,14 @@
 import type * as DisplayId from '../displayid/index';
 import * as displayId from '../displayid/index';
 
+import type { BlockReader } from './shared';
+import { warn } from './shared';
 import type {
   AnyDataBlock,
   DisplayIdPrimaryUseCaseMap,
   DisplayIdProductTypeMap,
   ParsedEdidWarning,
 } from './types';
-
-import type { BlockReader } from './shared';
-import { warn } from './shared';
 
 export const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
   0x00: 'no_product_type',

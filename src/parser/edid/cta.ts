@@ -3,6 +3,15 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import {
+  DATA_BLOCK_TYPE,
+  EXTENDED_DATA_BLOCK_TYPE,
+  IEEE_OUI_TYPE,
+  isExtendedTagBlock,
+} from '../parser-utils';
+
+import type { BlockReader, ExtensionParseContext } from './shared';
+import { warn } from './shared';
 import type {
   AnyDataBlock,
   AudioDataBlock,
@@ -19,16 +28,6 @@ import type {
   VideoDataBlock,
   VideoFormatPreference,
 } from './types';
-
-import {
-  DATA_BLOCK_TYPE,
-  EXTENDED_DATA_BLOCK_TYPE,
-  IEEE_OUI_TYPE,
-  isExtendedTagBlock,
-} from '../parser-utils';
-
-import type { BlockReader, ExtensionParseContext } from './shared';
-import { warn } from './shared';
 
 const OVERSCAN_BEHAVIOR = [
   'No data',
@@ -49,7 +48,6 @@ const EOTF_LABELS = [
 const STATIC_METADATA_DESCRIPTORS = [
   'Static Metadata Type 1',
 ] as const satisfies StaticMetaDescLabel[];
-
 
 function parseAudioDataBlock(
   reader: BlockReader,
@@ -1339,6 +1337,25 @@ function parseExtendedTagDataBlock(
   return extendedTagBlock;
 }
 
+function decodeCtaLuminanceCodeToCdPerM2(
+  code: number | undefined,
+): number | undefined {
+  if (code === undefined) {
+    return undefined;
+  }
+  return 50 * 2 ** (code / 32);
+}
+
+function decodeCtaMinLuminanceCodeToCdPerM2(
+  minCode: number | undefined,
+  maxLuminanceCdPerM2: number | undefined,
+): number | undefined {
+  if (minCode === undefined || maxLuminanceCdPerM2 === undefined) {
+    return undefined;
+  }
+  return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
+}
+
 export function parseDataBlockCollection(
   reader: BlockReader,
   extBlock: BaseExtensionBlock,
@@ -1476,23 +1493,4 @@ export function parseDataBlockCollection(
   }
 
   return dataBlockCollection;
-}
-
-function decodeCtaLuminanceCodeToCdPerM2(
-  code: number | undefined,
-): number | undefined {
-  if (code === undefined) {
-    return undefined;
-  }
-  return 50 * 2 ** (code / 32);
-}
-
-function decodeCtaMinLuminanceCodeToCdPerM2(
-  minCode: number | undefined,
-  maxLuminanceCdPerM2: number | undefined,
-): number | undefined {
-  if (minCode === undefined || maxLuminanceCdPerM2 === undefined) {
-    return undefined;
-  }
-  return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
 }
