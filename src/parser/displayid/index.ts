@@ -1,7 +1,4 @@
-import type {
-  AdaptiveSyncBlock,
-  AdaptiveSyncDescriptor,
-} from './adaptive-sync-block';
+import type { AdaptiveSyncBlock } from './adaptive-sync-block';
 import type { ColorCharacteristicsBlock } from './color-characteristics-block';
 import type { Cta861DisplayIdBlock } from './cta-861-displayid-block';
 import type { DisplayInterfaceBlock } from './display-interface-block';
