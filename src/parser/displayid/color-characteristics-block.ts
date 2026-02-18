@@ -2,6 +2,7 @@
  * @fileoverview DisplayID 1.3 spec, section 4.3: Color Characteristics Data Block
  */
 
+import { type Enum, enumOf } from '../../util/enums';
 import type { DisplayIdDataBlockBase } from '../parser-types';
 import { readU8 } from '../parser-utils';
 
@@ -44,8 +45,7 @@ export interface ColorCharacteristicsBlock extends DisplayIdDataBlockBase {
    * Standard color space id (byte 4) when numPrimaries is 0.
    * If present, explicit primaries are not provided.
    */
-  standardColorSpaceIdValue?: StandardColorSpaceIdEnum | number;
-  standardColorSpaceIdKind?: StandardColorSpaceIdKind;
+  standardColorSpaceId?: Enum<typeof StandardColorSpaceIdEnum>;
 
   /**
    * Primary chromaticities in signal-channel order.
@@ -93,8 +93,6 @@ export enum StandardColorSpaceIdEnum {
   adobe_wide_gamut_rgb = 7,
   dicom_part_14_gsdf = 8,
 }
-
-export type StandardColorSpaceIdKind = keyof typeof StandardColorSpaceIdEnum;
 
 /**
  * A single chromaticity coordinate stored as a 12-bit binary fraction.
@@ -196,12 +194,17 @@ function parseColorCharacteristicsBlockImpl(
 
   let cursor = blockOffset + 4;
 
-  let standardColorSpaceId: StandardColorSpaceIdEnum | number | undefined;
+  let standardColorSpaceIdValue: StandardColorSpaceIdEnum | number | undefined;
   if (numPrimaries === 0) {
     const id = readU8(bytes, cursor);
-    standardColorSpaceId = id <= 8 ? (id as StandardColorSpaceIdEnum) : id;
+    standardColorSpaceIdValue = id <= 8 ? (id as StandardColorSpaceIdEnum) : id;
     cursor += 1;
   }
+
+  const standardColorSpaceId = enumOf(
+    StandardColorSpaceIdEnum,
+    standardColorSpaceIdValue,
+  );
 
   const totalPoints = numPrimaries + numWhitePoints;
   const neededBytes = totalPoints * 3;
@@ -250,12 +253,7 @@ function parseColorCharacteristicsBlockImpl(
     colorProduction,
     numPrimaries,
     numWhitePoints,
-    standardColorSpaceIdValue: standardColorSpaceId,
-    standardColorSpaceIdKind: standardColorSpaceId
-      ? (StandardColorSpaceIdEnum[standardColorSpaceId] as
-          | StandardColorSpaceIdKind
-          | undefined)
-      : undefined,
+    standardColorSpaceId,
     primaries,
     whitePoints,
   };

@@ -2,6 +2,8 @@
  * @fileoverview DisplayID 2.0 spec, section 4.4: Dynamic Video Timing Range Limits Data Block
  */
 
+import { type Enum, enumOf } from '../../util/enums';
+
 export const DISPLAYID_DYNAMIC_VIDEO_TIMING_RANGE_LIMITS_TAG = 0x25 as const;
 
 /**
@@ -83,9 +85,6 @@ export enum SeamlessDynamicVideoTimingSupportEnum {
   supported = 1,
 }
 
-export type SeamlessDynamicVideoTimingSupportKind =
-  keyof typeof SeamlessDynamicVideoTimingSupportEnum;
-
 /**
  * Support flags carried by the Dynamic Video Timing Range Limits Data Block.
  */
@@ -94,13 +93,9 @@ export interface DynamicVideoTimingRangeSupportFlags {
    * Whether seamless dynamic video timing change is supported with a fixed horizontal pixel rate
    * and dynamic vertical blanking.
    */
-  seamlessDynamicVideoTimingSupportValue: SeamlessDynamicVideoTimingSupportEnum;
-
-  /**
-   * Whether seamless dynamic video timing change is supported with a fixed horizontal pixel rate
-   * and dynamic vertical blanking.
-   */
-  seamlessDynamicVideoTimingSupportKind: SeamlessDynamicVideoTimingSupportKind;
+  seamlessDynamicVideoTimingSupport: Enum<
+    typeof SeamlessDynamicVideoTimingSupportEnum
+  >;
 
   /**
    * Reserved bits (6:0). Should be 0.
@@ -218,11 +213,10 @@ export function parseDynamicVideoTimingRangeLimitsDataBlock(
     minimumVerticalRefreshRateHz,
     maximumVerticalRefreshRateHz,
     flags: {
-      seamlessDynamicVideoTimingSupportValue: seamlessDynamicVideoTimingSupport,
-      seamlessDynamicVideoTimingSupportKind:
-        SeamlessDynamicVideoTimingSupportEnum[
-          seamlessDynamicVideoTimingSupport
-        ] as SeamlessDynamicVideoTimingSupportKind,
+      seamlessDynamicVideoTimingSupport: enumOf(
+        SeamlessDynamicVideoTimingSupportEnum,
+        seamlessDynamicVideoTimingSupport,
+      ),
       reserved_6_0: reservedFlags_6_0,
     },
     warnings,

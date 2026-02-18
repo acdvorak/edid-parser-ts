@@ -1,33 +1,38 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { type Enum, enumOf } from '../../util/enums';
 
 /** DisplayID 1.3: Video Timing Modes - Type IV Timing (Short, timing code list), tag 0x06. */
-export const DISPLAYID_TAG_TYPE_4_TIMING_SHORT = 0x06 as const;
+export const DISPLAYID_TYPE_4_TIMING_SHORT_TAG = 0x06 as const;
 
 /** A Type IV Timing Data Block payload: 1..248 timing codes. */
 export interface Type4TimingShortBlock {
   blockType: 'type_4_timing_short';
+
   /** Block tag. Always 0x06. */
-  tag: typeof DISPLAYID_TAG_TYPE_4_TIMING_SHORT;
+  tag: typeof DISPLAYID_TYPE_4_TIMING_SHORT_TAG;
+
   /** Block revision from header byte 0x01 (low 3 bits). */
   revision: number;
+
   /** Timing code type from header byte 0x01 (bits 7-6). */
-  codeType: Type4TimingCodeType;
+  codeType: Enum<typeof Type4TimingCodeTypeEnum>;
+
   /** Payload length from header byte 0x02. */
   payloadLength: number;
+
   /** Timing codes in priority order. */
   descriptors: Type4TimingCodeDescriptor[];
 }
 
 /** Type IV timing code type (header byte 0x01, bits 7-6). */
-export enum Type4TimingCodeType {
+export enum Type4TimingCodeTypeEnum {
   /** VESA DMT timing code. */
-  Dmt = 0b00,
+  dmt = 0b00,
   /** CEA VIC timing code. */
-  CeaVic = 0b01,
+  cea_vic = 0b01,
   /** HDMI VIC timing code. */
-  HdmiVic = 0b10,
+  hdmi_vic = 0b10,
   /** Reserved by spec. */
-  Reserved = 0b11,
+  reserved = 0b11,
 }
 
 /** A single 1-byte timing code entry. */
@@ -45,14 +50,14 @@ export function parseType4TimingShortBlock(
   offset: number,
 ): Type4TimingShortBlock {
   const tag = bytes[offset + 0];
-  if (tag !== DISPLAYID_TAG_TYPE_4_TIMING_SHORT) {
+  if (tag !== DISPLAYID_TYPE_4_TIMING_SHORT_TAG) {
     throw new Error(
       `Type IV block tag mismatch: expected 0x06, got 0x${tag?.toString(16)}`,
     );
   }
 
   const header1 = bytes[offset + 1]!;
-  const codeType = ((header1 >> 6) & 0x03) as Type4TimingCodeType;
+  const codeType = (header1 >> 6) & 0x03;
   const revision = header1 & 0x07;
 
   const payloadLength = bytes[offset + 2]!;
@@ -69,9 +74,9 @@ export function parseType4TimingShortBlock(
 
   return {
     blockType: 'type_4_timing_short',
-    tag: DISPLAYID_TAG_TYPE_4_TIMING_SHORT,
+    tag: DISPLAYID_TYPE_4_TIMING_SHORT_TAG,
     revision,
-    codeType,
+    codeType: enumOf(Type4TimingCodeTypeEnum, codeType),
     payloadLength,
     descriptors,
   };

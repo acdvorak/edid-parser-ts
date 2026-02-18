@@ -2,6 +2,8 @@
  * @fileoverview DisplayID 2.0 spec, section 4.5: Display Interface Features Data Block
  */
 
+import { type Enum, enumOf } from '../../util/enums';
+
 export const DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG = 0x26 as const;
 
 /**
@@ -14,7 +16,7 @@ export interface DisplayInterfaceFeaturesDataBlock {
   tag: typeof DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG;
 
   /** Block revision (bits 2:0 of byte 0x01). */
-  revision: DisplayInterfaceFeaturesBlockRevision;
+  revision: DisplayInterfaceFeaturesBlockRevisionEnum;
 
   /** Raw byte 0x01 for debugging/reserved-bit inspection. */
   revisionByteRaw: number;
@@ -70,7 +72,7 @@ export interface DisplayInterfaceFeaturesDataBlock {
  *
  * Stored in bits 2:0 of byte 0x01.
  */
-export enum DisplayInterfaceFeaturesBlockRevision {
+export enum DisplayInterfaceFeaturesBlockRevisionEnum {
   /** Revision 0 (default). */
   rev_0 = 0,
   /** Revision 1. */
@@ -258,9 +260,6 @@ export enum SupportedInterfaceColorSpaceNibbleEnum {
   reserved = 0xff,
 }
 
-export type SupportedInterfaceColorSpaceNibbleKind =
-  keyof typeof SupportedInterfaceColorSpaceNibbleEnum;
-
 /**
  * Supported interface EOTF nibble values for "additional combinations".
  */
@@ -293,9 +292,6 @@ export enum SupportedInterfaceEotfNibbleEnum {
   reserved = 0xff,
 }
 
-export type SupportedInterfaceEotfNibbleKind =
-  keyof typeof SupportedInterfaceEotfNibbleEnum;
-
 /**
  * One "additional supported interface color space and EOTF" combination byte.
  *
@@ -309,12 +305,10 @@ export interface AdditionalColorSpaceEotfCombination {
   colorSpaceNibble: number;
 
   /** Supported interface color space (decoded from bits 7:4). */
-  colorSpaceValue: SupportedInterfaceColorSpaceNibbleEnum;
-  colorSpaceKind: SupportedInterfaceColorSpaceNibbleKind;
+  colorSpace: Enum<typeof SupportedInterfaceColorSpaceNibbleEnum>;
 
   /** Supported interface EOTF (decoded from bits 3:0). */
-  eotfValue: SupportedInterfaceEotfNibbleEnum;
-  eotfKind: SupportedInterfaceEotfNibbleKind;
+  eotf: Enum<typeof SupportedInterfaceEotfNibbleEnum>;
 
   /** Raw EOTF nibble (0x0-0xF). */
   eotfNibble: number;
@@ -417,20 +411,13 @@ function parseAdditionalCombinationByte(
 
   const eotfNibble = rawByte & 0x0f;
   const eotfValue = decodeEotfNibble(eotfNibble);
-  const eotfKind = SupportedInterfaceEotfNibbleEnum[
-    eotfValue
-  ] as SupportedInterfaceEotfNibbleKind;
 
   return {
     rawByte,
     colorSpaceNibble,
-    colorSpaceValue,
-    colorSpaceKind: SupportedInterfaceColorSpaceNibbleEnum[
-      colorSpaceValue
-    ] as SupportedInterfaceColorSpaceNibbleKind,
+    colorSpace: enumOf(SupportedInterfaceColorSpaceNibbleEnum, colorSpaceValue),
     eotfNibble,
-    eotfValue,
-    eotfKind,
+    eotf: enumOf(SupportedInterfaceEotfNibbleEnum, eotfValue),
   };
 }
 
@@ -455,7 +442,7 @@ export function parseDisplayInterfaceFeaturesDataBlock(
 
   const revisionByteRaw = u8(bytes, start + 1);
   const revision = (revisionByteRaw &
-    0x07) as DisplayInterfaceFeaturesBlockRevision;
+    0x07) as DisplayInterfaceFeaturesBlockRevisionEnum;
 
   const payloadLength = u8(bytes, start + 2);
   const totalLengthBytes = 3 + payloadLength;

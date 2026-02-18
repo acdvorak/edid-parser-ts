@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { type Enum, enumOf } from '../../util/enums';
 
 import type { Stereo3dSupportEnum } from './common';
 
@@ -66,8 +66,6 @@ export enum Type1AspectRatioTagEnum {
   not_defined = 0x8,
 }
 
-export type Type1AspectRatioTagKind = keyof typeof Type1AspectRatioTagEnum;
-
 /** Parsed flags for a Type I detailed timing descriptor. */
 export interface Type1TimingFlags {
   /** True if this timing is marked preferred. */
@@ -77,8 +75,7 @@ export interface Type1TimingFlags {
   /** True if interlaced scan frame, false if progressive. */
   isInterlaced: boolean;
   /** Declared aspect ratio tag. */
-  aspectRatioTagValue: Type1AspectRatioTagEnum | number;
-  aspectRatioTagKind?: Type1AspectRatioTagKind;
+  aspectRatioTag: Enum<typeof Type1AspectRatioTagEnum>;
 }
 
 /** Parse a little-endian 16-bit value. */
@@ -100,10 +97,7 @@ function parseType1Flags(b: number): Type1TimingFlags {
     isPreferred,
     stereoSupport,
     isInterlaced,
-    aspectRatioTagValue: aspectRatioTag,
-    aspectRatioTagKind: Type1AspectRatioTagEnum[aspectRatioTag] as
-      | Type1AspectRatioTagKind
-      | undefined,
+    aspectRatioTag: enumOf(Type1AspectRatioTagEnum, aspectRatioTag),
   };
 }
 

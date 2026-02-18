@@ -9,5 +9,3 @@ export enum Stereo3dSupportEnum {
   /** Reserved value. */
   reserved = 0b11,
 }
-
-export type Stereo3dSupportKind = keyof typeof Stereo3dSupportEnum;

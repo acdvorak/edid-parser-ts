@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { type Enum, enumOf } from '../../util/enums';
 
 /** DisplayID 1.3: Video Timing Modes - Type III Timing (Short), tag 0x05. */
 export const DISPLAYID_TYPE_3_TIMING_SHORT_TAG = 0x05 as const;
@@ -39,20 +39,18 @@ export enum Type3TimingFormulaTagEnum {
   cvt_reduced_blanking = 0b001,
 }
 
-export type Type3TimingFormulaTagKind = keyof typeof Type3TimingFormulaTagEnum;
-
 /** Type III aspect ratio tag (byte 0, bits 3-0). */
-export enum Type3AspectRatioTag {
-  Ratio_1_1 = 0x0,
-  Ratio_5_4 = 0x1,
-  Ratio_4_3 = 0x2,
-  Ratio_15_9 = 0x3,
-  Ratio_16_9 = 0x4,
-  Ratio_16_10 = 0x5,
-  Ratio_64_27 = 0x6,
-  Ratio_256_135 = 0x7,
+export enum Type3AspectRatioTagEnum {
+  ratio_1_1 = 0x0,
+  ratio_5_4 = 0x1,
+  ratio_4_3 = 0x2,
+  ratio_15_9 = 0x3,
+  ratio_16_9 = 0x4,
+  ratio_16_10 = 0x5,
+  ratio_64_27 = 0x6,
+  ratio_256_135 = 0x7,
   /** Not defined. */
-  NotDefined = 0x8,
+  not_defined = 0x8,
 }
 
 /** Parsed options for a Type III short timing descriptor. */
@@ -60,10 +58,9 @@ export interface Type3TimingOptions {
   /** True if this timing is marked preferred. */
   isPreferred: boolean;
   /** Timing generation algorithm tag. */
-  formulaTagValue: Type3TimingFormulaTagEnum | number;
-  formulaTagKind?: Type3TimingFormulaTagKind;
+  formulaTag: Enum<typeof Type3TimingFormulaTagEnum>;
   /** Declared aspect ratio tag. */
-  aspectRatioTag: Type3AspectRatioTag | number;
+  aspectRatioTag: Enum<typeof Type3AspectRatioTagEnum>;
 }
 
 function parseType3Options(b: number): Type3TimingOptions {
@@ -72,11 +69,8 @@ function parseType3Options(b: number): Type3TimingOptions {
   const aspectRatioTag = b & 0x0f;
   return {
     isPreferred,
-    formulaTagValue: formulaTag,
-    formulaTagKind: Type3TimingFormulaTagEnum[formulaTag] as
-      | Type3TimingFormulaTagKind
-      | undefined,
-    aspectRatioTag,
+    formulaTag: enumOf(Type3TimingFormulaTagEnum, formulaTag),
+    aspectRatioTag: enumOf(Type3AspectRatioTagEnum, aspectRatioTag),
   };
 }
 

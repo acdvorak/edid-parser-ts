@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { type Enum, enumOf } from '../../util/enums';
 
 import type { Stereo3dSupportEnum } from './common';
 
@@ -19,15 +19,15 @@ export interface Type5TimingShortBlock {
 }
 
 /** Type V timing formula tag (byte 1, bits 1-0). */
-export enum Type5TimingFormulaTag {
+export enum Type5TimingFormulaTagEnum {
   /** VESA CVT, reduced blanking v2. */
-  CVTReducedBlankingV2 = 0b0,
+  cvt_reduced_blanking_v2 = 0b0,
   /** VESA CVT, custom reduced blanking. */
-  CVTCustomReducedBlanking = 0b1,
+  cvt_custom_reduced_blanking = 0b1,
   /** Reserved by spec. */
-  Reserved2 = 0b10,
+  reserved2 = 0b10,
   /** Reserved by spec. */
-  Reserved3 = 0b11,
+  reserved3 = 0b11,
 }
 
 /** Parsed options for a Type V short timing descriptor. */
@@ -39,7 +39,7 @@ export interface Type5TimingOptions {
   /** True if refresh*(1000/1001) is supported. */
   supports1000Over1001: boolean;
   /** Timing generation algorithm tag. */
-  formulaTag: Type5TimingFormulaTag | number;
+  formulaTag: Enum<typeof Type5TimingFormulaTagEnum>;
 }
 
 /** A single Type V short timing descriptor (7 bytes). */
@@ -65,10 +65,14 @@ function parseType5Options(b0: number, b1: number): Type5TimingOptions {
   const isPreferred = (b0 & 0x80) !== 0;
   const stereoSupport = ((b0 >> 5) & 0x03) as Stereo3dSupportEnum;
   const supports1000Over1001 = (b0 & 0x10) !== 0;
+  const formulaTag = (b1 & 0x03) as Type5TimingFormulaTagEnum;
 
-  const formulaTag = (b1 & 0x03) as Type5TimingFormulaTag;
-
-  return { isPreferred, stereoSupport, supports1000Over1001, formulaTag };
+  return {
+    isPreferred,
+    stereoSupport,
+    supports1000Over1001,
+    formulaTag: enumOf(Type5TimingFormulaTagEnum, formulaTag),
+  };
 }
 
 /** Parse a single 7-byte Type V short timing descriptor. */

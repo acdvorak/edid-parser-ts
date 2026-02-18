@@ -1,8 +1,8 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 /**
  * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
  */
+
+import { type Enum, enumOf } from '../../util/enums';
 
 export const DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG = 0x23 as const;
 
@@ -12,44 +12,46 @@ export const DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG = 0x23 as const;
  * Parses one block containing a sequence of timing codes of uniform size (1 or 2 bytes).
  */
 export interface Type8EnumeratedTimingCodeBlock {
+  blockType: 'type_7_timing_enumerated';
+
   /** Data block tag byte. Always 0x23. */
-  readonly tag: typeof DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG;
+  tag: typeof DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG;
 
   /** Block revision (bits 2:0 of byte 0x01). */
-  readonly revision: number;
+  revision: number;
 
   /** Timing code size (byte 0x01, bit 3). */
-  readonly timingCodeSize: TimingCodeSize;
+  timingCodeSize: Enum<typeof TimingCodeSizeEnum>;
 
   /** Timing code type (byte 0x01, bits 7:6). */
-  readonly timingCodeType: TimingCodeType;
+  timingCodeType: Enum<typeof TimingCodeTypeEnum>;
 
   /** Payload length in bytes (byte 0x02). */
-  readonly payloadLength: number;
+  payloadLength: number;
 
   /** Timing codes in priority order. */
-  readonly timingCodes: readonly TimingCode[];
+  timingCodes: TimingCode[];
 }
 
 /** Timing code length selector (byte 0x01, bit 3). */
-export enum TimingCodeSize {
+export enum TimingCodeSizeEnum {
   /** 1-byte timing codes. */
-  OneByte = 0,
+  one_byte = 0,
 
   /** 2-byte timing codes. */
-  TwoByte = 1,
+  two_byte = 1,
 }
 
 /** Timing code namespace/type (byte 0x01, bits 7:6). */
-export enum TimingCodeType {
+export enum TimingCodeTypeEnum {
   /** VESA DMT timing code. */
-  Dmt = 0b00,
+  dmt = 0b00,
   /** CTA VIC timing code (note: not CTA SVD). */
-  CtaVic = 0b01,
+  cta_vic = 0b01,
   /** HDMI VIC timing code. */
-  HdmiVic = 0b10,
+  hdmi_vic = 0b10,
   /** Reserved timing code type. */
-  Reserved = 0b11,
+  reserved = 0b11,
 }
 
 /**
@@ -61,16 +63,16 @@ export enum TimingCodeType {
  */
 export interface TimingCode {
   /** Byte length of this code (1 or 2). */
-  readonly sizeBytes: 1 | 2;
+  sizeBytes: 1 | 2;
 
   /** Raw bytes for this code, as they appear in the block. */
-  readonly rawBytes: readonly number[];
+  rawBytes: number[];
 
   /** Numeric value for 1-byte codes. */
-  readonly valueU8?: number;
+  valueU8?: number;
 
   /** Numeric value for 2-byte codes, interpreted as little-endian. */
-  readonly valueU16LE?: number;
+  valueU16LE?: number;
 }
 
 /**
@@ -93,8 +95,8 @@ export function parseType8EnumeratedTimingCodeBlock(
   const revOther = bytes[offset + 1]!;
   const revision = revOther & 0b111;
 
-  const timingCodeSize = ((revOther >> 3) & 0b1) as TimingCodeSize;
-  const timingCodeType = ((revOther >> 6) & 0b11) as TimingCodeType;
+  const timingCodeSize = ((revOther >> 3) & 0b1) as TimingCodeSizeEnum;
+  const timingCodeType = ((revOther >> 6) & 0b11) as TimingCodeTypeEnum;
 
   const payloadLength = bytes[offset + 2]!;
 
@@ -102,7 +104,7 @@ export function parseType8EnumeratedTimingCodeBlock(
     throw new Error(`Type VIII payloadLength invalid: ${payloadLength}`);
   }
 
-  const n = timingCodeSize === TimingCodeSize.OneByte ? 1 : 2;
+  const n = timingCodeSize === TimingCodeSizeEnum.one_byte ? 1 : 2;
   if (payloadLength % n !== 0) {
     throw new Error(
       `Type VIII payloadLength ${payloadLength} not divisible by timing code size ${n}`,
@@ -134,10 +136,11 @@ export function parseType8EnumeratedTimingCodeBlock(
   }
 
   return {
+    blockType: 'type_7_timing_enumerated',
     tag: DISPLAYID_TYPE_8_TIMING_ENUMERATED_TAG,
     revision,
-    timingCodeSize,
-    timingCodeType,
+    timingCodeSize: enumOf(TimingCodeSizeEnum, timingCodeSize),
+    timingCodeType: enumOf(TimingCodeTypeEnum, timingCodeType),
     payloadLength,
     timingCodes,
   };

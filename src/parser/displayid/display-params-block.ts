@@ -2,6 +2,7 @@
  * @fileoverview DisplayID 2.0 spec, section 4.2: Display Parameters Data Block
  */
 
+import { type Enum, enumOf } from '../../util/enums';
 import type { DisplayIdDataBlockBase } from '../parser-types';
 
 export const DISPLAYID_DISPLAY_PARAMS_TAG = 0x21 as const;
@@ -35,10 +36,8 @@ export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
 
   /* feature support flags (offset 0x0B) */
   featureSupportFlagsRaw: number;
-  scanOrientationValue: ScanOrientationEnum;
-  scanOrientationKind: ScanOrientationKind;
-  luminanceInformationValue: LuminanceInfoEnum;
-  luminanceInformationKind: LuminanceInformationKind;
+  scanOrientation: Enum<typeof ScanOrientationEnum>;
+  luminanceInformation: Enum<typeof LuminanceInfoEnum>;
   colorInformationUsesCie1976UvPrime: boolean; // bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y)
   audioSpeakersIntegrated: boolean; // bit 7: 0 => integrated, 1 => not integrated
 
@@ -54,10 +53,9 @@ export interface DisplayParamsBlock extends DisplayIdDataBlockBase {
   nativeMinLuminance: LuminanceField; // offsets 0x1C..0x1D
 
   /* native color depth + display tech (offset 0x1E) */
-  nativeColorDepthValue: NativeColorDepthEnum;
-  nativeColorDepthKind: NativeColorDepthKind;
-  displayDeviceTechnologyValue: DeviceTechnologyEnum;
-  displayDeviceTechnologyKind: DisplayDeviceTechnologyKind;
+  nativeColorDepth: Enum<typeof NativeColorDepthEnum>;
+
+  displayDeviceTechnology: Enum<typeof DeviceTechnologyEnum>;
 
   /* gamma EOTF (offset 0x1F) */
   nativeGammaEotf: NativeGammaEotf;
@@ -74,16 +72,12 @@ export enum ScanOrientationEnum {
   top_to_bottom_left_to_right = 7,
 }
 
-export type ScanOrientationKind = keyof typeof ScanOrientationEnum;
-
 export enum LuminanceInfoEnum {
   minimum_guaranteed_value = 0,
   guidance_for_source_device = 1,
   reserved_2 = 2,
   reserved_3 = 3,
 }
-
-export type LuminanceInformationKind = keyof typeof LuminanceInfoEnum;
 
 /**
  * NOTE: Enum values match the behavior of `edid-decode`, the canonical
@@ -116,8 +110,6 @@ export enum NativeColorDepthEnum {
   reserved_7 = 7,
 }
 
-export type NativeColorDepthKind = keyof typeof NativeColorDepthEnum;
-
 export enum DeviceTechnologyEnum {
   not_specified = 0,
   active_matrix_lcd = 1,
@@ -128,8 +120,6 @@ export enum DeviceTechnologyEnum {
   reserved_6 = 6,
   reserved_7 = 7,
 }
-
-export type DisplayDeviceTechnologyKind = keyof typeof DeviceTechnologyEnum;
 
 export interface Chromaticity {
   /* raw packed bytes as stored */
@@ -347,14 +337,8 @@ function parseDisplayParamsBlockImpl(
     nativeVerticalPixelCount,
 
     featureSupportFlagsRaw,
-    scanOrientationValue: scanOrientation,
-    scanOrientationKind: ScanOrientationEnum[
-      scanOrientation
-    ] as keyof typeof ScanOrientationEnum,
-    luminanceInformationValue: luminanceInformation,
-    luminanceInformationKind: LuminanceInfoEnum[
-      luminanceInformation
-    ] as keyof typeof LuminanceInfoEnum,
+    scanOrientation: enumOf(ScanOrientationEnum, scanOrientation),
+    luminanceInformation: enumOf(LuminanceInfoEnum, luminanceInformation),
     colorInformationUsesCie1976UvPrime,
     audioSpeakersIntegrated,
 
@@ -367,14 +351,12 @@ function parseDisplayParamsBlockImpl(
     nativeMaxLuminance10PercentRect,
     nativeMinLuminance,
 
-    nativeColorDepthValue: nativeColorDepth,
-    nativeColorDepthKind: NativeColorDepthEnum[
-      nativeColorDepth
-    ] as keyof typeof NativeColorDepthEnum,
-    displayDeviceTechnologyValue: displayDeviceTechnology,
-    displayDeviceTechnologyKind: DeviceTechnologyEnum[
-      displayDeviceTechnology
-    ] as keyof typeof DeviceTechnologyEnum,
+    nativeColorDepth: enumOf(NativeColorDepthEnum, nativeColorDepth),
+
+    displayDeviceTechnology: enumOf(
+      DeviceTechnologyEnum,
+      displayDeviceTechnology,
+    ),
 
     nativeGammaEotf,
   };

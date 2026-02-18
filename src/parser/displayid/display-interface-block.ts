@@ -2,6 +2,8 @@
  * @fileoverview DisplayID 1.3 spec, section 4.12: Display Interface Data Block
  */
 
+import { type Enum, enumOf } from '../../util/enums';
+
 /** The DisplayID tag code for the Display Interface Data Block. */
 export const DISPLAYID_DISPLAY_INTERFACE_DATA_TAG = 0x0f as const;
 
@@ -22,8 +24,7 @@ export interface DisplayInterfaceDataBlock {
   revision: number;
 
   /** Physical interface type (upper nibble of byte 3). */
-  interfaceTypeEnum: DisplayInterfaceTypeEnum;
-  interfaceTypeKind: DisplayInterfaceTypeKind;
+  interfaceType: Enum<typeof DisplayInterfaceTypeEnum>;
 
   /**
    * Number of links/channels (lower nibble of byte 3), unless interfaceType is Analog.
@@ -109,8 +110,6 @@ export enum DisplayInterfaceTypeEnum {
   reserved_f = 0xf,
 }
 
-export type DisplayInterfaceTypeKind = keyof typeof DisplayInterfaceTypeEnum;
-
 /** Analog interface sub-type codes (lower nibble of byte 3 when interface type is Analog). */
 export enum AnalogInterfaceSubtypeEnum {
   /** 15HD/VGA (VESA EDDC Standard). */
@@ -147,9 +146,6 @@ export enum AnalogInterfaceSubtypeEnum {
   reserved_f = 0xf,
 }
 
-export type AnalogInterfaceSubtypeKind =
-  keyof typeof AnalogInterfaceSubtypeEnum;
-
 /** Content protection scheme (bits[2:0] of byte 8). */
 export enum ContentProtectionSchemeEnum {
   /** No content protection support. */
@@ -170,9 +166,6 @@ export enum ContentProtectionSchemeEnum {
   reserved_7 = 0x7,
 }
 
-export type ContentProtectionSchemeKind =
-  keyof typeof ContentProtectionSchemeEnum;
-
 /** Spread spectrum type (bits[7:6] of byte 10). */
 export enum SpreadSpectrumTypeEnum {
   /** No spread support. */
@@ -185,8 +178,6 @@ export enum SpreadSpectrumTypeEnum {
   reserved = 0b11,
 }
 
-export type SpreadSpectrumTypeKind = keyof typeof SpreadSpectrumTypeEnum;
-
 /** LVDS color mapping mode (bit 4 of LVDS attribute byte 11). */
 export enum LvdsColorMappingEnum {
   /** Normal mode (MSBs mapped onto extra LVDS data pairs). */
@@ -194,8 +185,6 @@ export enum LvdsColorMappingEnum {
   /** 6-bit compatible mode (LSBs mapped onto extra LVDS data pairs). */
   six_bit_compatible = 1,
 }
-
-export type LvdsColorMappingKind = keyof typeof LvdsColorMappingEnum;
 
 /** Data Enable mode (bit 2 of timing settings bytes). */
 export enum DataEnableModeEnum {
@@ -205,8 +194,6 @@ export enum DataEnableModeEnum {
   fixed_mode = 1,
 }
 
-export type DataEnableModeKind = keyof typeof DataEnableModeEnum;
-
 /** DE polarity meaning depends on DE mode (bit 1 of timing settings bytes). */
 export enum DataEnablePolarityBitMeaningEnum {
   /** Active High in DE mode; High signal level in Fixed mode. */
@@ -215,9 +202,6 @@ export enum DataEnablePolarityBitMeaningEnum {
   low = 1,
 }
 
-export type DataEnablePolarityBitMeaningKind =
-  keyof typeof DataEnablePolarityBitMeaningEnum;
-
 /** Shift clock data strobe edge (bit 0 of timing settings bytes). */
 export enum ShiftClockDataStrobeEdgeEnum {
   /** Falling edge latches data. */
@@ -225,9 +209,6 @@ export enum ShiftClockDataStrobeEdgeEnum {
   /** Rising edge latches data. */
   rising = 1,
 }
-
-export type ShiftClockDataStrobeEdgeKind =
-  keyof typeof ShiftClockDataStrobeEdgeEnum;
 
 /** Supported per-primary color depths for RGB and YCbCr 4:4:4 encodings. */
 export interface SupportedColorDepthRgbOr444 {
@@ -494,10 +475,7 @@ export function parseDisplayInterfaceDataBlock(
     tag,
     revision,
 
-    interfaceTypeEnum: interfaceType,
-    interfaceTypeKind: DisplayInterfaceTypeEnum[
-      interfaceType
-    ] as DisplayInterfaceTypeKind,
+    interfaceType: enumOf(DisplayInterfaceTypeEnum, interfaceType),
 
     linkCountOrSubtype: lowNibble,
     ...(interfaceType === DisplayInterfaceTypeEnum.analog

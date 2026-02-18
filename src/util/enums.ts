@@ -2,33 +2,40 @@
 
 import type { ValueOf } from 'type-fest';
 
-export type EnumValues<E> = Extract<keyof E, number>;
+export type EnumLike = Record<string | number, string | number>;
+
+/**
+ * Extract the raw integer values from a `number`-value enum.
+ */
+export type EnumValues<E extends EnumLike> = Extract<keyof E, number>;
+
+export type NameOf<E extends EnumLike> = keyof E & string;
 
 export interface Enum<
-  T extends Record<string | number, string | number>,
-  K extends keyof T & string = keyof T & string,
+  T extends EnumLike,
+  K extends NameOf<T> = NameOf<T>,
   V extends ValueOf<T> & number = ValueOf<T> & number,
 > {
   value: V | EnumValues<T>;
   name: K | undefined; // absent if unknown/reserved
 }
 
-export function enumOf<TEnum extends Record<string | number, string | number>>(
+export function enumOf<TEnum extends EnumLike>(
   e: TEnum,
   int: number,
 ): Enum<TEnum>;
-export function enumOf<TEnum extends Record<string | number, string | number>>(
+export function enumOf<TEnum extends EnumLike>(
   e: TEnum,
   int: number | null | undefined,
 ): Enum<TEnum> | undefined;
-export function enumOf<TEnum extends Record<string | number, string | number>>(
+export function enumOf<TEnum extends EnumLike>(
   e: TEnum,
   int: number | null | undefined,
 ): Enum<TEnum> | undefined {
   if (int == null) {
     return undefined;
   }
-  const name = e[int] as (keyof TEnum & string) | undefined;
+  const name = e[int] as NameOf<TEnum> | undefined;
   const value = int as ValueOf<TEnum> & number;
   return { value, name };
 }

@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 /**
  * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
  */
 
-import type { Stereo3dSupportEnum } from './common';
+import { type Enum, enumOf } from '../../util/enums';
+
+import { Stereo3dSupportEnum } from './common';
 
 export const DISPLAYID_TYPE_7_TIMING_DETAILED_TAG = 0x22 as const;
 
@@ -14,42 +14,44 @@ export const DISPLAYID_TYPE_7_TIMING_DETAILED_TAG = 0x22 as const;
  * Parses one block containing N 20-byte detailed timing descriptors.
  */
 export interface Type7DetailedTimingBlock {
+  blockType: 'type_7_timing_detailed';
+
   /** Data block tag byte. Always 0x22. */
-  readonly tag: typeof DISPLAYID_TYPE_7_TIMING_DETAILED_TAG;
+  tag: typeof DISPLAYID_TYPE_7_TIMING_DETAILED_TAG;
 
   /** Block revision (bits 2:0 of byte 0x01). */
-  readonly revision: number;
+  revision: number;
 
   /** Payload length in bytes (byte 0x02). */
-  readonly payloadLength: number;
+  payloadLength: number;
 
   /** Detailed timing descriptors in priority order. */
-  readonly descriptors: readonly Type7DetailedTimingDescriptor[];
+  descriptors: Type7DetailedTimingDescriptor[];
 }
 
 /** Aspect ratio values for Type VII detailed timings (byte 3, bits 3:0). */
-export enum AspectRatio {
+export enum Type7AspectRatio {
   /** 1:1 */
-  OneToOne = 0x0,
+  ar_1_1 = 0x0,
   /** 5:4 */
-  FiveToFour = 0x1,
+  ar_5_2 = 0x1,
   /** 4:3 */
-  FourToThree = 0x2,
+  ar_4_3 = 0x2,
   /** 15:9 */
-  FifteenToNine = 0x3,
+  ar_15_9 = 0x3,
   /** 16:9 */
-  SixteenToNine = 0x4,
+  ar_16_9 = 0x4,
   /** 16:10 */
-  SixteenToTen = 0x5,
+  ar_16_10 = 0x5,
   /** 64:27 */
-  SixtyFourToTwentySeven = 0x6,
+  ar_64_27 = 0x6,
   /** 256:135 */
-  TwoFiftySixToOneThirtyFive = 0x7,
+  ar_256_135 = 0x7,
   /**
    * Calculate from hActive and vActive.
    * (Spec: 0x8 means "calculated".)
    */
-  CalculatedFromActivePixels = 0x8,
+  ar_calculated_from_active_pixels = 0x8,
 }
 
 /**
@@ -60,49 +62,49 @@ export enum AspectRatio {
  */
 export interface Type7DetailedTimingDescriptor {
   /** Pixel clock in kHz (24-bit little-endian, bytes 0-2). */
-  readonly pixelClockKHz: number;
+  pixelClockKHz: number;
 
   /** Aspect ratio field. */
-  readonly aspectRatio: AspectRatio | number;
+  aspectRatio: Type7AspectRatio | number;
 
   /** True if interlaced scan frame (byte 3, bit 4). */
-  readonly isInterlaced: boolean;
+  isInterlaced: boolean;
 
   /** 3D stereo support field. */
-  readonly stereo3dSupport: Stereo3dSupportEnum;
+  stereo3dSupport: Enum<typeof Stereo3dSupportEnum>;
 
   /** True if this descriptor is marked preferred (byte 3, bit 7). */
-  readonly isPreferred: boolean;
+  isPreferred: boolean;
 
   /** Horizontal active image pixels (bytes 4-5, little-endian). */
-  readonly horizontalActivePixels: number;
+  horizontalActivePixels: number;
 
   /** Horizontal blanking pixels (bytes 6-7, little-endian). */
-  readonly horizontalBlankPixels: number;
+  horizontalBlankPixels: number;
 
   /** Horizontal front porch (bytes 8-9, 15-bit little-endian: byte9 bits 6:0 are high bits). */
-  readonly horizontalFrontPorchPixels: number;
+  horizontalFrontPorchPixels: number;
 
   /** Horizontal sync width (bytes 10-11, little-endian). */
-  readonly horizontalSyncWidthPixels: number;
+  horizontalSyncWidthPixels: number;
 
   /** Horizontal sync polarity (byte 9, bit 7). True = positive. */
-  readonly horizontalSyncPolarityPositive: boolean;
+  horizontalSyncPolarityPositive: boolean;
 
   /** Vertical active image lines (bytes 12-13, little-endian). */
-  readonly verticalActiveLines: number;
+  verticalActiveLines: number;
 
   /** Vertical blanking lines (bytes 14-15, little-endian). */
-  readonly verticalBlankLines: number;
+  verticalBlankLines: number;
 
   /** Vertical front porch (bytes 16-17, 15-bit little-endian: byte17 bits 6:0 are high bits). */
-  readonly verticalFrontPorchLines: number;
+  verticalFrontPorchLines: number;
 
   /** Vertical sync width (bytes 18-19, little-endian). */
-  readonly verticalSyncWidthLines: number;
+  verticalSyncWidthLines: number;
 
   /** Vertical sync polarity (byte 17, bit 7). True = positive. */
-  readonly verticalSyncPolarityPositive: boolean;
+  verticalSyncPolarityPositive: boolean;
 }
 
 /** Parse a little-endian 16-bit value. */
@@ -151,7 +153,7 @@ function parseType7DetailedTimingDescriptor(
     pixelClockKHz,
     aspectRatio,
     isInterlaced,
-    stereo3dSupport,
+    stereo3dSupport: enumOf(Stereo3dSupportEnum, stereo3dSupport),
     isPreferred,
     horizontalActivePixels: hActive,
     horizontalBlankPixels: hBlank,
@@ -202,6 +204,7 @@ export function parseType7DetailedTimingBlock(
   }
 
   return {
+    blockType: 'type_7_timing_detailed',
     tag: DISPLAYID_TYPE_7_TIMING_DETAILED_TAG,
     revision,
     payloadLength,

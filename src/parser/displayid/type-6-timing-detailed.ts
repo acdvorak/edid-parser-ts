@@ -1,49 +1,23 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import type { Stereo3dSupportEnum } from './common';
 
 /** DisplayID 1.3: Video Timing Modes - Type VI Timing (Detailed), tag 0x13. */
 export const DISPLAYID_TYPE_6_TIMING_DETAILED_TAG = 0x13 as const;
 
-/** Bit values for Type VI stereo support (byte 13, bits 6-5). */
-export enum Type5StereoSupport {
-  /** Always monoscopic (no stereo). */
-  MonoOnly = 0b00,
-  /** Always stereo. */
-  StereoOnly = 0b01,
-  /** Mono or stereo depending on user action (glasses, etc.). */
-  UserSelectable = 0b10,
-  /** Reserved by spec. */
-  Reserved = 0b11,
-}
+/** A Type VI Timing Data Block containing mixed 14-byte and 17-byte descriptors. */
+export interface Type5TimingDetailedBlock {
+  blockType: 'type_5_timing_detailed';
 
-/** Parsed flags for a Type VI detailed timing descriptor. */
-export interface Type5TimingFlags {
-  /** True if this timing is marked preferred. */
-  isPreferred: boolean;
-  /** True if aspect and vertical image size fields are included (17-byte form). */
-  includesAspectAndSize: boolean;
-  /** True if interlaced scan frame, false if progressive. */
-  isInterlaced: boolean;
-  /** Stereo mode support. */
-  stereoSupport: Type5StereoSupport;
-  /** Horizontal sync polarity. */
-  hSyncPolarity: 'negative' | 'positive';
-  /** Vertical sync polarity. */
-  vSyncPolarity: 'negative' | 'positive';
-}
+  /** Block tag. Always 0x13. */
+  tag: typeof DISPLAYID_TYPE_6_TIMING_DETAILED_TAG;
 
-/** Optional aspect and size fields (present only in 17-byte form). */
-export interface Type5AspectAndSizeInfo {
-  /** Raw aspect multiplier (0..255). */
-  aspectMultiplier: number;
-  /** Computed aspect ratio value: multiplier * 3 / 256 (0..2.99). */
-  aspectRatioValue: number;
+  /** Block revision from header byte 0x01 (low 3 bits). */
+  revision: number;
 
-  /** Vertical image base size in mm (1..4096). */
-  verticalImageBaseSizeMm: number;
-  /** Size multiplier (1..16). */
-  sizeMultiplier: number;
-  /** Computed vertical image size in mm (base * multiplier). */
-  verticalImageSizeMm: number;
+  /** Payload length from header byte 0x02. */
+  payloadLength: number;
+
+  /** Descriptors in priority order. */
+  descriptors: Type5DetailedTimingDescriptor[];
 }
 
 /** A single Type VI detailed timing descriptor (14 or 17 bytes). */
@@ -79,16 +53,35 @@ export interface Type5DetailedTimingDescriptor {
   aspectAndSize?: Type5AspectAndSizeInfo;
 }
 
-/** A Type VI Timing Data Block containing mixed 14-byte and 17-byte descriptors. */
-export interface Type5TimingDetailedBlock {
-  /** Block tag. Always 0x13. */
-  tag: typeof DISPLAYID_TYPE_6_TIMING_DETAILED_TAG;
-  /** Block revision from header byte 0x01 (low 3 bits). */
-  revision: number;
-  /** Payload length from header byte 0x02. */
-  payloadLength: number;
-  /** Descriptors in priority order. */
-  descriptors: Type5DetailedTimingDescriptor[];
+/** Parsed flags for a Type VI detailed timing descriptor. */
+export interface Type5TimingFlags {
+  /** True if this timing is marked preferred. */
+  isPreferred: boolean;
+  /** True if aspect and vertical image size fields are included (17-byte form). */
+  includesAspectAndSize: boolean;
+  /** True if interlaced scan frame, false if progressive. */
+  isInterlaced: boolean;
+  /** Stereo mode support. */
+  stereoSupport: Stereo3dSupportEnum;
+  /** Horizontal sync polarity. */
+  hSyncPolarity: 'negative' | 'positive';
+  /** Vertical sync polarity. */
+  vSyncPolarity: 'negative' | 'positive';
+}
+
+/** Optional aspect and size fields (present only in 17-byte form). */
+export interface Type5AspectAndSizeInfo {
+  /** Raw aspect multiplier (0..255). */
+  aspectMultiplier: number;
+  /** Computed aspect ratio value: multiplier * 3 / 256 (0..2.99). */
+  aspectRatioValue: number;
+
+  /** Vertical image base size in mm (1..4096). */
+  verticalImageBaseSizeMm: number;
+  /** Size multiplier (1..16). */
+  sizeMultiplier: number;
+  /** Computed vertical image size in mm (base * multiplier). */
+  verticalImageSizeMm: number;
 }
 
 function parsePolarityBit(polarityBit: number): 'negative' | 'positive' {
@@ -142,7 +135,7 @@ export function parseType5DetailedTimingDescriptor(
   const b13 = bytes[offset + 13]!;
   const vSyncWidthLines = (b13 & 0x0f) + 1;
   const isInterlaced = (b13 & 0x80) !== 0;
-  const stereoSupport = ((b13 >> 5) & 0x03) as Type5StereoSupport;
+  const stereoSupport = ((b13 >> 5) & 0x03) as Stereo3dSupportEnum;
 
   const flags: Type5TimingFlags = {
     isPreferred,
@@ -203,7 +196,7 @@ export function parseType5DetailedTimingDescriptor(
 export function parseType5TimingDetailedBlock(
   bytes: Uint8ClampedArray,
   offset: number,
-): { block: Type5TimingDetailedBlock; byteLength: number } {
+): Type5TimingDetailedBlock {
   const tag = bytes[offset + 0];
   if (tag !== DISPLAYID_TYPE_6_TIMING_DETAILED_TAG) {
     throw new Error(
@@ -215,7 +208,6 @@ export function parseType5TimingDetailedBlock(
   const revision = revByte & 0x07;
 
   const payloadLength = bytes[offset + 2]!;
-  const byteLength = 3 + payloadLength;
 
   const descriptors: Type5DetailedTimingDescriptor[] = [];
   let o = offset + 3;
@@ -247,12 +239,10 @@ export function parseType5TimingDetailedBlock(
   }
 
   return {
-    block: {
-      tag: DISPLAYID_TYPE_6_TIMING_DETAILED_TAG,
-      revision,
-      payloadLength,
-      descriptors,
-    },
-    byteLength,
+    blockType: 'type_5_timing_detailed',
+    tag: DISPLAYID_TYPE_6_TIMING_DETAILED_TAG,
+    revision,
+    payloadLength,
+    descriptors,
   };
 }

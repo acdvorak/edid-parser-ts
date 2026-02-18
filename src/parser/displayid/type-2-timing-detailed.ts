@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
+import { type Enum, enumOf } from '../../util/enums';
 
-import { Stereo3dSupportEnum, type Stereo3dSupportKind } from './common';
+import { Stereo3dSupportEnum } from './common';
 
 /** DisplayID 1.3: Video Timing Modes - Type II Timing (Detailed), tag 0x04. */
 export const DISPLAYID_TYPE_2_TIMING_DETAILED_TAG = 0x04 as const;
@@ -23,8 +23,7 @@ export interface Type2TimingFlags {
   /** True if this timing is marked preferred. */
   isPreferred: boolean;
   /** Stereo mode support. */
-  stereoSupportValue: Stereo3dSupportEnum;
-  stereoSupportKind: Stereo3dSupportKind;
+  stereoSupport: Enum<typeof Stereo3dSupportEnum>;
   /** True if interlaced scan frame, false if progressive. */
   isInterlaced: boolean;
   /** Horizontal sync polarity. */
@@ -76,10 +75,7 @@ function parseType2Flags(b: number): Type2TimingFlags {
   const vSyncPolarity = parsePolarityBit((b >> 2) & 0x1);
   return {
     isPreferred,
-    stereoSupportValue: stereoSupport,
-    stereoSupportKind: Stereo3dSupportEnum[
-      stereoSupport
-    ] as Stereo3dSupportKind,
+    stereoSupport: enumOf(Stereo3dSupportEnum, stereoSupport),
     isInterlaced,
     hSyncPolarity,
     vSyncPolarity,

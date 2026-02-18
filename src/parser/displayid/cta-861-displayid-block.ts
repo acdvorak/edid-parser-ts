@@ -2,6 +2,8 @@
  * @fileoverview DisplayID 2.0 spec, section 4.10: CTA DisplayID Data Block
  */
 
+import { type Enum, enumOf } from '../../util/enums';
+
 export const DISPLAYID_CTA_861_TAG = 0x81 as const;
 
 /**
@@ -38,13 +40,7 @@ export interface Cta861DataBlock {
    * DisplayID 2.0 does not redefine the meaning of this field; it references
    * CTA-861 for interpretation.
    */
-  tagCodeValue: Cta861DataBlockTagCode;
-
-  /**
-   * DisplayID 2.0 does not redefine the meaning of this field; it references
-   * CTA-861 for interpretation.
-   */
-  tagCodeKind: Cta861DataBlockTagKind;
+  tagCode: Enum<typeof Cta861DataBlockTagCodeEnum>;
 
   /** Descriptor byte count for this CTA block (0..31). */
   length: number;
@@ -65,7 +61,7 @@ export interface Cta861DataBlock {
  * DisplayID 2.0 does not redefine the meaning of these values; it references
  * CTA-861 for interpretation. This enum models the full 0..7 range.
  */
-export enum Cta861DataBlockTagCode {
+export enum Cta861DataBlockTagCodeEnum {
   /** Tag code value 0 (meaning defined by CTA-861). */
   tag_0 = 0,
   /** Tag code value 1 (meaning defined by CTA-861). */
@@ -83,8 +79,6 @@ export enum Cta861DataBlockTagCode {
   /** Tag code value 7 (meaning defined by CTA-861). */
   tag_7 = 7,
 }
-
-export type Cta861DataBlockTagKind = keyof typeof Cta861DataBlockTagCode;
 
 /**
  * Parse one CTA DisplayID Data Block from a byte array.
@@ -141,7 +135,6 @@ export function parseCta861DataBlock(
     );
   }
 
-  const payload = bytes.subarray(payloadStart, payloadEnd);
   const ctaBlocks = parseCta861DataBlocks(
     bytes,
     payloadStart,
@@ -179,7 +172,7 @@ export function parseCta861DataBlocks(
     }
 
     const header = bytes[p]!;
-    const tagCode = ((header >>> 5) & 0x07) as Cta861DataBlockTagCode;
+    const tagCode = (header >>> 5) & 0x07;
     const length = header & 0x1f;
 
     const descStart = p + 1;
@@ -194,8 +187,7 @@ export function parseCta861DataBlocks(
     const descriptors = bytes.subarray(descStart, descEnd);
 
     blocks.push({
-      tagCodeValue: tagCode,
-      tagCodeKind: Cta861DataBlockTagCode[tagCode] as Cta861DataBlockTagKind,
+      tagCode: enumOf(Cta861DataBlockTagCodeEnum, tagCode),
       length,
       descriptors,
       byteOffset: p,

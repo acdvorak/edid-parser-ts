@@ -4,12 +4,12 @@ import { describe, expect, it } from 'vitest';
 
 import type {
   ColorCharacteristicsBlock,
-  DisplayDeviceTechnologyKind,
+  DeviceTechnologyEnum,
   DisplayParamsBlock,
-  LuminanceInformationKind,
-  NativeColorDepthKind,
+  LuminanceInfoEnum,
+  NativeColorDepthEnum,
   ProductIdBlock,
-  ScanOrientationKind,
+  ScanOrientationEnum,
 } from '../src/parser/displayid';
 import { parseEdid } from '../src/parser/parser-core';
 import type {
@@ -22,6 +22,7 @@ import type {
   ExtendedTagDataBlock,
   VendorDataBlock,
 } from '../src/parser/parser-types';
+import type { NameOf } from '../src/util/enums';
 
 import { LG_31MU97_BYTES, SAMSUNG_ODYSSEY_G75F_BYTES } from './edid-test-data';
 
@@ -408,12 +409,12 @@ describe('DisplayID Parsing', () => {
     expect(parametersBlock.verticalImageSizeMm).toBeCloseTo(242.4, 1);
     expect(parametersBlock.nativeHorizontalPixelCount).toBe(3840);
     expect(parametersBlock.nativeVerticalPixelCount).toBe(2400);
-    expect(parametersBlock.scanOrientationKind).toBe<ScanOrientationKind>(
-      'left_to_right_top_to_bottom',
-    );
-    expect(
-      parametersBlock.luminanceInformationKind,
-    ).toBe<LuminanceInformationKind>('guidance_for_source_device');
+    expect(parametersBlock.scanOrientation.name).toBe<
+      NameOf<typeof ScanOrientationEnum>
+    >('left_to_right_top_to_bottom');
+    expect(parametersBlock.luminanceInformation.name).toBe<
+      NameOf<typeof LuminanceInfoEnum>
+    >('guidance_for_source_device');
     expect(parametersBlock.colorInformationUsesCie1976UvPrime).toBe(false);
     expect(parametersBlock.audioSpeakersIntegrated).toBe(false);
     expect(parametersBlock.nativeMaxLuminanceFullCoverage.cdM2).toBeCloseTo(
@@ -425,12 +426,12 @@ describe('DisplayID Parsing', () => {
       3,
     );
     expect(parametersBlock.nativeMinLuminance.cdM2).toBeCloseTo(0.416016, 5);
-    expect(parametersBlock.nativeColorDepthKind).toBe<NativeColorDepthKind>(
-      'bpc_10',
-    );
-    expect(
-      parametersBlock.displayDeviceTechnologyKind,
-    ).toBe<DisplayDeviceTechnologyKind>('active_matrix_lcd');
+    expect(parametersBlock.nativeColorDepth.name).toBe<
+      NameOf<typeof NativeColorDepthEnum>
+    >('bpc_10');
+    expect(parametersBlock.displayDeviceTechnology.name).toBe<
+      NameOf<typeof DeviceTechnologyEnum>
+    >('active_matrix_lcd');
     expect(parametersBlock.nativeGammaEotf.gamma).toBeCloseTo(2.2, 2);
 
     const adaptiveSyncBlock = dataBlocks.find(isAdaptiveSyncBlock);

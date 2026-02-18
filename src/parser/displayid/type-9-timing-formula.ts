@@ -1,10 +1,10 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 /**
  * @fileoverview DisplayID 2.0 spec, section 4.3: Video Timing Mode-related Data Blocks
  */
 
-import type { Stereo3dSupportEnum } from './common';
+import { type Enum, enumOf } from '../../util/enums';
+
+import { Stereo3dSupportEnum } from './common';
 
 export const DISPLAYID_TYPE_9_TIMING_FORMULA_TAG = 0x24 as const;
 
@@ -14,55 +14,57 @@ export const DISPLAYID_TYPE_9_TIMING_FORMULA_TAG = 0x24 as const;
  * Parses one block containing N 6-byte formula-based timing descriptors.
  */
 export interface Type9FormulaBasedTimingBlock {
+  blockType: 'type_9_timing_formula';
+
   /** Data block tag byte. Always 0x24. */
-  readonly tag: typeof DISPLAYID_TYPE_9_TIMING_FORMULA_TAG;
+  tag: typeof DISPLAYID_TYPE_9_TIMING_FORMULA_TAG;
 
   /** Block revision (bits 2:0 of byte 0x01). */
-  readonly revision: number;
+  revision: number;
 
   /** Payload length in bytes (byte 0x02). */
-  readonly payloadLength: number;
+  payloadLength: number;
 
   /** Formula-based timing descriptors in priority order. */
-  readonly descriptors: readonly Type9FormulaBasedTimingDescriptor[];
+  descriptors: Type9FormulaBasedTimingDescriptor[];
 }
 
 /** Formula/algorithm selector (descriptor byte 0, bits 2:0). */
-export enum TimingFormulaAlgorithm {
+export enum TimingFormulaAlgorithmEnum {
   /** CVT v1.2+ standard blanking. */
-  Cvt12OrHigherStandardBlanking = 0b000,
+  cvt12_or_higher_standard_blanking = 0b000,
   /** CVT v1.1+ reduced blanking. */
-  Cvt11OrHigherReducedBlanking = 0b001,
+  cvt11_or_higher_reduced_blanking = 0b001,
   /** CVT v1.2+ reduced blanking. */
-  Cvt12OrHigherReducedBlanking = 0b010,
+  cvt12_or_higher_reduced_blanking = 0b010,
 }
 
 /** One 6-byte Type IX formula-based timing descriptor. */
 export interface Type9FormulaBasedTimingDescriptor {
   /** Timing formula/algorithm. */
-  readonly algorithm: TimingFormulaAlgorithm | number;
+  algorithm: Enum<typeof TimingFormulaAlgorithmEnum>;
 
   /** True if refreshRate * (1000/1001) is supported (descriptor byte 0, bit 4). */
-  readonly supportsVideoOptimizedRefreshRate: boolean;
+  supportsVideoOptimizedRefreshRate: boolean;
 
   /** 3D stereo support field. */
-  readonly stereo3dSupport: Stereo3dSupportEnum;
+  stereo3dSupport: Enum<typeof Stereo3dSupportEnum>;
 
   /** Horizontal active image pixels (bytes 1-2, little-endian). */
-  readonly horizontalActivePixels: number;
+  horizontalActivePixels: number;
 
   /** Vertical active image lines (bytes 3-4, little-endian). */
-  readonly verticalActiveLines: number;
+  verticalActiveLines: number;
 
   /**
    * Refresh rate in Hz (byte 5).
    *
    * Spec allows 1..256 Hz encoded as 0x00..0xFF. This parser maps 0x00 to 256.
    */
-  readonly refreshRateHz: number;
+  refreshRateHz: number;
 
   /** Raw refresh rate byte value (0x00..0xFF). */
-  readonly refreshRateRaw: number;
+  refreshRateRaw: number;
 }
 
 /** Parse a little-endian 16-bit value. */
@@ -86,9 +88,9 @@ function parseType9FormulaBasedTimingDescriptor(
   const refreshRateHz = refreshRateRaw === 0 ? 256 : refreshRateRaw;
 
   return {
-    algorithm,
+    algorithm: enumOf(TimingFormulaAlgorithmEnum, algorithm),
     supportsVideoOptimizedRefreshRate,
-    stereo3dSupport,
+    stereo3dSupport: enumOf(Stereo3dSupportEnum, stereo3dSupport),
     horizontalActivePixels: hActive,
     verticalActiveLines: vActive,
     refreshRateHz,
@@ -132,6 +134,7 @@ export function parseType9FormulaBasedTimingBlock(
   }
 
   return {
+    blockType: 'type_9_timing_formula',
     tag: DISPLAYID_TYPE_9_TIMING_FORMULA_TAG,
     revision,
     payloadLength,
