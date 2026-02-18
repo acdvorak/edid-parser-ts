@@ -115,23 +115,23 @@ export function parseType1DetailedTimingDescriptor(
   const flagsByte = bytes[offset + 3]!;
   const flags = parseType1Flags(flagsByte);
 
-  const hActivePx = u16le(bytes, offset + 4);
-  const hBlankPx = u16le(bytes, offset + 6);
+  const hActivePx = u16le(bytes, offset + 4) + 1;
+  const hBlankPx = u16le(bytes, offset + 6) + 1;
 
   const hOffsetWord = u16le(bytes, offset + 8);
   const hSyncPolarity = parsePolarityBit((hOffsetWord >>> 15) & 0x1);
-  const hFrontPorchPx = hOffsetWord & 0x7fff;
+  const hFrontPorchPx = (hOffsetWord & 0x7fff) + 1;
 
-  const hSyncWidthPx = u16le(bytes, offset + 10) & 0x7fff;
+  const hSyncWidthPx = (u16le(bytes, offset + 10) & 0x7fff) + 1;
 
-  const vActiveLines = u16le(bytes, offset + 12);
-  const vBlankLines = u16le(bytes, offset + 14);
+  const vActiveLines = u16le(bytes, offset + 12) + 1;
+  const vBlankLines = u16le(bytes, offset + 14) + 1;
 
   const vOffsetWord = u16le(bytes, offset + 16);
   const vSyncPolarity = parsePolarityBit((vOffsetWord >>> 15) & 0x1);
-  const vFrontPorchLines = vOffsetWord & 0x7fff;
+  const vFrontPorchLines = (vOffsetWord & 0x7fff) + 1;
 
-  const vSyncWidthLines = u16le(bytes, offset + 18) & 0x7fff;
+  const vSyncWidthLines = (u16le(bytes, offset + 18) & 0x7fff) + 1;
 
   return {
     pixelClockMPps,

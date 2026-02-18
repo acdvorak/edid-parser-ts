@@ -7,7 +7,8 @@ import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
 import { parseEdid } from '../src/parser/parser-core';
-import type { ParsedEdid } from '../src/parser/parser-types';
+import type { ParsedEdid, ParsedEdidWarning } from '../src/parser/parser-types';
+import { nukeBytes } from '../src/util/bytes';
 
 import {
   APPLE_TB27_BYTES,
@@ -115,12 +116,23 @@ describe('EDID Parser - ACD Test Data', () => {
             isChecksumValid: true,
           },
           {
-            // TODO: Add comprehensive parser support for DisplayID 1.3, 2.0,
-            // and 2.1.
-            extensionType: 'unknown',
+            extensionType: 'displayid',
             isChecksumValid: true,
+            displayId: {
+              payloadLength: 121,
+              headerByte3: 0,
+              extensionCount: 0,
+              displayProductTypeCode: 0,
+              displayProductTypeLabel: 'no_product_type',
+            },
           },
         ],
+      });
+
+      expect(parsed.warnings).toHaveLength(1);
+      expect(parsed.warnings[0]).toMatchObject<PartialDeep<ParsedEdidWarning>>({
+        code: 'extension_count_mismatch',
+        detail: { expected: 1, actual: 3 },
       });
     });
   });
