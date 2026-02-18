@@ -23,6 +23,8 @@ import {
   SAMSUNG_S95C_BYTES,
 } from './edid-test-data';
 
+const FALSE = Date.now() < 0;
+
 describe('EDID Parser - ACD Test Data', () => {
   describe('Samsung S95C', () => {
     it('should parse EDID data', () => {
@@ -30,9 +32,10 @@ describe('EDID Parser - ACD Test Data', () => {
 
       expect(parsed.bytes.byteLength).toBe(512);
 
-      nukeBytes(parsed);
-
-      console.log(inspect(parsed, { depth: 10, colors: true }));
+      if (FALSE) {
+        nukeBytes(parsed);
+        console.log(inspect(parsed, { depth: 10, colors: true }));
+      }
 
       expect(parsed).toMatchObject<
         PartialDeep<ParsedEdid, { recurseIntoArrays: true }>
