@@ -123,27 +123,29 @@ function parseType7DetailedTimingDescriptor(
   const stereo3dSupport = ((opts >> 5) & 0b11) as Stereo3dSupportEnum;
   const isPreferred = (opts & 0b1000_0000) !== 0;
 
-  const hActive = u16le(bytes, offset + 4);
-  const hBlank = u16le(bytes, offset + 6);
+  const hActive = u16le(bytes, offset + 4) + 1;
+  const hBlank = u16le(bytes, offset + 6) + 1;
 
   const hFrontPorchLow = bytes[offset + 8]!;
   const hFrontPorchHigh7 = bytes[offset + 9]! & 0x7f;
-  const horizontalFrontPorchPixels = (hFrontPorchHigh7 << 8) | hFrontPorchLow;
+  const horizontalFrontPorchPixels =
+    ((hFrontPorchHigh7 << 8) | hFrontPorchLow) + 1;
 
   const horizontalSyncPolarityPositive = (bytes[offset + 9]! & 0x80) !== 0;
 
-  const hSyncWidth = u16le(bytes, offset + 10);
+  const hSyncWidth = u16le(bytes, offset + 10) + 1;
 
-  const vActive = u16le(bytes, offset + 12);
-  const vBlank = u16le(bytes, offset + 14);
+  const vActive = u16le(bytes, offset + 12) + 1;
+  const vBlank = u16le(bytes, offset + 14) + 1;
 
   const vFrontPorchLow = bytes[offset + 16]!;
   const vFrontPorchHigh7 = bytes[offset + 17]! & 0x7f;
-  const verticalFrontPorchLines = (vFrontPorchHigh7 << 8) | vFrontPorchLow;
+  const verticalFrontPorchLines =
+    ((vFrontPorchHigh7 << 8) | vFrontPorchLow) + 1;
 
   const verticalSyncPolarityPositive = (bytes[offset + 17]! & 0x80) !== 0;
 
-  const vSyncWidth = u16le(bytes, offset + 18);
+  const vSyncWidth = u16le(bytes, offset + 18) + 1;
 
   return {
     pixelClockKHz,

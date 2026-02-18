@@ -77,11 +77,11 @@ function parseType9FormulaTimingDescriptor(
   const supportsVideoOptimizedRefreshRate = (opts & 0b0001_0000) !== 0;
   const stereo3dSupport = ((opts >> 5) & 0b11) as Stereo3dSupportEnum;
 
-  const hActive = u16le(bytes, offset + 1);
-  const vActive = u16le(bytes, offset + 3);
+  const hActive = u16le(bytes, offset + 1) + 1;
+  const vActive = u16le(bytes, offset + 3) + 1;
 
   const refreshRateRaw = bytes[offset + 5]!;
-  const refreshRateHz = refreshRateRaw === 0 ? 256 : refreshRateRaw;
+  const refreshRateHz = refreshRateRaw + 1;
 
   return {
     algorithm: enumOf(TimingFormulaAlgorithmEnum, algorithm),

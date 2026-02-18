@@ -3,6 +3,8 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import { inspect } from 'node:util';
+
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
@@ -27,6 +29,10 @@ describe('EDID Parser - ACD Test Data', () => {
       const parsed = parseEdid(SAMSUNG_S95C_BYTES);
 
       expect(parsed.bytes.byteLength).toBe(512);
+
+      nukeBytes(parsed);
+
+      console.log(inspect(parsed, { depth: 10, colors: true }));
 
       expect(parsed).toMatchObject<
         PartialDeep<ParsedEdid, { recurseIntoArrays: true }>

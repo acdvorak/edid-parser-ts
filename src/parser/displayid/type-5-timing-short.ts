@@ -85,8 +85,8 @@ export function parseType5ShortTimingDescriptor(
 
   const options = parseType5Options(b0, b1);
 
-  const hActivePx = u16le(bytes, offset + 2);
-  const vActiveLines = u16le(bytes, offset + 4);
+  const hActivePx = u16le(bytes, offset + 2) + 1;
+  const vActiveLines = u16le(bytes, offset + 4) + 1;
 
   // Byte6: 00->FF maps to 1..256 Hz.
   const refreshRateHz = bytes[offset + 6]! + 1;

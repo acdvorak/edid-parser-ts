@@ -192,12 +192,12 @@ describe('DisplayID integration', () => {
     expect(gamingBlock0.descriptors).toHaveLength(3);
     expect(gamingBlock0.descriptors[0]).toMatchObject({
       isPreferred: true,
-      horizontalActivePixels: 5119,
-      verticalActiveLines: 2159,
-      horizontalFrontPorchPixels: 159,
-      horizontalSyncWidthPixels: 31,
-      verticalFrontPorchLines: 2,
-      verticalSyncWidthLines: 9,
+      horizontalActivePixels: 5120,
+      verticalActiveLines: 2160,
+      horizontalFrontPorchPixels: 160,
+      horizontalSyncWidthPixels: 32,
+      verticalFrontPorchLines: 3,
+      verticalSyncWidthLines: 10,
     });
     expect(desktopGamingDisplay.dataBlocks[1]).toMatchObject({
       kind: 'unknown_displayid_block',
@@ -224,12 +224,12 @@ describe('DisplayID integration', () => {
     });
     expect(genericBlock0.descriptors).toHaveLength(4);
     expect(genericBlock0.descriptors[0]).toMatchObject({
-      horizontalActivePixels: 1919,
-      verticalActiveLines: 1079,
+      horizontalActivePixels: 1920,
+      verticalActiveLines: 1080,
     });
     expect(genericBlock0.descriptors[2]).toMatchObject({
-      horizontalActivePixels: 3439,
-      verticalActiveLines: 1439,
+      horizontalActivePixels: 3440,
+      verticalActiveLines: 1440,
     });
   });
 });

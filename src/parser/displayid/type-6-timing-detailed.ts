@@ -104,14 +104,14 @@ export function parseType6DetailedTimingDescriptor(
   const hActiveLow = bytes[offset + 3]!;
   const b4 = bytes[offset + 4]!;
   const hActiveHigh6 = b4 & 0x3f;
-  const hActivePx = hActiveLow | (hActiveHigh6 << 8);
+  const hActivePx = (hActiveLow | (hActiveHigh6 << 8)) + 1;
   const hSyncPolarity = parsePolarityBit((b4 >>> 7) & 0x1);
 
   // Vertical active: 14 bits across bytes 5 and 6 low 6 bits.
   const vActiveLow = bytes[offset + 5]!;
   const b6 = bytes[offset + 6]!;
   const vActiveHigh6 = b6 & 0x3f;
-  const vActiveLines = vActiveLow | (vActiveHigh6 << 8);
+  const vActiveLines = (vActiveLow | (vActiveHigh6 << 8)) + 1;
   const vSyncPolarity = parsePolarityBit((b6 >>> 7) & 0x1);
 
   // Horizontal blank: 12 bits (byte7 low + byte9 high nibble).
@@ -120,8 +120,8 @@ export function parseType6DetailedTimingDescriptor(
   const b9 = bytes[offset + 9]!;
   const hBlankHigh4 = (b9 >> 4) & 0x0f;
   const hOffsetHigh4 = b9 & 0x0f;
-  const hBlankPx = hBlankLow | (hBlankHigh4 << 8);
-  const hFrontPorchPx = hOffsetLow | (hOffsetHigh4 << 8);
+  const hBlankPx = (hBlankLow | (hBlankHigh4 << 8)) + 1;
+  const hFrontPorchPx = (hOffsetLow | (hOffsetHigh4 << 8)) + 1;
 
   // 00->FF maps to 1..256 for these fields.
   const hSyncWidthPx = bytes[offset + 10]! + 1;
