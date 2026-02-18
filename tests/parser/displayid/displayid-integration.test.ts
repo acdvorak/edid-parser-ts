@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-non-null-assertion */
-
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
