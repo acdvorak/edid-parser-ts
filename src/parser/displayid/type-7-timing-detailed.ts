@@ -30,7 +30,7 @@ export enum Type7AspectRatio {
   /** 1:1 */
   ar_1_1 = 0x0,
   /** 5:4 */
-  ar_5_2 = 0x1,
+  ar_5_4 = 0x1,
   /** 4:3 */
   ar_4_3 = 0x2,
   /** 15:9 */

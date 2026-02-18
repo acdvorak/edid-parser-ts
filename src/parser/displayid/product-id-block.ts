@@ -239,9 +239,14 @@ function parseProductIdBlockImpl(
   const yearRaw = bytes[offYear]!;
 
   const manufacture: ManufactureInfo = ((): ManufactureInfo => {
+    const isValidYearValue = yearRaw >= 0x0f;
+
     if (weekRaw === 0x00) {
       // No week specified; year may still be 0 (unused) or a year offset
       if (yearRaw === 0x00) {
+        return { kind: 'unspecified' };
+      }
+      if (!isValidYearValue) {
         return { kind: 'unspecified' };
       }
       return {
@@ -252,7 +257,7 @@ function parseProductIdBlockImpl(
 
     if (weekRaw === 0xff) {
       // Model year specified in 0x0D
-      if (yearRaw === 0x00) {
+      if (!isValidYearValue) {
         // Odd, but keep it safe
         return { kind: 'model-year' };
       }
@@ -264,7 +269,7 @@ function parseProductIdBlockImpl(
 
     // 0x01..0x34 are valid weeks (1..52)
     if (weekRaw >= 0x01 && weekRaw <= 0x34) {
-      if (yearRaw === 0x00) {
+      if (!isValidYearValue) {
         return {
           kind: 'manufacture-date',
           weekOfManufacture: weekRaw,

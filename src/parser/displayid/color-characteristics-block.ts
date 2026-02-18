@@ -26,7 +26,7 @@ export interface ColorCharacteristicsBlock extends DisplayIdBlockBase {
   /**
    * Transfer characteristic block association id (bits 5-3 of byte 1).
    * - 0 means no association
-   * - 1..15 means a corresponding Transfer Characteristic block is required
+   * - 1..7 means a corresponding Transfer Characteristic block is required
    */
   transferCharacteristicId: number;
 

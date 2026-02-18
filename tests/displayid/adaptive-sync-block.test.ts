@@ -15,8 +15,7 @@ describe('parseAdaptiveBlock', () => {
     const bytes = new Uint8Array([
       DISPLAYID_ADAPTIVE_SYNC_TAG,
       AdaptiveSyncBlockRevision.rev_0,
-      5,
-      2,
+      12,
 
       0x37,
       0x04,
@@ -70,7 +69,7 @@ describe('parseAdaptiveBlock', () => {
   });
 
   it('throws on invalid tag', () => {
-    const bytes = new Uint8Array([0x00, 0x00, 0x05, 0x01, 0, 0, 0, 0, 0, 0]);
+    const bytes = new Uint8Array([0x00, 0x00, 0x06, 0, 0, 0, 0, 0, 0]);
 
     expect(() => parseAdaptiveSyncBlock(bytes)).toThrow(/tag mismatch/i);
   });
@@ -79,8 +78,7 @@ describe('parseAdaptiveBlock', () => {
     const bytes = new Uint8Array([
       DISPLAYID_ADAPTIVE_SYNC_TAG,
       AdaptiveSyncBlockRevision.rev_0,
-      5,
-      1,
+      6,
       0x00,
       0x00,
       0x28,

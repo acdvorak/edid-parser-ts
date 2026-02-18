@@ -143,7 +143,7 @@ export enum AdaptiveSyncVTotalModeSupportEnum {
   reserved_3 = 0b11,
 }
 
-const HEADER_LENGTH = 4;
+const HEADER_LENGTH = 3;
 const REV0_DESCRIPTOR_PAYLOAD_BYTES = 5;
 const REV0_DESCRIPTOR_LENGTH = REV0_DESCRIPTOR_PAYLOAD_BYTES + 1;
 
@@ -198,7 +198,8 @@ export function parseAdaptiveSyncBlock(bytes: Uint8Array): AdaptiveSyncBlock {
     );
   }
 
-  const revisionValue = bytes[1]! as AdaptiveSyncBlockRevision;
+  const revAndOther = bytes[1]!;
+  const revisionValue = (revAndOther & 0b111) as AdaptiveSyncBlockRevision;
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
   if (revisionValue !== AdaptiveSyncBlockRevision.rev_0) {
     throw new Error(
@@ -207,8 +208,9 @@ export function parseAdaptiveSyncBlock(bytes: Uint8Array): AdaptiveSyncBlock {
     );
   }
 
-  const payloadBytesPerDescriptor = bytes[2]!;
-  const descriptorCount = bytes[3]!;
+  const payloadBytesPerDescriptorCode = (revAndOther >> 4) & 0b111;
+  const payloadBytesPerDescriptor = 5 + payloadBytesPerDescriptorCode;
+  const payloadLengthBytes = bytes[2]!;
 
   if (payloadBytesPerDescriptor !== REV0_DESCRIPTOR_PAYLOAD_BYTES) {
     throw new Error(
@@ -216,14 +218,23 @@ export function parseAdaptiveSyncBlock(bytes: Uint8Array): AdaptiveSyncBlock {
     );
   }
 
-  if (descriptorCount < 1) {
+  const descriptorLength = payloadBytesPerDescriptor + 1;
+
+  if (payloadLengthBytes < descriptorLength) {
     throw new Error(
-      `Adaptive-Sync descriptorCount must be >= 1, got ${descriptorCount}`,
+      `Adaptive-Sync payload must include at least one descriptor (${descriptorLength} bytes), got ${payloadLengthBytes}`,
     );
   }
 
-  const descriptorLength = payloadBytesPerDescriptor + 1;
-  const expectedLength = HEADER_LENGTH + descriptorCount * descriptorLength;
+  if (payloadLengthBytes % descriptorLength !== 0) {
+    throw new Error(
+      `Adaptive-Sync payload length ${payloadLengthBytes} is not divisible by descriptor length ${descriptorLength}`,
+    );
+  }
+
+  const descriptorCount = payloadLengthBytes / descriptorLength;
+
+  const expectedLength = HEADER_LENGTH + payloadLengthBytes;
 
   if (bytes.length < expectedLength) {
     throw new RangeError(

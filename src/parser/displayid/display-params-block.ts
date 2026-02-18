@@ -308,9 +308,9 @@ export function parseDisplayParamsBlock(bytes: Uint8Array): DisplayParamsBlock {
   const nativeMinLuminance = parseLuminanceField(bytes, 0x1c);
 
   const depthAndTech = bytes[0x1e]! >>> 0;
-  const nativeColorDepth = (depthAndTech & 0x0f) as NativeColorDepthEnum;
+  const nativeColorDepth = (depthAndTech & 0x07) as NativeColorDepthEnum;
   const displayDeviceTechnology = ((depthAndTech >>> 4) &
-    0x0f) as DeviceTechnologyEnum;
+    0x07) as DeviceTechnologyEnum;
 
   const nativeGammaEotf = decodeGammaEotf(bytes[0x1f]! >>> 0);
 

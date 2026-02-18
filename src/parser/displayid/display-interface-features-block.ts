@@ -327,17 +327,38 @@ function u8(bytes: Uint8Array, index: number): number {
 function decodeColorSpaceNibble(
   n: number,
 ): SupportedInterfaceColorSpaceNibbleEnum {
-  if (n in SupportedInterfaceColorSpaceNibbleEnum) {
-    return n as SupportedInterfaceColorSpaceNibbleEnum;
+  if (
+    n === SupportedInterfaceColorSpaceNibbleEnum.not_defined ||
+    n === SupportedInterfaceColorSpaceNibbleEnum.srgb ||
+    n === SupportedInterfaceColorSpaceNibbleEnum.bt_601 ||
+    n === SupportedInterfaceColorSpaceNibbleEnum.bt_709 ||
+    n === SupportedInterfaceColorSpaceNibbleEnum.adobe_rgb ||
+    n === SupportedInterfaceColorSpaceNibbleEnum.dci_p3 ||
+    n === SupportedInterfaceColorSpaceNibbleEnum.bt_2020 ||
+    n === SupportedInterfaceColorSpaceNibbleEnum.custom
+  ) {
+    return n;
   }
-  return SupportedInterfaceColorSpaceNibbleEnum.not_defined;
+  return SupportedInterfaceColorSpaceNibbleEnum.reserved;
 }
 
 function decodeEotfNibble(n: number): SupportedInterfaceEotfNibbleEnum {
-  if (n in SupportedInterfaceEotfNibbleEnum) {
-    return n as SupportedInterfaceEotfNibbleEnum;
+  if (
+    n === SupportedInterfaceEotfNibbleEnum.not_defined ||
+    n === SupportedInterfaceEotfNibbleEnum.srgb ||
+    n === SupportedInterfaceEotfNibbleEnum.bt_601 ||
+    n === SupportedInterfaceEotfNibbleEnum.bt_1886_for_bt_709 ||
+    n === SupportedInterfaceEotfNibbleEnum.adobe_rgb ||
+    n === SupportedInterfaceEotfNibbleEnum.dci_p3 ||
+    n === SupportedInterfaceEotfNibbleEnum.bt_2020 ||
+    n === SupportedInterfaceEotfNibbleEnum.gamma_from_display_parameters ||
+    n === SupportedInterfaceEotfNibbleEnum.st_2084 ||
+    n === SupportedInterfaceEotfNibbleEnum.hlg ||
+    n === SupportedInterfaceEotfNibbleEnum.custom
+  ) {
+    return n;
   }
-  return SupportedInterfaceEotfNibbleEnum.not_defined;
+  return SupportedInterfaceEotfNibbleEnum.reserved;
 }
 
 function parseRgbOr444ColorDepthByte(
