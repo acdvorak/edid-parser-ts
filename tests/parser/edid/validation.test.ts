@@ -13,9 +13,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../src/parser/parser-core';
-import { isVendorBlock, isVideoBlock } from '../src/parser/parser-utils';
-
+import { parseEdid } from '../../../src/parser/parser-core';
+import { isVendorBlock, isVideoBlock } from '../../../src/parser/parser-utils';
 import {
   calculateChecksum,
   createFullEdidArray,
@@ -23,7 +22,7 @@ import {
   fixChecksums,
   LG_C9_4K60_HDMI21_GAMING,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from './edid-test-data';
+} from '../../edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 
@@ -384,8 +383,6 @@ describe('EDID Parser Validation and Edge Cases', () => {
   });
 
   describe('Real-World Corrupted EDID Handling', () => {
-    /* eslint-disable @typescript-eslint/no-non-null-assertion */
-
     it('should handle EDIDs with flipped bits', () => {
       const samsungData = fixChecksums(SAMSUNG_Q800T_8K60_HDMI21_GAMING);
       const edidArray = createFullEdidArray(samsungData);
@@ -408,8 +405,6 @@ describe('EDID Parser Validation and Edge Cases', () => {
       const parsed = parseEdid(new Uint8Array(edidArray));
       expect(parsed.baseBlock.headerValidity).toBe('OK');
     });
-
-    /* eslint-enable @typescript-eslint/no-non-null-assertion */
 
     it('should provide meaningful error information for corrupted EDIDs', () => {
       const corruptedEdid = new Array<number>(256).fill(0xff);

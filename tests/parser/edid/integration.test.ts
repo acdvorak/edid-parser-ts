@@ -13,25 +13,24 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../src/parser/parser-core';
+import { parseEdid } from '../../../src/parser/parser-core';
 import type {
   AnyDataBlock,
   ExtendedTagDataBlock,
   ParsedEdid,
-} from '../src/parser/parser-types';
+} from '../../../src/parser/parser-types';
 import {
   isExtendedTagBlock,
   isVendorBlock,
   isVideoBlock,
-} from '../src/parser/parser-utils';
-
+} from '../../../src/parser/parser-utils';
 import {
   createFullEdidArray,
   FAKE_ACER_8K120_GAMING,
   fixChecksums,
   LG_C9_4K60_HDMI21_GAMING,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from './edid-test-data';
+} from '../../edid-test-data';
 
 function getDataBlocks(parsed: ParsedEdid): AnyDataBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(

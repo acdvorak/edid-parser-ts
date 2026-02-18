@@ -12,26 +12,25 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../src/parser/parser-core';
+import { parseEdid } from '../../../src/parser/parser-core';
 import type {
   AnyDataBlock,
   ExtendedTagDataBlock,
   ParsedEdid,
-} from '../src/parser/parser-types';
+} from '../../../src/parser/parser-types';
 import {
   isAudioBlock,
   isExtendedTagBlock,
   isSpeakerBlock,
   isVideoBlock,
-} from '../src/parser/parser-utils';
-
+} from '../../../src/parser/parser-utils';
 import {
   calculateChecksum,
   createFullEdidArray,
   FAKE_1080P60,
   fixChecksums,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from './edid-test-data';
+} from '../../edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 

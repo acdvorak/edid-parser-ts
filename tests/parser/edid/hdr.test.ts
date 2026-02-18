@@ -13,26 +13,25 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../src/parser/parser-core';
+import { parseEdid } from '../../../src/parser/parser-core';
 import type {
   AnyDataBlock,
   EotfLabel,
   ExtendedTagDataBlock,
   ParsedEdid,
-} from '../src/parser/parser-types';
+} from '../../../src/parser/parser-types';
 import {
   isExtendedTagBlock,
   isVendorBlock,
   isVideoBlock,
-} from '../src/parser/parser-utils';
-
+} from '../../../src/parser/parser-utils';
 import {
   calculateChecksum,
   createFullEdidArray,
   fixChecksums,
   LG_C9_SIMPLIFIED,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from './edid-test-data';
+} from '../../edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 

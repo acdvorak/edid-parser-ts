@@ -12,17 +12,19 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../src/parser/parser-core';
-import type { ParsedEdid, VendorDataBlock } from '../src/parser/parser-types';
-import { isVendorBlock } from '../src/parser/parser-utils';
-
+import { parseEdid } from '../../../src/parser/parser-core';
+import type {
+  ParsedEdid,
+  VendorDataBlock,
+} from '../../../src/parser/parser-types';
+import { isVendorBlock } from '../../../src/parser/parser-utils';
 import {
   calculateChecksum,
   createFullEdidArray,
   DELL_P2415Q_4K_HDMI14_PRO,
   fixChecksums,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from './edid-test-data';
+} from '../../edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 

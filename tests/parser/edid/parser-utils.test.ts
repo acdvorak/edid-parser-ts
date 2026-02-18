@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   computeDiagonalInches,
   computeDiagonalMm,
-} from '../src/parser/parser-utils';
+} from '../../../src/parser/parser-utils';
 
 describe('computeDiagonalMm', () => {
   it('computes a known real-world display diagonal in millimeters', () => {
