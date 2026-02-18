@@ -1,11 +1,11 @@
 import { describe, expect, it } from 'vitest';
 
-import { HWDATA_VENDOR_MAP } from '../gen/vids/hwdata-const';
-import { LANSWEEPER_VENDOR_MAP } from '../gen/vids/lansweeper-const';
-import { LINUXHW_VENDOR_MAP } from '../gen/vids/linuxhw-const';
-import type { EdidVendorId } from '../gen/vids/merged-vid-types';
-import { getVendorInfo } from '../src/vendor/get-vendor-info';
-import { NOTABLE_VENDORS } from '../src/vendor/notable-const-internal';
+import { HWDATA_VENDOR_MAP } from '../../gen/vids/hwdata-const';
+import { LANSWEEPER_VENDOR_MAP } from '../../gen/vids/lansweeper-const';
+import { LINUXHW_VENDOR_MAP } from '../../gen/vids/linuxhw-const';
+import type { EdidVendorId } from '../../src';
+import { getVendorInfo } from '../../src';
+import { NOTABLE_VENDORS } from '../../src/vendor/notable-const-internal';
 
 const NOTABLE_VENDOR_IDS = new Set<string>(
   NOTABLE_VENDORS.map((vendor) => vendor.vid),
