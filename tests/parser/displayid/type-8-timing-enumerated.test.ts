@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_TYPE_8_ENUMERATED_TIMING_TAG,
   parseType8EnumeratedTimingBlock,
-} from '../../../src/parser/displayid';
+} from '#src/parser/displayid';
 
 describe('parseType8EnumeratedTimingBlock', () => {
   it('parses one-byte timing code list', () => {

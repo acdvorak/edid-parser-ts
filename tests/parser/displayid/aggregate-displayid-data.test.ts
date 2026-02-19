@@ -1,16 +1,16 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
-import type { AnyDisplayIdBlock } from '../../../src/parser/displayid';
+import type { AnyDisplayIdBlock } from '#src/parser/displayid';
 import {
   aggregateDisplayIdData,
   type AggregateTiming,
-} from '../../../src/parser/displayid/aggregate-displayid-data';
+} from '#src/parser/displayid/aggregate-displayid-data';
 import type {
   DisplayIdExtensionData,
   ParsedEdid,
   ParsedExtensionBlock,
-} from '../../../src/parser/edid';
+} from '#src/parser/edid';
 
 function asDataBlock(
   value: PartialDeep<AnyDisplayIdBlock, { recurseIntoArrays: true }>,

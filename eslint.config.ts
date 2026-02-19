@@ -159,6 +159,8 @@ export default defineConfig([
             ['^node:', '^\\u0000'],
             // External packages
             ['^@?[\\w-]'],
+            // Internal import path aliases
+            ['^#'],
             // Parent imports (../)
             ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
             // Sibling imports (./)

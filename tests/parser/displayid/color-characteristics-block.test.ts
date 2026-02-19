@@ -5,7 +5,7 @@ import {
   ColorProductionMode,
   DISPLAYID_COLOR_CHARACTERISTICS_TAG,
   parseColorCharacteristicsBlock,
-} from '../../../src/parser/displayid';
+} from '#src/parser/displayid';
 
 describe('parseColorCharacteristicsBlock', () => {
   it('parses explicit primaries and white points in xy mode', () => {

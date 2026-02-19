@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_DISPLAY_INTERFACE_DATA_TAG,
   parseDisplayInterfaceBlock,
-} from '../../../src/parser/displayid';
+} from '#src/parser/displayid';
 
 describe('parseDisplayInterfaceBlock', () => {
   it('parses LVDS interface attributes and depth bitfields', () => {

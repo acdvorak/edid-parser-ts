@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG,
   parseDisplayInterfaceFeaturesBlock,
-} from '../../../src/parser/displayid';
+} from '#src/parser/displayid';
 
 describe('parseDisplayInterfaceFeaturesBlock', () => {
   it('parses color depths, audio rates, and additional color space/eotf combinations', () => {

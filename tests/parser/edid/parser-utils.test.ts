@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   computeDiagonalInches,
   computeDiagonalMm,
-} from '../../../src/parser/edid/edid-parser-utils-internal';
+} from '#src/parser/edid/edid-parser-utils-internal';
 
 describe('computeDiagonalMm', () => {
   it('computes a known real-world display diagonal in millimeters', () => {

@@ -25,6 +25,10 @@
     "declarationMap": true,
     "sourceMap": true,
     "types": ["node"],
+    "paths": {
+      "#src/*": ["./src/*", "./vids/*"],
+      "#tests/*": ["./tests/*"],
+    },
   },
   "exclude": ["node_modules", "dist", "out"],
 }

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { normalizeCompanySuffixes, sanitizeName } from '../../src/util/names';
+import { normalizeCompanySuffixes, sanitizeName } from '#src/util/names';
 
 describe('names utils', () => {
   describe('normalizeCompanySuffixes', () => {

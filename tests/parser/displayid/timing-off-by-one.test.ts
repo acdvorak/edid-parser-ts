@@ -3,19 +3,19 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
   parseType5ShortTimingBlock,
-} from '../../../src/parser/displayid/type-5-timing-short';
+} from '#src/parser/displayid/type-5-timing-short';
 import {
   DISPLAYID_TYPE_6_DETAILED_TIMING_TAG,
   parseType6DetailedTimingBlock,
-} from '../../../src/parser/displayid/type-6-timing-detailed';
+} from '#src/parser/displayid/type-6-timing-detailed';
 import {
   DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
   parseType7DetailedTimingBlock,
-} from '../../../src/parser/displayid/type-7-timing-detailed';
+} from '#src/parser/displayid/type-7-timing-detailed';
 import {
   DISPLAYID_TYPE_9_FORMULA_TIMING_TAG,
   parseType9FormulaTimingBlock,
-} from '../../../src/parser/displayid/type-9-timing-formula';
+} from '#src/parser/displayid/type-9-timing-formula';
 
 describe('DisplayID timing 1-based field decoding', () => {
   it('decodes Type V 00 00h active dimensions as 1', () => {

@@ -12,12 +12,10 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { isVendorBlock } from '../../../src/parser/edid/edid-parser-utils-internal';
-import type {
-  Cta861VendorBlock,
-  ParsedEdid,
-} from '../../../src/parser/edid/index';
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
+import { isVendorBlock } from '#src/parser/edid/edid-parser-utils-internal';
+import type { Cta861VendorBlock, ParsedEdid } from '#src/parser/edid/index';
+import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   calculateChecksum,
   createFullEdidArray,

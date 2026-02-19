@@ -8,9 +8,9 @@ import { inspect } from 'node:util';
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
-import type { ParsedEdid, ParsedEdidWarning } from '../src/parser/edid';
-import { parseEdid } from '../src/parser/edid/parse-edid';
-import { nukeBytes } from '../src/util/bytes';
+import type { ParsedEdid, ParsedEdidWarning } from '#src/parser/edid';
+import { parseEdid } from '#src/parser/edid/parse-edid';
+import { nukeBytes } from '#src/util/bytes';
 
 import {
   APPLE_TB27_BYTES,

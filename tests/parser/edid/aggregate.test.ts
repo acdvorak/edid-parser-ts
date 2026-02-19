@@ -4,7 +4,8 @@ import { describe, expect, it } from 'vitest';
 import type {
   AggregateChromaticity,
   AggregateDisplayIdData,
-} from '../../../src/parser/displayid/aggregate-displayid-data';
+} from '#src/parser/displayid/aggregate-displayid-data';
+
 import {
   type EdidDumpRelativeFilePath,
   loadEdidDump,

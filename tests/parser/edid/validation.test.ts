@@ -16,8 +16,9 @@ import { describe, expect, it } from 'vitest';
 import {
   isVendorBlock,
   isVideoBlock,
-} from '../../../src/parser/edid/edid-parser-utils-internal';
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
+} from '#src/parser/edid/edid-parser-utils-internal';
+import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   calculateChecksum,
   createFullEdidArray,

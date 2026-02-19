@@ -12,7 +12,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
+import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   createFullEdidArray,
   DELL_P2415Q_4K_HDMI14_PRO,

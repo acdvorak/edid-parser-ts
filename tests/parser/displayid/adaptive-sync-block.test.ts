@@ -3,12 +3,12 @@ import { describe, expect, it } from 'vitest';
 import type {
   AdaptiveSyncRangeTypeEnum,
   AdaptiveSyncVTotalModeSupportEnum,
-} from '../../../src/parser/displayid/adaptive-sync-block';
+} from '#src/parser/displayid/adaptive-sync-block';
 import {
   AdaptiveSyncBlockRevision,
   DISPLAYID_ADAPTIVE_SYNC_TAG,
   parseAdaptiveSyncBlock,
-} from '../../../src/parser/displayid/adaptive-sync-block';
+} from '#src/parser/displayid/adaptive-sync-block';
 
 describe('parseAdaptiveSyncBlock', () => {
   it('parses a revision 0 block with two descriptors', () => {

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { liposuction } from '../../src/util/liposuction';
+import { liposuction } from '#src/util/liposuction';
 
 describe('liposuction', () => {
   it('prunes nested empty objects while preserving non-empty siblings', () => {

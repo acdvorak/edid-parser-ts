@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_TYPE_9_FORMULA_TIMING_TAG,
   parseType9FormulaTimingBlock,
-} from '../../../src/parser/displayid';
+} from '#src/parser/displayid';
 
 describe('parseType9FormulaTimingBlock', () => {
   it('parses one type ix formula descriptor', () => {

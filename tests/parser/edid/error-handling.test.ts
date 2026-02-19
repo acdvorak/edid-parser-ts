@@ -13,9 +13,10 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
+import { isVendorBlock } from '#src/parser/edid/edid-parser-utils-internal';
+import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import type { EdidVendorId, EdidVendorName, ParsedEdid } from '../../../src';
-import { isVendorBlock } from '../../../src/parser/edid/edid-parser-utils-internal';
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
 import {
   calculateChecksum,
   createFullEdidArray,

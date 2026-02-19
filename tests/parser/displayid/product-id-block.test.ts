@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
   DISPLAYID_PRODUCT_ID_TAG,
   parseProductIdBlock,
-} from '../../../src/parser/displayid';
+} from '#src/parser/displayid';
 
 describe('parseProductIdBlock', () => {
   it('parses product id, manufacture date, serial, and name', () => {

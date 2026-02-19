@@ -16,14 +16,15 @@ import type {
   AnyCta861DataBlock,
   Cta861ExtendedTagBlock,
   ParsedEdid,
-} from '../../../src/parser/edid';
+} from '#src/parser/edid';
 import {
   isAudioBlock,
   isExtendedTagBlock,
   isSpeakerBlock,
   isVideoBlock,
-} from '../../../src/parser/edid/edid-parser-utils-internal';
-import { parseEdid } from '../../../src/parser/edid/parse-edid';
+} from '#src/parser/edid/edid-parser-utils-internal';
+import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   calculateChecksum,
   createFullEdidArray,
