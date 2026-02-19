@@ -4,7 +4,7 @@
  * @see https://vesa.org/wp-content/uploads/2023/11/VESA-October-2023-Seoul-Workshop-Presentations.pdf
  */
 
-import { type Enum, enumOf } from '../../util/enums';
+import { type Enum, enumOf } from '#src/util/enums';
 
 import type { DisplayIdBlockBase } from './common';
 

@@ -9,9 +9,10 @@
 
 import type { Entries } from 'type-fest';
 
-import type { EdidVendorId } from '../../../gen/vids/merged-vid-types';
-import { ascending } from '../../util/sort';
-import { isTruthy } from '../../util/truthy';
+import { ascending } from '#src/util/sort';
+import { isTruthy } from '#src/util/truthy';
+import type { EdidVendorId } from '#src/vids/merged-vid-types';
+
 import { getVendorInfo } from '../../vendor/get-vendor-info';
 import { aggregateDisplayIdData } from '../displayid/aggregate-displayid-data';
 import type * as DisplayId from '../displayid/index';

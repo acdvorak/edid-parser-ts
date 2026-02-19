@@ -2,8 +2,8 @@
  * @fileoverview DisplayID 1.3 spec, section 4.3: Color Characteristics Data Block
  */
 
-import { type Enum, enumOf } from '../../util/enums';
-import { readU8 } from '../edid/edid-parser-utils-internal';
+import { readU8 } from '#src/parser/edid/edid-parser-utils-internal';
+import { type Enum, enumOf } from '#src/util/enums';
 
 import type { DisplayIdBlockBase } from './common';
 

@@ -2,7 +2,7 @@
  * @fileoverview DisplayID 2.0 spec, section 4.5: Display Interface Features Data Block
  */
 
-import { type Enum, enumOf } from '../../util/enums';
+import { type Enum, enumOf } from '#src/util/enums';
 
 import type { DisplayIdBlockBase } from './common';
 

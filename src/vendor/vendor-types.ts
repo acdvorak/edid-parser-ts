@@ -1,17 +1,14 @@
-import type { AcdVendorName } from '../../gen/vids/acd-types';
-import type { HwdataVendorName } from '../../gen/vids/hwdata-types';
-import type { LansweeperVendorName } from '../../gen/vids/lansweeper-types';
-import type { LinuxhwVendorName } from '../../gen/vids/linuxhw-types';
-import type {
-  EdidVendorId,
-  EdidVendorName,
-} from '../../gen/vids/merged-vid-types';
+import type { AcdVendorName } from '#src/vids/acd-types';
+import type { HwdataVendorName } from '#src/vids/hwdata-types';
+import type { LansweeperVendorName } from '#src/vids/lansweeper-types';
+import type { LinuxhwVendorName } from '#src/vids/linuxhw-types';
+import type { EdidVendorId, EdidVendorName } from '#src/vids/merged-vid-types';
 
-export type * from '../../gen/vids/acd-types';
-export type * from '../../gen/vids/hwdata-types';
-export type * from '../../gen/vids/lansweeper-types';
-export type * from '../../gen/vids/linuxhw-types';
-export type * from '../../gen/vids/merged-vid-types';
+export type * from '#src/vids/acd-types';
+export type * from '#src/vids/hwdata-types';
+export type * from '#src/vids/lansweeper-types';
+export type * from '#src/vids/linuxhw-types';
+export type * from '#src/vids/merged-vid-types';
 
 export interface VendorInfo {
   /**

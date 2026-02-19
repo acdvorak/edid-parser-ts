@@ -7,7 +7,7 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import { isTruthy } from '../../util/truthy';
+import { isTruthy } from '#src/util/truthy';
 
 import type {
   AnyCta861DataBlock,

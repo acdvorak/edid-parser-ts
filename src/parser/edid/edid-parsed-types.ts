@@ -3,7 +3,8 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { EdidVendorId } from '../../../gen/vids/merged-vid-types';
+import type { EdidVendorId } from '#src/vids/merged-vid-types';
+
 import type { VendorInfo } from '../../vendor/vendor-types';
 import type { AggregateDisplayIdData } from '../displayid/aggregate-displayid-data';
 import type * as DisplayId from '../displayid/index';

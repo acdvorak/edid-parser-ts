@@ -1,25 +1,17 @@
-/* eslint-disable @typescript-eslint/no-unnecessary-condition */
-
-import type { AcdVendorName } from '../../gen/vids/acd-types';
-import { HWDATA_VENDOR_MAP } from '../../gen/vids/hwdata-const';
-import type {
-  HwdataVendorId,
-  HwdataVendorName,
-} from '../../gen/vids/hwdata-types';
-import { LANSWEEPER_VENDOR_MAP } from '../../gen/vids/lansweeper-const';
+import type { AcdVendorName } from '#src/vids/acd-types';
+import { HWDATA_VENDOR_MAP } from '#src/vids/hwdata-const';
+import type { HwdataVendorId, HwdataVendorName } from '#src/vids/hwdata-types';
+import { LANSWEEPER_VENDOR_MAP } from '#src/vids/lansweeper-const';
 import type {
   LansweeperVendorId,
   LansweeperVendorName,
-} from '../../gen/vids/lansweeper-types';
-import { LINUXHW_VENDOR_MAP } from '../../gen/vids/linuxhw-const';
+} from '#src/vids/lansweeper-types';
+import { LINUXHW_VENDOR_MAP } from '#src/vids/linuxhw-const';
 import type {
   LinuxhwVendorId,
   LinuxhwVendorName,
-} from '../../gen/vids/linuxhw-types';
-import type {
-  EdidVendorId,
-  EdidVendorName,
-} from '../../gen/vids/merged-vid-types';
+} from '#src/vids/linuxhw-types';
+import type { EdidVendorId, EdidVendorName } from '#src/vids/merged-vid-types';
 
 import { NOTABLE_VENDORS } from './notable-const-internal';
 import type { VendorInfo } from './vendor-types';

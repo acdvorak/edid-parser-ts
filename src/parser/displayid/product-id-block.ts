@@ -2,7 +2,10 @@
  * @fileoverview DisplayID 2.0 spec, section 4.1: Product Identification Data Block
  */
 
-import { readU16LE, readU32LE } from '../edid/edid-parser-utils-internal';
+import {
+  readU16LE,
+  readU32LE,
+} from '#src/parser/edid/edid-parser-utils-internal';
 
 import type { DisplayIdBlockBase } from './common';
 

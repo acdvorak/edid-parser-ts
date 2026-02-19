@@ -1,4 +1,4 @@
-import { type Enum, enumOf } from '../../util/enums';
+import { type Enum, enumOf } from '#src/util/enums';
 
 import type { DisplayIdBlockBase, Stereo3dSupportEnum } from './common';
 
