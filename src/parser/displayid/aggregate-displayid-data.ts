@@ -6,6 +6,7 @@ import type {
   ParsedEdid,
   ParsedExtensionBlock,
 } from '#src/parser/edid/index';
+import type { EnumLike } from '#src/util/enums';
 import { liposuction } from '#src/util/liposuction';
 import { ascending } from '#src/util/sort';
 
@@ -27,41 +28,39 @@ import type { Type1AspectRatioTagEnum } from './type-1-timing-detailed';
 import type { Type7AspectRatioEnum } from './type-7-timing-detailed';
 import type { TimingFormulaAlgorithmEnum } from './type-9-timing-formula';
 
-export type Known<T extends string> = Exclude<
-  T,
+export type KnownKey<T extends string | EnumLike | object> = Exclude<
+  T extends string ? T : keyof T,
   `reserved${string}` | `not_${string}` | `unknown${string}`
 > &
   Lowercase<string>;
 
-export type PhysicalInterfaceTypeKind = Known<
-  keyof typeof PhysicalInterfaceTypeEnum
+export type PhysicalInterfaceTypeKind = KnownKey<
+  typeof PhysicalInterfaceTypeEnum
 >;
 
-export type ContentProtectionSchemeKind = Known<
-  keyof typeof ContentProtectionSchemeEnum
+export type ContentProtectionSchemeKind = KnownKey<
+  typeof ContentProtectionSchemeEnum
 >;
 
-// TODO(acdvorak): Clarify distinction between color space, EOTF, COMBINATIONS, etc.
-export type ColorSpaceKind = Known<
-  keyof typeof SupportedInterfaceColorSpaceNibbleEnum
+export type EotfKind = KnownKey<typeof SupportedInterfaceEotfNibbleEnum>;
+
+export type ColorSpaceKind = KnownKey<
+  typeof SupportedInterfaceColorSpaceNibbleEnum
 >;
 
-export type EotfKind = Known<keyof typeof SupportedInterfaceEotfNibbleEnum>;
+export type ColorSpaceEotfComboKind =
+  KnownKey<SupportedStandardColorSpaceEotfCombination1>;
 
-export type ColorSpaceEotfComboKind = Known<
-  keyof SupportedStandardColorSpaceEotfCombination1
+export type PanelTechKind = KnownKey<typeof DeviceTechnologyEnum>;
+
+export type TimingFormulaAlgorithmKind = KnownKey<
+  typeof TimingFormulaAlgorithmEnum
 >;
 
-export type PanelTechKind = Known<keyof typeof DeviceTechnologyEnum>;
+export type Stereo3dSupportKind = KnownKey<typeof Stereo3dSupportEnum>;
 
-export type TimingFormulaAlgorithmKind = Known<
-  keyof typeof TimingFormulaAlgorithmEnum
->;
-
-export type Stereo3dSupportKind = Known<keyof typeof Stereo3dSupportEnum>;
-
-export type AspectRatioKind = Known<
-  keyof typeof Type1AspectRatioTagEnum | keyof typeof Type7AspectRatioEnum
+export type AspectRatioKind = KnownKey<
+  typeof Type1AspectRatioTagEnum | typeof Type7AspectRatioEnum
 >;
 
 export interface PhysicalInterface {
@@ -94,8 +93,8 @@ export interface AggregateHardwareInterfaceFeatures {
 
 export interface AggregateSoftwareInterfaceFeatures {
   // TODO(acdvorak): Clarify correct nomenclature and values
-  colorSpaces?: ColorSpaceKind[];
   eotfs?: EotfKind[];
+  colorSpaces?: ColorSpaceKind[];
   colorSpaceEotfCombos?: ColorSpaceEotfComboKind[];
   colorChannelBitDepths?: {
     rgb?: ColorChannelBitDepth[];
@@ -140,14 +139,14 @@ export interface AggregateDisplayParameters {
 }
 
 export interface AggregateProductId {
+  productType?: DisplayIdProductTypeLabel;
+  primaryUseCase?: DisplayIdPrimaryUseCaseLabel;
   ouiString?: string;
   manufactureYear?: number;
   manufactureWeek?: number;
   productIdCodeLe?: number;
   productNameAscii?: string;
   serialNumberLe?: number;
-  productType?: DisplayIdProductTypeLabel;
-  primaryUseCase?: DisplayIdPrimaryUseCaseLabel;
 }
 
 export interface AggregateTiming {
@@ -187,7 +186,7 @@ export interface AggregateDisplayIdData {
 
 function knownOrUndefined<T extends string>(
   value: T | undefined,
-): Known<T> | undefined {
+): KnownKey<T> | undefined {
   if (
     value === undefined ||
     value.startsWith('not_') ||
@@ -197,7 +196,7 @@ function knownOrUndefined<T extends string>(
     return undefined;
   }
 
-  return value as Known<T>;
+  return value as KnownKey<T>;
 }
 
 function toColorChannelBitDepth(
@@ -279,7 +278,7 @@ function toStereo3dSupportKind(
   value: Stereo3dSupportEnum,
 ): Stereo3dSupportKind | undefined {
   return knownOrUndefined(
-    Stereo3dSupportEnum[value] as keyof typeof Stereo3dSupportEnum | undefined,
+    Stereo3dSupportEnum[value] as Stereo3dSupportKind | undefined,
   );
 }
 

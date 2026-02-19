@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { HWDATA_VENDOR_MAP } from '#gen/vids/hwdata-const';
 import { LANSWEEPER_VENDOR_MAP } from '#gen/vids/lansweeper-const';
 import { LINUXHW_VENDOR_MAP } from '#gen/vids/linuxhw-const';
+import type { EdidVendorId } from '#gen/vids/merged-vid-types';
 
-import type { EdidVendorId } from '#src/index';
 import { getVendorInfo } from '#src/index';
 import { NOTABLE_VENDORS } from '#src/vendor/notable-vendors-internal';
 

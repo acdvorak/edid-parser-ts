@@ -15,7 +15,8 @@ import { readFile } from 'node:fs/promises';
 
 import deepmerge from 'deepmerge';
 
-import { type ParsedEdid, parseEdid } from '#src/index';
+import { parseEdid } from '#src/index';
+import type { ParsedEdid } from '#src/parser/edid';
 
 export type EdidDumpRelativeFilePath =
   `submodules/linuxhw-edid/Digital/${string}/${string}/${string}`;

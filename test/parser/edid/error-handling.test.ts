@@ -13,8 +13,10 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
-import type { EdidVendorId, EdidVendorName, ParsedEdid } from '#src/index';
+import type { EdidVendorId, EdidVendorName } from '#gen/vids/merged-vid-types';
+
 import { isVendorBlock } from '#src/parser/edid/edid-parser-utils-internal';
+import type { ParsedEdid } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
 
 import {
