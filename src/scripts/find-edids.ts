@@ -6,6 +6,10 @@ import _ from 'lodash';
 import { sortJsonc } from 'sort-jsonc';
 import type { Entries, Tagged } from 'type-fest';
 
+import {
+  type EdidDumpRelativeFilePath,
+  loadEdidDump,
+} from '../../tests/edid-test-data';
 import type {
   ProductIdBlock,
   Type1DetailedTimingDescriptor,
@@ -14,7 +18,6 @@ import type {
 } from '../parser/displayid';
 import { getDisplayIdBlocks } from '../parser/edid/edid-parser-utils-internal';
 import type { ParsedEdid } from '../parser/edid/index';
-import { parseEdid } from '../parser/edid/parse-edid';
 import { nukeBytes } from '../util/bytes';
 import { ascending } from '../util/sort';
 import { insensitive } from '../util/strings';
@@ -191,14 +194,14 @@ class DisplayIdProductVisitor implements EdidVisitor {
           case 'adaptive_sync':
             for (const desc of block.descriptors) {
               // Useful: ✅
-              appendDid(
-                'adaptive_sync.maxRefreshRateHz',
-                desc.maxRefreshRateHz,
-              );
-              appendDid(
-                'adaptive_sync.minRefreshRateHz',
-                desc.minRefreshRateHz,
-              );
+              // appendDid(
+              //   'adaptive_sync.maxRefreshRateHz',
+              //   desc.maxRefreshRateHz,
+              // );
+              // appendDid(
+              //   'adaptive_sync.minRefreshRateHz',
+              //   desc.minRefreshRateHz,
+              // );
             }
             break;
           case 'color_characteristics':
@@ -213,7 +216,7 @@ class DisplayIdProductVisitor implements EdidVisitor {
             // TODO(acdvorak): Is there anything interesting in here?
             break;
           case 'display_interface':
-            appendDid('display_interface', block);
+            // appendDid('display_interface', block);
             //
             // Useful: ✅
             //
@@ -296,8 +299,6 @@ class DisplayIdProductVisitor implements EdidVisitor {
             // appendDid('display_parameters', block);
             //
             // Useful: ✅
-            //
-            // - audioSpeakersIntegrated
             //
             // - nativeHorizontalPixelCount
             // - nativeVerticalPixelCount
@@ -401,10 +402,10 @@ class DisplayIdProductVisitor implements EdidVisitor {
         did.displayProductTypeLabel === 'extension_section'
       ) {
         // Useful (but rare) ✅
-        // dispDebugInfo.add(
-        //   'displayProductTypeLabel',
-        //   did.displayProductTypeLabel,
-        // );
+        dispDebugInfo.add(
+          'displayProductTypeLabel',
+          did.displayProductTypeLabel,
+        );
       }
 
       if (
@@ -413,7 +414,7 @@ class DisplayIdProductVisitor implements EdidVisitor {
         did.primaryUseCaseLabel === 'presentation_display'
       ) {
         // Useful (but rare) ✅
-        // dispDebugInfo.add('primaryUseCaseLabel', did.primaryUseCaseLabel);
+        dispDebugInfo.add('primaryUseCaseLabel', did.primaryUseCaseLabel);
       }
     }
 
@@ -446,67 +447,6 @@ interface FindEdidOptions {
   visitors: EdidVisitor[];
 }
 
-function getEdidBytes(textFileContent: string): Uint8Array<ArrayBuffer> {
-  const startMarker = 'edid-decode (hex):';
-  const endMarker = '----------------';
-
-  const startMarkerIndex = textFileContent.indexOf(startMarker);
-  if (startMarkerIndex === -1) {
-    return new Uint8Array(0);
-  }
-
-  const sectionStart = startMarkerIndex + startMarker.length;
-  const sectionEnd = textFileContent.indexOf(endMarker, sectionStart);
-  const end = sectionEnd === -1 ? textFileContent.length : sectionEnd;
-
-  const bytes = new Uint8Array((end - sectionStart) >>> 1);
-  let count = 0;
-
-  const hexValue = (charCode: number): number => {
-    if (charCode >= 48 && charCode <= 57) {
-      return charCode - 48;
-    }
-    const lower = charCode | 32;
-    if (lower >= 97 && lower <= 102) {
-      return lower - 87;
-    }
-    return -1;
-  };
-
-  const isHexCharCode = (charCode: number): boolean =>
-    hexValue(charCode) !== -1;
-
-  for (let i = sectionStart; i + 1 < end; i += 1) {
-    if (i > sectionStart && isHexCharCode(textFileContent.charCodeAt(i - 1))) {
-      continue;
-    }
-
-    const highNibble = hexValue(textFileContent.charCodeAt(i));
-    if (highNibble === -1) {
-      continue;
-    }
-
-    const lowNibble = hexValue(textFileContent.charCodeAt(i + 1));
-    if (lowNibble === -1) {
-      continue;
-    }
-
-    const afterIndex = i + 2;
-    if (
-      afterIndex < end &&
-      isHexCharCode(textFileContent.charCodeAt(afterIndex))
-    ) {
-      continue;
-    }
-
-    bytes[count] = (highNibble << 4) | lowNibble;
-    count += 1;
-    i += 1;
-  }
-
-  return bytes.subarray(0, count);
-}
-
 export async function findInterestingEdids(
   options: FindEdidOptions,
 ): Promise<void> {
@@ -515,26 +455,17 @@ export async function findInterestingEdids(
   const visitors = options.visitors;
 
   for await (const relativePath of glob(globPattern, { cwd })) {
-    const absolutePath = resolve(cwd, relativePath);
-
     let fileText: string;
     try {
-      const fileStat = await stat(absolutePath);
+      const fileStat = await stat(relativePath);
       if (!fileStat.isFile()) {
         continue;
       }
-
-      fileText = await readFile(absolutePath, 'utf8');
     } catch {
       continue;
     }
 
-    const edidBytes = getEdidBytes(fileText);
-    if (edidBytes.byteLength === 0) {
-      continue;
-    }
-
-    const parsed = parseEdid(edidBytes);
+    const parsed = await loadEdidDump(relativePath as EdidDumpRelativeFilePath);
 
     for (const visitor of visitors) {
       visitor.visit(parsed, relativePath as RelativeFilePath);

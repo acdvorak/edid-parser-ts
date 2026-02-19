@@ -17,8 +17,11 @@ import deepmerge from 'deepmerge';
 
 import { type ParsedEdid, parseEdid } from '../src';
 
+export type EdidDumpRelativeFilePath =
+  `submodules/linuxhw-edid/Digital/${string}/${string}/${string}`;
+
 export async function loadEdidDump(
-  edidDumpFilePath: `submodules/linuxhw-edid/Digital/${string}/${string}/${string}`,
+  edidDumpFilePath: EdidDumpRelativeFilePath,
 ): Promise<ParsedEdid> {
   const textFileContent: string = await readFile(edidDumpFilePath, 'utf8');
 

@@ -2,7 +2,10 @@ import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
 import type { AnyDisplayIdBlock } from '../../../src/parser/displayid';
-import { aggregateDisplayIdData } from '../../../src/parser/displayid/aggregate-displayid-data';
+import {
+  aggregateDisplayIdData,
+  type AggregateTiming,
+} from '../../../src/parser/displayid/aggregate-displayid-data';
 import type {
   DisplayIdExtensionData,
   ParsedEdid,
@@ -295,7 +298,6 @@ describe('aggregateDisplayIdData', () => {
       },
       displayParameters: {
         panelTechnology: 'organic_led',
-        hasIntegratedSpeakers: true,
         horizontalImageSizeMm: 700,
         verticalImageSizeMm: 390,
         nativeHorizontalPixelCount: 3840,
@@ -331,8 +333,7 @@ describe('aggregateDisplayIdData', () => {
     });
 
     expect(aggregate.timings).toHaveLength(2);
-    expect(aggregate.timings).toContainEqual({
-      aspectRatio: 4,
+    expect(aggregate.timings).toContainEqual<AggregateTiming>({
       isPreferred: true,
       isInterlaced: false,
       horizontalActivePixels: 3840,
@@ -380,8 +381,5 @@ describe('aggregateDisplayIdData', () => {
     expect(aggregate.productId).toBeUndefined();
     expect(aggregate.timings).toBeUndefined();
     expect(aggregate.adaptiveSync).toBeUndefined();
-    expect(aggregate.displayParameters).toEqual({
-      hasIntegratedSpeakers: false,
-    });
   });
 });

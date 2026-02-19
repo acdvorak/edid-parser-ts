@@ -4,6 +4,7 @@ import {
   DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
   parseType7DetailedTimingBlock,
 } from '../../../src/parser/displayid';
+import type { AspectRatioKind } from '../../../src/parser/displayid/aggregate-displayid-data';
 
 describe('parseType7DetailedTimingBlock', () => {
   it('parses one type vii detailed timing descriptor', () => {
@@ -38,7 +39,7 @@ describe('parseType7DetailedTimingBlock', () => {
 
     expect(block.revision).toBe(0);
     expect(descriptor.pixelClockKHz).toBe(600000);
-    expect(descriptor.aspectRatio).toBe(4);
+    expect(descriptor.aspectRatio.name).toBe<AspectRatioKind>('ratio_16_9');
     expect(descriptor.isInterlaced).toBe(false);
     expect(descriptor.stereo3dSupport.value).toBe(1);
     expect(descriptor.isPreferred).toBe(true);
