@@ -10,7 +10,7 @@ import {
   parseAdaptiveSyncBlock,
 } from '../../../src/parser/displayid/adaptive-sync-block';
 
-describe('parseAdaptiveBlock', () => {
+describe('parseAdaptiveSyncBlock', () => {
   it('parses a revision 0 block with two descriptors', () => {
     const bytes = new Uint8Array([
       DISPLAYID_ADAPTIVE_SYNC_TAG,
