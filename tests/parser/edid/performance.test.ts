@@ -13,7 +13,6 @@
 import { describe, expect, it } from 'vitest';
 
 import { parseEdid } from '#src/parser/edid/parse-edid';
-
 import {
   createFullEdidArray,
   DELL_P2415Q_4K_HDMI14_PRO,
@@ -22,7 +21,7 @@ import {
   fixChecksums,
   LG_C9_4K60_HDMI21_GAMING,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from '../../edid-test-data';
+} from '#tests/edid-test-data';
 
 describe('EDID Parser Performance Tests', () => {
   describe('Parsing Performance', () => {

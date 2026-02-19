@@ -15,14 +15,13 @@ import { describe, expect, it } from 'vitest';
 import { isVendorBlock } from '#src/parser/edid/edid-parser-utils-internal';
 import type { Cta861VendorBlock, ParsedEdid } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
-
 import {
   calculateChecksum,
   createFullEdidArray,
   DELL_P2415Q_4K_HDMI14_PRO,
   fixChecksums,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from '../../edid-test-data';
+} from '#tests/edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 

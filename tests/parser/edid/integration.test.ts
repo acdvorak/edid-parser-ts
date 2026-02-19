@@ -24,14 +24,13 @@ import type {
   ParsedEdid,
 } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
-
 import {
   createFullEdidArray,
   FAKE_ACER_8K120_GAMING,
   fixChecksums,
   LG_C9_4K60_HDMI21_GAMING,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from '../../edid-test-data';
+} from '#tests/edid-test-data';
 
 function getDataBlocks(parsed: ParsedEdid): AnyCta861DataBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(

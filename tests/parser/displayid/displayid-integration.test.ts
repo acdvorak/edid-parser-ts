@@ -8,13 +8,12 @@ import type {
 } from '#src/parser/displayid';
 import type { ParsedExtensionBlock } from '#src/parser/edid';
 import { parseEdid } from '#src/parser/edid/parse-edid';
-
 import {
   BOE_CQ_NE173QHM_NZ1_BYTES, // DisplayID 1.3
   BOE_NJ_NE160QDM_NYC_BYTES, // DisplayID 1.2
   LG_31MU97_BYTES, // DisplayID 1.1
   SAMSUNG_ODYSSEY_G75F_BYTES, // DisplayID 2.0
-} from '../../edid-test-data';
+} from '#tests/edid-test-data';
 
 const getDisplayIdExtensions = (bytes: Uint8Array): ParsedExtensionBlock[] => {
   return parseEdid(bytes).extensions.filter((extension) => {

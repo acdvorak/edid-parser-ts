@@ -1,14 +1,13 @@
 import { getDisplayIdBlocks } from '#src/parser/edid/edid-parser-utils-internal';
-import { liposuction } from '#src/util/liposuction';
-import { ascending } from '#src/util/sort';
-
 import type {
   ColorChannelBitDepth,
   DisplayIdPrimaryUseCaseLabel,
   DisplayIdProductTypeLabel,
   ParsedEdid,
   ParsedExtensionBlock,
-} from '../edid';
+} from '#src/parser/edid/index';
+import { liposuction } from '#src/util/liposuction';
+import { ascending } from '#src/util/sort';
 
 import { Stereo3dSupportEnum } from './common';
 import type {

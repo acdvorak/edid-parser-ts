@@ -5,7 +5,7 @@
 
 import type { ValueOf } from 'type-fest';
 
-import type * as DisplayId from '../displayid/index';
+import type * as DisplayId from '#src/parser/displayid/index';
 
 import type { ChromaticityCoordinates } from './edid-base-types';
 import type { ColorChannelBitDepth } from './edid-common-types';

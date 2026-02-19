@@ -1,4 +1,4 @@
-import { glob, readFile, stat } from 'node:fs/promises';
+import { glob, stat } from 'node:fs/promises';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -6,21 +6,21 @@ import _ from 'lodash';
 import { sortJsonc } from 'sort-jsonc';
 import type { Entries, Tagged } from 'type-fest';
 
-import {
-  type EdidDumpRelativeFilePath,
-  loadEdidDump,
-} from '../../tests/edid-test-data';
 import type {
   ProductIdBlock,
   Type1DetailedTimingDescriptor,
   Type7DetailedTimingDescriptor,
   Type9FormulaTimingDescriptor,
-} from '../parser/displayid';
-import { getDisplayIdBlocks } from '../parser/edid/edid-parser-utils-internal';
-import type { ParsedEdid } from '../parser/edid/index';
-import { nukeBytes } from '../util/bytes';
-import { ascending } from '../util/sort';
-import { insensitive } from '../util/strings';
+} from '#src/parser/displayid';
+import { getDisplayIdBlocks } from '#src/parser/edid/edid-parser-utils-internal';
+import type { ParsedEdid } from '#src/parser/edid/index';
+import { nukeBytes } from '#src/util/bytes';
+import { ascending } from '#src/util/sort';
+import { insensitive } from '#src/util/strings';
+import {
+  type EdidDumpRelativeFilePath,
+  loadEdidDump,
+} from '#tests/edid-test-data';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '../../');

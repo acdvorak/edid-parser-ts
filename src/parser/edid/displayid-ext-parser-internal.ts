@@ -5,8 +5,8 @@
 
 import { warn } from 'console';
 
-import type * as DisplayId from '../displayid/index';
-import * as displayId from '../displayid/index';
+import type * as DisplayId from '#src/parser/displayid/index';
+import * as displayId from '#src/parser/displayid/index';
 
 import type { AnyCta861DataBlock } from './cta-861-ext-types';
 import type {

@@ -25,14 +25,13 @@ import type {
   ParsedEdid,
 } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
-
 import {
   calculateChecksum,
   createFullEdidArray,
   fixChecksums,
   LG_C9_SIMPLIFIED,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from '../../edid-test-data';
+} from '#tests/edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 

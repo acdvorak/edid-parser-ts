@@ -13,17 +13,16 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
+import type { EdidVendorId, EdidVendorName, ParsedEdid } from '#src/index';
 import { isVendorBlock } from '#src/parser/edid/edid-parser-utils-internal';
 import { parseEdid } from '#src/parser/edid/parse-edid';
-
-import type { EdidVendorId, EdidVendorName, ParsedEdid } from '../../../src';
 import {
   calculateChecksum,
   createFullEdidArray,
   FAKE_1080P60,
   fixChecksums,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from '../../edid-test-data';
+} from '#tests/edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 

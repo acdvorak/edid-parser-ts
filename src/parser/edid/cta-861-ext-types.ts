@@ -5,7 +5,7 @@
 
 import type { Tagged, ValueOf } from 'type-fest';
 
-import type * as DisplayId from '../displayid/index';
+import type * as DisplayId from '#src/parser/displayid/index';
 
 /**
  * CTA-861 Short Video Descriptor (SVD).

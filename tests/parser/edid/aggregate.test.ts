@@ -5,11 +5,10 @@ import type {
   AggregateChromaticity,
   AggregateDisplayIdData,
 } from '#src/parser/displayid/aggregate-displayid-data';
-
 import {
   type EdidDumpRelativeFilePath,
   loadEdidDump,
-} from '../../edid-test-data';
+} from '#tests/edid-test-data';
 
 type DumpOne = [
   EdidDumpRelativeFilePath,

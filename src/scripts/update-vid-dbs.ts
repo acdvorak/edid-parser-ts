@@ -8,10 +8,10 @@ import * as cheerio from 'cheerio';
 import { sortJsonc } from 'sort-jsonc';
 import toTitleCase from 'titlecase';
 
-import { sanitizeName } from '../util/names';
-import { insensitive } from '../util/strings';
-import { isTruthy } from '../util/truthy';
-import { NOTABLE_VENDORS } from '../vendor/notable-const-internal';
+import { sanitizeName } from '#src/util/names';
+import { insensitive } from '#src/util/strings';
+import { isTruthy } from '#src/util/truthy';
+import { NOTABLE_VENDORS } from '#src/vendor/notable-const-internal';
 
 const __filename = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(__filename, '../../');

@@ -3,11 +3,10 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import type { AggregateDisplayIdData } from '#src/parser/displayid/aggregate-displayid-data';
+import type * as DisplayId from '#src/parser/displayid/index';
+import type { VendorInfo } from '#src/vendor/vendor-types';
 import type { EdidVendorId } from '#src/vids/merged-vid-types';
-
-import type { VendorInfo } from '../../vendor/vendor-types';
-import type { AggregateDisplayIdData } from '../displayid/aggregate-displayid-data';
-import type * as DisplayId from '../displayid/index';
 
 import type { AnyCta861DataBlock } from './cta-861-ext-types';
 import type {
