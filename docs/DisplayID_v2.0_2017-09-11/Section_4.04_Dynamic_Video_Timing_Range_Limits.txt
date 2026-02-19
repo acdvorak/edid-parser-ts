@@ -1,0 +1,55 @@
+## 4.4 Dynamic Video Timing Range Limits Data Block
+                  The Dynamic Video Timing Range Limits data block shall be used to convey the supported timing
+                  range of vertical frequencies. Any Sink device that exposes this data block shall indicate support
+                  for a seamless, continuous vertical frequency device that can support the seamless timing
+                  change for any timing that lies within the specified minimum and maximum pixel rates.
+                  Dynamic Video Timing Range Limits is an optional data block in Base sections.
+                  Table 4-22 lists the size and order of each field, with all addresses relative to the beginning of the
+                  data block.
+
+                        Table 4-22: Dynamic Video Timing Range Limits Data Block Fields
+      Offset            Bit #                                 Description/Format                             Flag    Tag
+       00h                7:0         Dynamic Video Timing Range Limits Data Block                                    ✔
+                                      Value is 25h.
+       01h         Block Revision and Other Data
+                          2:0         Block Revision
+                                      Revision ranges from 0 through 7.
+                                      000b = Revision 0 (default).
+                          7:3         RESERVED
+                                      Cleared to all 0s.
+       02h                7:0         Number of Payload Bytes in Block
+                                      09h = Data block is composed of nine payload bytes.
+                                      All other values are RESERVED.
+    05h → 03h             23:0         Minimum Pixel Clock (in kHz)
+                                      Required. Specifies the minimum pixel rate above which dynamic
+                                      video timing changes shall be supported, as per the reported scheme.
+                                      Range shall be defined as 0.001 through 16,777.216MP/s.
+                                      Value ranges from 000000h through FFFFFFh.
+    08h → 06h            23:0         Maximum Pixel Clock (in kHz)
+                                      Required. Specifies the maximum pixel rate below which dynamic
+                                      video timing changes shall be supported, as per the reported scheme.
+                                      Range shall be defined as 0.001 through 16,777.216MP/s.
+                                      Value ranges from 000000h through FFFFFFh.
+       09h                7:0         Minimum Vertical Refresh Rate
+                                      Required. Specifies the display device's minimum dynamic vertical
+                                      frequency. Vertical frequency shall be defined as follows:
+                                                  (pixel_clock / horizontal_total) / vertical_total
+                                      Range shall be defined as 0 through 255Hz.
+                                      Value ranges from 00h through FFh.
+
+
+                 Table 4-22: Dynamic Video Timing Range Limits Data Block Fields (Continued)
+      Offset            Bit #                                 Description/Format                            Flag       Tag
+       0Ah                7:0          Maximum Vertical Refresh Rate
+                                       Required. Specifies the display device's maximum dynamic
+                                       vertical frequency.
+                                       Range shall be defined as 0 through 255Hz.
+                                       Value ranges from 00h through FFh.
+       0Bh         Dynamic Video Timing Range Support Flags                                                   ✔
+                          6:0          RESERVED
+                                       Cleared to all 0s.
+                             7         Seamless Dynamic Video Timing Support
+                                       0 = Seamless Dynamic Video Timing change shall not be supported
+                                       with a fixed horizontal pixel rate and dynamic vertical blanking.
+                                       1= Seamless Dynamic Video Timing change shall be supported with
+                                       a fixed horizontal pixel rate and dynamic vertical blanking.

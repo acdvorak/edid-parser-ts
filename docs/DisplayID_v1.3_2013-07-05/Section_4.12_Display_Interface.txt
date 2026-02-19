@@ -1,0 +1,316 @@
+# 4.12 Display Interface Data Block
+
+<TABLE START>
+    Tag Code                     0Fh                   Revision                            0
+ Block Size          Fixed
+ Type Identifier           1             2                 3                4              5              6
+ Required (R)              O             R                 R                R              O              R
+ Optional (O)
+ Restrictions        No more than one Display Interface Data Block may be provided in any DisplayID structure.
+<TABLE END>
+
+The Display Interface Data Block is a required data block for product type 2, 3, 4 and 6. It provides
+information specific to the physical interface between source and sink and is defined in Table 4-51.
+
+                                Table 4-51: Display Interface Data Block
+<TABLE START>
+      Offset          Value                           Description/Format
+       00h             0Fh      DISPLAY INTERFACE DATA BLOCK                           TAG
+       01h      7 6 5 4 3 2 1 0 BLOCK Revision and Other Data
+                _ _ _ _ _ 0 0 0 REVISION '0'                                   VALUES 0 → 7
+                0 0 0 0 0 _ _ _ RESERVED
+       02h             0Ah      Number of Payload Bytes in BLOCK                         10
+       03h          DESCRIPTOR  Interface Type/Number of Links or Channels
+       04h          DESCRIPTOR  Interface version & revision number
+       05h          DESCRIPTOR  Supported Interface color depth for RGB encoding
+       06h          DESCRIPTOR  Supported Interface color depth for YCbCr 444 encoding
+       07h          DESCRIPTOR  Supported Interface color depth for YCbCr 422 encoding
+       08h          DESCRIPTOR  Supported Content Protection
+       09h          DESCRIPTOR  Content protection version & revision number
+       0Ah          DESCRIPTOR  Spread Spectrum Information
+       0Bh          DESCRIPTOR  Interface Type dependent Attribute (1)
+       0Ch          DESCRIPTOR  Interface Type dependent Attribute (2)
+<TABLE END>
+
+Note: In the case there is discrepancy between information in this block and information contained
+within the interface configuration data (e.g. DPCD for DisplayPort), the source shall use interface
+configuration data.
+
+## 4.12.1 Interface Type/Number of Links or Channels
+
+Interface Type: The first (upper) four bits of the byte defined in Table 4-52 shall contain a code, per
+Table 4-53, which identifies the type of interface used by this display on the physical port from which
+the DisplayID structure containing this block was obtained.
+
+                                        Table 4-52: Interface Type/Number of Links Format
+<TABLE START>
+   03h     7 6 5 4 3 2 1 0 INTERFACE TYPE/NUMBER OF LINKS
+            0h → Fh          Interface Type
+                     0h:1h: Number of Links
+                     2h:4h
+
+                                                 Table 4-373: Interface Type Codes
+         03h                7       6 5 4         3   2   1   0   INTERFACE TYPE/NUMBER OF LINKS
+                                   0h                             Analog (see exception below)
+                                   1h                             LVDS (generic)
+                                   2h                             TMDS (generic)
+                                   3h                             RSDS (generic)
+                                   4h                             DVI-D
+                                   5h                             DVI-I, analog section
+                                   6h                             DVI-I, digital section
+                                   7h                             HDMI-A
+                                   8h                             HDMI-B
+                                   9h                             MDDI
+                                   Ah                             DisplayPort
+                                   Bh                             Proprietary Digital Interface
+                                Ch → Fh                           RESERVED
+<TABLE END>
+
+Number of Links/Channels: The lower four bits of this byte shall contain the number of links or
+channels provided by the interface identified in the Interface Type bits, with the definition of link or
+channel per the standard specification of that interface. For example, a DVI interface may provide
+either one or two channels, as defined by the DVI specification, and therefore the permissible values for
+this field in the case of a DVI interface is either "1" or "2," even though each "channel" as defined by
+the DVI specification comprises three physical data pairs. Note that the interface type field also
+permits definition of a generic TMDS interface, in which case the number of links or channels would be
+the actual number of physical data pairs used.
+
+An exception to the above is made in the case of the Interface Type bits identifying an analog video
+interface (code 0h). In this case, the Number of Links bits are redefined to be a subtype code, which
+identifies the specific analog interface in use per Table 4-54.
+
+                                            Table 4-384: Analog Interface Sub-type Codes
+<TABLE START>
+          7    6        5       4       3    2 1 0    INTERFACE TYPE/NUMBER OF LINKS
+  03h              0h                       0h → 2h   Analog Interface Sub-type Codes
+                   0h                          0h     15HD/VGA (VESA EDDC Standard)
+                                               1h     VESA NAVI-V (15HD)
+                                               2h     VESA NAVI-D
+                                            3h → Fh   RESERVED
+<TABLE END>
+
+## 4.12.2 Interface Standard Version and Release Number
+
+This byte shall contain the version (upper four bits) and release numbers (lower four bits) of the
+specification or standard document defining the interface associated with the defined interface type as
+shown in Table 4-55.
+
+                           Table 4-395: Interface Standard Version/Release
+<TABLE START>
+   04h    7 6 5 4 3 2 1 0 INTERFACE STANDARD VERSION/RELEASE
+           0h → Fh         Interface Standard Version
+                   0h → Fh Interface Standard Revision
+<TABLE END>
+
+## 4.12.3 Supported Interface Color Depth
+
+The Supported Interface Color Depth is defined by three bytes, one for each of RGB, YCbCr 444 and
+YCbCr 422 encodings. Each byte defines the supported color depths for that particular encoding as
+shown in Table 4-56.
+
+                               Table 4-406: Supported Interface Color Depth
+<TABLE START>
+  05h      7   6   5   4   3     2   1   0   Supported Interface color depth for RGB encoding
+           0   0   _   _   _     _   _   _   Bits[7→6] : RESERVED (Set to 0)
+                                             Bit[5] : 16 bit per primary color
+           _   _   0   _   _     _   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[4] : 14 bit per primary color
+           _   _   _   0   _     _   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[3] : 12 bit per primary color
+           _   _   _   _   0     _   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[2] : 10 bit per primary color
+           _   _   _   _   _     0   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[1] : 8 bit per primary color
+           _   _   _   _   _     _   0   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[0] : 6 bit per primary color
+           _   _   _   _   _     _   _   0
+                                             0 = Not Supported, 1 = Supported
+  06h      7   6   5   4   3     2   1   0   Supported Interface color depth for YCbCr 444 encoding
+           0   0   _   _   _     _   _   _   Bits[7→6] : RESERVED (Set to 0)
+                                             Bit[5] : 16 bit per primary color
+           _   _   0   _   _     _   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[4] : 14 bit per primary color
+           _   _   _   0   _     _   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[3] : 12 bit per primary color
+           _   _   _   _   0     _   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[2] : 10 bit per primary color
+           _   _   _   _   _     0   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[1] : 8 bit per primary color
+           _   _   _   _   _     _   0   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[0] : 6 bit per primary color
+           _   _   _   _   _     _   _   0
+                                             0 = Not Supported, 1 = Supported
+  07h      7   6   5   4   3     2   1   0   Supported Interface color depth for YCbCr 422 encoding
+           0   0   0   _   _     _   _   _   Bits[7→5] : RESERVED (Set to 0)
+                                             Bit[4] : 16 bit per primary color
+           _   _   _   0   _     _   _   _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[3] : 14 bit per primary color
+           _   _   _   _   0     _   _   _
+                                             0 = Not Supported, 1 = Supported
+           _   _   _   _   _     0   _   _   Bit[2] : 12 bit per primary color
+
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[1] : 10 bit per primary color
+           _   _   _   _   _   _   0     _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[0] : 8 bit per primary color
+           _   _   _   _   _   _   _     0
+                                             0 = Not Supported, 1 = Supported
+<TABLE END>
+
+## 4.12.4 Supported Content Protection
+
+Supported Content Protection shall be a single byte which describes the content protection method
+supported by the monitor as shown in Table 4-57.
+
+                                       Table 4-417: Content Protection
+<TABLE START>
+  08h      7   6   5   4   3   2   1     0   Supported Content Protection
+           0   0   0   0   0   _   _     _   Bit[7→3] : RESERVED (Set to 0)
+                                00h →
+           _   _   _   _   _                 Bits [2→0] : Content Protection
+                                 03h
+                               0 0 0         0 = No Content Protection Support
+                               0 0 1         1 = HDCP
+           _   _   _   _   _   0 1 0         2 = DTCP
+           _   _   _   _   _   0 1 1         3 = DPCP
+                                04h →
+           _   _   _   _   _                 4 → 7 = RESERVED (Should not be used)
+                                 07h
+<TABLE END>
+
+## 4.12.5 Content Protection Standard Version and Release Number
+
+This byte, as shown in Table 4-58, shall contain the version (upper four bits) and release numbers
+(lower four bits) of the specification or standard document defining the Content Protection Scheme
+from Table 4-57. If content protection is not supported, version and revision shall be set to 0.
+
+                       Table 4-58: Content Protection Standard Version/Release
+<TABLE START>
+   09h    7 6 5 4 3 2 1 0 CONTENT PROTECTION STANDARD VERSION/RELEASE
+           0h → Fh         Content Protection Standard Version
+                   0h → Fh Content Protection Standard Revision
+<TABLE END>
+
+## 4.12.6 Spread Spectrum Information
+
+This byte contains spread spectrum related information. For no spread support the spread percentage
+field must be set to 0. For down or center spread, the spread percentage must indicate proper non-zero
+percentage. Table 4-59 outlines the format for this byte.
+
+                                Table 4-59: Spread Spectrum Information
+<TABLE START>
+  0Ah      7   6   5   4   3    2   1    0   Spread Spectrum Information
+                                             Bit[7→6] : Type of Spread Supported
+                                             00 = No Spread Support
+           0   0   _   _   _    _   _    _   01 = Down Spread
+                                             10 = Center Spread
+                                             11 = Reserved
+           _   _   0   0   _    _   _    _   Bits[5→4] : RESERVED (Set to 0)
+                                             Bits[3→0] : Spread Percentage
+           _   _   _   _       0h → Fh       Spread Spectrum Percentage = (Bits[3→0]/10) %
+                                             Range is from 0 to 1.5%.
+<TABLE END>
+
+## 4.12.7 Interface Type Dependent Attribute
+
+Byte 0Bh and Byte 0Ch of this block are defined based on the interface type indicated in byte 3. Unless
+specified, the byte shall be used as reserved and set to 0.
+
+For LVDS (generic) byte 0Bh is defined as follows:
+
+                       Table 4-60: LVDS (generic), Voltage & Color Mapping
+<TABLE START>
+  0Bh      7   6   5   4   3    2   1    0   LVDS (generic) : Voltage Support & Color Mapping
+           0   0   0   _   _    _   _    _   Bits[7→5] : RESERVED (Set to 0)
+                                             Bit[4]: Color Mapping
+           _   _   _   0   _    _   _    _
+                                             0 = NS (Normal) mode, 1 = 6 bit compatible mode
+                                             Bit[3] : 2.8 V Support
+           _   _   _   _   0    _   _    _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[2] : 12 V Support
+           _   _   _   _   _    0   _    _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[1] : 5 V Support
+           _   _   _   _   _    _   0    _
+                                             0 = Not Supported, 1 = Supported
+                                             Bit[0] : 3.3 V Support
+           _   _   _   _   _    _   _    0
+                                             0 = Not Supported, 1 = Supported
+<TABLE END>
+
+Bit[4]: Color Mapping
+0 = NS (Normal) mode
+1 = 6 bit compatible mode
+
+Bit[4]: Color Mapping describes the Data color mapping applied to the additional 4th (for 8-bit panels)
+and 5th (for 10bit Panels) LVDS data pair.
+If the value is 0, then Most Significant Bits (MSBs) are mapped on the 4th (and 5th for 10-bit panels)
+data pair.
+If the value is 1, then Least Significant Bits (lsbs) are mapped on the 4th (and 5th for 10-bit panels) data
+pair.
+
+For LVDS (generic) byte 0Ch is defined as follows in Table 4-61.
+
+                            Table 4-61: LVDS (generic), Timing Signal Settings
+<TABLE START>
+  0Ch      7   6    5   4    3   2   1   0   LVDS (generic): Timing Signal Settings
+                                             Bits[7→3] : RESERVED (Set to 0)
+           0   0    0   0    0   _   _   _
+                                             Bit[2] : DE (Data Enable) Mode
+           _   _    _   _    _   0   _   _
+                                             0 = DE Mode, 1 = Fixed Mode
+                                             Bit [1] : DE Polarity based on DE Mode
+                                             If Bit[2] is = 0 'DE Mode'
+                                               0 = Active High, 1 = Active Low
+           _   _    _   _    _   _   0   _
+                                             If Bit[2] is = 1 'Fixed Mode'
+                                               0 = High Signal Level, 1 = Low Signal Level
+                                             Bit[0] : Shift Clock Data Strobe
+           _   _    _   _    _   _   _   0
+                                             0 = Falling Edge, 1 = Rising Edge
+<TABLE END>
+
+For a Proprietary Digital Interface, byte 0Bh is defined as follows in Table 4-62.
+
+                   Table 4-422: Proprietary Digital Interface, Timing Signal Settings
+<TABLE START>
+  0Bh      7   6    5   4    3   2   1   0   Proprietary Digital Interface: Timing Signal Settings
+           0   0    0   0    0   _   _   _   Bits[7→3] : RESERVED (Set to 0)
+                                             Bit [2] : DE (Data Enable) Mode
+           _   _    _   _    _   0   _   _   0 = DE Mode
+                                             1 = Fixed Mode
+                                             Bit[1] : DE Polarity based on DE Mode
+                                             If Bit[2] is = 0 'DE Mode'
+                                               0 = Active High, 1 = Active Low
+           _   _    _   _    _   _   0   _
+
+                                             If Bit[2] is = 1 'Fixed Mode'
+                                               0 = High Signal Level, 1 = Low Signal Level
+                                             Bit[0] : Shift Clock Data Strobe
+           _   _    _   _    _   _   _   0
+                                             0 = Falling Edge, 1 = Rising Edge
+<TABLE END>
+
+Further description of the DE Mode, DE Polarity and Shift Clock Data Strobe is provided below:
+
+    'DE Mode' Bit [2]: This Bit is used to distinguish between a panel that is controlled by the DE
+    Signal and one that is controlled in Fixed Mode by VSync and HSync. For Fixed Mode, the Level
+    of the DE Signal is then either fixed Low or fixed High.
+
+    'DE Polarity' Bit [1]: In Fixed Mode this bit specifies if the DE Signal should be set to Low or
+    High. In DE Mode it specifies the Polarity of the DE Signal.
+
+    'Shift Clock Data Strobe' Bit [0]: Defines signal edge at which the data will be latched.

@@ -1,0 +1,275 @@
+# 4.14 Tiled Display Topology Data Block
+
+<TABLE START>
+    Tag Code           12h                   Revision   0
+    Block Size         Fixed
+    Type Identifier    1          2          3          4          5          6
+    Required (R)       O          O          O          O          O          O
+    Optional (O)
+    Restrictions       No restriction is imposed on this block and the payload, apart from the requirement that it
+                       conform to format listed below. Current framework allows for multiple Tiled Display
+                       Topology Data Block to be defined in a DisplayID block however for revision 0 of this block
+                       it is expected that only single Tiled Display Topology Block will exposed by the sink. In
+                       the event that a source device that supports Tiled Display Data Block encounters more than
+                       one Tiled Display Topology Data Block with the revision field set to 0h, it must interpret the
+                       first such block, and must ignore any subsequent blocks.
+<TABLE END>
+
+The Tiled Display Data Block is used to describe tiled displays whether they are implemented in a
+single enclosure or implemented as a collection of separate physical displays configured in a tiled
+display topology. The source may use the information provided by the Tiled Display Data Block to
+determine the best way to automatically configure the display and/or to provide useful information to
+the user about the display configuration.
+
+Full definition of the format of Tiled Display Topology Data Block Structure and Descriptors are given
+in the following table:
+
+                                      Table 4-73: Tiled Display Topology Data Block
+<TABLE START>
+      Offset                       Value                                     Description / Format / Priority
+        00h                  12h                DISPLAY TOPOLOGY DATA BLOCK TAG
+        01h     7   6   5   4   3   2   1   0   TILED DISPLAY TOPOLOGY DATA BLOCK REVISION AND
+                                                OTHER DATA
+                _   _   _   _   _   0   0   0   REVISION '0'                                     VALUES 0 → 7
+                0   0   0   0   0   _   _   _   RESERVED
+        02h                16h , …              Tiled Display Topology Data Block
+                                                Number of Payload Bytes in BLOCK = 22
+        03h              DESCRIPTOR             Tiled Display and Tile Capabilities               Section 4.14.14.1.2
+     04h, 06h            DESCRIPTOR             Tiled Display Topology                                  Section 4.1.2
+     05h, 06h            DESCRIPTOR             Tile Location                                     Section 4.14.34.1.2
+    07h → 0Ah            DESCRIPTOR             Tile Size                                         Section 4.14.44.1.2
+    0Bh → 0Fh            DESCRIPTOR             Tile Pixel Multiplier & Tile Bezel Information   Section 4.14.5 4.1.2
+    10h → 18h            DESCRIPTOR             Tiled Display Topology ID                        Section 4.14.6 4.1.2
+<TABLE END>
+
+## 4.14.1 Tiled Display and Tile Capabilities
+
+                       Table 4-74: Tiled Display and Tile Capabilities Description
+<TABLE START>
+    03h     7 6 5 4 3 2 1 0                            Tiled Display and Tile Capabilities
+                                       0= The tiled display consists of multiple physical display enclosures
+            1 _ _ _ _ _ _ _            1= The tiled display is within a single physical display enclosure.
+
+                                       0 = Tile Bezel Information descriptor is not available, 0Bh - 0Eh shall
+                                       be set to zero.
+                                       Note: Pixel Multiplier must be zero for this case.
+            _ 1 _ _ _ _ _ _            1 = Offset 0Bh - 0Eh contains Tile Bezel Information descriptor. This
+                                       also requires Pixel Multiplier field at offset 0Ah to be non-zero
+                                       For a tile display consisting of multiple physical display enclosures,
+                                       this bit must be 1.
+
+                5
+
+            _ _ 0 _ _ _ _ _            Reserved
+
+                                       Behavior of this tile when subsets of the tiles of the entire tiled
+                                       display are receiving images from source.
+            _ _ _ 4 3 2 1 0            Note: If all tiles are receiving images from source, each image is
+                                       displayed at the location specified by tile location field.
+
+                                       Behavior when more than 1 tile and less than total number of
+                                       tiles are driven by the source
+                  4 3                  Note: When the total number of tiles is 2, then this field (Bits
+                                       4:3) becomes "don't care" as the number of tiles driven by the
+                                       source cannot be more than 1 and less than the total number.
+
+                                       0= Behavior cannot be described by other values defined in this
+                0h → 3h                revision of the data block
+                                       1= When this tile is receiving an image, the image is displayed at the
+                                       location specified by the Tile Location
+                                       2-3 = Reserved
+
+                                       Behavior of this tile when it is the only tile receiving an image
+                      2 1 0            from source
+
+            _ _ _ _ _                  0= Behavior cannot be described by other values defined in this
+                                       revision of the data block
+            _ _ _ _ _ 0h→7h            1= Image is displayed at the location specified by the Tile Location.
+                                       2= Image is scaled to fit entire tiled display
+            _ _ _ _ _                  3= Image is cloned to all other tiles of the entire tiled display
+                                       4-7= Reserved
+<TABLE END>
+
+Note: If a sink exposes a non-native mode in EDID or DisplayID, the source may send that mode as is
+and sink must handle stitching of the tiles across the seam appropriately for a single enclosure display
+case. The stitching must work across all supported scaling options exposed by the sink for that
+resolution in the OSD. If the sink can't handle stitching across the seam with scaled image for a given
+resolution then it should either not report the mode in EDID or if mode is reported in EDID it should
+center the image and not expose scaling option in the OSD for that resolution.
+
+## 4.14.2 Tiled Display Topology
+                                  Table 4-75: Tiled Display Topology
+<TABLE START>
+                                        Total Number of Horizontal Tiles                               1 → 64
+    04h,06h          0h → 3Fh
+                                        Bits [3:0] located at offset 4h and Bits [5:4] located at offset 6h.
+              7 6 5 4 3 2 1 0
+     04h
+               0h → Fh    _ _ _ _ Total Number of Horizontal Tiles (Low Bits [3:0])
+                                        Total Number of Vertical Tiles                                  1 → 64
+    04h,06h          0h → 3Fh
+                                        Bits [3:0] located at offset 4h and Bits [5:4] located at offset 6h.
+              7 6 5 4 3 2 1 0
+     04h
+              _ _ _ _       0h → Fh     Total Number of Vertical Tiles (Low bits [3:0])
+     06h      7 6 5 4 3 2 1 0             Tiled Display Topology (high bits) & Tile Location (high bits)
+              0h
+              →     _ _ _ _ _ _ Total Number of Horizontal Tiles (High bits [5:4])
+              3h
+                    0h
+              _ _   →     _ _ _ _ Total Number of Vertical Tiles (High bits [5:4])
+                    3h
+                           0h
+              _ _ _ _      →     _ _ Horizontal Tile Location (High bits [5:4])
+                           3h
+                                  0h
+              _ _ _ _ _ _         →    Vertical Tile Location (High bits [5:4])
+                                  3h
+<TABLE END>
+
+These fields describe the tiled display topology. The lower four bits of the field are located at offset 4
+and higher 2 bits are located at offset 6.
+
+## 4.14.3 Tile Location
+
+                                       Table 4-76: Tile Location
+<TABLE START>
+                                       Horizontal Tile Location                                       1 → 64
+    05h,06h          0h → 3Fh
+                                       Bits [3:0] located at offset 5h and Bits [5:4] located at offset 6h.
+              7 6 5 4 3 2 1 0
+     05h
+               0h → Fh    _ _ _ _ Horizontal Tile Location (Low Bits [3:0])
+                                       Vertical Tile Location                                         1 → 64
+    05h,06h          0h → 3Fh
+                                       Bits [3:0] located at offset 5h and Bits [5:4] located at offset 6h.
+              7 6 5 4 3 2 1 0
+     05h
+              _ _ _ _      0h → Fh     Vertical Tile Location (Low Bits [3:0])
+     06h      7 6 5 4 3 2 1 0            Tiled Display Topology (high bits) & Tile Location (high bits)
+              0h
+              →     _ _ _ _ _ _ Total Number of Horizontal Tiles (High bits [5:4])
+              3h
+                    0h
+              _ _   →     _ _ _ _ Total Number of Vertical Tiles (High bits [5:4])
+                    3h
+                          0h
+              _ _ _ _     →     _ _ Horizontal Tile Location (High bits [5:4])
+                          3h
+                                 0h
+              _ _ _ _ _ _        →     Vertical Tile Location (High bits [5:4])
+                                 3h
+<TABLE END>
+
+These fields describe the location of the individual tile within the topology. The lower four bits of the
+field are located at offset 5 and higher 2 bits are located at offset 6.
+
+## 4.14.4 Tile Size
+
+                                            Table 4-77: Tile Size
+<TABLE START>
+   Offset             Value                                             Tile Size
+    7h, 8h       00 00h → FF FFh         Horizontal Size                                    1 → 65,536 Pixels
+      7h            00h → FFh            Low bits  7→0
+      8h            00h → FFh            High bits 15 → 8
+    9h, Ah       00 00h → FF FFh         Vertical Size                                      1 → 65,536 Lines
+      9h            00h → FFh            Low bits  7→0
+      Ah            00h → FFh            High bits 15 → 8
+<TABLE END>
+
+These fields describe the size of a tile (not the size of the entire tiled display) at native resolution.
+
+## 4.14.5 Tile Pixel Multiplier & Tile Bezel Information
+
+                      Table 4-78: Tile Pixel Multiplier & Tile Bezel Information
+<TABLE START>
+   Offset             Value                          Pixel Multiplier & Tile Bezel Information
+     0Bh            00h → FFh            Pixel Multiplier                                                       0 → 255
+     0Ch            00h → FFh            Top Bezel Size                                                         0 → 255
+                                         Top Bezel in pixels = (Pixel Multiplier x Top Bezel Size x 0.1)
+     0Dh            00h → FFh            Bottom Bezel Size                                                      0 → 255
+                                         Bottom Bezel in pixels = (Pixel Multiplier x Bottom Bezel Size x 0.1)
+     0Eh            00h → FFh            Right Bezel Size                                                       0 → 255
+                                         Right Bezel in pixels = (Pixel Multiplier x Right Bezel Size x 0.1)
+     0Fh            00h → FFh            Left Bezel Size                                                        0 → 255
+                                         Left Bezel in pixels = (Pixel Multiplier x Left Bezel Size x 0.1)
+<TABLE END>
+
+These fields describe pixel multiplier and bezel related information. If bezel information is indicated to
+be present by setting bit 6 of the Tiled Display and Tile Capability field to "1" then Pixel Multiplier
+must be non-zero. Bezel size in pixels calculation was originally based on pixel multiplier representing
+a unit of pixels per cm and bezel Size in mm, however any generic multiplier can be used to get higher
+pixel precision if required.
+
+## 4.14.6 Tiled Display Topology ID
+
+Tiled Display Topology ID descriptor comprises of Tiled Display Manufacturer/Vendor ID, Product ID
+and Serial Number field. These fields will be used by the source to uniquely identify the Topology for
+both single enclosure and external display topologies. These fields may match the Vendor ID, Product
+ID and Serial Number fields exposed elsewhere in EDID or DisplayID but is not required to be so.
+Associating tiles with a specific Tiled Display is required in order to produce the expected behavior
+when more than one Tiled Display is connected to a source device. Without this correct association,
+tiles from different Tiled Displays may be grouped together by the source, resulting in tiled images
+being sent to, and displayed on, the wrong physical display device.
+
+                                Table 4-79: Tiled Display Topology ID Descriptor
+<TABLE START>
+      Offset
+    10h → 18h           Value                 Tiled Display Topology ID
+    10h → 12h         DESCRIPTOR              Tiled Display Vendor ID
+    13h → 14h         DESCRIPTOR              Tiled Display Product Code
+    15h → 18h         DESCRIPTOR              Tiled Display Serial Number
+<TABLE END>
+
+### 4.14.6.1 Tiled Display Manufacturer/Vendor ID
+Tiled display Manufacturer/Vendor ID field is a required element of the Tiled Display Topology ID
+descriptor. The Manufacturer/Vendor ID name field, shown below, contains the display manufacturer's
+three character code. The field contains three bytes identifying the display's manufacturer or vendor.
+This is the same as the ISA (Industry Standard Architecture) Plug 'N' Play ID for that company.
+
+ISA manufacturer PNPIDs are issued by Microsoft. Contact Microsoft by e-mail, fax, or website at:
+          E-mail:    pnpid@microsoft.com
+          Fax:       425-936-7329, Attention: PNPID in Building 27!
+          URL:        http://www.microsoft.com/whdc/system/pnppwr/pnp/pnpid.mspx
+                         4H4H
+
+                    Table 4-80: Tiled Display Manufacturer/Vendor ID Format
+<TABLE START>
+     Offset           Value                                        Description
+      10h          ASCII Code                                      Character 1
+      11h          ASCII Code                                      Character 2
+      12h          ASCII Code                                      Character 3
+<TABLE END>
+
+
+### 4.14.6.2 Tiled Display Product Code
+Tiled display product code is a required element of the Tiled Display Topology ID descriptor. The
+product code field, shown in Table 4-2, contains a 2-byte vendor-assigned product code. This is used to
+differentiate between different models from the same manufacturer. If this field is used to represent a
+Product ID Code (for example a model number), then the number shall be stored in hex format with the
+least significant byte listed first.
+
+                                        Table 4-81: Tiled Display Product Code
+<TABLE START>
+       Offset              Value                                               Description
+         13h           00h → FFh                                         Product ID Code: LSB
+         14h           00h → FFh                                         Product ID Code: MSB
+<TABLE END>
+
+
+### 4.14.6.3 Tiled Display Serial Number
+Tiled display serial number is a required element of the Tiled Display Topology ID descriptor. The
+serial number is a 32-bit serial number used to differentiate between individual instances of the same
+model of display product. When used, the bit order for this field follows that what is shown below. The
+four bytes of the serial number are listed with least significant byte (LSB) first. The range of this serial
+number is 0 to 4,294,967,295. This serial number is a number only and is not intended to represent
+ASCII codes.
+
+                                          Table 4-82: Serial Number Format
+<TABLE START>
+       Offset     Bit 7        Bit 6     Bit 5       Bit 4   Bit 3       Bit 2    Bit 1        Bit 0      Description
+        15h           7          6         5          4        3           2          1         0      ID Serial Number
+        16h           15        14        13          12      11          10          9         8
+        17h           23        22        21          20      19          18          17        16
+        18h           31        30        29          28      27          26          25        24
+<TABLE END>

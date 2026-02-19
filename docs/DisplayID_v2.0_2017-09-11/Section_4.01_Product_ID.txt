@@ -1,0 +1,139 @@
+## 4.1 Product Identification Data Block
+                  The DisplayID Base section shall include a mandatory Product Identification data block as its first
+                  data block. The Product Identification data block is composed of several fields that shall be used
+                  to uniquely identify the monitor.
+                  Table 4-1 lists the size and order of each field, with all addresses relative to the beginning of the
+                  data block.
+
+                                  Table 4-1: Product Identification Data Block Fields
+      Offset           Bit #                            Description/Format                        Defined in           Tag
+       00h              7:0        Product Identification Data Block                                                    ✔
+                                   Value is 20h.
+       01h         Block Revision and Other Data
+                        2:0        Block Revision
+                                   Revision ranges from 0 through 7.
+                                   000b = Revision 0 (default).
+                        7:3        RESERVED
+                                   Cleared to all 0s.
+       02h              7:0        Number of Payload Bytes in Block
+                                   Number of payload bytes within the data block ranges from 12
+                                   through 248.
+                                   Value ranges from 0Ch through F8h.
+    05h → 03h          23:0        Manufacturer/Vendor ID                                         Section 4.1.1
+                                   Descriptor.
+    07h → 06h          15:0        Product ID Code                                                Section 4.1.2
+                                   Descriptor.
+   0Bh → 08h           31:0        Serial Number                                                  Section 4.1.3
+                                   Optional Descriptor.
+       0Ch              7:0        Week of Manufacture/Model Tag                                  Section 4.1.4
+                                   Descriptor.
+       0Dh              7:0        Year of Manufacture/Model Year                                 Section 4.1.4
+                                   Descriptor.
+       0Eh              7:0        Size of Product Name String                                    Section 4.1.5
+                                   Descriptor.
+   FBh – 0Fh                       Product Name String                                            Section 4.1.5
+                                   Optional Descriptor.
+
+
+## 4.1.1 Manufacturer/Vendor ID Field
+                  The Manufacturer/Vendor ID field listed in Table 4-1 is a required element of the Product
+                  Identification data block. The Manufacturer/Vendor ID field contains the display manufacturer's
+                  3-byte IEEE Organizationally Unique Identifier (OUI) code, which identifies the display's
+                  manufacturer or vendor.
+                  The Institute of Electrical and Electronics Engineers (IEEE) issues IEEE OUIs. Contact the IEEE
+                  at http://standards.ieee.org/develop/regauth/oui/ for registration and/or further details.
+                  Table 4-2 lists the field format.
+
+                                   Table 4-2: Manufacturer/Vendor ID Field Format
+     Offset            Byte #              Bit #                                 Description/Format
+        03h               0                 7:0         IEEE OUI First Byte
+                                                        Byte code.
+        04h               1                 7:0         IEEE OUI Second Byte
+                                                        Byte code.
+        05h               2                 7:0         IEEE OUI Third Byte
+                                                        Byte code.
+
+## 4.1.2 Product ID Code Field
+                  The Product ID Code field listed in Table 4-1 is a required element of the Product Identification
+                  data block. The Product ID Code field contains a 2-byte vendor-assigned Product ID code.
+                  The field's length helps to differentiate between multiple models from the same manufacturer.
+                  If this field is used to represent a Product ID code (e.g., a model number), the number shall be
+                  stored in hexadecimal format with the least significant byte (LSB) listed first. Table 4-3 lists the
+                  field format.
+
+                                        Table 4-3: Product ID Code Field Format
+     Offset            Byte #              Bit #                                 Description/Format
+        06h               0                 7:0         Product ID Code LSB
+                                                        Value ranges from 00h through FFh.
+        07h               1                 7:0         Product ID Code MSB
+                                                        Value ranges from 00h through FFh.
+
+
+## 4.1.3 Serial Number Field
+                  The Serial Number field listed in Table 4-1 is an optional element of the Product Identification
+                  data block. The Serial Number field is a 32-bit serial number that shall be used to differentiate
+                  between individual instances of the same model of display product. When used, this field's bit
+                  order follows the order listed in Table 4-4. The four bytes of the serial number are listed with
+                  the LSB first. The serial number ranges from 0 through 4,294,967,295. This serial number shall
+                  be a number only – it shall not represent an ASCII code. If this field is not used, however,
+                  a value of "00h, 00h, 00h, 00h" shall be entered.
+
+                                           Table 4-4: Serial Number Field Format
+  Offset       Byte #                                         Bit #                                Description
+                             7        6         5         4           3     2    1     0
+    08h           0          7        6         5         4           3     2    1     0     ID Serial Number
+    09h           1          15       14        13       12           11   10    9     8
+    0Ah           2          23       22        21       20           19   18    17   16
+    0Bh           3          31       30        29       28           27   26    25   24
+
+
+## 4.1.4 Week of Manufacture/Model Tag and Year of Manufacture/Model Year Fields
+                  The Week of Manufacture/Model Tag and Year of Manufacture/Model Year fields listed in
+                  Table 4-1 are required Product Identification data block elements. The Week of Manufacture/
+                  Model Tag field, when used to indicate the week, shall be programmed to a value within the range
+                  of 1 through 52. If a week is not declared, the value shall be cleared to all 0s. If a model year is to
+                  be declared, the value shall be programmed to FFh and offset 0Dh shall indicate the model year.
+                  Otherwise, the Year of Manufacture/Model Year field shall be used to represent the Gregorian
+                  calendar year in which the display was manufactured. In either case, the value used to indicate
+                  the year shall be stored as an offset from the year 2000, as derived from the following equation:
+                           Stored Value = (Year of Manufacture - 2000)
+
+                  For example, a display manufactured in 2016 would contain value 10h (00010000b) in offset 0Dh.
+                  If the Year of Manufacture/Model Year field is not used, the byte would be cleared to all 0s.
+
+                  Table 4-5 lists the field formats.
+
+        Table 4-5: Week of Manufacture/Model Tag and Year of Manufacture/Model Year Field Formats
+  Offset       Byte #        Bit #                              Description/Format                             Flag
+    0Ch           0           7:0      Week of Manufacture/Model Tag
+                                       00h = No week specified.                                                  ✔
+                                       01h through 34h = Week number within the year of manufacture.
+                                       Week number ranges from 1 through 52.
+                                       35h through FEh = RESERVED.
+                                       FFh = Model year is specified in Byte 0Dh.                                ✔
+    0Dh           1           7:0      Year of Manufacture/Model Year
+                                       00h through 0Eh = RESERVED.
+                                       0Fh through FFh = Year of manufacture:
+                                       •    Model year when Byte 0Ch = FFh
+                                       •    Gregorian year when Byte 0Ch ≠ FFh
+
+
+## 4.1.5 Size of Product Name String and Product Name String Fields
+                  The Size of Product Name String field listed in Table 4-1 is a required element of the Product
+                  Identification data block. The Size of Product Name String field provides the Product Name String
+                  field length, in bytes. If the length is cleared to all 0s, the Product Name String field does not exist.
+                  The Product Name String field listed in Table 4-1 is an optional element of the Product
+                  Identification data block. The Product Name String field may be used to provide additional model
+                  and/or product identification information in the form of an ASCII character string of variable
+                  length, up to a maximum size that fills up a DisplayID section. The string's first character is stored
+                  at offset 0Fh, the second character is stored at offset 10h, etc.
+                  Table 4-6 lists the field formats.
+
+                Table 4-6: Size of Product Name String and Product Name String Field Formats
+    Offset        Byte #       Bit #                             Description/Format                             Flag
+      0Eh            0           7:0      Size of Product Name String
+                                          00h = No string specified (not typical use).                            ✔
+                                          01h through ECh = Number of bytes within the
+                                          Product Name String field ranges from 1 through 236.
+  FBh – 0Fh        236:1                  Product Name String
+                                          Value ranges from 00h through FFh.

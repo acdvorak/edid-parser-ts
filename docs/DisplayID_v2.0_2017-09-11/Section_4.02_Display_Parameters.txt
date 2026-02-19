@@ -1,0 +1,354 @@
+## 4.2 Display Parameters Data Block
+                  The Display Parameters data block is composed of several fields that shall define the monitor's
+                  global parameters. No more than one Display Parameters data block shall be exposed within the
+                  DisplayID section. Display Parameters is a mandatory data block for product primary use case
+                  as a display and is optional otherwise.
+                  Table 4-7 lists the size and order of each field, with all addresses relative to the beginning of the
+                  data block.
+
+                                   Table 4-7: Display Parameters Data Block Fields
+      Offset           Bit #                            Description/Format                         Defined in       Tag
+       00h              7:0        Display Parameters Data Block                                                      ✔
+                                   Value is 21h.
+       01h         Block Revision and Other Data
+                        2:0        Block Revision
+                                   Revision ranges from 0 through 7.
+                                   000b = Revision 0 (default).
+                        6:3        RESERVED
+                                   Cleared to all 0s.
+                         7         Image Size Multiplier                                           Section 4.2.1
+                                   0 = Horizontal Image Size and Vertical Image Size fields
+                                   (offsets 03h through 06h) have 0.1-mm precision (default).
+                                   1 = Horizontal Image Size and Vertical Image Size fields have
+                                   1.0-mm precision.
+       02h              7:0        Number of Payload Bytes in Block
+                                   1Dh = Data block is composed of 29 payload bytes.
+    04h → 03h           15:0        Horizontal Image Size                                           Section 4.2.1
+                                   Descriptor.
+    06h → 05h           15:0        Vertical Image Size                                             Section 4.2.1
+                                   Descriptor.
+    08h → 07h           15:0        Horizontal Pixel Count                                          Section 4.2.2
+                                   Descriptor.
+    0Ah → 09h           15:0        Vertical Pixel Count                                            Section 4.2.2
+                                   Descriptor.
+       0Bh              7:0        Feature Support Flags                                           Section 4.2.3
+                                   Descriptor.
+   0Eh → 0Ch           23:0        Native Color Chromaticity (Primary Color 1 Chromaticity)        Section 4.2.4
+                                   Descriptor.
+
+
+                              Table 4-7: Display Parameters Data Block Fields (Continued)
+     Offset            Bit #                           Description/Format                     Defined in       Tag
+    11h – 0Fh          23:0        Native Color Chromaticity (Primary Color 2 Chromaticity)   Section 4.2.4
+                                   Descriptor.
+    14h – 12h          23:0        Native Color Chromaticity (Primary Color 3 Chromaticity)   Section 4.2.4
+                                   Descriptor.
+    17h – 15h          23:0        Native Color Chromaticity (White Point Chromaticity)       Section 4.2.4
+                                   Descriptor.
+    19h – 18h          15:0        Native Maximum Luminance (Full Coverage)                   Section 4.2.5
+                                   Descriptor.
+   1Bh – 1Ah           15:0        Native Maximum Luminance (10% Rectangular Coverage)        Section 4.2.5
+                                   Descriptor.
+   1Dh – 1Ch           15:0        Native Minimum Luminance                                   Section 4.2.5
+                                   Descriptor.
+       1Eh              7:0        Native Color Depth and Display Device Technology           Section 4.2.6
+                                   Descriptor.
+       1Fh              7:0        Native Gamma EOTF                                          Section 4.2.7
+                                   Descriptor.
+
+
+## 4.2.1 Horizontal Image Size and Vertical Image Size Fields
+                  The Horizontal Image Size and Vertical Image Size fields of the Display Parameters data block,
+                  along with the Image Size Multiplier bit (offset 01h, bit 7), shall define the active image area's
+                  display size. Two bytes are provided for the horizontal dimensions, two bytes are provided for the
+                  vertical dimensions, and one bit is provided for the multiplier, in that order. The values stored here
+                  shall be interpreted as 16-bit numbers that provide the size along the horizontal or vertical axis,
+                  respectively, in units of 0.1 or 1.0mm, based on the Image Size Multiplier bit value:
+                  •     Image Size Multiplier bit is cleared to 0 = Range of sizes that may be stored for either field
+                        is 0.1 through 6,553.5mm, in each direction
+                  •     Image Size Multiplier bit is set to 1 = Range of sizes that may be stored for either field
+                        is 1.0 through 65,535.0mm, in each direction
+
+                  The multiplier's minimum value should be used, when possible, to achieve maximum precision.
+                  For display technologies that do not have a precisely fixed image size or native pixel format
+                  (e.g., CRT displays), the values stored here shall comprise the maximum image size for any
+                  supported format or timing. This is not necessarily the physical screen's limitation – the maximum
+                  image size should be the maximum portion of the screen that the manufacturer has designated as
+                  usable for image display. If the Horizontal Image Size and/or Vertical Image Size fields are cleared
+                  to all 0s, the system shall not make any assumptions regarding display size.
+                  Note:       If a projection display provides an image of indeterminate size, it shall be appropriate
+                              to clear both fields to all 0s.
+
+                  Table 4-8 lists the field formats.
+
+                       Table 4-8: Horizontal Image Size and Vertical Image Size Field Formats
+   Offset         Byte #          Bit #                                   Description/Formata
+  04h → 03h           1:0         15:0       Horizontal Image Size
+                                             • Range shall be 0.1 through 6,553.5mm when Image Size Multiplier = 0
+                                             •    Range shall be 1.0 through 65,535.0mm when Image Size Multiplier = 1
+  06h → 05h           1:0         15:0       Vertical Image Size
+                                             • Range shall be 0.1 through 6,553.5mm when Image Size Multiplier = 0
+                                             •    Range shall be 1.0 through 65,535.0mm when Image Size Multiplier = 1
+a. If a projection display provides an image of indeterminate size, it shall be appropriate to clear both fields
+   to all 0s.
+
+
+## 4.2.2 Horizontal Pixel Count and Vertical Pixel Count Fields
+                  (Native Format)
+                  The 2-byte Horizontal Pixel Count and Vertical Pixel Count fields of the Display Parameters data
+                  block shall define the display device's native format, in pixels. For display technologies that do not
+                  provide a fixed native format (e.g., CRT displays), all four bytes shall contain all 0s. The image or
+                  device aspect ratio may not be inferred from this information because there is no requirement that
+                  the device's pixels shall be square or that the horizontal and vertical directions shall have an equal
+                  number of pixels per unit distance. Table 4-9 lists the field formats.
+
+                     Table 4-9: Horizontal Pixel Count and Vertical Pixel Count Field Formats
+                                                  (Native Format)
+     Offset           Byte #             Bit #                                   Description/Format
+   08h → 07h            1:0              15:0         Horizontal Pixel Count
+                                                      Native format, horizontal pixels. Number of pixels ranges from 0
+                                                      through 65,535.
+                                                      Value ranges from 0000h through FFFFh.
+   0Ah → 09h            1:0              15:0         Vertical Pixel Count
+                                                      Native format, vertical pixels. Number of pixels ranges from 0 through
+                                                      65,535.
+                                                      Value ranges from 0000h through FFFFh.
+
+## 4.2.3 Feature Support Flags Field
+
+The Feature Support Flags field of the Display Parameters data block is a single byte that provides
+flags that shall be used to indicate the display's support for various features or functions. Table 4-10
+lists the field format.
+
+                                    Table 4-10: Feature Support Flags Field Format
+   Offset        Bit #                                             Description/Format
+    0Bh           2:0       Scan Orientation
+                            Scan Orientation with respect to normal viewing position. Axis A and B map to the horizontal
+                            and vertical pixels as seen from the normal viewing position, and may not map to the
+                            horizontal and vertical dimensions in the specified timing declarations. (See Appendix C
+                            for further clarification.)
+                            Unless otherwise governed by display interface-specific rules (e.g., DisplayPort or HDMI),
+                            the Source device shall support Scan Orientation 0, and may also support other scan orientations.
+                            000b = Left to right, top to bottom.
+                                                                                                     Axis A
+                            001b = Right to left, top to bottom.
+                                                                                                 0            1
+                            010b = Top to bottom, right to left.
+                                                                                            7                     2
+                            011b = Bottom to top, right to left.
+                            100b = Right to left, bottom to top.                                                      Axis B
+                                                                                            6                     3
+                            101b = Left to right, bottom to top.
+                            110b = Bottom to top, left to right.                                 5            4
+
+                            111b = Top to bottom, left to right.
+                            Luminance Information
+                            When Native Luminance-related fields in the Display Parameters data block contain positive
+                            values, this field indicates how to interpret those fields. If the Native Luminance-related fields
+                            contain a negative 0 value, -0, this field shall be cleared to all 0s.
+                            00b = Non-zero maximum luminance information contained within this block is exposed
+                  4:3       as a minimum guaranteed value.
+                            01b = Non-zero maximum luminance information contained within this block is provided
+                            as a guidance for the Source device.
+                            Note:    The Sink device has an option to use -0 values for luminance fields that indicate
+                                     to the Source device to not use Native Luminance-related fields.
+                            All other values are RESERVED.
+                   5        RESERVED
+                            Cleared to 0.
+                   6        Color Information
+                            0 = All color information contained within this block shall be provided in terms of CIE 1931 (x, y)
+                            coordinates (default).
+                            1 = All color information contained within this block shall be provided in terms of CIE 1976
+                            (u', v') coordinates.
+                   7        Audio Speaker Information
+                            0 = Audio speakers shall be integrated into the display (default).
+                            1 = Audio speakers shall not be integrated into the display. Separate speaker connection shall
+                            be supplied by an external jack.
+
+
+## 4.2.4 Native Color Chromaticity Fields
+                  The Native Color Chromaticity fields shall provide information regarding the display's native color
+                  characteristics, including the primary colors' chromaticity aspects and display's white points,
+                  as defined by the 3-byte fields that are listed for each in Table 4-11. Values may be provided as
+                  12-bit (x, y) color coordinates per CIE 1931, –or– as 12-bit (u', v') color coordinates per CIE 1976.
+                  The Color Information bit of the Display Parameters data block's Feature Support Flags
+                  field (offset 0Bh, bit 6) shall determine whether the colors are indicated in (x, y) or (u', v')
+                  coordinate format.
+
+                                 Table 4-11: Native Color Chromaticity Field Formats
+   Offset        Byte #         Bit #                                      Description/Format
+ 0Eh → 0Ch     Native Color Chromaticity (Primary Color 1 Chromaticity)
+    0Ch             0            7:0        Primary Color 1 x or u' Value Low Bits or Standard Color Space Identifier
+                                            Color x or u' value bits 7 through 0, respectively.
+                                            Value ranges from 00h through FFh.
+    0Dh             1            11:8       Primary Color 1 x or u' Value High Bits
+                                            Color x or u' value bits 11 through 8, respectively.
+                                            Value ranges from 0h through Fh.
+                                15:12       Primary Color 1 y or v' Value Low Bits
+                                            Color y or v' value bits 3 through 0, respectively.
+                                            Value ranges from 0h through Fh.
+     0Eh            2           23:16       Primary Color 1 y or v' Value High Bits
+                                            Color y or v' value bits 11 through 4, respectively.
+                                            Value ranges from 00h through FFh.
+ 11h – 0Fh     Native Color Chromaticity (Primary Color 2 Chromaticity)
+     0Fh            0            7:0        Primary Color 2 x or u' Value Low Bits or Standard Color Space Identifier
+                                            Color x or u' value bits 7 through 0, respectively.
+                                            Value ranges from 00h through FFh.
+     10h            1            11:8       Primary Color 2 x or u' Value High Bits
+                                            Color x or u' value bits 11 through 8, respectively.
+                                            Value ranges from 0h through Fh.
+                                15:12       Primary Color 2 y or v' Value Low Bits
+                                            Color y or v' value bits 3 through 0, respectively.
+                                            Value ranges from 0h through Fh.
+     11h            2           23:16       Primary Color 2 y or v' Value High Bits
+                                            Color y or v' value bits 11 through 4, respectively.
+                                            Value ranges from 00h through FFh.
+
+
+                          Table 4-11: Native Color Chromaticity Field Formats (Continued)
+   Offset        Byte #         Bit #                                      Description/Format
+ 14h – 12h     Native Color Chromaticity (Primary Color 3 Chromaticity)
+     12h            0            7:0        Primary Color 3 x or u' Value Low Bits or Standard Color Space Identifier
+                                            Color x or u' value bits 7 through 0, respectively.
+                                            Value ranges from 00h through FFh.
+     13h            1            11:8       Primary Color 3 x or u' Value High Bits
+                                            Color x or u' value bits 11 through 8, respectively.
+                                            Value ranges from 0h through Fh.
+                                15:12       Primary Color 3 y or v' Value Low Bits
+                                            Color y or v' value bits 3 through 0, respectively.
+                                            Value ranges from 0h through Fh.
+     14h            2           23:16       Primary Color 3 y or v' Value High Bits
+                                            Color y or v' value bits 11 through 4, respectively.
+                                            Value ranges from 00h through FFh.
+ 17h – 15h     Native Color Chromaticity (White Point Chromaticity)
+     15h            0            7:0        White Point x or u' Value Low Bits or Standard Color Space Identifier
+                                            Color x or u' value bits 7 through 0, respectively.
+                                            Value ranges from 00h through FFh.
+     16h            1            11:8       White Point x or u' Value High Bits
+                                            Color x or u' value bits 11 through 8, respectively.
+                                            Value ranges from 0h through Fh.
+                                15:12       White Point y or v' Value Low Bits
+                                            Color y or v' value bits 3 through 0, respectively.
+                                            Value ranges from 0h through Fh.
+     17h            2           23:16       White Point y or v' Value High Bits
+                                            Color y or v' value bits 11 through 4, respectively.
+                                            Value ranges from 00h through FFh.
+
+
+### 4.2.4.1 Primary Color Definition and Ordering
+                  "Primary colors" are defined as those that correspond to physical sub-pixels or other sources
+                  of pure color, controlled by a given physical or logical channel of the device interface or video
+                  signal. The ordering of the primary colors, as provided in this data block, shall correspond to
+                  standard ordering of the primary colors as they correspond to the video signal channels as given in
+                  the applicable interface/video signal standard. For example, in a typical RGB color representation,
+                  "R" (red), "G" (green), and "B" (blue) are the primary colors and are described in that order.
+
+### 4.2.4.2 White Point Definition and Ordering
+                  "White point" describes the color that the display produces when all primary channels are driven to
+                  their maximum saturation value (e.g., in an 8-bit color RGB display, white is the color that results
+                  from all three R, G, and B channels each being driven to a value of 255).
+
+### 4.2.4.3 Data Format
+                  The chromaticity and white point values to be stored in the Native Color Chromaticity fields shall
+                  be initially expressed as decimal-format fractional numbers, accurate to the thousandths place.
+                  Each value shall be stored in this data block as a 12-bit binary-format fraction. In such a fractional
+                  representation, a value of 1 for the bit immediately to the right of the decimal point (the most
+                  significant bit of the value provided, in this case bit 11) represents a value of 2-1. A value of 1
+                  in the rightmost bit (i.e., the least significant bit, or bit 0) represents a value of 2-12.
+                  Using this representation, all color coordinates provided in these bytes should be accurate
+                  within ±0.0001 of the actual value. Table 4-12 lists three examples.
+
+                                Table 4-12: 12-bit Binary-format Fraction Representation (Examples)
+                         Actual Value             Binary-format Value            Converted Back to Decimal Format
+                              0.610                   100111000011                           0.610107
+                              0.307                   010011101001                           0.306884
+                              0.150                   001001100110                           0.149902
+
+
+## 4.2.5 Native Luminance-related Fields
+                  The Native Luminance-related fields provide information related to the display's native
+                  luminance in various data transmission conditions with differing maximum and 0 code coverage.
+                  The information shall be consistent with the physical display such that the display's actual
+                  measurement in the described condition shall result in a similar value to that exposed in DisplayID,
+                  within a reasonable tolerance. If luminance information is provided, all Native Luminance-related
+                  fields shall contain positive values. If luminance information is not provided, all Native
+                  Luminance-related fields shall contain a negative 0 value, -0 (0x8000). Table 4-13 lists the
+                  field formats.
+
+                                 Table 4-13: Native Luminance-related Field Formats
+   Offset        Byte #         Bit #                                     Description/Format
+ 19h – 18h         1:0           15:0       Native Maximum Luminance (Full Coverage)
+                                            Native maximum luminance, in candela per square meter (cd/m2), that shall
+                                            be physically possible to attain on the display with all pixels programmed
+                                            to maximum code.
+                                            Value shall be encoded in IEEE 754 half-precision binary floating-point format.
+                                            A positive value indicates that the field contains valid luminance data.
+                                            A negative 0 value, -0, indicates that the field does not contain valid luminance
+                                            data and shall not be used. All other negative values are RESERVED.
+ 1Bh – 1Ah         1:0           15:0       Native Maximum Luminance (10% Rectangular Coverage)
+                                            Native maximum luminance, in candela per square meter (cd/m2), that shall
+                                            be physically possible to attain on the display with a 10% rectangular patch
+                                            programmed to maximum code in the middle of the screen, while the remainder
+                                            of the screen is programmed to 0 code.
+                                            Value shall be encoded in IEEE 754 half-precision binary floating-point format.
+                                            A positive value indicates that the field contains valid luminance data.
+                                            A negative 0 value, -0, indicates that the field does not contain valid luminance
+                                            data and shall not be used. All other negative values are RESERVED.
+ 1Dh – 1Ch         1:0           15:0       Native Minimum Luminance
+                                            Native minimum luminance, in candela per square meter (cd/m2), that shall be
+                                            physically possible to attain on the display, using a corner box pattern in which a
+                                            Source device sends a code of 0 everywhere except at the 2.5% rectangular patches
+                                            at the corners of the screen, which are programmed to maximum code.
+                                            Value shall be encoded in IEEE 754 half-precision binary floating-point format.
+                                            A positive value indicates that the field contains valid luminance data.
+                                            A negative 0 value, -0, indicates that the field does not contain valid luminance
+                                            data and shall not be used. All other negative values are RESERVED.
+
+
+## 4.2.6 Native Color Depth and Display Device Technology Fields
+                  The Native Color Depth and Display Device Technology fields provide information related
+                  to the display's native color depth and the technology used by the display device's "glass."
+                  Table 4-14 lists the field formats.
+
+                           Table 4-14: Native Color Depth and Display Device Technology Field Format
+                       Offset              Bit #                                 Description/Format
+                         1Eh                2:0         Native Color Depth
+                                                        Value shall be selected based on the Sink device's ability to use
+                                                        all available bits per component (bpc) for display output rendering.
+                                                        000b = Not defined. Source device shall apply display
+                                                        interface-specific rules.
+                                                        001b = 6bpc.
+                                                        010b = 8bpc.
+                                                        011b = 10bpc.
+                                                        100b = 12bpc.
+                                                        101b = 16bpc.
+                                                        110b and 111b = RESERVED.
+                                             3          RESERVED
+                                                        Cleared to 0.
+                                            6:4         Display Device Technology
+                                                        Describes the technology used by the display device's "glass." The
+                                                        Source device may optionally use the information provided by this
+                                                        field as a hint to optimize the Source device's content for the relevant
+                                                        technology. The Sink device shall not expect a guaranteed behavior
+                                                        of the Source device based on the information provided in this field.
+                                                        000b = Technology type is not specified.
+                                                        001b = Active Matrix LCD technology.
+                                                        010b = Organic LED technology.
+                                                        All other values are RESERVED.
+                                             7          RESERVED
+                                                        Cleared to 0.
+
+
+## 4.2.7 Native Gamma EOTF Field
+                  The Native Gamma EOTF field provides information related to the native gamma Electro-Optical
+                  Transfer Function (EOTF) that the display supports. Exposing a specific gamma value indicates
+                  that the Sink device shall be able to decode content generated by the Source device at that gamma
+                  value. Table 4-15 lists the field formats.
+
+                                                Table 4-15: Native Gamma EOTF Field Format
+                      Offset            Bit #                                    Description/Format
+                        1Fh              7:0         Native Gamma EOTF
+                                                     Defines the gamma range, from 1.00 through 3.54, as follows:
+                                                                         Field Value = (Gamma × 100) - 100
+                                                     Value ranges from 00h through FFh.
+                                                     FFh = No gamma information shall be provided.

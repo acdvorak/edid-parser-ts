@@ -1,0 +1,56 @@
+## 4.8 ContainerID Data Block
+                  The ContainerID data block provides a unique identifier that shall be used to associate the
+                  display device, and other features (e.g., audio devices) described in the DisplayID structure, with
+                  instances of other related devices (notably USB devices). Related devices shall typically reside
+                  within the same physical enclosure (e.g., a display device and camera device that are part of the
+                  same monitor enclosure). Container ID is a mandatory data block for product primary use case
+                  as a multi-function device and is optional otherwise.
+                  Table 4-46 lists the size and order of each field, with all addresses relative to the beginning of the
+                  data block.
+
+                                       Table 4-46: ContainerID Data Block Fields
+      Offset           Bit #                            Description/Format                       Defined in          Tag
+       00h              7:0        ContainerID Data Block                                                             ✔
+                                   Value is 29h.
+       01h         Block Revision and Other Data
+                        2:0        Block Revision
+                                   Revision ranges from 0 through 7.
+                                   000b = Revision 0 (default).
+                        7:3        RESERVED
+                                   Cleared to all 0s.
+       02h              7:0        Number of Payload Bytes in Block
+                                   10h = Data block is composed of 16 payload bytes.
+    12h – 03h          127:0       ContainerID                                                  Section 4.8.1
+                                   16-byte Universally Unique Identifier (UUID).
+
+
+## 4.8.1 ContainerID Field
+                  The ContainerID field is a 128-bit UUID that is unique to an individual device instance. The same
+                  ContainerID value provided in the ContainerID data block should be provided by other instances
+                  of devices that:
+                  •    Reside within the same enclosure, –or–
+                  •    Are otherwise to be associated with the specific device instance that is described by the
+                       ContainerID data block
+
+                  The 16-byte UUID is typically displayed in human-readable form as a series of hexadecimal
+                  characters and hyphens that separate the bytes into fields, such as:
+                           11223344-5566-7788-99AA-BBCCDDEEFF00
+
+                  The individual fields, bytes, or bits of a UUID may have different meanings, depending
+                  on how the UUID is constructed; however, the 16-byte UUID itself shall be interpreted as
+                  a 16-byte binary-format value with no magnitude. The UUID's first byte (11h in the example)
+                  is placed at offset 03h, the second byte (22h in the example) is placed at offset 04h, etc.,
+                  with the last byte (00h in the example) placed at offset 12h.
+                  Note:        For details regarding how to generate a UUID, see IETF RFC 4122.
+
+                  Table 4-47 lists the ContainerID field format.
+
+                                          Table 4-47: ContainerID Field Format
+     Offset            Byte #              Bit #                                 Description/Format
+        03h               0                 7:0         UUID First Byte
+                                                        Byte code.
+        04h               1                 7:0         UUID Second Byte
+                                                        Byte code.
+        …                                               …
+        12h               15                7:0         UUID Sixteenth Byte
+                                                        Byte code.

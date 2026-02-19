@@ -1,0 +1,205 @@
+## 4.3 Color Characteristics
+
+This section provides information on the color characteristics of the display, including the chromaticity
+aspects of the primary colors plus white points of the display as defined in Table 4-14. Values may be
+given as the (x,y) color coordinates, per the CIE 1931 xy Chromaticity Diagram (see CIE publication
+15.2), or as (u'v') coordinates per the 1976 CIE U.S.C. Chromaticity Diagram. The format of these
+values, as stored in this block, is similar to that used in earlier EDID Standards.
+
+<TABLE START>
+  Tag Code          02h                     Revision    1
+  Block Size        Variable
+  Type Identifier   1           2           3           4           5           6
+  Required (R)      O           R           R           R           O           R
+  Optional (O)
+  Restrictions      No more than one Color Characteristics Data Block containing information on primary
+                    chromaticity may be provided in any DisplayID structure. Additional Color Characteristics
+                    Blocks may be provided, however, if additional white point information needs to be stored.
+<TABLE END>
+
+                       Table 4-13: Color Characteristics Data Block Structure
+<TABLE START>
+   Offset            Value                                              Description / Format
+
+    00h               02h                 DISPLAY PARAMETERS DATA BLOCK                                      TAG
+
+    01h        7 6 5 4 3 2 1 0            BLOCK Revision and Other Data
+
+               _ _ _ _ _ 0 0 1            REVISION '1'                                             VALUES 0 → 7
+
+                                          If zero (0), all color information contained in this block is given in
+                                          terms of 1931 CIE (x,y) coordinates.
+               0 _ _ _ _ _ _ _            If one (1), all color information contained in this block is given in
+                                          terms of 1976 CIE (u'v') coordinates.
+
+                                          Bits 5-3: transfer characteristic identifier
+               _ 0h → Fh                  Zero (0h) if this block is not associated to a particular Transfer
+                                          Characteristic block.
+                                          One (1h) to Fifteen (Fh) to indicate association with Transfer
+                                          Characteristic block of matching value.
+                                          A corresponding Transfer Characteristic block is mandatory if this
+                                          value is non-zero.
+
+    02h      [(Np + Nw)] * 3 + 1          Number of Payload Bytes in BLOCK
+             [+ 1, if Np is zero (0h)]    Note: if (Np) is zero (0h), payload bytes shall be increased by 1.
+
+    03h        7 6 5 4 3 2 1 0            Color Characteristics Information
+
+               _ _ _ _ 1h → Fh            Bits 3-0: No. of white points (Nw)
+
+                                          Bits 6-4: No. of primaries (Np)
+                                          If Zero (0h) then a single byte value is used to specify an external
+               _ 0h→7h _ _ _ _            standard color space. Payload Bytes (byte 02h) should be increased by 1.
+
+                                          Bit 7: If set ('1'), this bit indicates that the display employs
+                                          temporal (e.g., field-sequential) color; if cleared ('0'), this indicates
+               1 _ _ _ _ _ _ _            that the display employs spatial color (separate physical sub-pixels
+                                          of each primary color).
+
+    04h        7 6 5 4 3 2 1 0            Color x or u' value low bits or standard color space identifier
+                 00h → FFh                Color x or u' value bits 7 → 0
+                                          If Np is zero, then the first primary value will be a single byte which
+                                          references a standard color space from 4.3.4.
+
+    05h        7 6 5 4 3 2 1 0            Color x or u' value high bits/Color y or v' value low bits
+
+               _ _ _ _ 0h → Fh            Color x or u' value bits 11 → 8
+
+               0h → Fh _ _ _ _            Color y or u' value bits 3 → 0
+
+    06h        7 6 5 4 3 2 1 0            Color y or u' value high bits
+
+                  00h → FFh               Color y or u' value bits 11 → 4
+
+ 07h → 09h                                Start of next (x, y) or (u'v') set, per above format (if provided) (3 bytes)
+
+ 0Ah → 0Ch                                Start of next (x, y) or (u'v') set, per above format (if provided) (3 bytes)
+
+     …
+<TABLE END>
+
+Note: Immediately following the standard three header bytes (tag code, rev. and payload length), the
+Color Characteristics Block contains a single byte which describes how the remainder of the block is
+used as it gives the number of primary colors described and the number of white points described.
+Primary color information must always precede white point information, and the first Color
+Characteristics data block in any DisplayID structure (typically required to be located in the Base
+Section) must provide the chromaticity for all primaries of the display device.
+
+The chromaticity of each color (either primary or white point) described is given as 3-byte fields, each
+of which provides 12-bit (x,y) or (u'v') coordinate information for a color. For a typical case where
+there are three primaries and a white point, a total of 13 bytes of payload would be required.
+
+## 4.3.1 Primary Definition and Ordering
+
+"Primary colors" are defined as those which correspond to physical sub-pixels or other sources of
+"pure" color, controlled by a given physical or logical channel of the device interface or video signal
+(e.g., in a typical RGB color representation, "R" (red), "G" (green), and "B" (blue) are the primaries).
+The ordering of the primary colors as given in this data block must correspond to the standard ordering
+of primaries as they correspond to the video signal channels as given in the applicable interface/video
+signal standard, and defines the specific colors, in order, of color sub-pixels as given in the Display
+Device Data Block sub-pixel information. (See DDDB Standard for further information.)
+
+The ordering of primaries given here also corresponds to that used in the Transfer Characteristics Data
+Block. The Color Characteristics Data Block information must be decoded and the primaries
+determined before the ordering of the information in these other blocks can be used to identify the
+specific colors to which each section of that information refers.
+
+## 4.3.2 White Point Definition and Ordering
+
+"White points" describe the color produced by the display when all primary channels are driven to their
+maximum standard value (e.g., in an 8 bit/color, RGB display, white is the color which results from the
+R, G, and B channels all being driven to a value of 255).
+
+A single display device may provide multiple selectable white points, as there may be multiple presets
+providing varying relative levels of light output on the primaries when each of the primaries is driven to
+its maximum. The first white point provided in this data block shall be the default white point of the
+display; additional white point information, if provided, will describe white points in the order that
+these may be selected via the display controls (On Screen Display (OSD), DDC/CI & MCCS, etc.).
+
+## 4.3.3 Data Format
+
+The chromaticity and white point values to be stored in this block are initially expressed as decimal
+fractional numbers, accurate to the thousandths place.
+
+Each value is stored in this block as a binary fraction which is 12 bits in length. In such a fractional
+representation, a value of one for the bit immediately to the right of the decimal point (the most
+significant bit of the value given, in this case bit 9) represents 2 raised to the -1 power. A value to 1 in
+the rightmost bit (i.e., the least significant bit, or bit 0) represents a value of 2 raised to the -12 power.
+
+Using this representation, all color coordinates provided in these bytes should be accurate to +/- 0.0001
+of the actual value. Examples are shown in Table 4-15.
+
+                   Table 4-14: Ten-bit Binary Fraction Representation (Examples)
+<TABLE START>
+  Actual Value    Binary Value    Converted Back to Decimal
+     0.610        100111000011            0.610107
+     0.307        010011101001            0.306884
+     0.150        001001100110            0.149902
+<TABLE END>
+
+## 4.3.4 Standard Color Space Identification
+
+When color characteristics of the display device can be completely defined by an externally-specified
+standard color-space or output device specification, the number of primaries can be set to zero (0h) and
+bits the a single byte of data used to indicate one of the standards in Table 4-15.
+
+                           Table 4-15: Standard Color Space Identification
+<TABLE START>
+     Byte 04h        Standard Output Device/Color Space Specification
+  (decimal value)
+        0            sRGB (IEC 61966-2.1)
+        1            Rec. 601 (ITU-R Recommendation BT.601)
+        2            Rec. 709 (ITU-R Recommendation BT.709)
+        3            AdobeRGB (1998)
+        4            DCI-P3 (SMPTE-431-2)
+        5            NTSC (1953; SMPTE RP 145)
+        6            EBU (EBU Tech. 3213; ITU-R BT.470)
+        7            Adobe Wide Gamut RGB
+        8            DICOM (DICOM pt. 14 GSDF; sRGB/Rec. 709 colorimetry assumed)
+      9-FFh          Reserved
+<TABLE END>
+
+## 4.4 Video Timing Modes
+
+The Video Timing Mode Data Block can declare support for multiple timings using four different
+descriptor formats. These six sub categories of video timings use descriptors of 20, 11, 3, 1, 7 and 17 or
+14 byte in length respectively. The general format of the Video Timing Mode Data Block is given in
+Table 4-16. Details of each type of Timing Data Block are provided in the following sections of this
+document.
+
+                                Table 4-16: Video Timing Modes Data Block
+<TABLE START>
+ Offset                 Value                   Description / Format / Priority
+  00h         03h, 04h, 05h, 06h, 11h, 13h      VIDEO TIMING MODES DATA BLOCK                   TAG
+                          03h                   TYPE I      TIMING – DETAILED
+                          04h                   TYPE II     TIMING – DETAILED
+                          05h                   TYPE III    TIMING – SHORT
+                          06h                   TYPE IV     TIMING – SHORT
+                          11h                   TYPE V      TIMING – SHORT
+                          13h                   TYPE VI     TIMING – DETAILED
+   01h             7 6 5 4 3 2 1 0              BLOCK Revision and Other Data
+                   _ _ _ _ _ 0 0 0              REVISION '0'                            VALUES 0 → 7
+                   0 0 0 0 0 _ _ _              RESERVED
+   02h                 00h → F8h                Number of Payload Bytes in BLOCK             0 → 248
+   03h                DESCRIPTOR                1st VIDEO TIMING MODE                     PRIORITY 1
+   0Nh                DESCRIPTOR                2nd VIDEO TIMING MODE… (if present)       PRIORITY 2
+<TABLE END>
+
+ Notes on Preferred Timings and Prioritization of Timings:
+ As noted in Section 2, most DisplayID structures are required to identify at least one timing as the
+ preferred timing for that product; in addition, other timings may also be identified as preferred or
+ supported elsewhere within the DisplayID structure.
+
+ A preferred timing is defined as one that will, in the opinion of the manufacturer; result in the optimum
+ performance of the product in its intended use or application. If two or more timings are identified as
+ preferred or supported within the DisplayID structure, the source shall use the following prioritization
+ in selecting a timing to use:
+
+1. The first timing identified in the base section, either as the first timing block (of any type),
+   within a Video Data Block, or as a timing code within the appropriate data block.
+2. Any other timing (if any) provided in DisplayID structure which is identified as preferred.
+3. Any other timing (if any) indicated as supported via one of the methods listed in 1.
+4. Any timing identified as supported through the use of a Supported Timing Flag Block.
+5. The standard 640 x 480, 60Hz progressive-scan timing (to be used as a base video mode for any
+   display which does not otherwise identify a supported timing, or whose DisplayID information
+   cannot be read).
