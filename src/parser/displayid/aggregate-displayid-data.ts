@@ -780,5 +780,5 @@ export function aggregateDisplayIdData(
   aggregate.softwareInterfaceFeatures.colorChannelBitDepths!.yCbCr444 =
     ascending(swYCbCr444Depths);
 
-  return liposuction(aggregate, { removeEmptyArrays: true });
+  return liposuction(aggregate);
 }

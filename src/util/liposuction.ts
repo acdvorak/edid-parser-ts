@@ -1,9 +1,9 @@
 export interface LiposuctionOptions {
-  removeEmptyArrays?: boolean;
+  keepEmptyArrays?: boolean;
 }
 
 /**
- * Recursively removes nullish values (and optionally empty arrays) from objects.
+ * Recursively removes nullish values and prunes empty containers.
  *
  * @example
  * // Removes null and undefined object properties.
@@ -16,20 +16,23 @@ export interface LiposuctionOptions {
  * // => { c: { d: 2 } }
  *
  * @example
- * // Keeps arrays as-is by default, including nullish entries.
+ * // Removes nullish array entries and prunes arrays that become empty.
  * liposuction({ list: [1, null, 2, undefined] });
- * // => { list: [1, null, 2, undefined] }
+ * // => { list: [1, 2] }
  *
  * @example
- * // With removeEmptyArrays, array items are pruned and empty arrays are removed.
- * liposuction({ list: [1, null, 2], nested: { values: [null] } }, { removeEmptyArrays: true });
- * // => { list: [1, 2] }
+ * // With `keepEmptyArrays`, arrays are kept even when all entries are pruned.
+ * liposuction(
+ *   { list: [1, null, 2], nested: { values: [undefined] } },
+ *   { keepEmptyArrays: true },
+ * );
+ * // => { list: [1, 2], nested: { values: [] } }
  */
 export function liposuction<T extends object>(
   obj: T,
   opts?: LiposuctionOptions,
 ): T {
-  const removeEmptyArrays = opts?.removeEmptyArrays === true;
+  const keepEmptyArrays = opts?.keepEmptyArrays === true;
 
   const prune = (value: unknown): unknown => {
     if (value == null) {
@@ -37,10 +40,6 @@ export function liposuction<T extends object>(
     }
 
     if (Array.isArray(value)) {
-      if (!removeEmptyArrays) {
-        return value;
-      }
-
       const nextArray: unknown[] = [];
       for (const item of value as readonly unknown[]) {
         const prunedItem = prune(item);
@@ -49,7 +48,7 @@ export function liposuction<T extends object>(
         }
       }
 
-      return nextArray.length === 0 ? undefined : nextArray;
+      return !keepEmptyArrays && nextArray.length === 0 ? undefined : nextArray;
     }
 
     if (typeof value !== 'object') {
@@ -57,16 +56,18 @@ export function liposuction<T extends object>(
     }
 
     const nextObject: Record<string, unknown> = {};
+    let hasChildren = false;
     for (const [key, child] of Object.entries(
       value as Record<string, unknown>,
     )) {
       const prunedChild = prune(child);
       if (prunedChild !== undefined) {
         nextObject[key] = prunedChild;
+        hasChildren = true;
       }
     }
 
-    return Object.keys(nextObject).length === 0 ? undefined : nextObject;
+    return hasChildren ? nextObject : undefined;
   };
 
   const pruned = prune(obj);

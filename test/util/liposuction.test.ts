@@ -15,17 +15,17 @@ describe('liposuction', () => {
     expect(liposuction(input)).toEqual({});
   });
 
-  it('keeps empty arrays by default', () => {
+  it('removes empty arrays by default', () => {
     const input = { foo: { bar: 1, baz: [] as unknown[] } };
 
-    expect(liposuction(input)).toEqual({ foo: { bar: 1, baz: [] } });
+    expect(liposuction(input)).toEqual({ foo: { bar: 1 } });
   });
 
-  it('removes empty arrays when removeEmptyArrays is true', () => {
+  it('keeps empty arrays when keepEmptyArrays is true', () => {
     const input = { foo: { bar: 1, baz: [] as unknown[] } };
 
-    expect(liposuction(input, { removeEmptyArrays: true })).toEqual({
-      foo: { bar: 1 },
+    expect(liposuction(input, { keepEmptyArrays: true })).toEqual({
+      foo: { bar: 1, baz: [] },
     });
   });
 
@@ -55,7 +55,7 @@ describe('liposuction', () => {
     });
   });
 
-  it('recursively prunes arrays and array elements when removeEmptyArrays is true', () => {
+  it('recursively prunes arrays and array elements by default', () => {
     const input = {
       keep: 'x',
       emptyArray: [] as unknown[],
@@ -73,7 +73,7 @@ describe('liposuction', () => {
       },
     };
 
-    expect(liposuction(input, { removeEmptyArrays: true })).toEqual({
+    expect(liposuction(input)).toEqual({
       keep: 'x',
       nested: {
         values: [{ a: 1 }, [{ b: 2 }]],
@@ -84,20 +84,18 @@ describe('liposuction', () => {
   it('prunes parent objects that become empty after array pruning', () => {
     const input = { foo: { bar: [null, undefined] } };
 
-    expect(liposuction(input, { removeEmptyArrays: true })).toEqual({});
+    expect(liposuction(input)).toEqual({});
   });
 
-  it('does not traverse or change array contents when removeEmptyArrays is false', () => {
+  it('always prunes nullish array entries when keepEmptyArrays is true', () => {
     const input = {
       foo: {
         bar: [null, undefined, {}, { baz: null }, { baz: 1 }],
       },
     };
 
-    expect(liposuction(input)).toEqual({
-      foo: {
-        bar: [null, undefined, {}, { baz: null }, { baz: 1 }],
-      },
+    expect(liposuction(input, { keepEmptyArrays: true })).toEqual({
+      foo: { bar: [{ baz: 1 }] },
     });
   });
 });
