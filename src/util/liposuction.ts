@@ -2,6 +2,29 @@ export interface LiposuctionOptions {
   removeEmptyArrays?: boolean;
 }
 
+/**
+ * Recursively removes nullish values (and optionally empty arrays) from objects.
+ *
+ * @example
+ * // Removes null and undefined object properties.
+ * liposuction({ a: 1, b: null, c: undefined });
+ * // => { a: 1 }
+ *
+ * @example
+ * // Recursively prunes nested objects that become empty.
+ * liposuction({ a: { b: null }, c: { d: 2 } });
+ * // => { c: { d: 2 } }
+ *
+ * @example
+ * // Keeps arrays as-is by default, including nullish entries.
+ * liposuction({ list: [1, null, 2, undefined] });
+ * // => { list: [1, null, 2, undefined] }
+ *
+ * @example
+ * // With removeEmptyArrays, array items are pruned and empty arrays are removed.
+ * liposuction({ list: [1, null, 2], nested: { values: [null] } }, { removeEmptyArrays: true });
+ * // => { list: [1, 2] }
+ */
 export function liposuction<T extends object>(
   obj: T,
   opts?: LiposuctionOptions,
