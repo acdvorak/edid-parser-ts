@@ -5,6 +5,7 @@ import type {
   AggregateChromaticity,
   AggregateDisplayIdData,
 } from '#src/parser/displayid/aggregate-displayid-data';
+
 import {
   type EdidDumpRelativeFilePath,
   loadEdidDump,

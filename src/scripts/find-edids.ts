@@ -17,6 +17,7 @@ import type { ParsedEdid } from '#src/parser/edid/index';
 import { nukeBytes } from '#src/util/bytes';
 import { ascending } from '#src/util/sort';
 import { insensitive } from '#src/util/strings';
+
 import {
   type EdidDumpRelativeFilePath,
   loadEdidDump,

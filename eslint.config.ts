@@ -160,7 +160,9 @@ export default defineConfig([
             // External packages
             ['^@?[\\w-]'],
             // Internal import path aliases
-            ['^#'],
+            ['^#gen'],
+            ['^#src'],
+            ['^#tests?'],
             // Parent imports (../)
             ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
             // Sibling imports (./)

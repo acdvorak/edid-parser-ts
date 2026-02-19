@@ -11,7 +11,7 @@ import toTitleCase from 'titlecase';
 import { sanitizeName } from '#src/util/names';
 import { insensitive } from '#src/util/strings';
 import { isTruthy } from '#src/util/truthy';
-import { NOTABLE_VENDORS } from '#src/vendor/notable-const-internal';
+import { NOTABLE_VENDORS } from '#src/vendor/notable-vendors-internal';
 
 const __filename = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(__filename, '../../');
@@ -547,10 +547,10 @@ async function updateCustomDb(): Promise<void> {
 }
 
 async function mergeVidTypes(): Promise<void> {
-  const { ACD_VENDOR_MAP } = await import('#src/vids/acd-const');
-  const { HWDATA_VENDOR_MAP } = await import('#src/vids/hwdata-const');
-  const { LANSWEEPER_VENDOR_MAP } = await import('#src/vids/lansweeper-const');
-  const { LINUXHW_VENDOR_MAP } = await import('#src/vids/linuxhw-const');
+  const { ACD_VENDOR_MAP } = await import('#gen/vids/acd-const');
+  const { HWDATA_VENDOR_MAP } = await import('#gen/vids/hwdata-const');
+  const { LANSWEEPER_VENDOR_MAP } = await import('#gen/vids/lansweeper-const');
+  const { LINUXHW_VENDOR_MAP } = await import('#gen/vids/linuxhw-const');
 
   const allEntries: Array<[string, string]> = [
     ...Object.entries(HWDATA_VENDOR_MAP),

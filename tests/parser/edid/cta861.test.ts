@@ -24,6 +24,7 @@ import {
   isVideoBlock,
 } from '#src/parser/edid/edid-parser-utils-internal';
 import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   calculateChecksum,
   createFullEdidArray,

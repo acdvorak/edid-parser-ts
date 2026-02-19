@@ -24,6 +24,7 @@ import type {
   ParsedEdid,
 } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   createFullEdidArray,
   FAKE_ACER_8K120_GAMING,

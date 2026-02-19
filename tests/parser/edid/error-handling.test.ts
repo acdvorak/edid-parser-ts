@@ -16,6 +16,7 @@ import { describe, expect, it } from 'vitest';
 import type { EdidVendorId, EdidVendorName, ParsedEdid } from '#src/index';
 import { isVendorBlock } from '#src/parser/edid/edid-parser-utils-internal';
 import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   calculateChecksum,
   createFullEdidArray,

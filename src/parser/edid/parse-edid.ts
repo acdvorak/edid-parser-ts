@@ -9,12 +9,13 @@
 
 import type { Entries } from 'type-fest';
 
+import type { EdidVendorId } from '#gen/vids/merged-vid-types';
+
 import { aggregateDisplayIdData } from '#src/parser/displayid/aggregate-displayid-data';
 import type * as DisplayId from '#src/parser/displayid/index';
 import { ascending } from '#src/util/sort';
 import { isTruthy } from '#src/util/truthy';
 import { getVendorInfo } from '#src/vendor/get-vendor-info';
-import type { EdidVendorId } from '#src/vids/merged-vid-types';
 
 import { parseCta861Extensions as parseCtaDataBlockCollection } from './cta-861-ext-parser-internal';
 import type { Cta861VideoBlock } from './cta-861-ext-types';

@@ -25,6 +25,7 @@ import type {
   ParsedEdid,
 } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
+
 import {
   calculateChecksum,
   createFullEdidArray,
