@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/no-unnecessary-condition */
+
 import type { AcdVendorName } from '#gen/vids/acd-types';
 import { HWDATA_VENDOR_MAP } from '#gen/vids/hwdata-const';
 import type { HwdataVendorId, HwdataVendorName } from '#gen/vids/hwdata-types';
