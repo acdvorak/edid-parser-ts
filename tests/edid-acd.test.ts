@@ -160,7 +160,7 @@ describe('EDID Parser - ACD Test Data', () => {
         isChecksumValid: true,
         featureSupport: {
           colorGamuts: ['srgb'],
-          maxInputSignalBitDepth: 8,
+          maxInputSignalBitDepth: undefined,
           supportsHDR10: false,
           supportsHDR10Plus: false,
           supportsDolbyVision: false,
@@ -250,7 +250,7 @@ describe('EDID Parser - ACD Test Data', () => {
         isChecksumValid: true,
         featureSupport: {
           colorGamuts: ['srgb'],
-          maxInputSignalBitDepth: 8,
+          maxInputSignalBitDepth: undefined,
           supportsHDR10: false,
           supportsHDR10Plus: false,
           supportsDolbyVision: false,
