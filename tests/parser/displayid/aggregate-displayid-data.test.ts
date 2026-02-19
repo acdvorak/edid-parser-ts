@@ -1,3 +1,4 @@
+import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
 import type { AnyDisplayIdBlock } from '../../../src/parser/displayid';
@@ -8,7 +9,9 @@ import type {
   ParsedExtensionBlock,
 } from '../../../src/parser/edid';
 
-function asDataBlock(value: object): AnyDisplayIdBlock {
+function asDataBlock(
+  value: PartialDeep<AnyDisplayIdBlock, { recurseIntoArrays: true }>,
+): AnyDisplayIdBlock {
   return value as AnyDisplayIdBlock;
 }
 
@@ -34,7 +37,7 @@ function makeDisplayIdData(
   };
 }
 
-function makeParsedEdid(extensions: ParsedEdid['extensions']): ParsedEdid {
+function makeParsedEdid(extensions: ParsedExtensionBlock[]): ParsedEdid {
   return {
     extensions,
   } as ParsedEdid;

@@ -7,6 +7,8 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import { isTruthy } from '../../util/truthy';
+
 import type {
   AnyCta861DataBlock,
   Cta861AudioBlock,
@@ -18,11 +20,13 @@ import type {
   Cta861VideoBlock,
   IeeeOuiTypeMap,
 } from './cta-861-ext-types';
+import type { DisplayIdExtensionData } from './displayid-ext-types';
 import type { XyPixelRatio } from './edid-base-types';
 import type {
   ParsedEdidWarning,
   ParsedEdidWarningCode,
 } from './edid-common-types';
+import type { ParsedEdid, ParsedExtensionBlock } from './edid-parsed-types';
 
 export const EDID_BLOCK_LENGTH = 128;
 
@@ -181,6 +185,24 @@ export function readF16Le(
   }
 
   return sign * (1 + fraction / 1024) * 2 ** (exponent - 15);
+}
+
+// TODO(acdvorak): Refactor these values
+const DISPLAYID_EXTENSION_TAG = 0x70;
+
+export function getDisplayIdBlocks(
+  parsed: ParsedEdid | ParsedExtensionBlock[],
+): DisplayIdExtensionData[] {
+  if (!Array.isArray(parsed)) {
+    return getDisplayIdBlocks(parsed.extensions);
+  }
+
+  return parsed
+    .filter((ext) => {
+      return ext.extTagByte === DISPLAYID_EXTENSION_TAG;
+    })
+    .map((ext) => ext.displayId)
+    .filter(isTruthy);
 }
 
 export function isAudioBlock(

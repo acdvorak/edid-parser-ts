@@ -160,6 +160,7 @@ function parseAdaptiveSyncDescriptor(
   const rawMaxRefreshRateHighBitsByte4 = maxRefreshRateHighByte4 & 0b11;
   const rawMaxRefreshRateBits10 =
     maxRefreshRateLowByte3 | (rawMaxRefreshRateHighBitsByte4 << 8);
+  const maxRefreshRateHz = rawMaxRefreshRateBits10 + 1;
 
   return {
     rangeType: enumOf(AdaptiveSyncRangeTypeEnum, flagsByte0 & 0b1),
@@ -172,7 +173,7 @@ function parseAdaptiveSyncDescriptor(
     hasSfddt: (flagsByte0 & 0b10_0000) !== 0,
     maxSingleFrameDurationIncreaseMs: durationIncreaseByte1 * 0.25,
     minRefreshRateHz: minRefreshRateByte2,
-    maxRefreshRateHz: rawMaxRefreshRateBits10,
+    maxRefreshRateHz,
     maxSingleFrameDurationDecreaseMs: durationDecreaseByte5 * 0.25,
     rawFlagsByte0: flagsByte0,
     rawMaxRefreshRateBits10,

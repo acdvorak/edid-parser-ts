@@ -26,23 +26,23 @@ export interface Type7DetailedTimingBlock extends DisplayIdBlockBase {
 }
 
 /** Aspect ratio values for Type VII detailed timings (byte 3, bits 3:0). */
-export enum Type7AspectRatio {
+export enum Type7AspectRatioEnum {
   /** 1:1 */
-  ar_1_1 = 0x0,
+  ratio_1_1 = 0x0,
   /** 5:4 */
-  ar_5_4 = 0x1,
+  ratio_5_4 = 0x1,
   /** 4:3 */
-  ar_4_3 = 0x2,
+  ratio_4_3 = 0x2,
   /** 15:9 */
-  ar_15_9 = 0x3,
+  ratio_15_9 = 0x3,
   /** 16:9 */
-  ar_16_9 = 0x4,
+  ratio_16_9 = 0x4,
   /** 16:10 */
-  ar_16_10 = 0x5,
+  ratio_16_10 = 0x5,
   /** 64:27 */
-  ar_64_27 = 0x6,
+  ratio_64_27 = 0x6,
   /** 256:135 */
-  ar_256_135 = 0x7,
+  ratio_256_135 = 0x7,
   /**
    * Calculate from hActive and vActive.
    * (Spec: 0x8 means "calculated".)
@@ -61,7 +61,7 @@ export interface Type7DetailedTimingDescriptor {
   pixelClockKHz: number;
 
   /** Aspect ratio field. */
-  aspectRatio: Type7AspectRatio | number;
+  aspectRatio: Enum<typeof Type7AspectRatioEnum>;
 
   /** True if interlaced scan frame (byte 3, bit 4). */
   isInterlaced: boolean;
@@ -149,7 +149,7 @@ function parseType7DetailedTimingDescriptor(
 
   return {
     pixelClockKHz,
-    aspectRatio,
+    aspectRatio: enumOf(Type7AspectRatioEnum, aspectRatio),
     isInterlaced,
     stereo3dSupport: enumOf(Stereo3dSupportEnum, stereo3dSupport),
     isPreferred,

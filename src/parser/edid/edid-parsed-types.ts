@@ -5,6 +5,7 @@
 
 import type { EdidVendorId } from '../../../gen/vids/merged-vid-types';
 import type { VendorInfo } from '../../vendor/vendor-types';
+import type { AggregateDisplayIdData } from '../displayid/aggregate-displayid-data';
 import type * as DisplayId from '../displayid/index';
 
 import type { AnyCta861DataBlock } from './cta-861-ext-types';
@@ -291,7 +292,8 @@ export interface ParsedEdid {
    */
   nativeResolution?: NativeResolution;
 
-  displayIdInfo?: DisplayIdInfo;
+  displayIdInfoV1?: DisplayIdInfo;
+  displayIdInfoV2?: AggregateDisplayIdData;
 }
 
 export interface ProductInfo {

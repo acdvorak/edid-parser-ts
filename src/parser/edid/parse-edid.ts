@@ -13,6 +13,7 @@ import type { EdidVendorId } from '../../../gen/vids/merged-vid-types';
 import { ascending } from '../../util/sort';
 import { isTruthy } from '../../util/truthy';
 import { getVendorInfo } from '../../vendor/get-vendor-info';
+import { aggregateDisplayIdData } from '../displayid/aggregate-displayid-data';
 import type * as DisplayId from '../displayid/index';
 
 import { parseCta861Extensions as parseCtaDataBlockCollection } from './cta-861-ext-parser-internal';
@@ -2159,7 +2160,8 @@ export function parseEdid(
     productInfo,
     basicDisplayParams,
     nativeResolution,
-    displayIdInfo,
+    displayIdInfoV1: displayIdInfo,
+    displayIdInfoV2: aggregateDisplayIdData(extensions),
   };
 }
 

@@ -32,26 +32,42 @@ export interface DisplayParamsBlock extends DisplayIdBlockBase {
   verticalImageSizeMm: number | null;
 
   /* native pixel format */
-  nativeHorizontalPixelCount: number | null; // null if 0
-  nativeVerticalPixelCount: number | null; // null if 0
+  /** null if 0 */
+  nativeHorizontalPixelCount: number | null;
+  /** null if 0 */
+  nativeVerticalPixelCount: number | null;
 
   /* feature support flags (offset 0x0B) */
   featureSupportFlagsRaw: number;
   scanOrientation: Enum<typeof ScanOrientationEnum>;
   luminanceInformation: Enum<typeof LuminanceInfoEnum>;
-  colorInformationUsesCie1976UvPrime: boolean; // bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y)
-  audioSpeakersIntegrated: boolean; // bit 7: 0 => integrated, 1 => not integrated
+  /** bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y) */
+  colorInformationUsesCie1976UvPrime: boolean;
+
+  /**
+   * ❌ Real-world data appears to be unreliable.
+   *
+   * bit 7: 0 => integrated, 1 => not integrated.
+   */
+  audioSpeakersIntegrated: boolean;
 
   /* native color chromaticity */
-  primary1: Chromaticity; // offsets 0x0C..0x0E
-  primary2: Chromaticity; // offsets 0x0F..0x11
-  primary3: Chromaticity; // offsets 0x12..0x14
-  whitePoint: Chromaticity; // offsets 0x15..0x17
+  /** offsets 0x0C..0x0E */
+  primary1: Chromaticity;
+  /** offsets 0x0F..0x11 */
+  primary2: Chromaticity;
+  /** offsets 0x12..0x14 */
+  primary3: Chromaticity;
+  /** offsets 0x15..0x17 */
+  whitePoint: Chromaticity;
 
   /* native luminance fields (binary16) */
-  nativeMaxLuminanceFullCoverage: LuminanceField; // offsets 0x18..0x19
-  nativeMaxLuminance10PercentRect: LuminanceField; // offsets 0x1A..0x1B
-  nativeMinLuminance: LuminanceField; // offsets 0x1C..0x1D
+  /** offsets 0x18..0x19 */
+  nativeMaxLuminanceFullCoverage: LuminanceField;
+  /** offsets 0x1A..0x1B */
+  nativeMaxLuminance10PercentRect: LuminanceField;
+  /** offsets 0x1C..0x1D */
+  nativeMinLuminance: LuminanceField;
 
   /* native color depth + display tech (offset 0x1E) */
   nativeColorDepth: Enum<typeof NativeColorDepthEnum>;
@@ -296,7 +312,9 @@ export function parseDisplayParamsBlock(bytes: Uint8Array): DisplayParamsBlock {
     0x03) as LuminanceInfoEnum;
   const colorInformationUsesCie1976UvPrime =
     ((featureSupportFlagsRaw >>> 6) & 0x01) === 1;
-  const audioSpeakersIntegrated = ((featureSupportFlagsRaw >>> 7) & 0x01) === 0;
+
+  /** bit 7: 0 => integrated, 1 => not integrated */
+  const audioSpeakersIntegrated = ((featureSupportFlagsRaw >>> 7) & 0x01) !== 1;
 
   const primary1 = decodeChromaticity3(bytes, 0x0c);
   const primary2 = decodeChromaticity3(bytes, 0x0f);

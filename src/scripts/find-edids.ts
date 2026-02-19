@@ -9,21 +9,15 @@ import type { Entries, Tagged } from 'type-fest';
 import type {
   ProductIdBlock,
   Type1DetailedTimingDescriptor,
-  Type2DetailedTimingDescriptor,
-  Type3ShortTimingDescriptor,
-  Type4ShortTimingDescriptor,
-  Type5ShortTimingDescriptor,
-  Type6DetailedTimingDescriptor,
   Type7DetailedTimingDescriptor,
-  Type8EnumeratedTimingBlock,
   Type9FormulaTimingDescriptor,
 } from '../parser/displayid';
-import type { DisplayIdExtensionData, ParsedEdid } from '../parser/edid/index';
+import { getDisplayIdBlocks } from '../parser/edid/edid-parser-utils-internal';
+import type { ParsedEdid } from '../parser/edid/index';
 import { parseEdid } from '../parser/edid/parse-edid';
 import { nukeBytes } from '../util/bytes';
 import { ascending } from '../util/sort';
 import { insensitive } from '../util/strings';
-import { isTruthy } from '../util/truthy';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '../../');
@@ -36,15 +30,6 @@ type RelativeFilePath = Tagged<string, 'RelativeFilePath'>;
 interface EdidVisitor {
   visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void;
   printAggregateValues(): void;
-}
-
-function getDisplayIdBlocks(parsed: ParsedEdid): DisplayIdExtensionData[] {
-  return parsed.extensions
-    .filter((ext) => {
-      return ext.extTagByte === DISPLAYID_EXTENSION_TAG;
-    })
-    .map((ext) => ext.displayId)
-    .filter(isTruthy);
 }
 
 class DisplayIdLargestBytesVisitor implements EdidVisitor {
@@ -182,7 +167,10 @@ class DisplayIdProductVisitor implements EdidVisitor {
     const edidDebugInfo = new DebugInfoForOneFile();
     const dispDebugInfo = new DebugInfoForOneFile();
 
-    if (parsed.displayIdInfo && Object.keys(parsed.displayIdInfo).length > 1) {
+    if (
+      parsed.displayIdInfoV1 &&
+      Object.keys(parsed.displayIdInfoV1).length > 1
+    ) {
       // TODO(acdvorak)
       // console.log(relativePath, parsed.displayIdInfo);
     }
@@ -203,14 +191,14 @@ class DisplayIdProductVisitor implements EdidVisitor {
           case 'adaptive_sync':
             for (const desc of block.descriptors) {
               // Useful: ✅
-              // appendDid(
-              //   'adaptive_sync.maxRefreshRateHz',
-              //   desc.maxRefreshRateHz,
-              // );
-              // appendDid(
-              //   'adaptive_sync.minRefreshRateHz',
-              //   desc.minRefreshRateHz,
-              // );
+              appendDid(
+                'adaptive_sync.maxRefreshRateHz',
+                desc.maxRefreshRateHz,
+              );
+              appendDid(
+                'adaptive_sync.minRefreshRateHz',
+                desc.minRefreshRateHz,
+              );
             }
             break;
           case 'color_characteristics':
@@ -225,7 +213,7 @@ class DisplayIdProductVisitor implements EdidVisitor {
             // TODO(acdvorak): Is there anything interesting in here?
             break;
           case 'display_interface':
-            // appendDid('display_interface', block);
+            appendDid('display_interface', block);
             //
             // Useful: ✅
             //
@@ -388,7 +376,7 @@ class DisplayIdProductVisitor implements EdidVisitor {
                 const props = _.pick(desc, keys);
 
                 if (Object.values(props).length) {
-                  appendDid(`${block.kind}.descriptors`, props);
+                  // appendDid(`${block.kind}.descriptors`, props);
                 }
 
                 // Useful: ✅

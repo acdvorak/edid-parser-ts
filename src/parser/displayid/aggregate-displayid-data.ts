@@ -1,12 +1,13 @@
 import { liposuction } from '../../util/liposuction';
-import { isTruthy } from '../../util/truthy';
+import { ascending } from '../../util/sort';
 import type {
   ColorChannelBitDepth,
-  DisplayIdExtensionData,
   DisplayIdPrimaryUseCaseLabel,
   DisplayIdProductTypeLabel,
   ParsedEdid,
+  ParsedExtensionBlock,
 } from '../edid';
+import { getDisplayIdBlocks } from '../edid/edid-parser-utils-internal';
 
 import { Stereo3dSupportEnum } from './common';
 import type {
@@ -22,11 +23,13 @@ import type {
   Chromaticity,
   DeviceTechnologyEnum,
 } from './display-params-block';
+import type { Type1AspectRatioTagEnum } from './type-1-timing-detailed';
+import type { Type7AspectRatioEnum } from './type-7-timing-detailed';
 import type { TimingFormulaAlgorithmEnum } from './type-9-timing-formula';
 
 export type Known<T extends string> = Exclude<
   T,
-  `reserved${string}` | 'not_defined' | 'not_specified' | 'unknown'
+  `reserved${string}` | `not_${string}` | `unknown${string}`
 > &
   Lowercase<string>;
 
@@ -56,6 +59,10 @@ export type TimingFormulaAlgorithmKind = Known<
 >;
 
 export type Stereo3dSupportKind = Known<keyof typeof Stereo3dSupportEnum>;
+
+export type AspectRatioKind = Known<
+  keyof typeof Type1AspectRatioTagEnum | keyof typeof Type7AspectRatioEnum
+>;
 
 export interface PhysicalInterface {
   kind?: PhysicalInterfaceTypeKind;
@@ -98,9 +105,23 @@ export interface AggregateSoftwareInterfaceFeatures {
   };
 }
 
+export interface AggregateNativeLuminance {
+  minCdM2?: number;
+  /** Full coverage */
+  maxFullCdM2?: number;
+  /** 10% rectangle */
+  max10PctCdM2?: number;
+}
+
+export interface AggregateChromaticity {
+  primary1?: Chromaticity;
+  primary2?: Chromaticity;
+  primary3?: Chromaticity;
+  whitePoint?: Chromaticity;
+}
+
 export interface AggregateDisplayParameters {
   panelTechnology?: PanelTechKind;
-  hasIntegratedSpeakers: boolean;
 
   horizontalImageSizeMm?: number;
   verticalImageSizeMm?: number;
@@ -110,23 +131,12 @@ export interface AggregateDisplayParameters {
 
   nativeColorChannelBitDepth?: ColorChannelBitDepth;
 
-  nativeLuminance: {
-    minCdM2?: number;
-    /** Full coverage */
-    maxFullCdM2?: number;
-    /** 10% rectangle */
-    max10PctCdM2?: number;
-  };
+  nativeLuminance?: AggregateNativeLuminance;
 
   /** 1.00..3.54 (nominally) */
   nativeGammaEotf?: number;
 
-  chromaticity: {
-    primary1?: Chromaticity;
-    primary2?: Chromaticity;
-    primary3?: Chromaticity;
-    whitePoint?: Chromaticity;
-  };
+  chromaticity?: AggregateChromaticity;
 }
 
 export interface AggregateProductId {
@@ -141,8 +151,8 @@ export interface AggregateProductId {
 }
 
 export interface AggregateTiming {
-  // TODO(acdvorak): Use enum type for known values.
-  aspectRatio?: number;
+  /** "Type 7 Detailed Timings" only. */
+  aspectRatio?: AspectRatioKind;
   /** "Type 9 Timing Formula" only. */
   algorithm?: TimingFormulaAlgorithmKind;
   isPreferred?: boolean;
@@ -175,26 +185,13 @@ export interface AggregateDisplayIdData {
   timings?: AggregateTiming[];
 }
 
-// TODO(acdvorak): Refactor this value
-const DISPLAYID_EXTENSION_TAG = 0x70;
-
-function getDisplayIdBlocks(parsed: ParsedEdid): DisplayIdExtensionData[] {
-  return parsed.extensions
-    .filter((ext) => {
-      return ext.extTagByte === DISPLAYID_EXTENSION_TAG;
-    })
-    .map((ext) => ext.displayId)
-    .filter(isTruthy);
-}
-
 function knownOrUndefined<T extends string>(
   value: T | undefined,
 ): Known<T> | undefined {
   if (
     value === undefined ||
-    value === 'not_defined' ||
-    value === 'not_specified' ||
-    value === 'unknown' ||
+    value.startsWith('not_') ||
+    value.startsWith('unknown') ||
     value.startsWith('reserved')
   ) {
     return undefined;
@@ -303,20 +300,26 @@ function timingKey(timing: AggregateTiming): string {
   return [
     timing.horizontalActivePixels,
     timing.verticalActiveLines,
-    timing.refreshRateHz ?? '',
-    timing.aspectRatio ?? '',
-    timing.algorithm ?? '',
+    timing.refreshRateHz,
+    timing.aspectRatio,
+    timing.algorithm,
     timing.isPreferred === true ? 1 : 0,
     timing.isInterlaced === false ? 0 : '',
     timing.supportsVideoOptimizedRefreshRate === true ? 1 : 0,
-    timing.stereo3dSupport ?? '',
-  ].join('|');
+    timing.stereo3dSupport,
+  ]
+    .map((value) => value ?? '')
+    .join('|');
 }
 
 export function aggregateDisplayIdData(
-  parsed: ParsedEdid,
+  parsed: ParsedEdid | ParsedExtensionBlock[],
 ): AggregateDisplayIdData {
-  const aggregate: AggregateDisplayIdData = {
+  if (!Array.isArray(parsed)) {
+    return aggregateDisplayIdData(parsed.extensions);
+  }
+
+  const aggregate: Required<AggregateDisplayIdData> = {
     adaptiveSync: {
       minRefreshRatesHz: [],
       maxRefreshRatesHz: [],
@@ -324,7 +327,6 @@ export function aggregateDisplayIdData(
 
     displayParameters: {
       panelTechnology: undefined,
-      hasIntegratedSpeakers: false,
 
       horizontalImageSizeMm: undefined,
       verticalImageSizeMm: undefined,
@@ -415,20 +417,20 @@ export function aggregateDisplayIdData(
     }
 
     timingKeys.add(key);
-    aggregate.timings?.push(timing);
+    aggregate.timings.push(timing);
   };
 
-  const dids: DisplayIdExtensionData[] = getDisplayIdBlocks(parsed);
+  const dids = getDisplayIdBlocks(parsed);
 
   for (const did of dids) {
     if (
       did.displayProductTypeLabel !== undefined &&
       did.displayProductTypeLabel !== 'no_product_type'
     ) {
-      aggregate.productId!.productType ??= did.displayProductTypeLabel;
+      aggregate.productId.productType ??= did.displayProductTypeLabel;
     }
     if (did.primaryUseCaseLabel !== undefined) {
-      aggregate.productId!.primaryUseCase ??= did.primaryUseCaseLabel;
+      aggregate.productId.primaryUseCase ??= did.primaryUseCaseLabel;
     }
 
     for (const dataBlock of did.dataBlocks) {
@@ -445,40 +447,41 @@ export function aggregateDisplayIdData(
           break;
 
         case 'display_parameters': {
-          const panelTech = knownOrUndefined(dataBlock.displayDeviceTechnology.name);
+          const panelTech = knownOrUndefined(
+            dataBlock.displayDeviceTechnology.name,
+          );
           if (panelTech !== undefined) {
-            aggregate.displayParameters!.panelTechnology ??= panelTech;
+            aggregate.displayParameters.panelTechnology ??= panelTech;
           }
 
-          aggregate.displayParameters!.hasIntegratedSpeakers ||=
-            dataBlock.audioSpeakersIntegrated;
-
           if (
-            aggregate.displayParameters!.horizontalImageSizeMm === undefined &&
+            aggregate.displayParameters.horizontalImageSizeMm === undefined &&
             dataBlock.horizontalImageSizeMm !== null
           ) {
-            aggregate.displayParameters!.horizontalImageSizeMm =
+            aggregate.displayParameters.horizontalImageSizeMm =
               dataBlock.horizontalImageSizeMm;
           }
           if (
-            aggregate.displayParameters!.verticalImageSizeMm === undefined &&
+            aggregate.displayParameters.verticalImageSizeMm === undefined &&
             dataBlock.verticalImageSizeMm !== null
           ) {
-            aggregate.displayParameters!.verticalImageSizeMm =
+            aggregate.displayParameters.verticalImageSizeMm =
               dataBlock.verticalImageSizeMm;
           }
           if (
-            aggregate.displayParameters!.nativeHorizontalPixelCount === undefined &&
+            aggregate.displayParameters.nativeHorizontalPixelCount ===
+              undefined &&
             dataBlock.nativeHorizontalPixelCount !== null
           ) {
-            aggregate.displayParameters!.nativeHorizontalPixelCount =
+            aggregate.displayParameters.nativeHorizontalPixelCount =
               dataBlock.nativeHorizontalPixelCount;
           }
           if (
-            aggregate.displayParameters!.nativeVerticalPixelCount === undefined &&
+            aggregate.displayParameters.nativeVerticalPixelCount ===
+              undefined &&
             dataBlock.nativeVerticalPixelCount !== null
           ) {
-            aggregate.displayParameters!.nativeVerticalPixelCount =
+            aggregate.displayParameters.nativeVerticalPixelCount =
               dataBlock.nativeVerticalPixelCount;
           }
 
@@ -486,51 +489,57 @@ export function aggregateDisplayIdData(
             dataBlock.nativeColorDepth.name,
           );
           if (nativeColorDepth !== undefined) {
-            aggregate.displayParameters!.nativeColorChannelBitDepth ??=
+            aggregate.displayParameters.nativeColorChannelBitDepth ??=
               nativeColorDepth;
           }
 
           if (
-            aggregate.displayParameters!.nativeLuminance.minCdM2 === undefined &&
+            aggregate.displayParameters.nativeLuminance!.minCdM2 ===
+              undefined &&
             dataBlock.nativeMinLuminance.cdM2 !== null
           ) {
-            aggregate.displayParameters!.nativeLuminance.minCdM2 =
+            aggregate.displayParameters.nativeLuminance!.minCdM2 =
               dataBlock.nativeMinLuminance.cdM2;
           }
           if (
-            aggregate.displayParameters!.nativeLuminance.maxFullCdM2 ===
+            aggregate.displayParameters.nativeLuminance!.maxFullCdM2 ===
               undefined &&
             dataBlock.nativeMaxLuminanceFullCoverage.cdM2 !== null
           ) {
-            aggregate.displayParameters!.nativeLuminance.maxFullCdM2 =
+            aggregate.displayParameters.nativeLuminance!.maxFullCdM2 =
               dataBlock.nativeMaxLuminanceFullCoverage.cdM2;
           }
           if (
-            aggregate.displayParameters!.nativeLuminance.max10PctCdM2 ===
+            aggregate.displayParameters.nativeLuminance!.max10PctCdM2 ===
               undefined &&
             dataBlock.nativeMaxLuminance10PercentRect.cdM2 !== null
           ) {
-            aggregate.displayParameters!.nativeLuminance.max10PctCdM2 =
+            aggregate.displayParameters.nativeLuminance!.max10PctCdM2 =
               dataBlock.nativeMaxLuminance10PercentRect.cdM2;
           }
           if (
-            aggregate.displayParameters!.nativeGammaEotf === undefined &&
+            aggregate.displayParameters.nativeGammaEotf === undefined &&
             dataBlock.nativeGammaEotf.gamma !== null
           ) {
-            aggregate.displayParameters!.nativeGammaEotf =
+            aggregate.displayParameters.nativeGammaEotf =
               dataBlock.nativeGammaEotf.gamma;
           }
 
-          aggregate.displayParameters!.chromaticity.primary1 ??= dataBlock.primary1;
-          aggregate.displayParameters!.chromaticity.primary2 ??= dataBlock.primary2;
-          aggregate.displayParameters!.chromaticity.primary3 ??= dataBlock.primary3;
-          aggregate.displayParameters!.chromaticity.whitePoint ??=
+          aggregate.displayParameters.chromaticity!.primary1 ??=
+            dataBlock.primary1;
+          aggregate.displayParameters.chromaticity!.primary2 ??=
+            dataBlock.primary2;
+          aggregate.displayParameters.chromaticity!.primary3 ??=
+            dataBlock.primary3;
+          aggregate.displayParameters.chromaticity!.whitePoint ??=
             dataBlock.whitePoint;
           break;
         }
 
         case 'display_interface': {
-          const physicalKind = knownOrUndefined(dataBlock.physicalInterfaceType.name);
+          const physicalKind = knownOrUndefined(
+            dataBlock.physicalInterfaceType.name,
+          );
           const physicalVersion = toVersion(
             dataBlock.interfaceStandardVersion,
             dataBlock.interfaceStandardRevision,
@@ -539,7 +548,7 @@ export function aggregateDisplayIdData(
             const key = `${physicalKind ?? ''}|${physicalVersion ?? ''}`;
             if (!hwPhysicalInterfaceKeys.has(key)) {
               hwPhysicalInterfaceKeys.add(key);
-              aggregate.hardwareInterfaceFeatures!.physicalInterfaces?.push({
+              aggregate.hardwareInterfaceFeatures.physicalInterfaces?.push({
                 kind: physicalKind,
                 version: physicalVersion,
               });
@@ -560,7 +569,7 @@ export function aggregateDisplayIdData(
             const key = `${contentProtectionKind ?? ''}|${contentProtectionVersion ?? ''}`;
             if (!hwContentProtectionKeys.has(key)) {
               hwContentProtectionKeys.add(key);
-              aggregate.hardwareInterfaceFeatures!.contentProtections?.push({
+              aggregate.hardwareInterfaceFeatures.contentProtections?.push({
                 kind: contentProtectionKind,
                 version: contentProtectionVersion,
               });
@@ -568,18 +577,24 @@ export function aggregateDisplayIdData(
           }
 
           addRgbOr444ColorDepths(hwRgbDepths, dataBlock.colorDepthRgb);
-          addRgbOr444ColorDepths(hwYCbCr444Depths, dataBlock.colorDepthYcbcr444);
-          add422Or420ColorDepths(hwYCbCr422Depths, dataBlock.colorDepthYcbcr422);
+          addRgbOr444ColorDepths(
+            hwYCbCr444Depths,
+            dataBlock.colorDepthYcbcr444,
+          );
+          add422Or420ColorDepths(
+            hwYCbCr422Depths,
+            dataBlock.colorDepthYcbcr422,
+          );
           break;
         }
 
         case 'product_identification':
-          aggregate.productId!.ouiString ??= dataBlock.ouiString;
-          aggregate.productId!.manufactureYear ??= dataBlock.manufactureYear;
-          aggregate.productId!.manufactureWeek ??= dataBlock.manufactureWeek;
-          aggregate.productId!.productIdCodeLe ??= dataBlock.productIdCodeLe;
-          aggregate.productId!.productNameAscii ??= dataBlock.productNameAscii;
-          aggregate.productId!.serialNumberLe ??= dataBlock.serialNumberLe;
+          aggregate.productId.ouiString ??= dataBlock.ouiString;
+          aggregate.productId.manufactureYear ??= dataBlock.manufactureYear;
+          aggregate.productId.manufactureWeek ??= dataBlock.manufactureWeek;
+          aggregate.productId.productIdCodeLe ??= dataBlock.productIdCodeLe;
+          aggregate.productId.productNameAscii ??= dataBlock.productNameAscii;
+          aggregate.productId.serialNumberLe ??= dataBlock.serialNumberLe;
           break;
 
         case 'display_interface_features':
@@ -649,7 +664,9 @@ export function aggregateDisplayIdData(
         case 'type_1_detailed_timing':
           for (const descriptor of dataBlock.descriptors) {
             addTiming({
-              aspectRatio: descriptor.flags.aspectRatioTag.value,
+              aspectRatio: knownOrUndefined(
+                descriptor.flags.aspectRatioTag.name,
+              ),
               isPreferred: descriptor.flags.isPreferred,
               isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
@@ -668,7 +685,9 @@ export function aggregateDisplayIdData(
               isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
-              stereo3dSupport: knownOrUndefined(descriptor.flags.stereoSupport.name),
+              stereo3dSupport: knownOrUndefined(
+                descriptor.flags.stereoSupport.name,
+              ),
             });
           }
           break;
@@ -680,7 +699,9 @@ export function aggregateDisplayIdData(
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
               refreshRateHz: descriptor.refreshRateHz,
-              stereo3dSupport: toStereo3dSupportKind(descriptor.options.stereoSupport),
+              stereo3dSupport: toStereo3dSupportKind(
+                descriptor.options.stereoSupport,
+              ),
             });
           }
           break;
@@ -692,7 +713,9 @@ export function aggregateDisplayIdData(
               isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
-              stereo3dSupport: toStereo3dSupportKind(descriptor.flags.stereoSupport),
+              stereo3dSupport: toStereo3dSupportKind(
+                descriptor.flags.stereoSupport,
+              ),
             });
           }
           break;
@@ -700,12 +723,14 @@ export function aggregateDisplayIdData(
         case 'type_7_detailed_timing':
           for (const descriptor of dataBlock.descriptors) {
             addTiming({
-              aspectRatio: descriptor.aspectRatio,
+              aspectRatio: knownOrUndefined(descriptor.aspectRatio.name),
               isPreferred: descriptor.isPreferred,
               isInterlaced: descriptor.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
-              stereo3dSupport: knownOrUndefined(descriptor.stereo3dSupport.name),
+              stereo3dSupport: knownOrUndefined(
+                descriptor.stereo3dSupport.name,
+              ),
             });
           }
           break;
@@ -719,7 +744,9 @@ export function aggregateDisplayIdData(
               refreshRateHz: descriptor.refreshRateHz,
               supportsVideoOptimizedRefreshRate:
                 descriptor.supportsVideoOptimizedRefreshRate,
-              stereo3dSupport: knownOrUndefined(descriptor.stereo3dSupport.name),
+              stereo3dSupport: knownOrUndefined(
+                descriptor.stereo3dSupport.name,
+              ),
             });
           }
           break;
@@ -730,45 +757,29 @@ export function aggregateDisplayIdData(
     }
   }
 
-  aggregate.adaptiveSync!.minRefreshRatesHz = [...minRefreshRatesHz].sort(
-    (a, b) => a - b,
-  );
-  aggregate.adaptiveSync!.maxRefreshRatesHz = [...maxRefreshRatesHz].sort(
-    (a, b) => a - b,
-  );
+  aggregate.adaptiveSync.minRefreshRatesHz = ascending(minRefreshRatesHz);
+  aggregate.adaptiveSync.maxRefreshRatesHz = ascending(maxRefreshRatesHz);
 
-  aggregate.hardwareInterfaceFeatures!.colorChannelBitDepths!.rgb = [
-    ...hwRgbDepths,
-  ].sort((a, b) => a - b);
-  aggregate.hardwareInterfaceFeatures!.colorChannelBitDepths!.yCbCr422 = [
-    ...hwYCbCr422Depths,
-  ].sort((a, b) => a - b);
-  aggregate.hardwareInterfaceFeatures!.colorChannelBitDepths!.yCbCr444 = [
-    ...hwYCbCr444Depths,
-  ].sort((a, b) => a - b);
+  aggregate.hardwareInterfaceFeatures.colorChannelBitDepths!.rgb =
+    ascending(hwRgbDepths);
+  aggregate.hardwareInterfaceFeatures.colorChannelBitDepths!.yCbCr422 =
+    ascending(hwYCbCr422Depths);
+  aggregate.hardwareInterfaceFeatures.colorChannelBitDepths!.yCbCr444 =
+    ascending(hwYCbCr444Depths);
 
-  aggregate.softwareInterfaceFeatures!.colorSpaces =
-    swColorSpaces.size > 0 ? [...swColorSpaces].sort() : undefined;
-  aggregate.softwareInterfaceFeatures!.eotfs =
-    swEotfs.size > 0 ? [...swEotfs].sort() : undefined;
-  aggregate.softwareInterfaceFeatures!.colorSpaceEotfCombos =
-    swColorSpaceEotfCombos.size > 0
-      ? [...swColorSpaceEotfCombos].sort()
-      : undefined;
-  aggregate.softwareInterfaceFeatures!.colorChannelBitDepths!.rgb =
-    swRgbDepths.size > 0 ? [...swRgbDepths].sort((a, b) => a - b) : undefined;
-  aggregate.softwareInterfaceFeatures!.colorChannelBitDepths!.yCbCr420 =
-    swYCbCr420Depths.size > 0
-      ? [...swYCbCr420Depths].sort((a, b) => a - b)
-      : undefined;
-  aggregate.softwareInterfaceFeatures!.colorChannelBitDepths!.yCbCr422 =
-    swYCbCr422Depths.size > 0
-      ? [...swYCbCr422Depths].sort((a, b) => a - b)
-      : undefined;
-  aggregate.softwareInterfaceFeatures!.colorChannelBitDepths!.yCbCr444 =
-    swYCbCr444Depths.size > 0
-      ? [...swYCbCr444Depths].sort((a, b) => a - b)
-      : undefined;
+  aggregate.softwareInterfaceFeatures.eotfs = ascending(swEotfs);
+  aggregate.softwareInterfaceFeatures.colorSpaces = ascending(swColorSpaces);
+  aggregate.softwareInterfaceFeatures.colorSpaceEotfCombos = ascending(
+    swColorSpaceEotfCombos,
+  );
+  aggregate.softwareInterfaceFeatures.colorChannelBitDepths!.rgb =
+    ascending(swRgbDepths);
+  aggregate.softwareInterfaceFeatures.colorChannelBitDepths!.yCbCr420 =
+    ascending(swYCbCr420Depths);
+  aggregate.softwareInterfaceFeatures.colorChannelBitDepths!.yCbCr422 =
+    ascending(swYCbCr422Depths);
+  aggregate.softwareInterfaceFeatures.colorChannelBitDepths!.yCbCr444 =
+    ascending(swYCbCr444Depths);
 
   return liposuction(aggregate, { removeEmptyArrays: true });
 }

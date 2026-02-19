@@ -11,7 +11,76 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
+import { readFile } from 'node:fs/promises';
+
 import deepmerge from 'deepmerge';
+
+import { type ParsedEdid, parseEdid } from '../src';
+
+export async function loadEdidDump(
+  edidDumpFilePath: `submodules/linuxhw-edid/Digital/${string}/${string}/${string}`,
+): Promise<ParsedEdid> {
+  const textFileContent: string = await readFile(edidDumpFilePath, 'utf8');
+
+  const startMarker = 'edid-decode (hex):';
+  const endMarker = '----------------';
+
+  const startMarkerIndex = textFileContent.indexOf(startMarker);
+  if (startMarkerIndex === -1) {
+    return parseEdid(new Uint8Array(0));
+  }
+
+  const sectionStart = startMarkerIndex + startMarker.length;
+  const sectionEnd = textFileContent.indexOf(endMarker, sectionStart);
+  const end = sectionEnd === -1 ? textFileContent.length : sectionEnd;
+
+  const bytes = new Uint8Array((end - sectionStart) >>> 1);
+  let count = 0;
+
+  const hexValue = (charCode: number): number => {
+    if (charCode >= 48 && charCode <= 57) {
+      return charCode - 48;
+    }
+    const lower = charCode | 32;
+    if (lower >= 97 && lower <= 102) {
+      return lower - 87;
+    }
+    return -1;
+  };
+
+  const isHexCharCode = (charCode: number): boolean =>
+    hexValue(charCode) !== -1;
+
+  for (let i = sectionStart; i + 1 < end; i += 1) {
+    if (i > sectionStart && isHexCharCode(textFileContent.charCodeAt(i - 1))) {
+      continue;
+    }
+
+    const highNibble = hexValue(textFileContent.charCodeAt(i));
+    if (highNibble === -1) {
+      continue;
+    }
+
+    const lowNibble = hexValue(textFileContent.charCodeAt(i + 1));
+    if (lowNibble === -1) {
+      continue;
+    }
+
+    const afterIndex = i + 2;
+    if (
+      afterIndex < end &&
+      isHexCharCode(textFileContent.charCodeAt(afterIndex))
+    ) {
+      continue;
+    }
+
+    bytes[count] = (highNibble << 4) | lowNibble;
+    count += 1;
+    i += 1;
+  }
+
+  return parseEdid(bytes.subarray(0, count));
+}
 
 export interface EdidSampleImageSize {
   readonly horizontal: number;
