@@ -195,10 +195,10 @@ export interface BaseExtensionBlock {
   blockNumber: number;
 
   /** Raw extension tag byte (e.g. 0x02 for CTA-861). */
-  extTagByte: number;
+  tag: number;
 
-  /** Extension revision number (meaning depends on {@link extTagByte}). */
-  revisionNumber: number;
+  /** Extension revision number (meaning depends on {@link tag}). */
+  revision: number;
 
   /** Byte offset within the 128-byte block where DTDs begin. */
   dtdStart: number;

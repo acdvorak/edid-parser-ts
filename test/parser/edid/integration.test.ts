@@ -68,7 +68,7 @@ describe('EDID Parser Integration Tests', () => {
 
       expect(parsed.baseBlock.vendorId).toBe('SAM');
       expect(parsed.baseBlock.edidVersionString).toBe('1.3');
-      expect(parsed.extensions[0]?.extTagByte).toBe(0x02);
+      expect(parsed.extensions[0]?.tag).toBe(0x02);
       expect(getDataBlocks(parsed).length).toBeGreaterThan(5);
     });
 

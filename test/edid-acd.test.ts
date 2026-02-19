@@ -27,7 +27,7 @@ const FALSE = Date.now() < 0;
 
 describe('EDID Parser - ACD Test Data', () => {
   it('should parse "Samsung S95C" EDID data', () => {
-    const parsed = parseEdid(SAMSUNG_S95C_BYTES);
+    const parsed = parseEdid(SAMSUNG_S95C_BYTES, { keepRawBytes: true });
 
     expect(parsed.bytes.byteLength).toBe(512);
 
@@ -145,7 +145,7 @@ describe('EDID Parser - ACD Test Data', () => {
   });
 
   it('should parse "Apple Thunderbolt 27in" EDID data', () => {
-    const parsed = parseEdid(APPLE_TB27_BYTES);
+    const parsed = parseEdid(APPLE_TB27_BYTES, { keepRawBytes: true });
 
     expect(parsed.bytes.byteLength).toBe(256);
 
@@ -233,7 +233,7 @@ describe('EDID Parser - ACD Test Data', () => {
   });
 
   it('should parse "Dell ST2320L" EDID data', () => {
-    const parsed = parseEdid(DELL_ST2320L_BYTES);
+    const parsed = parseEdid(DELL_ST2320L_BYTES, { keepRawBytes: true });
 
     expect(parsed.bytes.byteLength).toBe(256);
 

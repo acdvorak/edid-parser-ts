@@ -77,10 +77,10 @@ class DisplayIdLargestBytesVisitor implements EdidVisitor {
 
     entries.sort(([, a], [, b]) => {
       const aExtensions = a.extensions.filter(
-        (ext) => ext.extTagByte === DISPLAYID_EXTENSION_TAG,
+        (ext) => ext.tag === DISPLAYID_EXTENSION_TAG,
       );
       const bExtensions = b.extensions.filter(
-        (ext) => ext.extTagByte === DISPLAYID_EXTENSION_TAG,
+        (ext) => ext.tag === DISPLAYID_EXTENSION_TAG,
       );
       const aByteCount = aExtensions.reduce(
         (prev, cur) => prev + cur.bytes.byteLength,

@@ -432,8 +432,8 @@ describe('EDID Parser Core Tests', () => {
       const parsed = parseEdid(new Uint8Array([...base, ...ext]));
       expect(parsed.extensions.length).toBe(1);
       const extension = parsed.extensions[0];
-      expect(extension?.extTagByte).toBe(0x02);
-      expect(extension?.revisionNumber).toBe(0x03);
+      expect(extension?.tag).toBe(0x02);
+      expect(extension?.revision).toBe(0x03);
       expect(extension?.extensionType).toBe('cta-861');
       expect(extension?.isChecksumValid).toBe(true);
     });

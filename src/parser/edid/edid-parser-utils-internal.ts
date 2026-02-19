@@ -199,7 +199,7 @@ export function getDisplayIdBlocks(
 
   return parsed
     .filter((ext) => {
-      return ext.extTagByte === DISPLAYID_EXTENSION_TAG;
+      return ext.tag === DISPLAYID_EXTENSION_TAG;
     })
     .map((ext) => ext.displayId)
     .filter(isTruthy);

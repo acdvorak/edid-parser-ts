@@ -23,7 +23,7 @@ function makeDisplayIdExtension(
   extTagByte = 0x70,
 ): ParsedExtensionBlock {
   return {
-    extTagByte,
+    tag: extTagByte,
     displayId,
   } as ParsedExtensionBlock;
 }

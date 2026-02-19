@@ -42,7 +42,6 @@ describe('EDID Error Handling and Edge Cases', () => {
     it('should return a mostly-empty object when empty bytes are passed', () => {
       const parsed = parseEdid([]);
       expect(parsed).toMatchObject<PartialDeep<ParsedEdid>>({
-        bytes: new Uint8Array([]),
         vendorInfo: {
           // TODO(acdvorak): Add these invalid values to the type unions?
           vid: '000' as EdidVendorId,
@@ -247,7 +246,7 @@ describe('EDID Error Handling and Edge Cases', () => {
         new Uint8Array(invalidRevEdid.concat(ctaExtension)),
       );
 
-      expect(parsed.extensions[0]?.revisionNumber).toBe(0xff);
+      expect(parsed.extensions[0]?.revision).toBe(0xff);
     });
 
     it('should handle data blocks extending beyond DTD start', () => {
@@ -387,7 +386,7 @@ describe('EDID Error Handling and Edge Cases', () => {
         new Uint8Array(blockMapEdid.concat(blockMapExtension)),
       );
 
-      expect(parsed.extensions[0]?.extTagByte).toBe(0xf0);
+      expect(parsed.extensions[0]?.tag).toBe(0xf0);
     });
   });
 

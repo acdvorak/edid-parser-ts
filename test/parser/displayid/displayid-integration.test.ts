@@ -17,9 +17,11 @@ import {
 } from '#test/edid-test-data';
 
 const getDisplayIdExtensions = (bytes: Uint8Array): ParsedExtensionBlock[] => {
-  return parseEdid(bytes).extensions.filter((extension) => {
-    return extension.displayId !== undefined;
-  });
+  return parseEdid(bytes, { keepRawBytes: true }).extensions.filter(
+    (extension) => {
+      return extension.displayId !== undefined;
+    },
+  );
 };
 
 describe('DisplayID integration', () => {

@@ -92,8 +92,8 @@ describe('CTA-861 Extension Parsing', () => {
       const parsed = parseEdid(new Uint8Array(ctaEdid.concat(ctaExtension)));
 
       const extension = parsed.extensions[0];
-      expect(extension?.extTagByte).toBe(0x02);
-      expect(extension?.revisionNumber).toBe(0x03);
+      expect(extension?.tag).toBe(0x02);
+      expect(extension?.revision).toBe(0x03);
       expect(extension?.dtdStart).toBe(4 + dataBlocks.length);
       expect(extension?.supportsUnderscan).toBe(true);
       expect(extension?.supportsBasicAudio).toBe(true);
@@ -312,7 +312,7 @@ describe('CTA-861 Extension Parsing', () => {
       );
 
       expect(parsed.baseBlock.numberOfExtensions).toBe(1);
-      expect(parsed.extensions[0]?.extTagByte).toBe(0x02);
+      expect(parsed.extensions[0]?.tag).toBe(0x02);
       expect(getDataBlocks(parsed).length).toBeGreaterThan(0);
     });
 

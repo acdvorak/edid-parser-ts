@@ -13,6 +13,7 @@ import type { EdidVendorId } from '#gen/vids/merged-vid-types';
 
 import { aggregateDisplayIdData } from '#src/parser/displayid/aggregate-displayid-data';
 import type * as DisplayId from '#src/parser/displayid/index';
+import { nukeBytes } from '#src/util/bytes';
 import { ascending } from '#src/util/sort';
 import { isTruthy } from '#src/util/truthy';
 import { getVendorInfo } from '#src/vendor/get-vendor-info';
@@ -1234,8 +1235,8 @@ function parseCta861Extension(
 
   const extBlock: ParsedExtensionBlock = {
     blockNumber: extIndex + 1,
-    extTagByte: extTag,
-    revisionNumber: revision,
+    tag: extTag,
+    revision,
     dtdStart,
     numDtds,
     supportsUnderscan: underscan,
@@ -1281,8 +1282,8 @@ function parseDisplayIdExtension(
 
   const extBlock: ParsedExtensionBlock = {
     blockNumber: extIndex + 1,
-    extTagByte: extTag,
-    revisionNumber: revision,
+    tag: extTag,
+    revision,
     dtdStart,
     numDtds: 0,
     supportsUnderscan: false,
@@ -1356,8 +1357,8 @@ function parseUnknownExtension(
 
   const extBlock: ParsedExtensionBlock = {
     blockNumber: extIndex + 1,
-    extTagByte: extTag,
-    revisionNumber: revision,
+    tag: extTag,
+    revision,
     dtdStart,
     numDtds,
     supportsUnderscan: underscan,
@@ -1777,8 +1778,8 @@ function buildFeatureSupport(
   }
 
   for (const ext of extensions) {
-    if (ext.extTagByte === DISPLAYID_EXTENSION_TAG) {
-      const version = parseDisplayIdVersionFromRevision(ext.revisionNumber);
+    if (ext.tag === DISPLAYID_EXTENSION_TAG) {
+      const version = parseDisplayIdVersionFromRevision(ext.revision);
       if (version !== undefined) {
         addDisplayIdVersion(version);
       }
@@ -2056,8 +2057,19 @@ function buildFeatureSupport(
 
 // #region - Public API
 
+export interface ParseEdidOptions {
+  /**
+   * If `true`, the raw source bytes (`Uint8Array`) for each block and sub-field
+   * will be returned along with the parsed data.
+   *
+   * By default, raw bytes are omitted, as they are rarely useful to consumers.
+   */
+  keepRawBytes?: boolean;
+}
+
 export function parseEdid(
   data: number[] | Uint8Array | ArrayBuffer,
+  options?: ParseEdidOptions,
 ): ParsedEdid {
   const bytes = new Uint8Array(data);
   const warnings: ParsedEdidWarning[] = [];
@@ -2148,7 +2160,7 @@ export function parseEdid(
     displayIdInfo,
   );
 
-  return {
+  const parsed: ParsedEdid = {
     bytes,
     warnings,
     isHeaderValid,
@@ -2164,6 +2176,12 @@ export function parseEdid(
     displayIdInfoV1: displayIdInfo,
     displayIdInfoV2: aggregateDisplayIdData(extensions),
   };
+
+  if (!options?.keepRawBytes) {
+    nukeBytes(parsed);
+  }
+
+  return parsed;
 }
 
 // #endregion - Public API

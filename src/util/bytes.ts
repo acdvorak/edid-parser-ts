@@ -15,10 +15,7 @@ function walkAndNuke(value: unknown, seen: WeakSet<object>): void {
   for (const key of Object.keys(value)) {
     const propertyValue = value[key];
 
-    if (
-      /(byte|payload|size|length)/i.test(key) ||
-      propertyValue instanceof Uint8Array
-    ) {
+    if (propertyValue instanceof Uint8Array) {
       // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
       delete value[key];
       continue;
