@@ -31,7 +31,7 @@ import {
   FAKE_1080P60,
   fixChecksums,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from '#tests/edid-test-data';
+} from '#test/edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 

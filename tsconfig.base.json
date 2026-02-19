@@ -28,7 +28,7 @@
     "paths": {
       "#gen/*": ["./gen/*"],
       "#src/*": ["./src/*"],
-      "#tests/*": ["./tests/*"],
+      "#test/*": ["./test/*"],
     },
   },
   "exclude": ["node_modules", "dist", "out"],

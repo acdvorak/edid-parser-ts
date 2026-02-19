@@ -14,7 +14,7 @@ import {
   BOE_NJ_NE160QDM_NYC_BYTES, // DisplayID 1.2
   LG_31MU97_BYTES, // DisplayID 1.1
   SAMSUNG_ODYSSEY_G75F_BYTES, // DisplayID 2.0
-} from '#tests/edid-test-data';
+} from '#test/edid-test-data';
 
 const getDisplayIdExtensions = (bytes: Uint8Array): ParsedExtensionBlock[] => {
   return parseEdid(bytes).extensions.filter((extension) => {

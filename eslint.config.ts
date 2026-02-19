@@ -12,7 +12,7 @@ import type { CustomESLintConfigObjects, TSLintRuleMap } from './eslint-types';
 const ext = `{ts,cts,mts,tsx,js,cjs,mjs}`;
 const allFiles = [`**/*.${ext}`];
 const parserSrcFiles = [`src/parser/**/*.${ext}`];
-const parserTestFiles = [`tests/parser/**/*.${ext}`];
+const parserTestFiles = [`test/parser/**/*.${ext}`];
 const rootFiles = [`*.${ext}`];
 
 export default defineConfig([
@@ -162,7 +162,7 @@ export default defineConfig([
             // Internal import path aliases
             ['^#gen'],
             ['^#src'],
-            ['^#tests?'],
+            ['^#test'],
             // Parent imports (../)
             ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
             // Sibling imports (./)

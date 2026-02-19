@@ -31,7 +31,7 @@ import {
   fixChecksums,
   LG_C9_4K60_HDMI21_GAMING,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
-} from '#tests/edid-test-data';
+} from '#test/edid-test-data';
 
 function getDataBlocks(parsed: ParsedEdid): AnyCta861DataBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(

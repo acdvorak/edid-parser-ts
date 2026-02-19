@@ -9,7 +9,7 @@ import type {
 import {
   type EdidDumpRelativeFilePath,
   loadEdidDump,
-} from '#tests/edid-test-data';
+} from '#test/edid-test-data';
 
 type DumpOne = [
   EdidDumpRelativeFilePath,

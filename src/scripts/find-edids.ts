@@ -21,7 +21,7 @@ import { insensitive } from '#src/util/strings';
 import {
   type EdidDumpRelativeFilePath,
   loadEdidDump,
-} from '#tests/edid-test-data';
+} from '#test/edid-test-data';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '../../');
