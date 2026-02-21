@@ -1,10 +1,19 @@
 # @acdvorak/edid-parser-ts
 
-**Pure TypeScript EDID parser** with _zero dependencies_.
+**Pure TypeScript EDID parser** with zero dependencies.
 
 Exports ESM and CJS bundles.
 
-Supports _all JS runtimes_ (Node, browser, Deno, Bun, etc.).
+Supports all JS runtimes (Node, browser, Deno, Bun, etc.).
+
+## 🤝 Contributing
+
+This library is a passion project that I wrote in my spare time. It's a hobby,
+not a job.
+
+Issues and pull requests are welcome, but don't be offended if you don't receive
+a timely response. It probably just means I'm busy with family, work, and life.
+Or I'm dead.
 
 ## 🚀 Usage
 
@@ -271,7 +280,7 @@ will output:
 }
 ```
 
-## ⁉️ What is EDID
+## ⁉️ What is EDID?
 
 EDID is a **small array of bytes**, hard-coded into a monitor or TV's firmware
 at manufacture time, that advertises which features a physical display
@@ -404,7 +413,7 @@ standard identifier used in all displays.
 
 ## ⚠️ Caveats
 
-### 1. Usefulness > exactness
+### 🔩 1. Usefulness > exactness
 
 This library focuses on returning _useful_ information, not forensic-quality
 precision.
@@ -441,7 +450,7 @@ definitions or JSON output, and the WASM version is not easy to use in a strict
 TypeScript project - especially if you need to support multiple JS runtimes and
 both ESM+CJS.
 
-### 2. EDID data quality
+### 💩 2. EDID data quality
 
 EDID data quality varies wildly.
 
@@ -476,15 +485,6 @@ Update EDID vendor ID databases:
 ```bash
 npm run update
 ```
-
-## 🤓 Contributing
-
-This library is a passion project that I wrote in my spare time. It's a hobby,
-not a job.
-
-Issues and pull requests are welcome, but don't be offended if you don't receive
-a timely response. It probably just means I'm busy with family, work, and life.
-Or I'm dead.
 
 ## 🥇 Credit
 
