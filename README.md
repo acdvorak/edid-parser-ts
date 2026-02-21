@@ -6,7 +6,7 @@ Exports ESM and CJS bundles.
 
 Supports all JS runtimes (Node, browser, Deno, Bun, etc.).
 
-## 🤝 Contributing
+# 🤝 Contributing
 
 This library is a passion project that I wrote in my spare time. It's a hobby,
 not a job.
@@ -15,7 +15,7 @@ Issues and pull requests are welcome, but don't be offended if you don't receive
 a timely response. It probably just means I'm busy with family, work, and life.
 Or I'm dead.
 
-## 🚀 Usage
+# 🚀 Usage
 
 This library exports two API functions:
 
@@ -280,7 +280,7 @@ will output:
 }
 ```
 
-## ⁉️ What is EDID?
+# ⁉️ What is EDID?
 
 EDID is a **small array of bytes**, hard-coded into a monitor or TV's firmware
 at manufacture time, that advertises which features a physical display
@@ -291,7 +291,7 @@ mode, and it _cannot_ tell us whether a given display mode is actually usable
 with the current setup. It can only tell us which display modes the monitor/TV
 is _probably_ capable of displaying IFF the GPU and cable can also deliver them.
 
-### 📖 Metadata
+## 📖 Metadata
 
 From EDID you can _usually_ derive:
 
@@ -311,7 +311,7 @@ With extension blocks, you may also see things like:
 - **VRR support** (often via HDMI Forum VRR / Adaptive-Sync indicators rather
   than a single universal flag)
 
-### 🤬 Gotchas
+## 🤬 Gotchas
 
 1. **Static metadata**: EDID bytes are effectively baked into the display's
    firmware at manufacturing/assembly time: **they do not change** when the user
@@ -329,7 +329,7 @@ answers, treat EDID as an identity _hint_ + capability _claims_, and combine it
 with other signals (OS display IDs, connector/path info, sink OUI/vendor blocks,
 and runtime mode queries).
 
-## 🆔 Vendor IDs
+# 🆔 Vendor IDs
 
 Plug-n-Play Vendor IDs (aka PNP IDs or VIDs) are 3-letter codes that uniquely
 identify the company that manufactured the display.
@@ -374,7 +374,7 @@ For example, the most common VIDs in consumer monitors/TVs are:
 | `VSC` | ViewSonic                |  `2733` |
 | `WOR` | Dell                     |   `132` |
 
-### VID database
+## VID database
 
 There is no single canonical, correct, complete list of all known VIDs, so I
 merged the following sources together and cleaned them up as best I could:
@@ -396,7 +396,7 @@ merged the following sources together and cleaned them up as best I could:
 The `getVendorInfo(vid)` function searches each dataset for the corresponding ID
 and returns the "highest-quality" name it can find.
 
-### VID deprecation
+## VID deprecation
 
 According to the
 [Unified Extensible Firmware Interface Forum](https://uefi.org/PNP_ACPI_Registry):
@@ -411,9 +411,9 @@ According to the
 As of early 2026, no manufacturers are using ACPI IDs yet; VIDs are still the
 standard identifier used in all displays.
 
-## ⚠️ Caveats
+# ⚠️ Caveats
 
-### 🔩 1. Usefulness > exactness
+## 🔩 1. Usefulness > exactness
 
 This library focuses on returning _useful_ information, not forensic-quality
 precision.
@@ -450,7 +450,7 @@ definitions or JSON output, and the WASM version is not easy to use in a strict
 TypeScript project - especially if you need to support multiple JS runtimes and
 both ESM+CJS.
 
-### 💩 2. EDID data quality
+## 💩 2. EDID data quality
 
 EDID data quality varies wildly.
 
@@ -460,7 +460,7 @@ spoofed/overridden by docks, KVMs, adapters, and drivers.
 Do not assume that EDID data is 100% accurate or trustworthy. It's a hint, not a
 guarantee.
 
-## 🛠️ Development
+# 🛠️ Development
 
 Install dependencies:
 
@@ -486,7 +486,161 @@ Update EDID vendor ID databases:
 npm run update
 ```
 
-## 🥇 Credit
+# 📚 Documentation, specifications, and resources
+
+## VESA public standards
+
+PDFs: https://archive.org/details/VESAPublicStandards
+
+## `libdisplay-info` library
+
+`libdisplay-info` is an EDID and DisplayID parsing library written in C.
+
+- [freedesktop.org source code](https://gitlab.freedesktop.org/emersion/libdisplay-info)
+  - [API documentation](https://emersion.pages.freedesktop.org/libdisplay-info/)
+  - [`edid-decode` subproject branch](https://gitlab.freedesktop.org/emersion/libdisplay-info/-/tree/edid-decode-subproject)
+  - [`wasm` branch](https://gitlab.freedesktop.org/emersion/libdisplay-info/-/tree/wasm)
+- [LineageOS fork](https://github.com/LineageOS/android_external_libdisplay-info-upstream)
+- [Chromium mirror](https://chromium.googlesource.com/external/gitlab.freedesktop.org/emersion/libdisplay-info/)
+- [GitHub mirror](https://github.com/gjasny/v4l-utils)
+
+## `edid-decode` CLI
+
+`edid-decode` is an EDID and DisplayID parsing library and CLI written in C++.
+
+- [`edid-decode` source code](https://git.linuxtv.org/v4l-utils.git/tree/utils/edid-decode)
+  - [WASM version](https://git.linuxtv.org/v4l-utils.git/tree/utils/edid-decode/emscripten)
+- [My fork - compiles on macOS and Win32](https://github.com/acdvorak/linux-edid-decoder-macos/tree/win32)
+
+## Windows Hardware Design
+
+[Display Component Guidelines](https://learn.microsoft.com/en-us/windows-hardware/design/component-guidelines/display)
+
+> ### Dynamic refresh rate switching for media content
+>
+> On supported hardware, Windows 10 automatically and seamlessly switches the
+> refresh rate to better match the frame rate of any full-screen videos that are
+> playing. For example, when playing a 24fps video (film), Windows 10 switches
+> to 24 Hz or 48 Hz. When playing a 30fps video (NTSC TV), Windows 10 switches
+> to 30 Hz.
+>
+> ### Adaptive sync for gaming
+>
+> On supported hardware, Windows 10 (version 1903 and later) supports
+> automatically synchronizing the refresh rate to the presentation rate of games
+> running fullscreen.
+>
+> ### High dynamic range (HDR) and wide color gamut (WCG)
+>
+> On supported hardware, Windows 10 supports high dynamic range (HDR) displays
+> which may optionally have a color gamut wider than sRGB. This is referred to
+> as Windows Advanced Color. When Advanced Color is active on a display, Windows
+> 10 will automatically manage the colors for all applications in order to
+> ensure color accuracy and consistency.
+>
+> ### Display descriptors
+>
+> The Windows display stack relies on accurate information reported in a
+> display's hardware descriptor. Windows supports VESA Extended Display
+> Identifier (EDID) descriptors, as well as limited support for DisplayID
+> descriptors.
+>
+> For all descriptors, Windows depends on the following pieces of information
+> (read directly from the descriptor):
+>
+> | Descriptor feature                                      | Requirement                       | Notes                                                                                    |
+> | :------------------------------------------------------ | :-------------------------------- | :--------------------------------------------------------------------------------------- |
+> | Physical size                                           | Required                          | Used for DPI scaling calculations. Projectors may set the physical size to zero.         |
+> | Native resolution                                       | Required                          | Used for DPI scaling calculations and selecting the default mode                         |
+> | Unique serial number per device                         | Required                          | Used to track user preferences for individual displays                                   |
+> | Unique model name                                       | Required                          | Used to identify models for providing friendly names, monitor drivers, and OEM overrides |
+> | Colorimetry data (e.g. white point and color primaries) | Required for HDR and WCG displays | Tolerance is expected to have ∆E < 5                                                     |
+> | Luminance and HDR static tone mapping data              | Required for HDR and WCG displays |                                                                                          |
+>
+> Windows specifically supports the following display descriptor formats for the
+> above features:
+>
+> | Descriptor format                          | Windows 10 support     | Windows 11 support     | Requirement                                                                                     |
+> | :----------------------------------------- | :--------------------- | :--------------------- | :---------------------------------------------------------------------------------------------- |
+> | EDID 1.4 base block                        | Supported              | Supported              | Required for displays with an EDID                                                              |
+> | CEA-861 extension blocks                   | Supported              | Supported              |                                                                                                 |
+> | CTA-861.3-A HDR static metadata extension  | Supported              | Supported              | Required for HDR displays with an EDID on Windows 10, see below for HDR descriptor requirements |
+> | DisplayID 1.3 (as an EDID extension block) | Not supported, ignored | Not supported, ignored | Graphics drivers may support extended timing information                                        |
+> | DisplayID 2.0 (in standalone block)        | Supported              | Supported              | See below for DisplayID 2.0 requirements                                                        |
+> | DisplayID 2.0 (as an EDID extension block) | Not supported, ignored | Supported              | See below for DisplayID 2.0 requirements                                                        |
+>
+> ### HDR display descriptor requirements
+>
+> Windows 10 does not support DisplayID 2.0 as an EDID extension block, so HDR
+> displays should use an EDID with a CTA-861.3-A HDR static metadata extension,
+> or a standalone DisplayID 2.0 block without an EDID.
+>
+> Windows 11 adds support for DisplayID 2.0 as an EDID extension block, but
+> requires that HDR properties be specified using a DisplayID 2.0 Display
+> Parameters block for colorimetry and a DisplayID 2.0 Display Features block
+> for EOTF support. Windows 11 does not support HDR parameters to be specified
+> in a CTA-861.3-A embedded in a DisplayID sub-block.
+>
+> ### DisplayID 2.0 requirements
+>
+> Windows does not support DisplayID 1.x blocks, and always ignores them.
+>
+> Windows 10 has limited support for standalone DisplayID 2.0 descriptors. These
+> descriptors are only utilized if the monitor has no EDID.
+>
+> Windows 11 adds support for qualifying DisplayID 2.0 descriptors embedded in
+> EDID extension blocks. Windows 11 also now prefers qualifying DisplayID 2.0
+> descriptors over EDID for all properties other than the PnP identification. In
+> other words, in the presence of a qualifying DisplayID 2.0 descriptor, legacy
+> EDID blocks are assumed to be deprecated legacy blocks maintained only for
+> older systems. Therefore, it's important that a DisplayID 2.0 descriptor fully
+> encompass all properties to identify and describe a monitor.
+>
+> The DisplayID 2.1 specification adds clarifications around requirements for
+> DisplayID descriptors, both embedded in an EDID extension and standalone.
+> Windows 11 requires that DisplayID 2.0 descriptors follow these requirements
+> precisely in order for the descriptor to be considered a "qualifying"
+> DisplayID 2.0 descriptor. If Windows finds that the DisplayID block does not
+> meet these requirements, the block is entirely ignored and the system falls
+> back to only using the EDID. In particular:
+>
+> - The DisplayID container must have version 2.0 or later.
+> - The first sub-block must be a valid Product Identification sub-block.
+> - There must be at least one Type VII timing sub-block as the first mode block
+>   declaring the native mode.
+> - There must be a valid Display Parameters sub-block.
+>
+> Windows 11 prefers descriptors in the following order:
+>
+> - Standalone DisplayID 2.0 descriptor (if qualifying)
+> - DisplayID 2.0 descriptor embedded in EDID extension blocks (if qualifying)
+> - EDID
+>
+> ### Connectivity standards
+>
+> #### DisplayPort and Embedded DisplayPort (eDP)
+>
+> On supported hardware, Windows 10 and Windows 11 support displays connected
+> via the DisplayPort standard, including daisy-chaining and multi-stream
+> topology (MST) configurations with multiple monitors attached to a hub device.
+>
+> #### Miracast
+>
+> On supported hardware, Windows 10 and Windows 11 support wireless projection
+> over Miracast.
+
+## Windows Runtime API
+
+- [`Windows.Devices.Display` Namespace](https://learn.microsoft.com/en-us/uwp/api/windows.devices.display?view=winrt-26100)
+  - EDID and DisplayID information
+  - Windows 10, version 1803+ (introduced in 10.0.17134.0)
+  - [`DisplayMonitor` Class](https://learn.microsoft.com/en-us/uwp/api/windows.devices.display.displaymonitor?view=winrt-26100)
+  - [`DisplayMonitorConnectionKind` Enum](https://learn.microsoft.com/en-us/uwp/api/windows.devices.display.displaymonitorconnectionkind?view=winrt-26100)
+  - [`DisplayMonitorDescriptorKind` Enum](https://learn.microsoft.com/en-us/uwp/api/windows.devices.display.displaymonitordescriptorkind?view=winrt-26100)
+  - [`DisplayMonitorPhysicalConnectorKind` Enum](https://learn.microsoft.com/en-us/uwp/api/windows.devices.display.displaymonitorphysicalconnectorkind?view=winrt-26100)
+  - [`DisplayMonitorUsageKind` Enum](https://learn.microsoft.com/en-us/uwp/api/windows.devices.display.displaymonitorusagekind?view=winrt-26100)
+
+# 🥇 Credit
 
 This package is a TypeScript fork of https://github.com/dgallegos/edidreader.
 They did all the hard work of figuring out how to actually parse the giant ball
