@@ -18,7 +18,7 @@ export interface Type5ShortTimingBlock extends DisplayIdBlockBase {
   descriptors: Type5ShortTimingDescriptor[];
 }
 
-/** Type V timing formula tag (byte 1, bits 1-0). */
+/** Type V timing formula selector (byte 0, bits 1:0). */
 export enum Type5TimingFormulaTagEnum {
   /** VESA CVT, reduced blanking v2. */
   cvt_reduced_blanking_v2 = 0b0,
@@ -44,7 +44,7 @@ export interface Type5TimingOptions {
 
 /** A single Type V short timing descriptor (7 bytes). */
 export interface Type5ShortTimingDescriptor {
-  /** Options decoded from bytes 0-1. */
+  /** Options decoded from byte 0. */
   options: Type5TimingOptions;
 
   /** Horizontal active image pixels. */
@@ -61,11 +61,11 @@ function u16le(bytes: Uint8Array, o: number): number {
   return bytes[o]! | (bytes[o + 1]! << 8);
 }
 
-function parseType5Options(b0: number, b1: number): Type5TimingOptions {
-  const isPreferred = (b0 & 0x80) !== 0;
-  const stereoSupport = ((b0 >> 5) & 0x03) as Stereo3dSupportEnum;
-  const supports1000Over1001 = (b0 & 0x10) !== 0;
-  const formulaTag = (b1 & 0x03) as Type5TimingFormulaTagEnum;
+function parseType5Options(optionsByte: number): Type5TimingOptions {
+  const isPreferred = (optionsByte & 0x80) !== 0;
+  const stereoSupport = ((optionsByte >> 5) & 0x03) as Stereo3dSupportEnum;
+  const supports1000Over1001 = (optionsByte & 0x10) !== 0;
+  const formulaTag = (optionsByte & 0x03) as Type5TimingFormulaTagEnum;
 
   return {
     isPreferred,
@@ -80,10 +80,7 @@ export function parseType5ShortTimingDescriptor(
   bytes: Uint8Array,
   offset = 0,
 ): Type5ShortTimingDescriptor {
-  const b0 = bytes[offset + 0]!;
-  const b1 = bytes[offset + 1]!;
-
-  const options = parseType5Options(b0, b1);
+  const options = parseType5Options(bytes[offset]!);
 
   const horizontalActivePixels = u16le(bytes, offset + 2) + 1;
   const verticalActiveLines = u16le(bytes, offset + 4) + 1;
