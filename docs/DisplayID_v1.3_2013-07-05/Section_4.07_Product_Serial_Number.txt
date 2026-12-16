@@ -1,12 +1,12 @@
 ## 4.7 Product Serial Number
 
 <TABLE START>
-    Tag Code                      0Ah                    Revision                            0
- Block Size          Variable
- Type Identifier          1                  2              3               4                5            6
- Required (R)             O                  O              O               O                O            O
- Optional (O)
- Restrictions        Only one Serial Number Data Block may appear in any given DisplayID structure.
+Tag Code           0Ah                 Revision     0
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       Only one Serial Number Data Block may appear in any given DisplayID structure.
 <TABLE END>
 
 The Serial Number Data Block provides a means for conveying additional or extended product serial
@@ -24,20 +24,20 @@ permissible for a unique serial number to be provided via a Serial Number Data B
 4.1.3 for additional information.) Serial number information is provided in this block in the form of an
 ASCII string (Printable Characters only). An end null character is not required.
 
-                                   Table 4-33: Serial Number Data Block
+Table 4-33: Serial Number Data Block
 <TABLE START>
-      Offset                  Value                                     Description/Format
-       00h                     0Ah                   Product Serial Number                                TAG
-       01h     7     6   5    4 3        2   1   0   BLOCK Revision and other Data
-               _     _   _    _ _        0   0   0   REVISION '0'                                VALUE 7 → 0
-               0     0   0    0 0        _   _   _   RESERVED BITS
-                                                     Number of Payload Bytes in BLOCK             N = 0 → 248
-       02h                   00h → F8h
-                                                     All Other Values RESERVED
-     03h           Printable ASCII Character         1st character of SN string
-     04h           Printable ASCII Character         2nd character of SN string
-      .                        .                                                  .
-      .                        .                                                  .
-      .                        .                                                  .
-   (N - 1)h        Printable ASCII Character         Final character of SN string
+ Offset  |           Value           | Description/Format               |
+---------+---------------------------+----------------------------------+------------
+  00h    |            0Ah            | Product Serial Number            | TAG
+  01h    |      7 6 5 4 3 2 1 0      | BLOCK Revision and other Data    |
+         |      _ _ _ _ _ 0 0 0      | REVISION '0'                     | VALUE 7 → 0
+         |      0 0 0 0 0 _ _ _      | RESERVED BITS                    |
+  02h    |         00h → F8h         | Number of Payload Bytes in BLOCK | N = 0 → 248
+         |                           | All Other Values RESERVED        |
+  03h    | Printable ASCII Character | 1st character of SN string       |
+  04h    | Printable ASCII Character | 2nd character of SN string       |
+   .     |             .             | .                                |
+   .     |             .             | .                                |
+   .     |             .             | .                                |
+(N - 1)h | Printable ASCII Character | Final character of SN string     |
 <TABLE END>

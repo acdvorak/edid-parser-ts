@@ -1,15 +1,15 @@
 # 4.11 Transfer Characteristics Data Block
 
 <TABLE START>
-    Tag Code                     0Eh                     Revision                           1
- Block Size        Variable
- Type Identifier        1                  2                3                4              5                6
- Required (R)           O                  O                O                O              O                O
- Optional (O)
- Restrictions      More than one Transfer Characteristics Data Block may appear in any given DisplayID
-                   structure but each block must describe a unique response curve for a white point or a color
-                   primary. No DisplayID structure is presently required to provide a Transfer Characteristics
-                   Data Block. Its use is completely optional.
+Tag Code           0Eh                 Revision     1
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       More than one Transfer Characteristics Data Block may appear in any given DisplayID
+                   structure but each block must describe a unique response curve for a white point or a
+                   color primary. No DisplayID structure is presently required to provide a Transfer
+                   Characteristics Data Block. Its use is completely optional.
 <TABLE END>
 
 The Transfer Characteristics Data Block is an optional block that can be used in any DisplayID
@@ -31,71 +31,57 @@ addition to an overall "white" response. As in the earlier standard, it is requi
 characteristic curves described by this block be monotonically increasing; i.e., each successive sample
 point within the curve must be equal to or greater in luminance than the one preceding it.
 
-                                  Table 4-346: Transfer Characteristics Data Block
+Table 4-346: Transfer Characteristics Data Block
 <TABLE START>
- Offset                  Value                                          Description/Format/Priority
-  00h                     0Eh                     Transfer Characteristics
-  01h      7   6    5    4 3          2   1   0   BLOCK Revision and other Notes
-           _   _    _    _ _          0   0   1   REVISION '1'                                                        0→2
-                                                  Transfer Characteristics Identifier
-                                                  0h if this block is not associated with a particular color characteristic
-                                                  block.
-               0h - Fh            _   _   _   _
-                                                  1h - Fh to associate this block with a particular color characteristic
-                                                  block. A corresponding Color Characteristic block is mandatory if
-                                                  this value is non-zero.
-           _   _    _     _       0   _   _   _
-                                                  Number of Payload Bytes in BLOCK                                   1 → 248
-  02h                   01h → F8h
-                                                  All Other Values RESERVED
-  03h      7   6    5     4       3   2   1   0   Transfer Characteristics Information
-                                                  Bit 7: If set, the first curve in this data block (starting at offset 04h)
-                                                  will be the "white" or overall transfer characteristic for the display
-           1   _    _     _       _   _   _   _   described by this DisplayID structure (i.e., the response curve
-                                                  observed when all inputs are driven simultaneously and identically
-                                                  from the "black" level to the "white" level.
-                                                  Bit 6: If set, the data block provides individual response curves for
-                                                  each input or primary, in the order of primaries listed elsewhere in
-           _   1    _     _       _   _   _   _
-                                                  the DisplayID structure, or in the order of inputs as appropriate for
-                                                  the interface standard in use.
-                                                  Bit 5: If set, the data block uses the "four-parameter" model
-                                                  consisting of four eight-bit values plus a gamma exponent value.
-                    1     _       _   _   _   _
-                                                  The number of samples for each of the following response curves
-                                                  must be exactly 5.
-           _   _    _     0       0   0   0   0   Bits 5→3: RESERVED set to 0.
-                                                  Number of samples for 1st response curve for Piecewise-Linear data
-  04h                         N
-                                                  format. For "four-parameter" data format this value must be set to 5.
-  05h       Initial luminance value, 1st          Data format depends on Bit 5 in Byte 03h.
-                     curve or A0                  See text below for a description of how the values are stored for each
-           First increment (1st curve) or         curve.
-  06h
-                         A1
-           Second increment (1st curve)
-  07h
-                        or A2
-   …                     …
-             Final Nth increment (1st
- N+4h
-                       curve)
-                                                   Number of samples for 2nd response curve for Piecewise-Linear data
-N+4+1h                        M
-                                                  format. For "four-parameter" data format this value must be set to 5.
-            Initial luminance value, 2nd
-N+4+2h
-                     curve or A0
-           First increment (2nd curve) or
-N+4+3h                                            Data format depends on Bit 5 in Byte 03h.
-                           A1
-                                                  See text below for a description of how the values are stored for each
-           Second increment (2nd curve)
-N+4+4h                                            curve.
-                         or A2
-   …                       …
-N+4+1           Final Mth increment
- Mh                   (2nd curve)
+ Offset  | Value                                    | Description/Format/Priority                                         |
+---------+------------------------------------------+---------------------------------------------------------------------+--------
+  00h    | 0Eh                                      | Transfer Characteristics                                            |
+  01h    |  7   6   5   4   3   2   1   0           | BLOCK Revision and other Notes                                      |
+         |  _   _   _   _   _   0   0   1           | REVISION '1'                                                        | 0 → 2
+         |     0h - Fh      _   _   _   _           | Transfer Characteristics Identifier                                 |
+         |                                          | 0h if this block is not associated with a particular color          |
+         |                                          | characteristic block.                                               |
+         |                                          | 1h - Fh to associate this block with a particular color             |
+         |                                          | characteristic block. A corresponding Color Characteristic block is |
+         |                                          | mandatory if this value is non-zero.                                |
+         |  _   _   _   _   0   _   _   _           |                                                                     |
+  02h    | 01h → F8h                                | Number of Payload Bytes in BLOCK                                    | 1 → 248
+         |                                          | All Other Values RESERVED                                           |
+  03h    |  7   6   5   4   3   2   1   0           | Transfer Characteristics Information                                |
+         |  1   _   _   _   _   _   _   _           | Bit 7: If set, the first curve in this data block (starting at      |
+         |                                          | offset 04h) will be the "white" or overall transfer characteristic  |
+         |                                          | for the display described by this DisplayID structure (i.e., the    |
+         |                                          | response curve observed when all inputs are driven simultaneously   |
+         |                                          | and identically from the "black" level to the "white" level.        |
+         |  _   1   _   _   _   _   _   _           | Bit 6: If set, the data block provides individual response curves   |
+         |                                          | for each input or primary, in the order of primaries listed         |
+         |                                          | elsewhere in the DisplayID structure, or in the order of inputs as  |
+         |                                          | appropriate for the interface standard in use.                      |
+         |          1   _   _   _   _   _           | Bit 5: If set, the data block uses the "four-parameter" model       |
+         |                                          | consisting of four eight-bit values plus a gamma exponent value.    |
+         |                                          | The number of samples for each of the following response curves     |
+         |                                          | must be exactly 5.                                                  |
+         |  _   _   _   0   0   0   0   0           | Bits 5→3: RESERVED set to 0.                                        |
+  04h    | N                                        | Number of samples for 1st response curve for Piecewise-Linear data  |
+         |                                          | format. For "four-parameter" data format this value must be set to  |
+         |                                          | 5.                                                                  |
+  05h    | Initial luminance value, 1st curve or A0 | Data format depends on Bit 5 in Byte 03h.                           |
+         |                                          | See text below for a description of how the values are stored for   |
+         |                                          | each curve.                                                         |
+  06h    | First increment (1st curve) or A1        |                                                                     |
+  07h    | Second increment (1st curve) or A2       |                                                                     |
+   …     | …                                        |                                                                     |
+  N+4h   | Final Nth increment (1st curve)          |                                                                     |
+ N+4+1h  | M                                        | Number of samples for 2nd response curve for Piecewise-Linear data  |
+         |                                          | format. For "four-parameter" data format this value must be set to  |
+         |                                          | 5.                                                                  |
+ N+4+2h  | Initial luminance value, 2nd curve or A0 | Data format depends on Bit 5 in Byte 03h.                           |
+         |                                          | See text below for a description of how the values are stored for   |
+         |                                          | each curve.                                                         |
+ N+4+3h  | First increment (2nd curve) or A1        |                                                                     |
+ N+4+4h  | Second increment (2nd curve) or A2       |                                                                     |
+   …     | …                                        |                                                                     |
+N+4+1 Mh | Final Mth increment (2nd curve)          |                                                                     |
 <TABLE END>
 
 Payload bytes: As this block can contain varying numbers of response curves, each of which may have
@@ -133,32 +119,32 @@ allowable ("white level") values. This applies to either a standard VGA analog i
 bit/primary digital interface. The luminance data which has been (hypothetically) measured for this
 display is as follows in Table 4-47.
 
-                          Table 4-357: Example Luminance Measurements
+Table 4-357: Example Luminance Measurements
 <TABLE START>
-                        Analog input level    Digital input value
-        Sample No.                                                   White Luminance (cd./m2)
-                           (all inputs)           (all inputs)
-          0 (black)           0.000V               00000000                     0.56
-              1                0.047               00010001                     3.21
-              2                0.093               00100010                     7.45
-              3                0.140               00110011                    12.62
-              4                0.187               01000100                    18.79
-              5                0.233               01010101                    24.63
-              6                0.280               01100110                    33.98
-              7                0.327               01110111                    40.55
-              8                0.373               10001000                    47.92
-              9                0.420               10011001                    58.41
-             10                0.467               10101010                    65.10
-             11                0.513               10111011                    77.84
-             12                0.560               11001100                    85.33
-             13                0.607               11011101                    91.06
-             14                0.653               11101110                    97.51
-          15 (peak white)     0.700V               11111111                   100.00
+   Sample No.    |  Analog input level   |  Digital input value  | White Luminance (cd./m^2)
+                 |     (all inputs)      |     (all inputs)      |
+-----------------+-----------------------+-----------------------+--------------------------
+   0 (black)     |        0.000V         |       00000000        |           0.56
+       1         |         0.047         |       00010001        |           3.21
+       2         |         0.093         |       00100010        |           7.45
+       3         |         0.140         |       00110011        |           12.62
+       4         |         0.187         |       01000100        |           18.79
+       5         |         0.233         |       01010101        |           24.63
+       6         |         0.280         |       01100110        |           33.98
+       7         |         0.327         |       01110111        |           40.55
+       8         |         0.373         |       10001000        |           47.92
+       9         |         0.420         |       10011001        |           58.41
+       10        |         0.467         |       10101010        |           65.10
+       11        |         0.513         |       10111011        |           77.84
+       12        |         0.560         |       11001100        |           85.33
+       13        |         0.607         |       11011101        |           91.06
+       14        |         0.653         |       11101110        |           97.51
+15 (peak white)  |        0.700V         |       11111111        |          100.00
 <TABLE END>
 
 To convert these values for storage, the peak white value must first be normalized to 3FFh:
 
-        100.00 cd/m2 ≡ 3FFh, therefore 1 lsb (least significant bit) ≡ 100.00/1023 = 0.098 cd/m2
+        100.00 cd/m^2 ≡ 3FFh, therefore 1 lsb (least significant bit) ≡ 100.00/1023 = 0.098 cd/m^2
 
 This fixes both the maximum and minimum values; the peak white level value is by definition 3FFh,
 and therefore does not need to be conveyed by this data block. The black level luminance (which
@@ -174,99 +160,103 @@ eight-bit incremental values up to and including the increment for that sample, 
 resulting value by the lsb luminance. In storing these increments, it shall be the norm to convert the
 absolute luminance value for any given sample to its ten-bit normalized equivalent first, rounding as
 necessary, and then determining the incremental value between it and the normalized absolute
-luminance of the sample immediately preceding. This is shown in Table 4-47Error! Reference source
-not found., again based on the previous table of luminance samples:
+luminance of the sample immediately preceding. This is shown in Table 4-47 [Error! Reference source
+not found.], again based on the previous table of luminance samples:
 
 Table 4-48: Example Values for DTCDB Block White Curve, Resulting Measurements as Given Above
 <TABLE START>
-        Sample #           Luminance             Normalized Luminance                         Value to be Stored
-           0                    0.56                0000000110 (006h)                           00000110 (06h)
-           1                    3.21                0000100001 (021h)                          00011011 (1Bh)
-           2                    7.45                0001001100 (04Dh)                          00101100 (2Ch)
-           3                   12.62                0010000001 (081h)                           00110100 (34h)
-           4                   18.79                0011000000 (0C0h)                          00111111 (3Fh)
-           5                   24.63                0011111100 (0FCh)                          00111100 (3Ch)
-           6                   33.98                0101011100 (15Ch)                           01100000 (60h)
-           7                   40.55                0110011111 (19Fh)                           01000011 (43h)
-           8                   47.92                0111101010 (1EAh)                          01001011 (4Bh)
-           9                   58.41                1001010110 (256h)                          01101100 (6Ch)
-           10                  65.10                1010011010 (29Ah)                           01000100 (44h)
-           11                  77.84                1100011100 (31Ch)                           10000010 (82h)
-           12                  85.33                1101101001 (369h)                          01001101 (4Dh)
-           13                  91.06                1110100100 (3A4h)                          00101011 (3Bh)
-           14                  97.51                1111100110 (3E6h)                           01000010 (42h)
-           15                  100.00               1111111111 (3FFh)                              Not stored
+Sample # | Luminance | Normalized Luminance | Value to be Stored
+---------+-----------+----------------------+-------------------
+   0     |   0.56    |  0000000110 (006h)   |   00000110 (06h)
+   1     |   3.21    |  0000100001 (021h)   |   00011011 (1Bh)
+   2     |   7.45    |  0001001100 (04Dh)   |   00101100 (2Ch)
+   3     |   12.62   |  0010000001 (081h)   |   00110100 (34h)
+   4     |   18.79   |  0011000000 (0C0h)   |   00111111 (3Fh)
+   5     |   24.63   |  0011111100 (0FCh)   |   00111100 (3Ch)
+   6     |   33.98   |  0101011100 (15Ch)   |   01100000 (60h)
+   7     |   40.55   |  0110011111 (19Fh)   |   01000011 (43h)
+   8     |   47.92   |  0111101010 (1EAh)   |   01001011 (4Bh)
+   9     |   58.41   |  1001010110 (256h)   |   01101100 (6Ch)
+   10    |   65.10   |  1010011010 (29Ah)   |   01000100 (44h)
+   11    |   77.84   |  1100011100 (31Ch)   |   10000010 (82h)
+   12    |   85.33   |  1101101001 (369h)   |   01001101 (4Dh)
+   13    |   91.06   |  1110100100 (3A4h)   |   00101011 (3Bh)
+   14    |   97.51   |  1111100110 (3E6h)   |   01000010 (42h)
+   15    |  100.00   |  1111111111 (3FFh)   |     Not stored
 <TABLE END>
 
 Therefore, for this example, the complete Display Transfer Characteristic Data Block would be as follows:
 
-                Table 4-49: Complete DTCDB Contents Using Example Values Given Above
+Table 4-49: Complete DTCDB Contents Using Example Values Given Above
 <TABLE START>
-     Byte
-                       Value                                              Meaning
-    (offset)
-  00h            0Eh               Display Transfer Characteristic Data Block tag code
-                                   Rev. number (bits 2-0) is 000. Bits 7-5 are zero indicating this data block is not
-  01h            00h
-                                   associated with a specific color characteristic data block.
-  02h            12h               Payload length (17 bytes).
-                                   Bit 7 is set to 1, as this block provides a white transfer characteristic. Bit 6 is set
-  03h            80h
-                                   to 0, as no primary characteristics are provided. Bits 5-0 are reserved at 0.
-  04h            10h               Number of samples, white transfer characteristic curve. (16)
-  05h            06h               Initial (black-level) luminance value, normalized as above.
-  06h            1Bh
-  07h            2Ch
-  08h            34h               Increments for samples 2-14. The increment for sample 15 is not needed, as
-                                   sample 15 is assumed to have a normalized luminance value of 3FFh (the "white"
-  09h            3Fh               level).
-  0Ah            3Ch
-  0Bh            60h
-  0Ch            43h
-  0Dh            4Bh
-  0Eh            6Ch
-  0Fh            44h
-  10h            82h
-  11h            4Dh
-  12h            3Bh
-  13h            42h
+Byte (offset) |    Value     | Meaning
+--------------+--------------+-------------------------------------------------------------------------
+     00h      |     0Eh      | Display Transfer Characteristic Data Block tag code
+     01h      |     00h      | Rev. number (bits 2-0) is 000. Bits 7-5 are zero indicating this data
+              |              | block is not associated with a specific color characteristic data block.
+     02h      |     12h      | Payload length (17 bytes).
+     03h      |     80h      | Bit 7 is set to 1, as this block provides a white transfer
+              |              | characteristic. Bit 6 is set to 0, as no primary characteristics are
+              |              | provided. Bits 5-0 are reserved at 0.
+     04h      |     10h      | Number of samples, white transfer characteristic curve. (16)
+     05h      |     06h      | Initial (black-level) luminance value, normalized as above.
+     06h      |     1Bh      | Increments for samples 2-14. The increment for sample 15 is not needed,
+              |              | as sample 15 is assumed to have a normalized luminance value of 3FFh
+              |              | (the "white" level).
+     07h      |     2Ch      |
+     08h      |     34h      |
+     09h      |     3Fh      |
+     0Ah      |     3Ch      |
+     0Bh      |     60h      |
+     0Ch      |     43h      |
+     0Dh      |     4Bh      |
+     0Eh      |     6Ch      |
+     0Fh      |     44h      |
+     10h      |     82h      |
+     11h      |     4Dh      |
+     12h      |     3Bh      |
+     13h      |     42h      |
 <TABLE END>
 
 Four-Parameter Gamma Response Curve
 
 In this model, tone response or "gamma" information is provided in the form of four eight-bit values,
-plus a "gamma" or exponent value, as follows.
+plus a "gamma" or exponent value, as follows. Refer to the figure provided below.
+
+Figure 4-12: Four-Parameter Response Curve
+
+    Vertical axis: normalized output luminance (Y), with 0 and 1.0 marked.
+    Horizontal axis: input (I), with 0, A0, and 1.0 marked.
+    The linear region, Y = I/A1, starts at 0. A0 marks the transition to
+    the power-function or "gamma" response, Y = [(I + A2)/(1 + A3)]^γ.
 
 A generalized model for the display response curve which would accommodate addition of a linear
 section as shown requires the specification of four parameters in addition to the "gamma" exponent
 value:
 
          For input values (I) < A0: Y = I/A1
-         For input values (I) > A0: Y = [(I + A2)/(1 + A3)]γ
+         For input values (I) > A0: Y = [(I + A2)/(1 + A3)]^γ
 
 The data in the payload consists of five bytes which list the values of A0, A1, A2, A3 and Gamma
 exponent (γ) in that order such as the example in Table 4-50.
 
-             Table 4-360: Example DTCDB Contents Using "Four-Parameter" Format
+Table 4-360: Example DTCDB Contents Using "Four-Parameter" Format
 <TABLE START>
-   Byte
-                    Value                                             Meaning
-  (offset)
-00h           0Eh              Display Transfer Characteristic Data Block tag code
-                               Rev. number (bits 2-0) is 000. Bits 7-5 are zero indicating this data block is not
-01h           00h
-                               associated with a specific color characteristic data block.
-02h           07h              Payload length (17 bytes).
-                               Bit 7 is set to 1, as this block provides a white transfer characteristic. Bit 6 is set
-03h           A0h              to 0, as no primary characteristics are provided. Bit 5 indicates data is in "four-
-                               parameter" format. Bits 4-0 are reserved at 0.
-04h           05h              Number of samples, white transfer characteristic curve. (5)
-05h           00h → FFh        A0
-
-06h            00h → FFh        A1
-07h            00h → FFh        A2
-08h            00h → FFh        A3
-                                Gamma exponent stored as (γ - 1) * 100 allowing values in the range of 1.00 to
-09h            78h
-                                3.55.
+Byte (offset) |    Value     | Meaning
+--------------+--------------+-------------------------------------------------------------------------
+     00h      |     0Eh      | Display Transfer Characteristic Data Block tag code
+     01h      |     00h      | Rev. number (bits 2-0) is 000. Bits 7-5 are zero indicating this data
+              |              | block is not associated with a specific color characteristic data block.
+     02h      |     07h      | Payload length (17 bytes).
+     03h      |     A0h      | Bit 7 is set to 1, as this block provides a white transfer
+              |              | characteristic. Bit 6 is set to 0, as no primary characteristics are
+              |              | provided. Bit 5 indicates data is in "four-parameter" format. Bits 4-0
+              |              | are reserved at 0.
+     04h      |     05h      | Number of samples, white transfer characteristic curve. (5)
+     05h      |  00h → FFh   | A0
+     06h      |  00h → FFh   | A1
+     07h      |  00h → FFh   | A2
+     08h      |  00h → FFh   | A3
+     09h      |     78h      | Gamma exponent stored as (γ - 1) * 100 allowing values in the range of
+              |              | 1.00 to 3.55.
 <TABLE END>

@@ -1,13 +1,13 @@
 # 4.1 Product Identification Data Block
 
 <TABLE START>
-  Tag Code            00h                              Revision           0
-  Block Size          Variable
-  Type Identifier          1              2               3               4              5            6
-  Required (R)             R              R               R               R              R            R
-  Optional (O)
-  Restrictions        No more than one Product Identification Data Block may be provided in any DisplayID
-                      structure.
+Tag Code           00h                 Revision     0
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        R    R    R    R    R    R
+Optional (O)
+Restrictions       No more than one Product Identification Data Block may be provided in any DisplayID
+                   structure.
 <TABLE END>
 
 All DisplayID Type Identifiers currently require a Product Identification Data Block to be provided as
@@ -17,21 +17,22 @@ The Product Identification Data Block is made up of several fields used to uniqu
 monitor. The size and order of the fields is shown in Table 4-1 with all addresses relative to the
 beginning of the block.
 
-                                Table 4-1: Product Identification Data Block
+Table 4-1: Product Identification Data Block
 <TABLE START>
-      Offset               Value                                  Description/format
-       00h               00h          PRODUCT IDENTIFICATION DATA BLOCK               TAG
-       01h         7 6 5 4 3 2 1 0    BLOCK Revision and Other Data
-                   _ _ _ _ _ 0 0 0    REVISION '0'                                    VALUES 0 → 7
-                   0 0 0 0 0 _ _ _    RESERVED
-       02h           0Ch → F8h        Number of Payload Bytes in BLOCK                12 → 248
-    03h → 05h        DESCRIPTOR       Vendor ID                                       Section 4.1.1
-    06h → 07h        DESCRIPTOR       Product Code                                    Section 4.1.2
-    08h → 0Bh        DESCRIPTOR       Serial Number                                   Section 4.1.3
-       0Ch           DESCRIPTOR       Week of Manufacture / Model Tag                 Section 4.1.4
-       0Dh           DESCRIPTOR       Year of Manufacture / Model Year                Section 4.1.4
-       0Eh           DESCRIPTOR       Size of Product ID String                       Section 4.1.5
-       0Fh           DESCRIPTOR       Product ID String (optional)                    Section 4.1.6
+  Offset   |       Value       | Description/format                         |
+-----------+-------------------+--------------------------------------------+--------------
+   00h     |        00h        | PRODUCT IDENTIFICATION DATA BLOCK          | TAG
+   01h     |  7 6 5 4 3 2 1 0  | BLOCK Revision and Other Data              |
+           |  _ _ _ _ _ 0 0 0  | REVISION '0'                               | VALUES 0 → 7
+           |  0 0 0 0 0 _ _ _  | RESERVED                                   |
+   02h     |     0Ch → F8h     | Number of Payload Bytes in BLOCK           | 12 → 248
+03h → 05h  |    DESCRIPTOR     | Vendor ID                                  | Section 4.1.1
+06h → 07h  |    DESCRIPTOR     | Product Code                               | Section 4.1.2
+08h → 0Bh  |    DESCRIPTOR     | Serial Number                              | Section 4.1.3
+   0Ch     |    DESCRIPTOR     | Week of Manufacture / Model Tag            | Section 4.1.4
+   0Dh     |    DESCRIPTOR     | Year of Manufacture / Model Year           | Section 4.1.4
+   0Eh     |    DESCRIPTOR     | Size of Product ID String                  | Section 4.1.5
+   0Fh     |    DESCRIPTOR     | Product ID String (optional)               | Section 4.1.6
 <TABLE END>
 
 ## 4.1.1 Manufacturer/Vendor ID
@@ -45,14 +46,14 @@ ISA manufacturer PNPIDs are issued by Microsoft. Contact Microsoft by e-mail, fa
           E-mail:    pnpid@microsoft.com
           Fax:       425-936-7329, Attention: PNPID in Building 27
           URL:        http://www.microsoft.com/whdc/system/pnppwr/pnp/pnpid.mspx
-                         4H4H
 
-                                Table 4-2: Manufacturer/Vendor ID Format
+Table 4-2: Manufacturer/Vendor ID Format
 <TABLE START>
-    Offset      Value       Description
-     03h      ASCII Code    Character 1
-     04h      ASCII Code    Character 2
-     05h      ASCII Code    Character 3
+ Offset  |    Value     | Description
+---------+--------------+--------------
+  03h    |  ASCII Code  | Character 1
+  04h    |  ASCII Code  | Character 2
+  05h    |  ASCII Code  | Character 3
 <TABLE END>
 
 ## 4.1.2 Product Code
@@ -63,11 +64,12 @@ between different models from the same manufacturer. If this field is used to re
 Code (for example a model number), then the number is shall be stored in hex format with the least
 significant byte listed first.
 
-                                   Table 4-2: Product ID Code Format
+Table 4-2: Product ID Code Format
 <TABLE START>
-    Offset      Value           Description
-     06h      00h → FFh    Product ID Code: LSB
-     07h      00h → FFh    Product ID Code: MSB
+ Offset  |    Value     | Description
+---------+--------------+----------------------
+  06h    |  00h → FFh   | Product ID Code: LSB
+  07h    |  00h → FFh   | Product ID Code: MSB
 <TABLE END>
 
 ## 4.1.3 Serial Number
@@ -79,13 +81,14 @@ serial number are listed with least significant byte (LSB) first. The range of t
 4,294,967,295. This serial number is a number only --- it is not intended to represent ASCII codes. If
 this field is not used, then a value of "00h, 00h, 00h, 00h" shall be entered.
 
-                                     Table 4-3: Serial Number Format
+Table 4-3: Serial Number Format
 <TABLE START>
-    Offset     Bit 7     Bit 6     Bit 5   Bit 4    Bit 3   Bit 2    Bit 1    Bit 0         Description
-     08h         7         6         5       4        3       2        1        0       ID Serial Number
-     09h        15        14        13      12       11      10        9        8
-     0Ah        23        22        21      20       19      18       17       16
-     0Bh        31        30        29      28       27      26       25       24
+Offset | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 | Description
+-------+-------+-------+-------+-------+-------+-------+-------+-------+-----------------
+ 08h   |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   | ID Serial Number
+ 09h   |  15   |  14   |  13   |  12   |  11   |  10   |   9   |   8   |
+ 0Ah   |  23   |  22   |  21   |  20   |  19   |  18   |  17   |  16   |
+ 0Bh   |  31   |  30   |  29   |  28   |  27   |  26   |  25   |  24   |
 <TABLE END>
 
 ## 4.1.4 Week and Year of Manufacture/Model Year
@@ -101,16 +104,17 @@ year 2000 as derived from the following equation:
 
                                  Stored Value = (Year of Manufacture - 2000)
 
-                  Table 4-4: Week & Year of Manufacture or Model Year Format
+Table 4-4: Week & Year of Manufacture or Model Year Format
 <TABLE START>
-    Offset    Value/FLAG                               Description
-     0Ch         00h        No Week Specified                                        FLAG
-              01h → 36h     Week of Year Manufactured
-              37h → FEh     RESERVED
-                 FFh        Model Year is Specified in byte 0Dh                      FLAG
-     0Dh      00h → 0Eh     RESERVED
-              0Fh → FFh     Model Year                                If [byte 0Ch] = FFh
-                            Gregorian Year                            If [byte 0Ch] ≠ FFh
+ Offset  |  Value/FLAG  | Description                          |
+---------+--------------+--------------------------------------+--------------------
+  0Ch    |     00h      | No Week Specified                    | FLAG
+         |  01h → 36h   | Week of Year Manufactured            |
+         |  37h → FEh   | RESERVED                             |
+         |     FFh      | Model Year is Specified in byte 0Dh  | FLAG
+  0Dh    |  00h → 0Eh   | RESERVED                             |
+         |  0Fh → FFh   | Model Year                           | If [byte 0Ch] = FFh
+         |              | Gregorian Year                       | If [byte 0Ch] ≠ FFh
 <TABLE END>
 
 The Week of Manufacture field (address 0Ch), if used, is set to a value in the range of 1-54. If this field
@@ -134,3 +138,12 @@ String field (starting at address 0Eh within the data block) may be used to prov
 product identification information, in the form of an ASCII character string of variable length up to a
 maximum size that fills up a section. The first character of the string is stored at address 0Fh, the second
 at 10h, and so forth.
+
+Table 4-5: Product ID String and Size
+<TABLE START>
+ Offset  |  Value/FLAG  | Description                             |
+---------+--------------+-----------------------------------------+---------
+  0Eh    |  01h → E9h   | Size of Product Alphanumeric ID string  | 1 → 233
+         |     00h      | No String Specified (NOT NORMAL USE)    | FLAG
+ 0Fh …   |  00h → FFh   | Alphanumeric ID string                  |
+<TABLE END>
