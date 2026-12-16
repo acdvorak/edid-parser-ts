@@ -24,9 +24,9 @@ export interface ColorCharacteristicsBlock extends DisplayIdBlockBase {
   coordinateSystem: ColorCoordinateSystem;
 
   /**
-   * Transfer characteristic block association id (bits 5-3 of byte 1).
+   * Transfer characteristic block association id (bits 6-3 of byte 1).
    * - 0 means no association
-   * - 1..7 means a corresponding Transfer Characteristic block is required
+   * - 1..15 means a corresponding Transfer Characteristic block is required
    */
   transferCharacteristicId: number;
 
@@ -171,10 +171,10 @@ export function parseColorCharacteristicsBlock(
 
   const revision = b1 & 0x07;
   const coordinateSystem =
-    (b1 & 0x40) !== 0
+    (b1 & 0x80) !== 0
       ? ColorCoordinateSystem.uv1976
       : ColorCoordinateSystem.xy1931;
-  const transferCharacteristicId = (b1 >>> 3) & 0x07;
+  const transferCharacteristicId = (b1 >>> 3) & 0x0f;
 
   const info = readU8(bytes, 3);
   const colorProduction =

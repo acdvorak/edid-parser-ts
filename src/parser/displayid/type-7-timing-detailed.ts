@@ -72,8 +72,11 @@ export interface Type7DetailedTimingDescriptor {
   /** 3D stereo support field. */
   stereo3dSupport: Enum<typeof Stereo3dSupportEnum>;
 
-  /** True if this descriptor is marked preferred (byte 3, bit 7). */
+  /** True if marked preferred (byte 3, bit 7 in block revisions 0 and 1). */
   isPreferred: boolean;
+
+  /** YCbCr 4:2:0 support (byte 3, bit 7 in block revisions 2 and later). */
+  supportsYCbCr420?: boolean;
 
   /** Horizontal active image pixels (bytes 4-5, little-endian). */
   horizontalActivePixels: number;
@@ -113,7 +116,8 @@ function u16le(bytes: Uint8Array, o: number): number {
 
 function parseType7DetailedTimingDescriptor(
   bytes: Uint8Array,
-  offset = 0,
+  offset: number,
+  blockRevision: number,
 ): Type7DetailedTimingDescriptor {
   const pixelClockRaw =
     bytes[offset]! | (bytes[offset + 1]! << 8) | (bytes[offset + 2]! << 16);
@@ -123,7 +127,8 @@ function parseType7DetailedTimingDescriptor(
   const aspectRatio = opts & 0x0f;
   const isInterlaced = (opts & 0b0001_0000) !== 0;
   const stereo3dSupport = ((opts >> 5) & 0b11) as Stereo3dSupportEnum;
-  const isPreferred = (opts & 0b1000_0000) !== 0;
+  const bit7Set = (opts & 0b1000_0000) !== 0;
+  const hasYCbCr420Flag = blockRevision >= 2;
 
   const hActive = u16le(bytes, offset + 4) + 1;
   const hBlank = u16le(bytes, offset + 6) + 1;
@@ -154,7 +159,8 @@ function parseType7DetailedTimingDescriptor(
     aspectRatio: enumOf(Type7AspectRatioEnum, aspectRatio),
     isInterlaced,
     stereo3dSupport: enumOf(Stereo3dSupportEnum, stereo3dSupport),
-    isPreferred,
+    isPreferred: !hasYCbCr420Flag && bit7Set,
+    ...(hasYCbCr420Flag ? { supportsYCbCr420: bit7Set } : null),
     horizontalActivePixels: hActive,
     horizontalBlankPixels: hBlank,
     horizontalFrontPorchPixels,
@@ -210,7 +216,7 @@ export function parseType7DetailedTimingBlock(
     descriptorOffset += descriptorLength
   ) {
     descriptors.push(
-      parseType7DetailedTimingDescriptor(bytes, descriptorOffset),
+      parseType7DetailedTimingDescriptor(bytes, descriptorOffset, revision),
     );
   }
 

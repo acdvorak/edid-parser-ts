@@ -44,7 +44,7 @@ describe('parseColorCharacteristicsBlock', () => {
   it('parses standard color space when primary count is zero', () => {
     const bytes = new Uint8Array([
       DISPLAYID_COLOR_CHARACTERISTICS_TAG,
-      0x40,
+      0xf9,
       0x05,
       0x01,
       0x04,
@@ -56,6 +56,7 @@ describe('parseColorCharacteristicsBlock', () => {
     const block = parseColorCharacteristicsBlock(bytes);
 
     expect(block.coordinateSystem).toBe(ColorCoordinateSystem.uv1976);
+    expect(block.transferCharacteristicId).toBe(15);
     expect(block.numPrimaries).toBe(0);
     expect(block.standardColorSpaceId?.name).toBe('dci_p3');
     expect(block.primaries).toBeUndefined();

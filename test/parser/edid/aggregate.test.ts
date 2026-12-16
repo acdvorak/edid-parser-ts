@@ -1,6 +1,7 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
+import { ColorCoordinateSystem } from '#src/parser/displayid';
 import type {
   AggregateChromaticity,
   AggregateDisplayIdData,
@@ -49,6 +50,7 @@ describe('DisplayID - Data Aggregation', () => {
         nativeColorChannelBitDepth: 8,
         nativeGammaEotf: 2.2,
         chromaticity: {
+          coordinateSystem: ColorCoordinateSystem.xy1931,
           primary1: {
             raw: {
               b0: 225,
@@ -237,6 +239,7 @@ describe('DisplayID - Data Aggregation', () => {
           minCdM2: closeTo(0.008),
         },
         chromaticity: {
+          coordinateSystem: ColorCoordinateSystem.xy1931,
           primary1: {
             raw: {
               b0: 228,
@@ -366,6 +369,7 @@ describe('DisplayID - Data Aggregation', () => {
         nativeColorChannelBitDepth: 10,
         nativeGammaEotf: 2.2,
         chromaticity: {
+          coordinateSystem: ColorCoordinateSystem.xy1931,
           primary1: {
             raw: {
               b0: 102,

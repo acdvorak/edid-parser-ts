@@ -9,6 +9,7 @@ import type { EnumLike } from '#src/util/enums';
 import { liposuction } from '#src/util/liposuction';
 import { ascending } from '#src/util/sort';
 
+import { ColorCoordinateSystem } from './color-characteristics-block';
 import { Stereo3dSupportEnum } from './common';
 import type {
   ContentProtectionSchemeEnum,
@@ -121,6 +122,8 @@ export interface AggregateNativeLuminance {
 }
 
 export interface AggregateChromaticity {
+  /** Applies to all points. For CIE 1976, x and y store u′ and v′. */
+  coordinateSystem?: ColorCoordinateSystem;
   primary1?: Chromaticity;
   primary2?: Chromaticity;
   primary3?: Chromaticity;
@@ -167,6 +170,8 @@ export interface AggregateTiming {
   /** "Type 9 Timing Formula" only. */
   algorithm?: TimingFormulaAlgorithmKind;
   isPreferred?: boolean;
+  /** YCbCr 4:2:0 support from a Type VII timing at block revision 2 or later. */
+  supportsYCbCr420?: boolean;
   /** Whether the timing uses interlaced scan, when specified by its block. */
   isInterlaced?: boolean;
   horizontalActivePixels: number;
@@ -319,6 +324,7 @@ function timingKey(timing: AggregateTiming): string {
     timing.aspectRatio,
     timing.algorithm,
     timing.isPreferred === true ? 1 : 0,
+    timing.supportsYCbCr420,
     timing.isInterlaced,
     timing.supportsVideoOptimizedRefreshRate === true ? 1 : 0,
     timing.stereo3dSupport,
@@ -393,12 +399,7 @@ export function aggregateDisplayIdData(
       /** 1.00..3.54 (nominally) */
       nativeGammaEotf: undefined,
 
-      chromaticity: {
-        primary1: undefined,
-        primary2: undefined,
-        primary3: undefined,
-        whitePoint: undefined,
-      },
+      chromaticity: undefined,
     },
 
     hardwareInterfaceFeatures: {
@@ -575,14 +576,15 @@ export function aggregateDisplayIdData(
               dataBlock.nativeGammaEotf.gamma;
           }
 
-          aggregate.displayParameters.chromaticity!.primary1 ??=
-            dataBlock.primary1;
-          aggregate.displayParameters.chromaticity!.primary2 ??=
-            dataBlock.primary2;
-          aggregate.displayParameters.chromaticity!.primary3 ??=
-            dataBlock.primary3;
-          aggregate.displayParameters.chromaticity!.whitePoint ??=
-            dataBlock.whitePoint;
+          aggregate.displayParameters.chromaticity ??= {
+            coordinateSystem: dataBlock.colorInformationUsesCie1976UvPrime
+              ? ColorCoordinateSystem.uv1976
+              : ColorCoordinateSystem.xy1931,
+            primary1: dataBlock.primary1,
+            primary2: dataBlock.primary2,
+            primary3: dataBlock.primary3,
+            whitePoint: dataBlock.whitePoint,
+          };
           break;
         }
 
@@ -779,6 +781,7 @@ export function aggregateDisplayIdData(
             addTiming({
               aspectRatio: knownOrUndefined(descriptor.aspectRatio.name),
               isPreferred: descriptor.isPreferred,
+              supportsYCbCr420: descriptor.supportsYCbCr420,
               isInterlaced: descriptor.isInterlaced,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,

@@ -149,32 +149,104 @@ describe('DisplayID integration', () => {
     ]);
   });
 
+  const type7Timing = [
+    0x4f,
+    0x10,
+    0x09, // 594 MHz in kHz minus one.
+    0x84, // Progressive, 16:9, options bit 7 set.
+    0x7f,
+    0x07,
+    0x17,
+    0x01, // 1920 active + 280 blanking pixels.
+    0x57,
+    0x80,
+    0x2b,
+    0x00, // Horizontal sync offset and width.
+    0x37,
+    0x04,
+    0x2c,
+    0x00, // 1080 active + 45 blanking lines.
+    0x03,
+    0x80,
+    0x04,
+    0x00, // Vertical sync offset and width.
+  ];
+
+  it.each([
+    [0x21, 0, true, undefined],
+    [0x20, 1, true, undefined],
+    [0x20, 2, false, true],
+    [0x21, 7, false, true],
+  ])(
+    'interprets Type VII options bit 7 in section %i, block revision %i',
+    (sectionVersion, blockRevision, isPreferred, supportsYCbCr420) => {
+      const parsed = parseEdid(
+        makeDisplayIdEdid(sectionVersion, [
+          DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
+          blockRevision,
+          type7Timing.length,
+          ...type7Timing,
+        ]),
+      );
+      const block = parsed.extensions[0]?.displayId
+        ?.dataBlocks[0] as Type7DetailedTimingBlock;
+      const descriptor = block.descriptors[0]!;
+
+      expect(parsed.warnings).toEqual([]);
+      expect(block.revision).toBe(blockRevision);
+      expect(descriptor.isPreferred).toBe(isPreferred);
+      expect(descriptor.supportsYCbCr420).toBe(supportsYCbCr420);
+      expect(Object.hasOwn(descriptor, 'supportsYCbCr420')).toBe(
+        supportsYCbCr420 !== undefined,
+      );
+      expect(parsed.displayIdInfo.timings).toHaveLength(1);
+      expect(parsed.displayIdInfo.timings?.[0]?.isPreferred).toBe(isPreferred);
+      expect(parsed.displayIdInfo.timings?.[0]?.supportsYCbCr420).toBe(
+        supportsYCbCr420,
+      );
+    },
+  );
+
+  it('deduplicates Type VII timings with matching preference and YCbCr 4:2:0 support', () => {
+    const timingWithoutBit7 = [...type7Timing];
+    timingWithoutBit7[3] = 0x04;
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x21, [
+        DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
+        0x01,
+        2 * type7Timing.length,
+        ...timingWithoutBit7,
+        ...type7Timing,
+        DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
+        0x02,
+        3 * type7Timing.length,
+        ...timingWithoutBit7,
+        ...type7Timing,
+        ...type7Timing,
+      ]),
+    );
+
+    expect(parsed.warnings).toEqual([]);
+    expect(
+      parsed.displayIdInfo.timings?.map(({ isPreferred, supportsYCbCr420 }) => [
+        isPreferred,
+        supportsYCbCr420,
+      ]),
+    ).toEqual([
+      [false, undefined],
+      [true, undefined],
+      [false, false],
+      [false, true],
+    ]);
+  });
+
   it('includes an extended Type VII descriptor in timings and the refresh range', () => {
     const parsed = parseEdid(
       makeDisplayIdEdid(0x20, [
         DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
-        0x10,
-        21, // One Type VII descriptor with one additional byte.
-        0x4f,
-        0x10,
-        0x09, // 594 MHz in kHz minus one.
-        0x04, // Progressive, 16:9.
-        0x7f,
-        0x07,
-        0x17,
-        0x01, // 1920 active + 280 blanking pixels.
-        0x57,
-        0x80,
-        0x2b,
-        0x00, // Horizontal sync offset and width.
-        0x37,
-        0x04,
-        0x2c,
-        0x00, // 1080 active + 45 blanking lines.
-        0x03,
-        0x80,
-        0x04,
-        0x00, // Vertical sync offset and width.
+        0x12, // One additional byte, block revision 2.
+        type7Timing.length + 1,
+        ...type7Timing,
         0xa5, // Additional descriptor byte.
       ]),
     );
@@ -182,6 +254,8 @@ describe('DisplayID integration', () => {
     expect(parsed.featureSupport.maxSrrHz).toBe(240);
     expect(parsed.displayIdInfo.timings).toMatchObject([
       {
+        isPreferred: false,
+        supportsYCbCr420: true,
         horizontalActivePixels: 1920,
         verticalActiveLines: 1080,
         refreshRateHz: 240,
@@ -189,6 +263,79 @@ describe('DisplayID integration', () => {
     ]);
     expect(parsed.warnings).toEqual([]);
   });
+
+  it.each([
+    { header: 0x81, coordinateSystem: 'uv', transferCharacteristicId: 0 },
+    { header: 0x41, coordinateSystem: 'xy', transferCharacteristicId: 8 },
+  ])(
+    'decodes DisplayID 1.3 color characteristics as $coordinateSystem with transfer ID $transferCharacteristicId',
+    ({ header, coordinateSystem, transferCharacteristicId }) => {
+      const parsed = parseEdid(
+        makeDisplayIdEdid(0x13, [
+          0x02, // Color Characteristics.
+          header,
+          7, // Payload size.
+          0x11, // One primary and one white point.
+          0x34,
+          0x52,
+          0x67, // Primary.
+          0x23,
+          0x64,
+          0x78, // White point.
+        ]),
+      );
+
+      expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+        {
+          kind: 'color_characteristics',
+          revision: 1,
+          coordinateSystem,
+          transferCharacteristicId,
+          primaries: [{ system: coordinateSystem }],
+          whitePoints: [{ system: coordinateSystem }],
+        },
+      ]);
+    },
+  );
+
+  it.each([
+    { sectionVersion: 0x20, colorFlags: 0x40, coordinateSystem: 'uv' },
+    { sectionVersion: 0x21, colorFlags: 0x80, coordinateSystem: 'xy' },
+  ])(
+    'keeps $coordinateSystem coordinates and their label from the first Display Parameters block',
+    ({ sectionVersion, colorFlags, coordinateSystem }) => {
+      const first = new Uint8Array(0x20);
+      first.set([DISPLAYID_DISPLAY_PARAMS_TAG, 0, 0x1d]);
+      first[0x0b] = colorFlags;
+      first.set([0x34, 0x52, 0x67], 0x0c); // Primary 1.
+      first.set([0x45, 0x63, 0x78], 0x0f); // Primary 2.
+      first.set([0x56, 0x74, 0x89], 0x12); // Primary 3.
+      first.set([0x67, 0x85, 0x9a], 0x15); // White point.
+      const second = first.slice();
+      second[0x0b] = colorFlags ^ 0xc0; // Toggle the color and audio flags.
+      second.fill(0x33, 0x0c, 0x18);
+
+      const parsed = parseEdid(
+        makeDisplayIdEdid(sectionVersion, [...first, ...second]),
+      );
+
+      expect(
+        parsed.displayIdInfo.displayParameters?.chromaticity,
+      ).toMatchObject({
+        coordinateSystem,
+        primary1: {
+          raw: { b0: 0x34, b1: 0x52, b2: 0x67 },
+          x12: 0x234,
+          y12: 0x675,
+          x: 0x234 / 4096,
+          y: 0x675 / 4096,
+        },
+        primary2: { x12: 0x345, y12: 0x786 },
+        primary3: { x12: 0x456, y12: 0x897 },
+        whitePoint: { x12: 0x567, y12: 0x9a8 },
+      });
+    },
+  );
 
   it('decodes the IEEE OUI on a DisplayID 2.0 Product Identification block', () => {
     const parsed = parseEdid(
