@@ -1,0 +1,72 @@
+# 4.10 Interface Power Sequencing Data Block
+
+<TABLE START>
+Tag Code           0Dh                 Revision     0
+Block Size         Fixed
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       Only one Interface Power Sequencing block is allowed in any DisplayID structure.
+<TABLE END>
+
+For power sequence delays T1-T6 definitions, please refer to figure below (provided as an example).
+Interface Power Sequencing data block is to be defined for products that use similar power sequencing
+scheme.
+
+Figure 4-11: Interface Power Up/Down Sequence
+
+The diagram shows the supply (VDD) starting at 0 V.
+
+    Delay  Interval                                                           Example bounds
+    T1     VDD rises from 0.1 VDD to 0.9 VDD.                                 0.5 ms ≤ T1 ≤ 10 ms
+    T2     From VDD rising through 0.9 VDD to LVDS activity starting.         0 ms ≤ T2 ≤ 50 ms
+    T3     From LVDS activity ending to VDD falling through 0.9 VDD.          0 ms ≤ T3 ≤ 50 ms
+    T4     From VDD falling through 0.1 VDD to its next rise through 0.1 VDD. 500 ms ≤ T4
+    T5     From LVDS activity starting to the backlight turning on.           200 ms ≤ T5
+    T6     From the backlight turning off to LVDS activity ending.            200 ms ≤ T6
+
+Table 4-33 shows the detailed description of the block.
+
+Table 4-335: Interface Power Sequencing Data Block Format
+<TABLE START>
+ Offset | Value             | Description/Format                                                | Priority
+--------+-------------------+-------------------------------------------------------------------+---------
+ 00h    | 0Dh               | Interface Power Sequencing
+ 01h    | 7 6 5 4 3 2 1 0   | BLOCK Revision and other Notes
+        | _ _ _ _ _ 0 0 0   | REVISION '0'                                                      | 0 → 2
+        | 0 0 0 0 0 _ _ _   | RESERVED BITS                                                     | 3 → 7
+ 02h    | 06h               | Number of Payload Bytes in BLOCK                                  | 6
+        |                   | All Other Values RESERVED
+ 03h    | 7 6 5 4 3 2 1 0   | Power Sequence T1 Range Information
+        | 0h → Fh _ _ _ _   | Power Sequence T1 min = (Bits[7→4] / 10) milliseconds
+        |                   | T1 min range is from 0 to 1.5ms with an increment of 0.1ms.
+        | _ _ _ _ 0h → Fh   | Power Sequence T1 max = (Bits[3→0] * 2) milliseconds
+        |                   | T1 max range is 0 to 30ms with an increment of 2ms.
+ 04h    | 7 6 5 4 3 2 1 0   | Power Sequence T2 Range Information
+        | 0 0 _ _ _ _ _ _   | Bits[7→6] : RESERVED (Set to 0)
+        | _ _ 00h → 3Fh     | Power Sequence T2 min is assumed to be 0;
+        |                   | Power Sequence T2 max = (Bits[5→0] * 2) milliseconds
+        |                   | T2 range is from 0 to 126ms with an increment of 2ms.
+ 05h    | 7 6 5 4 3 2 1 0   | T3 Range Information
+        | 0 0 _ _ _ _ _ _   | Bits[7→6] : RESERVED (Set to 0)
+        | _ _ 00h → 3Fh     | Power Sequence T3 min is assumed to be 0;
+        |                   | Power Sequence T3 max = (Bits[5→0] * 2) milliseconds
+        |                   | T3 range is from 0 to 126ms with an increment of 2ms.
+ 06h    | 7 6 5 4 3 2 1 0   | Power Sequence T4 Min Information
+        | 0 _ _ _ _ _ _ _   | Bits[7] : RESERVED (Set to 0)
+        | _ 00h → 7Fh       | Power Sequence T4 min = (Bits[6→0] * 10) milliseconds
+        |                   | T4 min range is from 0 to 1270ms with an increment of 10ms.
+ 07h    | 7 6 5 4 3 2 1 0   | Power Sequence T5 Min Information
+        | 0 0 _ _ _ _ _ _   | Bits[7→6] : RESERVED (Set to 0)
+        | _ _ 00h → 3Fh     | Power Sequence T5 min = (Bits[5→0] * 10) milliseconds
+        |                   | T5 range min is from 0 to 63ms with an increment of 10ms.
+ 08h    | 7 6 5 4 3 2 1 0   | Power Sequence T6 Min Information
+        | 0 0 _ _ _ _ _ _   | Bits[7→6] : RESERVED (Set to 0)
+        | _ _ 00h → 3Fh     | Power Sequence T6 min = (Bits[5→0] * 10) milliseconds
+        |                   | T6 range min is from 0 to 630ms with an increment of 10ms.
+<TABLE END>
+
+[The List of Tables identifies the block layout as Table 4-45. The section's prose refers to
+Table 4-33, and the caption reads Table 4-335.]
+
+[The source prints a T5 minimum range of 0 to 63 ms. The six-bit value times 10 ms gives 0 to 630 ms.]

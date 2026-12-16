@@ -8,10 +8,10 @@ Table 4-16: Video Timing Mode-related Data Block Fields
 +-------------+-------+----------------------------------------------------+---------------+-----+
 |   Offset    | Bit # | Description/Format/Priority                        | Defined in    | Tag |
 +=============+=======+====================================================+===============+=====+
-|     00h     |  7:0  | Video Timing Mode-related Data Blocks              | Section 4.3.1 |  ✔  |
-|             |       | 22h = Type VII Timing - Detailed.                  | Section 4.3.2 |     |
-|             |       | 23h = Type VIII Timing - Enumerated Timing Code.   | Section 4.3.3 |     |
-|             |       | 24h = Type IX Timing - Formula-based.              |               |     |
+|     00h     |  7:0  | Video Timing Mode-related Data Blocks              |               |  ✔  |
+|             |       | 22h = Type VII Timing - Detailed.                  | Section 4.3.1 |     |
+|             |       | 23h = Type VIII Timing - Enumerated Timing Code.   | Section 4.3.2 |     |
+|             |       | 24h = Type IX Timing - Formula-based.              | Section 4.3.3 |     |
 +-------------+-------+----------------------------------------------------+---------------+-----+
 |     01h     | Block Revision and Other Data                              |               |     |
 |             +-------+----------------------------------------------------+---------------+-----+
