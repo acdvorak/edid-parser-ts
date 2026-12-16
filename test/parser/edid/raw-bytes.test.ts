@@ -18,7 +18,7 @@ function buildEdidWithDisplayId(): Uint8Array {
     0x41,
     0x10, // Encapsulated CTA video block.
     0x2e,
-    0x00,
+    0x82,
     0x01,
     0xab, // Unknown DisplayID block.
   ];
@@ -68,7 +68,7 @@ describe('parseEdid raw byte options', () => {
     expect(extension.displayId?.dataBlocks[1]).toEqual({
       kind: 'unknown_displayid_block',
       tag: 0x2e,
-      revision: 0,
+      revision: 2,
     });
   });
 
@@ -93,6 +93,9 @@ describe('parseEdid raw byte options', () => {
     expect(extension.bytes).toEqual(input.subarray(128));
     expect(ctaBlock.bytes).toEqual(Uint8Array.of(0x81, 0, 2, 0x41, 0x10));
     expect(child.descriptors).toEqual(Uint8Array.of(0x10));
+    expect(extension.displayId?.dataBlocks[1]?.bytes).toEqual(
+      Uint8Array.of(0x2e, 0x82, 0x01, 0xab),
+    );
     expect(raw.baseBlock.dtds).toStrictEqual(parseEdid(input).baseBlock.dtds);
   });
 

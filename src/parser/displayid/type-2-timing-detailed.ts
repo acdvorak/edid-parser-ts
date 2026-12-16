@@ -155,9 +155,9 @@ export function parseType2DetailedTimingBlock(
 
   const payloadLength = bytes[offset + 2]!;
 
-  if (payloadLength % 11 !== 0) {
+  if (payloadLength === 0 || payloadLength % 11 !== 0) {
     throw new Error(
-      `Type II payload length must be N*11, got ${payloadLength}`,
+      `Type II payload length must be a positive multiple of 11, got ${payloadLength}`,
     );
   }
 

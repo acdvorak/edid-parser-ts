@@ -82,12 +82,13 @@ export function parseDisplayIdDataBlocks(
     }
 
     const tag = reader.u8OrZero(dataBlockOffset);
-    const revision = reader.u8OrZero(dataBlockOffset + 1);
+    const revisionByte = reader.u8OrZero(dataBlockOffset + 1);
+    const revision = revisionByte & 0x07;
     const blockLength = reader.u8OrZero(dataBlockOffset + 2);
 
     if (
       tag === 0x00 &&
-      revision === 0 &&
+      revisionByte === 0 &&
       blockLength === 0 &&
       reader.slice(payloadOffset, payloadEnd).every((byte) => byte === 0)
     ) {

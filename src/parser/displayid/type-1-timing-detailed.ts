@@ -122,7 +122,7 @@ export function parseType1DetailedTimingDescriptor(
   const hSyncPolarity = parsePolarityBit((hOffsetWord >>> 15) & 0x1);
   const hFrontPorchPx = (hOffsetWord & 0x7fff) + 1;
 
-  const hSyncWidthPx = (u16le(bytes, offset + 10) & 0x7fff) + 1;
+  const hSyncWidthPx = u16le(bytes, offset + 10) + 1;
 
   const verticalActiveLines = u16le(bytes, offset + 12) + 1;
   const vBlankLines = u16le(bytes, offset + 14) + 1;
@@ -131,7 +131,7 @@ export function parseType1DetailedTimingDescriptor(
   const vSyncPolarity = parsePolarityBit((vOffsetWord >>> 15) & 0x1);
   const vFrontPorchLines = (vOffsetWord & 0x7fff) + 1;
 
-  const vSyncWidthLines = (u16le(bytes, offset + 18) & 0x7fff) + 1;
+  const vSyncWidthLines = u16le(bytes, offset + 18) + 1;
 
   return {
     pixelClockMPps,
@@ -169,8 +169,10 @@ export function parseType1DetailedTimingBlock(
 
   const payloadLength = bytes[offset + 2]!;
 
-  if (payloadLength % 20 !== 0) {
-    throw new Error(`Type I payload length must be N*20, got ${payloadLength}`);
+  if (payloadLength === 0 || payloadLength % 20 !== 0) {
+    throw new Error(
+      `Type I payload length must be a positive multiple of 20, got ${payloadLength}`,
+    );
   }
 
   const descriptors: Type1DetailedTimingDescriptor[] = [];

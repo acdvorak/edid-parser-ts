@@ -204,6 +204,11 @@ export function parseType6DetailedTimingBlock(
   const revision = revByte & 0x07;
 
   const payloadLength = bytes[offset + 2]!;
+  if (payloadLength === 0) {
+    throw new Error(
+      'Type VI timing block must contain at least one descriptor',
+    );
+  }
 
   const descriptors: Type6DetailedTimingDescriptor[] = [];
   let o = offset + 3;

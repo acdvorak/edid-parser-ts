@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, expectTypeOf, it } from 'vitest';
 
 import {
   DISPLAYID_TYPE_1_DETAILED_TIMING_TAG,
@@ -51,5 +51,32 @@ describe('parseType1DetailedTimingBlock', () => {
     expect(descriptor.vFrontPorchLines).toBe(4);
     expect(descriptor.vSyncWidthLines).toBe(5);
     expect(descriptor.vSyncPolarity).toBe('negative');
+  });
+
+  it('preserves the full sync widths and raw aspect-ratio code', () => {
+    const timing = new Uint8Array(20);
+    timing[3] = 0x0f;
+    timing.set([0xff, 0xff, 0x00, 0x80, 0x00, 0x80], 6);
+    timing.set([0xff, 0xff, 0x00, 0x80, 0x01, 0x80], 14);
+    const bytes = Uint8Array.of(
+      DISPLAYID_TYPE_1_DETAILED_TIMING_TAG,
+      0,
+      timing.length,
+      ...timing,
+    );
+    const [descriptor] = parseType1DetailedTimingBlock(bytes).descriptors;
+
+    expect(descriptor).toMatchObject({
+      hFrontPorchPx: 1,
+      hSyncWidthPx: 32_769,
+      hSyncPolarity: 'positive',
+      vFrontPorchLines: 1,
+      vSyncWidthLines: 32_770,
+      vSyncPolarity: 'positive',
+      flags: { aspectRatioTag: { value: 0x0f, name: undefined } },
+    });
+    expectTypeOf<0x0f>().toExtend<
+      NonNullable<typeof descriptor>['flags']['aspectRatioTag']['value']
+    >();
   });
 });

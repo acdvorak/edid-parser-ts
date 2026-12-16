@@ -117,9 +117,9 @@ export function parseType3ShortTimingBlock(
 
   const payloadLength = bytes[offset + 2]!;
 
-  if (payloadLength % 3 !== 0) {
+  if (payloadLength === 0 || payloadLength % 3 !== 0) {
     throw new Error(
-      `Type III payload length must be N*3, got ${payloadLength}`,
+      `Type III payload length must be a positive multiple of 3, got ${payloadLength}`,
     );
   }
 

@@ -260,12 +260,9 @@ export function parseDisplayParamsBlock(bytes: Uint8Array): DisplayParamsBlock {
   const imageSizeMultiplier = ((revAndOther >>> 7) & 0x01) as 0 | 1;
 
   const payloadLength = bytes[0x02]! >>> 0;
-
-  // Total block length should be 3 + payloadByteCount; for this block payload is 0x1D -> total 0x20.
-  const expectedTotalLen = 3 + payloadLength;
-  if (bytes.length < expectedTotalLen) {
+  if (payloadLength !== 0x1d) {
     throw new Error(
-      `DisplayID 0x21 block truncated: header says ${payloadLength} payload bytes (total ${expectedTotalLen}), got ${bytes.length}`,
+      `DisplayID 0x21 block requires 29 payload bytes, got ${payloadLength}`,
     );
   }
 
@@ -320,7 +317,7 @@ export function parseDisplayParamsBlock(bytes: Uint8Array): DisplayParamsBlock {
     bytes,
 
     imageSizeMultiplier,
-    payloadLength: payloadLength as 0x1d,
+    payloadLength,
 
     horizontalImageSizeMm,
     verticalImageSizeMm,

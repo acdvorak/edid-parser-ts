@@ -550,12 +550,58 @@ describe('DisplayID integration', () => {
     ]);
   });
 
+  it.each([0x03, 0x04, 0x05, 0x11, 0x13])(
+    'reports an empty timing block with tag %i and keeps the following timing',
+    (tag) => {
+      const parsed = parseEdid(
+        makeDisplayIdEdid(0x13, [tag, 0, 0, ...type1Timing]),
+      );
+
+      expect(parsed.warnings).toMatchObject([
+        { code: 'parse_error', blockIndex: 1, offset: 5, detail: { tag } },
+      ]);
+      expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+        { kind: 'unknown_displayid_block', tag },
+        { kind: 'type_1_detailed_timing' },
+      ]);
+      expect(parsed.extensions[0]?.numDtds).toBe(1);
+    },
+  );
+
+  it('reports an oversized Display Parameters block and keeps the following timing', () => {
+    const oversizedParams = new Uint8Array(3 + 30);
+    oversizedParams.set([DISPLAYID_DISPLAY_PARAMS_TAG, 0, 30]);
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x20, [
+        ...oversizedParams,
+        DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
+        0,
+        type7Timing.length,
+        ...type7Timing,
+      ]),
+    );
+
+    expect(parsed.warnings).toMatchObject([
+      {
+        code: 'parse_error',
+        blockIndex: 1,
+        offset: 5,
+        detail: { tag: DISPLAYID_DISPLAY_PARAMS_TAG, blockLength: 30 },
+      },
+    ]);
+    expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+      { kind: 'unknown_displayid_block', tag: DISPLAYID_DISPLAY_PARAMS_TAG },
+      { kind: 'type_7_detailed_timing' },
+    ]);
+    expect(parsed.extensions[0]?.numDtds).toBe(1);
+  });
+
   it('keeps both timings when an in-bounds Display Interface block cannot be decoded', () => {
     const parsed = parseEdid(
       makeDisplayIdEdid(0x13, [
         ...type1Timing,
         0x0f,
-        0x00,
+        0x82,
         0x00,
         ...type1Timing,
       ]),
@@ -566,14 +612,14 @@ describe('DisplayID integration', () => {
         code: 'parse_error',
         blockIndex: 1,
         offset: 28,
-        detail: { tag: 0x0f, blockLength: 0 },
+        detail: { tag: 0x0f, revision: 2, blockLength: 0 },
       },
     ]);
     const extension = parsed.extensions[0];
     expect(extension?.extensionType).toBe('displayid');
     expect(extension?.displayId?.dataBlocks).toMatchObject([
       { kind: 'type_1_detailed_timing' },
-      { kind: 'unknown_displayid_block', tag: 0x0f },
+      { kind: 'unknown_displayid_block', tag: 0x0f, revision: 2 },
       { kind: 'type_1_detailed_timing' },
     ]);
     expect(extension?.numDtds).toBe(2);

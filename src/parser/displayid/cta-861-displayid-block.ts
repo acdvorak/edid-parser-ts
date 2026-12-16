@@ -7,6 +7,7 @@ import { type Enum, enumOf } from '#src/util/enums';
 import type { DisplayIdBlockBase } from './common';
 
 export const DISPLAYID_CTA_861_TAG = 0x81 as const;
+const HEADER_LENGTH = 3;
 
 /**
  * CTA DisplayID Data Block (DisplayID 2.0, Section 4.10).
@@ -86,8 +87,7 @@ export enum Cta861DisplayIdChildBlockTagCodeEnum {
 /**
  * Parse one CTA DisplayID Data Block from a byte array.
  *
- * `bytes` must begin at the CTA DisplayID Data Block's first byte (offset 0x00
- * in the spec table for this block), where bytes[offset + 0] is 0x81.
+ * The CTA DisplayID Data Block starts at `offset`, where the tag is 0x81.
  */
 export function parseCta861DisplayIdBlock(
   bytes: Uint8Array,
@@ -102,7 +102,7 @@ export function parseCta861DisplayIdBlock(
     }
   };
 
-  requireAvailable(3, 'header (bytes 0x00..0x02)');
+  requireAvailable(HEADER_LENGTH, 'header (bytes 0x00..0x02)');
 
   const identificationCode = bytes[offset + 0]!;
   if (identificationCode !== DISPLAYID_CTA_861_TAG) {
@@ -126,7 +126,7 @@ export function parseCta861DisplayIdBlock(
     );
   }
 
-  const payloadStart = offset + 3;
+  const payloadStart = offset + HEADER_LENGTH;
   const payloadEnd = payloadStart + numberOfPayloadBytes;
 
   // If the array is shorter than declared payload, parse what we can but keep
@@ -196,7 +196,7 @@ export function parseCta861DisplayIdBlocks(
       tag: enumOf(Cta861DisplayIdChildBlockTagCodeEnum, tagCode),
       length,
       descriptors,
-      byteOffset: p,
+      byteOffset: HEADER_LENGTH + (p - payloadOffset),
     });
 
     p = descEnd;

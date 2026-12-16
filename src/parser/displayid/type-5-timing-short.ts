@@ -116,8 +116,10 @@ export function parseType5ShortTimingBlock(
 
   const payloadLength = bytes[offset + 2]!;
 
-  if (payloadLength % 7 !== 0) {
-    throw new Error(`Type V payload length must be N*7, got ${payloadLength}`);
+  if (payloadLength === 0 || payloadLength % 7 !== 0) {
+    throw new Error(
+      `Type V payload length must be a positive multiple of 7, got ${payloadLength}`,
+    );
   }
 
   const descriptors: Type5ShortTimingDescriptor[] = [];

@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-non-null-assertion */
 
-import type { ValueOf } from 'type-fest';
+import type { LiteralUnion, ValueOf } from 'type-fest';
 
 export type EnumLike = Record<string | number, string | number>;
 
@@ -16,7 +16,8 @@ export interface Enum<
   K extends NameOf<T> = NameOf<T>,
   V extends ValueOf<T> & number = ValueOf<T> & number,
 > {
-  value: V | EnumValues<T>;
+  /** Raw numeric code, including values absent from the enum. */
+  value: LiteralUnion<V | EnumValues<T>, number>;
   name: K | undefined; // absent if unknown/reserved
 }
 
@@ -36,8 +37,7 @@ export function enumOf<TEnum extends EnumLike>(
     return undefined;
   }
   const name = e[int] as NameOf<TEnum> | undefined;
-  const value = int as ValueOf<TEnum> & number;
-  return { value, name };
+  return { value: int, name };
 }
 
 enum MyEnum {
