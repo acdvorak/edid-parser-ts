@@ -1,3 +1,5 @@
+#!/usr/bin/env bash
+
 # 1) Make Git ignore submodule dirtiness
 #
 # This improves `git status` performance when you have large submodules like
