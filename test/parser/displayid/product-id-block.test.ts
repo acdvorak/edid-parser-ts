@@ -43,6 +43,41 @@ describe('parseProductIdBlock', () => {
     expect(block.productNameAscii).toBe('PANEL');
   });
 
+  it.each([
+    [20, 0x0e, 20, 2014],
+    [0x00, 0x01, undefined, 2001],
+    [20, 0x00, 20, undefined],
+    [0x00, 0x00, undefined, undefined],
+    [0xff, 0x0e, undefined, undefined],
+    [0xff, 0x0f, undefined, 2015],
+  ])(
+    'decodes manufacture date from week byte %i and year byte %i',
+    (week, year, expectedWeek, expectedYear) => {
+      const bytes = Uint8Array.of(
+        DISPLAYID_PRODUCT_ID_TAG,
+        0x00,
+        0x0c,
+        0xaa,
+        0xbb,
+        0xcc,
+        0x01,
+        0x00,
+        0x00,
+        0x00,
+        0x00,
+        0x00,
+        week,
+        year,
+        0x00,
+      );
+
+      const block = parseProductIdBlock(bytes);
+
+      expect(block.manufactureWeek).toBe(expectedWeek);
+      expect(block.manufactureYear).toBe(expectedYear);
+    },
+  );
+
   it('drops implausible far-future model year', () => {
     const bytes = new Uint8Array([
       DISPLAYID_PRODUCT_ID_TAG,

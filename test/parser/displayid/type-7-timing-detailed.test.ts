@@ -12,7 +12,7 @@ describe('parseType7DetailedTimingBlock', () => {
       DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
       0x00,
       20,
-      0xc0,
+      0xbf,
       0x27,
       0x09,
       0xa4,

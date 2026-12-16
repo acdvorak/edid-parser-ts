@@ -11,8 +11,8 @@ describe('parseType1DetailedTimingBlock', () => {
       DISPLAYID_TYPE_1_DETAILED_TIMING_TAG,
       0x01,
       20,
-      0x10,
-      0x27,
+      0x01,
+      0x3a,
       0x00,
       0xc4,
       0x7f,
@@ -37,7 +37,7 @@ describe('parseType1DetailedTimingBlock', () => {
     const descriptor = block.descriptors[0]!;
 
     expect(block.revision).toBe(1);
-    expect(descriptor.pixelClockMPps).toBe(1);
+    expect(descriptor.pixelClockMPps).toBe(148.5);
     expect(descriptor.flags.isPreferred).toBe(true);
     expect(descriptor.flags.stereoSupport).toBe(2);
     expect(descriptor.flags.aspectRatioTag.value).toBe(4);

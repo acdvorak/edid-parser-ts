@@ -437,6 +437,64 @@ describe('EDID Parser Core Tests', () => {
       expect(extension?.extensionType).toBe('cta-861');
       expect(extension?.isChecksumValid).toBe(true);
     });
+
+    it.each([
+      { dtdStart: 0, descriptorCount: 0, minSrrHz: 60 },
+      { dtdStart: 4, descriptorCount: 1, minSrrHz: 24 },
+      { dtdStart: 109, descriptorCount: 1, minSrrHz: 24 },
+      { dtdStart: 110, descriptorCount: 0, minSrrHz: 60 },
+    ])(
+      'counts only complete CTA timing descriptors at offset $dtdStart',
+      ({ dtdStart, descriptorCount, minSrrHz }) => {
+        const base = buildBaseEdid(
+          [0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00],
+          { extensions: 1 },
+        );
+        base[18] = 1;
+        base[19] = 4;
+        base.fill(0x01, 38, 54);
+        base[38] = 0xd1;
+        base[39] = 0xc0; // 1920x1080 at 60 Hz.
+        base[127] = calculateChecksum(base);
+
+        const timing = [
+          0x01,
+          0x1d, // 74.25 MHz.
+          0x80,
+          0x3e,
+          0x73, // 1920 active + 830 blanking pixels.
+          0x38,
+          0x2d,
+          0x40, // 1080 active + 45 blanking lines.
+          0x7e,
+          0x2c,
+          0x45,
+          0x80, // Sync offsets and widths.
+          0,
+          0,
+          0,
+          0,
+          0,
+          0x1e,
+        ];
+        const ext = buildExtensionBlock([
+          0x02,
+          0x03,
+          dtdStart,
+          0x00,
+          ...(dtdStart > 0
+            ? [...new Array<number>(dtdStart - 4).fill(0), ...timing]
+            : []),
+        ]);
+        const parsed = parseEdid(new Uint8Array([...base, ...ext]), {
+          keepRawBytes: true,
+        });
+
+        expect(parsed.extensions[0]?.dtds).toHaveLength(descriptorCount);
+        expect(parsed.featureSupport.minSrrHz).toBe(minSrrHz);
+        expect(parsed.featureSupport.maxSrrHz).toBe(60);
+      },
+    );
   });
 
   describe('Warnings', () => {

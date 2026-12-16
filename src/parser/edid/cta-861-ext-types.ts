@@ -413,19 +413,19 @@ export interface Cta861VendorBlock {
    */
   maxFixedRateLink?: string;
 
-  /** Minimum VRR refresh rate in Hz, when advertised by an HDMI Forum payload. */
+  /** Minimum VRR refresh rate in Hz from an HDMI Forum or AMD payload. */
   vrrMinHz?: number;
 
-  /** Maximum VRR refresh rate in Hz, when advertised by an HDMI Forum payload. */
+  /** Maximum VRR refresh rate in Hz from an HDMI Forum or AMD payload. */
   vrrMaxHz?: number;
 
-  /** AMD Adaptive-Sync/FreeSync vendor payload major version byte. */
+  /** AMD Adaptive-Sync/FreeSync vendor payload version byte. */
   amdVersionMajor?: number;
 
-  /** AMD Adaptive-Sync/FreeSync vendor payload minor version byte. */
-  amdVersionMinor?: number;
+  /** AMD Adaptive-Sync/FreeSync feature capability bitmask (raw). */
+  amdFeatureCaps?: number;
 
-  /** Human-readable AMD Adaptive-Sync/FreeSync version string (e.g. `3.1`). */
+  /** Human-readable AMD Adaptive-Sync/FreeSync version string (e.g. `3`). */
   amdVersionString?: string;
 
   /** AMD payload minimum refresh rate in Hz. */

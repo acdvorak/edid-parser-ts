@@ -17,10 +17,7 @@ import { nukeBytes } from '#src/util/bytes';
 import { ascending } from '#src/util/sort';
 import { insensitive } from '#src/util/strings';
 
-import {
-  type EdidDumpRelativeFilePath,
-  loadEdidDump,
-} from '#test/edid-test-data';
+import { loadEdidDump } from '#test/edid-test-data';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(SCRIPT_DIR, '../../');
@@ -433,14 +430,14 @@ interface FindEdidOptions {
 export async function findInterestingEdids(
   options: FindEdidOptions,
 ): Promise<void> {
-  const cwd = options.cwd;
+  const cwd = resolve(options.cwd);
   const globPattern = options.globPattern;
   const visitors = options.visitors;
 
   for await (const relativePath of glob(globPattern, { cwd })) {
-    let fileText: string;
+    const fileUrl = pathToFileURL(resolve(cwd, relativePath));
     try {
-      const fileStat = await stat(relativePath);
+      const fileStat = await stat(fileUrl);
       if (!fileStat.isFile()) {
         continue;
       }
@@ -448,7 +445,7 @@ export async function findInterestingEdids(
       continue;
     }
 
-    const parsed = await loadEdidDump(relativePath as EdidDumpRelativeFilePath);
+    const parsed = await loadEdidDump(fileUrl);
 
     for (const visitor of visitors) {
       visitor.visit(parsed, relativePath as RelativeFilePath);

@@ -11,7 +11,7 @@ describe('parseType6DetailedTimingBlock', () => {
       DISPLAYID_TYPE_6_DETAILED_TIMING_TAG,
       0x00,
       17,
-      0x40,
+      0x3f,
       0x0d,
       0xc3,
       0xff,
@@ -20,14 +20,14 @@ describe('parseType6DetailedTimingBlock', () => {
       0x08,
       0x2f,
       0x2f,
-      0x20,
+      0x02,
       0x1f,
       0x59,
       0x07,
       0x49,
       0x80,
       0x1b,
-      0x22,
+      0x42,
     ]);
 
     const block = parseType6DetailedTimingBlock(bytes);
@@ -51,7 +51,7 @@ describe('parseType6DetailedTimingBlock', () => {
     expect(descriptor.aspectAndSize?.aspectMultiplier).toBe(0x80);
     expect(descriptor.aspectAndSize?.aspectRatioValue).toBe(1.5);
     expect(descriptor.aspectAndSize?.verticalImageBaseSizeMm).toBe(540);
-    expect(descriptor.aspectAndSize?.sizeMultiplier).toBe(3);
-    expect(descriptor.aspectAndSize?.verticalImageSizeMm).toBe(1620);
+    expect(descriptor.aspectAndSize?.sizeMultiplier).toBe(5);
+    expect(descriptor.aspectAndSize?.verticalImageSizeMm).toBe(2700);
   });
 });

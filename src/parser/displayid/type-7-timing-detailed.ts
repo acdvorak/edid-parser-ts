@@ -57,7 +57,7 @@ export enum Type7AspectRatioEnum {
  * implicitly zero.
  */
 export interface Type7DetailedTimingDescriptor {
-  /** Pixel clock in kHz (24-bit little-endian, bytes 0-2). */
+  /** Pixel clock in kHz. Bytes 0-2 encode this value minus one in little-endian order. */
   pixelClockKHz: number;
 
   /** Aspect ratio field. */
@@ -112,10 +112,9 @@ function parseType7DetailedTimingDescriptor(
   bytes: Uint8Array,
   offset = 0,
 ): Type7DetailedTimingDescriptor {
-  const pixelClockKHz =
-    (bytes[offset + 0]! << 0) |
-    (bytes[offset + 1]! << 8) |
-    (bytes[offset + 2]! << 16);
+  const pixelClockRaw =
+    bytes[offset]! | (bytes[offset + 1]! << 8) | (bytes[offset + 2]! << 16);
+  const pixelClockKHz = pixelClockRaw + 1;
 
   const opts = bytes[offset + 3]!;
   const aspectRatio = opts & 0x0f;

@@ -38,7 +38,7 @@ const productIdV1 = [
   0x34,
   0x12, // Serial
   54,
-  25, // Manufacture week and year (since 2000)
+  6, // Manufacture week and year (since 2000)
   5,
   0x50,
   0x41,
@@ -88,7 +88,7 @@ describe('DisplayID integration', () => {
           productIdCodeLe: 0x09f9,
           serialNumberLe: 0x12345678,
           manufactureWeek: 54,
-          manufactureYear: 2025,
+          manufactureYear: 2006,
           productNameAscii: 'PANEL',
         },
         {
@@ -99,9 +99,51 @@ describe('DisplayID integration', () => {
         },
       ]);
       expect(extension?.numDtds).toBe(1);
-      expect(parsed.displayIdInfo.productId).toMatchObject({ pnpId: 'BOE' });
+      expect(parsed.displayIdInfo.productId).toMatchObject({
+        pnpId: 'BOE',
+        manufactureWeek: 54,
+        manufactureYear: 2006,
+      });
     },
   );
+
+  it('aggregates the field rate of an interlaced DisplayID timing', () => {
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x13, [
+        0x03,
+        0x00,
+        20, // Type I timing.
+        0x00,
+        0x1d,
+        0x00, // 74.25 MHz in 10 kHz units minus one.
+        0x14, // Interlaced, 16:9.
+        0x7f,
+        0x07,
+        0x17,
+        0x01, // 1920 active + 280 blanking pixels.
+        0x57,
+        0x80,
+        0x2b,
+        0x00, // Horizontal sync offset and width.
+        0x37,
+        0x04,
+        0x2c,
+        0x00, // 1080 active + 45 blanking lines per frame.
+        0x03,
+        0x80,
+        0x09,
+        0x00, // Vertical sync offset and width.
+      ]),
+    );
+
+    expect(parsed.displayIdInfo.timings).toMatchObject([
+      {
+        horizontalActivePixels: 1920,
+        verticalActiveLines: 1080,
+        refreshRateHz: 60,
+      },
+    ]);
+  });
 
   it('decodes the IEEE OUI on a DisplayID 2.0 Product Identification block', () => {
     const parsed = parseEdid(

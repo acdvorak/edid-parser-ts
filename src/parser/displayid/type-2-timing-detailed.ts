@@ -34,7 +34,7 @@ export interface Type2TimingFlags {
 
 /** A single Type II detailed timing descriptor (11 bytes). */
 export interface Type2DetailedTimingDescriptor {
-  /** Pixel clock in megapixels per second (pixel_clock / 10000). */
+  /** Pixel clock in megapixels per second. The encoded value counts 10 kHz units minus one. */
   pixelClockMPps: number;
 
   /** Flags decoded from the descriptor flags byte. */
@@ -88,18 +88,18 @@ export function parseType2DetailedTimingDescriptor(
   offset = 0,
 ): Type2DetailedTimingDescriptor {
   const pixelClockRaw = u24le(bytes, offset + 0);
-  const pixelClockMPps = pixelClockRaw / 10000;
+  const pixelClockMPps = (pixelClockRaw + 1) / 100;
 
   const flagsByte = bytes[offset + 3]!;
   const flags = parseType2Flags(flagsByte);
 
-  // Horizontal active: (chars - 1) is 9-bit value (byte4 + byte5 bit7).
+  // Byte 5 packs the high bit of horizontal active at bit 0 and blanking at bits 7:1.
+  const hActiveAndBlank = bytes[offset + 5]!;
   const hActiveCharsMinus1 =
-    bytes[offset + 4]! | (((bytes[offset + 5]! >> 7) & 0x1) << 8);
+    bytes[offset + 4]! | ((hActiveAndBlank & 0x01) << 8);
   const horizontalActivePixels = (hActiveCharsMinus1 + 1) * 8;
 
-  // Horizontal blank: (chars - 1) is 7-bit value in byte5 bits 6-0.
-  const hBlankCharsMinus1 = bytes[offset + 5]! & 0x7f;
+  const hBlankCharsMinus1 = hActiveAndBlank >>> 1;
   const hBlankPx = (hBlankCharsMinus1 + 1) * 8;
 
   // Byte6: high nibble = offset chars - 1, low nibble = width chars - 1.

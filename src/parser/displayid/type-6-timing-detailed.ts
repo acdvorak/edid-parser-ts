@@ -21,7 +21,7 @@ export interface Type6DetailedTimingDescriptor {
   /** Descriptor byte length: 14 or 17. */
   descriptorLength: 14 | 17;
 
-  /** Pixel clock in megapixels per second (pixel_clock / 1000). */
+  /** Pixel clock in megapixels per second. The encoded value is the clock in kHz minus one. */
   pixelClockMPps: number;
 
   /** Flags decoded from the descriptor flag bits. */
@@ -89,13 +89,13 @@ export function parseType6DetailedTimingDescriptor(
   bytes: Uint8Array,
   offset = 0,
 ): Type6DetailedTimingDescriptor {
-  // Pixel clock: 22 bits, bytes 0-1 + byte2 bits 5-0, divided by 1000.
+  // The 22-bit pixel clock occupies bytes 0-1 and byte 2 bits 5:0.
   const clkLow = bytes[offset + 0]!;
   const clkMid = bytes[offset + 1]!;
   const b2 = bytes[offset + 2]!;
   const clkHigh6 = b2 & 0x3f;
   const pixelClockRaw = clkLow | (clkMid << 8) | (clkHigh6 << 16);
-  const pixelClockMPps = pixelClockRaw / 1000;
+  const pixelClockMPps = (pixelClockRaw + 1) / 1000;
 
   const isPreferred = (b2 & 0x80) !== 0;
   const includesAspectAndSize = (b2 & 0x40) !== 0;
@@ -114,12 +114,12 @@ export function parseType6DetailedTimingDescriptor(
   const verticalActiveLines = (vActiveLow | (vActiveHigh6 << 8)) + 1;
   const vSyncPolarity = parsePolarityBit((b6 >>> 7) & 0x1);
 
-  // Horizontal blank: 12 bits (byte7 low + byte9 high nibble).
+  // Byte 9 holds the upper bits of blanking in its low nibble and porch in its high nibble.
   const hBlankLow = bytes[offset + 7]!;
   const hOffsetLow = bytes[offset + 8]!;
   const b9 = bytes[offset + 9]!;
-  const hBlankHigh4 = (b9 >> 4) & 0x0f;
-  const hOffsetHigh4 = b9 & 0x0f;
+  const hBlankHigh4 = b9 & 0x0f;
+  const hOffsetHigh4 = b9 >>> 4;
   const hBlankPx = (hBlankLow | (hBlankHigh4 << 8)) + 1;
   const hFrontPorchPx = (hOffsetLow | (hOffsetHigh4 << 8)) + 1;
 
@@ -149,15 +149,15 @@ export function parseType6DetailedTimingDescriptor(
     const aspectMultiplier = bytes[offset + 14]!;
     const aspectRatioValue = (aspectMultiplier * 3) / 256;
 
-    // Vertical image base size: 12 bits across byte15 + byte16 high nibble, encoded as value-1.
+    // The base size minus one spans byte 15 and the low nibble of byte 16.
     const baseLow = bytes[offset + 15]!;
     const b16 = bytes[offset + 16]!;
-    const baseHigh4 = (b16 >> 4) & 0x0f;
+    const baseHigh4 = b16 & 0x0f;
     const baseMinus1 = baseLow | (baseHigh4 << 8);
     const verticalImageBaseSizeMm = baseMinus1 + 1;
 
-    // Size multiplier: low nibble, encoded as value-1.
-    const sizeMultiplier = (b16 & 0x0f) + 1;
+    // The size multiplier minus one is in the high nibble of byte 16.
+    const sizeMultiplier = (b16 >>> 4) + 1;
     const verticalImageSizeMm = verticalImageBaseSizeMm * sizeMultiplier;
 
     aspectAndSize = {

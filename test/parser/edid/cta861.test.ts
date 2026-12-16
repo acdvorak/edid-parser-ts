@@ -21,6 +21,7 @@ import {
   isAudioBlock,
   isExtendedTagBlock,
   isSpeakerBlock,
+  isVendorBlock,
   isVideoBlock,
 } from '#src/parser/edid/edid-parser-utils-internal';
 import { parseEdid } from '#src/parser/edid/parse-edid';
@@ -65,6 +66,17 @@ function getDataBlocks(parsed: ParsedEdid, index = 0): ParsedCta861DataBlock[] {
   return (parsed.extensions[index]?.dataBlockCollection ?? []).filter(
     (block) => block !== undefined,
   );
+}
+
+function parseEdidWithAmdBlock(payload: number[]): ParsedEdid {
+  const base = createFullEdidArray(FAKE_1080P60);
+  base[126] = 1;
+  base[127] = calculateChecksum(base);
+  const extension = buildCtaExtension([
+    ...buildDataBlock(3, [0x1a, 0x00, 0x00, ...payload]),
+    ...buildDataBlock(1, [0x09, 0x07, 0x07]),
+  ]);
+  return parseEdid(Uint8Array.from([...base, ...extension]));
 }
 
 function getExtendedTagValue(
@@ -170,6 +182,109 @@ describe('CTA-861 Extension Parsing', () => {
       expect(lpcmDescriptor?.standardCodecId).toBe(1);
       expect(lpcmDescriptor?.maxChannelCount).toBe(2);
       expect(lpcmDescriptor?.sampleRatesBitmask).toBeGreaterThan(0);
+    });
+  });
+
+  describe('AMD FreeSync Vendor Data Block', () => {
+    it('reads the refresh range from an eight-byte version 1 block', () => {
+      const parsed = parseEdidWithAmdBlock([0x01, 0x01, 48, 75, 0xe6]);
+      const block = getDataBlocks(parsed).find(isVendorBlock);
+
+      expect(block).toMatchObject({
+        amdVersionMajor: 1,
+        amdVersionString: '1',
+        amdFeatureCaps: 0x01,
+        amdFlags1x: 0xe6,
+        amdMinRefreshRateHz: 48,
+        amdMaxRefreshRateHz: 75,
+      });
+      expect(block?.error).toBeUndefined();
+      expect(block?.amdFlags2x).toBeUndefined();
+      expect(block?.amdMaximumLuminanceCode).toBeUndefined();
+      expect(block?.amdMinimumLuminanceCode).toBeUndefined();
+      expect(parsed.featureSupport).toMatchObject({
+        supportsVRR: true,
+        minVrrHz: 48,
+        maxVrrHz: 75,
+      });
+    });
+
+    it('reads the version separately from the feature capabilities', () => {
+      const parsed = parseEdidWithAmdBlock([
+        0x02, 0x0f, 48, 144, 0x00, 0x40, 0x60, 0xff, 0x00, 0x00,
+      ]);
+      const block = getDataBlocks(parsed).find(isVendorBlock);
+
+      expect(block).toMatchObject({
+        amdVersionMajor: 2,
+        amdVersionString: '2',
+        amdFeatureCaps: 0x0f,
+        amdFlags2x: 0x40,
+        amdMaximumLuminanceCdPerM2: 400,
+        amdMinimumLuminanceCdPerM2: 4,
+      });
+      expect(block).not.toHaveProperty('amdVersionMinor');
+    });
+
+    it.each([
+      { extendedBytes: [0x2c, 0xfd], maxVrrHz: 300 },
+      { extendedBytes: [0x2c], maxVrrHz: 240 },
+    ])(
+      'reports $maxVrrHz Hz from a version 3 block',
+      ({ extendedBytes, maxVrrHz }) => {
+        const parsed = parseEdidWithAmdBlock([
+          0x03,
+          0x01,
+          48,
+          240,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          ...extendedBytes,
+        ]);
+        const block = getDataBlocks(parsed).find(isVendorBlock);
+
+        expect(block?.amdMaxRefreshRateHz).toBe(maxVrrHz);
+        expect(block?.vrrMaxHz).toBe(maxVrrHz);
+        expect(parsed.featureSupport.maxVrrHz).toBe(maxVrrHz);
+      },
+    );
+
+    it('preserves zero AMD rates without advertising VRR', () => {
+      const parsed = parseEdidWithAmdBlock([0x01, 0x16, 0, 0, 0]);
+      const block = getDataBlocks(parsed).find(isVendorBlock);
+
+      expect(block).toMatchObject({
+        amdMinRefreshRateHz: 0,
+        amdMaxRefreshRateHz: 0,
+      });
+      expect(block?.vrrMinHz).toBeUndefined();
+      expect(block?.vrrMaxHz).toBeUndefined();
+      expect(parsed.featureSupport.supportsVRR).toBe(false);
+    });
+
+    it('keeps the legacy maximum when an overlong block ends at a DTD', () => {
+      const base = createFullEdidArray(FAKE_1080P60);
+      base[126] = 1;
+      base[127] = calculateChecksum(base);
+      const dtd = base.slice(54, 72);
+      dtd[0] = 0x03;
+      const amdBlock = buildDataBlock(
+        3,
+        [0x1a, 0, 0, 0x03, 0x01, 48, 240, 0, 0, 0, 0, 0, 0, 0x2c],
+      );
+      amdBlock[0] = (3 << 5) | 15;
+      const extension = buildCtaExtension([...amdBlock, ...dtd], {
+        dtdStart: 4 + amdBlock.length,
+      });
+      const parsed = parseEdid(Uint8Array.from([...base, ...extension]));
+      const block = getDataBlocks(parsed).find(isVendorBlock);
+
+      expect(block?.amdMaxRefreshRateHz).toBe(240);
+      expect(parsed.featureSupport.maxVrrHz).toBe(240);
     });
   });
 

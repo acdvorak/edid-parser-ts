@@ -1058,7 +1058,7 @@ function getDtds(
   const dtdArray: Dtd[] = [];
   let dtdIndex = startOffset;
 
-  while (dtdIndex < endOffset) {
+  while (dtdIndex + DTD_LENGTH <= endOffset) {
     const lo = reader.u8(dtdIndex);
     const hi = reader.u8(dtdIndex + 1);
     if (lo === undefined || hi === undefined) {
@@ -1259,7 +1259,9 @@ function parseCta861Extension(
     );
   }
 
-  extBlock.dtds = getDtds(reader, dtdStart, 126);
+  if (dtdStart >= 4) {
+    extBlock.dtds = getDtds(reader, dtdStart, EDID_BLOCK_LENGTH - 1);
+  }
 
   const extChecksum = reader.u8(127);
   extBlock.checksum = extChecksum ?? 0;
@@ -1685,9 +1687,10 @@ function buildFeatureSupport(
       }
     }
 
-    for (const _dtd of ext.dtds) {
-      // TODO(acdvorak)
-      // addSrrRate(getDtdRefreshRateHz(_dtd));
+    for (const dtd of ext.dtds) {
+      if ('pixelClockMhz' in dtd) {
+        addSrrRate(getDtdRefreshRateHz(dtd));
+      }
     }
 
     const dataBlocks = ext.dataBlockCollection;
@@ -1765,15 +1768,6 @@ function buildFeatureSupport(
 
         if (dataBlock.hdmiForumFeatures?.supportsALLM) {
           supportsALLM = true;
-        }
-
-        if (
-          dataBlock.vrrMinHz !== undefined ||
-          dataBlock.vrrMaxHz !== undefined ||
-          dataBlock.amdMinRefreshRateHz !== undefined ||
-          dataBlock.amdMaxRefreshRateHz !== undefined
-        ) {
-          supportsVRR = true;
         }
 
         const vendorVrrMinHz = dataBlock.vrrMinHz;

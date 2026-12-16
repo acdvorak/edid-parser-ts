@@ -11,12 +11,12 @@ describe('parseType2DetailedTimingBlock', () => {
       DISPLAYID_TYPE_2_DETAILED_TIMING_TAG,
       0x00,
       11,
-      0x10,
-      0x27,
+      0x55,
+      0x5e,
       0x00,
       0xbc,
-      0xa9,
-      0x13,
+      0x3f,
+      0x27,
       0x34,
       0xff,
       0x02,
@@ -27,12 +27,12 @@ describe('parseType2DetailedTimingBlock', () => {
     const block = parseType2DetailedTimingBlock(bytes);
     const descriptor = block.descriptors[0]!;
 
-    expect(descriptor.pixelClockMPps).toBe(1);
+    expect(descriptor.pixelClockMPps).toBe(241.5);
     expect(descriptor.flags.isPreferred).toBe(true);
     expect(descriptor.flags.isInterlaced).toBe(true);
     expect(descriptor.flags.hSyncPolarity).toBe('positive');
     expect(descriptor.flags.vSyncPolarity).toBe('positive');
-    expect(descriptor.horizontalActivePixels).toBe(1360);
+    expect(descriptor.horizontalActivePixels).toBe(2560);
     expect(descriptor.hBlankPx).toBe(160);
     expect(descriptor.hFrontPorchPx).toBe(32);
     expect(descriptor.hSyncWidthPx).toBe(40);

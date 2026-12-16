@@ -20,7 +20,7 @@ export interface Type1DetailedTimingBlock extends DisplayIdBlockBase {
 
 /** A single Type I detailed timing descriptor (20 bytes). */
 export interface Type1DetailedTimingDescriptor {
-  /** Pixel clock in megapixels per second (pixel_clock / 10000). */
+  /** Pixel clock in megapixels per second. The encoded value counts 10 kHz units minus one. */
   pixelClockMPps: number;
 
   /** Flags decoded from the descriptor flags byte. */
@@ -110,7 +110,7 @@ export function parseType1DetailedTimingDescriptor(
   offset = 0,
 ): Type1DetailedTimingDescriptor {
   const pixelClockRaw = u24le(bytes, offset + 0);
-  const pixelClockMPps = pixelClockRaw / 10000;
+  const pixelClockMPps = (pixelClockRaw + 1) / 100;
 
   const flagsByte = bytes[offset + 3]!;
   const flags = parseType1Flags(flagsByte);

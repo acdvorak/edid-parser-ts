@@ -39,14 +39,14 @@ export interface DynamicVideoTimingBlock extends DisplayIdBlockBase {
   /**
    * Minimum pixel clock in kHz (24-bit, offset 0x03-0x05).
    *
-   * The spec defines the pixel clock range as 0.001 through 16,777.216 MP/s, expressed in kHz.
+   * The field encodes the pixel clock in kHz minus one, for a range of 1 through 16,777,216 kHz.
    */
   minimumPixelClockKHz: number;
 
   /**
    * Maximum pixel clock in kHz (24-bit, offset 0x06-0x08).
    *
-   * The spec defines the pixel clock range as 0.001 through 16,777.216 MP/s, expressed in kHz.
+   * The field encodes the pixel clock in kHz minus one, for a range of 1 through 16,777,216 kHz.
    */
   maximumPixelClockKHz: number;
 
@@ -56,7 +56,8 @@ export interface DynamicVideoTimingBlock extends DisplayIdBlockBase {
   minimumVerticalRefreshRateHz: number;
 
   /**
-   * Maximum vertical refresh rate in Hz (offset 0x0A). Range 0 through 255 Hz.
+   * Maximum vertical refresh rate in Hz (offset 0x0A). Range 0 through 255 Hz for revision 0.
+   * Later revisions use bits 1:0 of offset 0x0B to extend the range to 1,023 Hz.
    */
   maximumVerticalRefreshRateHz: number;
 
@@ -100,7 +101,7 @@ export interface DynamicVideoTimingRangeSupportFlags {
   >;
 
   /**
-   * Reserved bits (6:0). Should be 0.
+   * Reserved flag bits (6:0 for revision 0, 6:2 for later revisions). Should be 0.
    *
    * Kept for diagnostics when parsing real-world data.
    */
@@ -185,17 +186,20 @@ export function parseDynamicVideoTimingsBlock(
     warnings.push(msg);
   }
 
-  const minimumPixelClockKHz = readUint24LE(bytes, 0x03);
-  const maximumPixelClockKHz = readUint24LE(bytes, 0x06);
+  const minimumPixelClockKHz = readUint24LE(bytes, 0x03) + 1;
+  const maximumPixelClockKHz = readUint24LE(bytes, 0x06) + 1;
 
   const minimumVerticalRefreshRateHz = bytes[0x09]!;
-  const maximumVerticalRefreshRateHz = bytes[0x0a]!;
-
   const flagsByte = bytes[0x0b]!;
-  const reservedFlags_6_0 = flagsByte & 0x7f;
-  if (reservedFlags_6_0 !== 0) {
+  const hasExtendedMaxRefresh = revision !== 0;
+  const maxRefreshHighBits = hasExtendedMaxRefresh ? flagsByte & 0x03 : 0;
+  const maximumVerticalRefreshRateHz = bytes[0x0a]! | (maxRefreshHighBits << 8);
+
+  const reservedFlags = flagsByte & (hasExtendedMaxRefresh ? 0x7c : 0x7f);
+  if (reservedFlags !== 0) {
+    const reservedBits = hasExtendedMaxRefresh ? '6:2' : '6:0';
     warnings.push(
-      `DynamicVideoTimingRangeLimits: reserved flags bits 6:0 are non-zero (0x${reservedFlags_6_0.toString(16)}).`,
+      `DynamicVideoTimingRangeLimits: reserved flags bits ${reservedBits} are non-zero (0x${reservedFlags.toString(16)}).`,
     );
   }
 
@@ -224,7 +228,7 @@ export function parseDynamicVideoTimingsBlock(
         SeamlessDynamicVideoTimingSupportEnum,
         seamlessDynamicVideoTimingSupport,
       ),
-      reserved_6_0: reservedFlags_6_0,
+      reserved_6_0: reservedFlags,
     },
 
     warnings,

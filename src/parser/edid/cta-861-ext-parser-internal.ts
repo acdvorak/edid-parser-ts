@@ -22,6 +22,7 @@ import type { BaseExtensionBlock } from './edid-parsed-types';
 import {
   type BlockReader,
   DATA_BLOCK_TYPE,
+  EDID_BLOCK_LENGTH,
   EXTENDED_DATA_BLOCK_TYPE,
   type ExtensionParseContext,
   IEEE_OUI_TYPE,
@@ -466,39 +467,48 @@ function parseVendorDataBlockHDMIForum(
 function parseVendorDataBlockAMD(
   reader: BlockReader,
   startAddress: number,
-  blockLength: number,
+  availableLength: number,
   vendorBlock: Cta861VendorBlock,
 ): Cta861VendorBlock {
-  if (blockLength < 11) {
+  // The AMD payload starts after the three-byte OUI.
+  const payload = reader.slice(
+    startAddress + 3,
+    startAddress + availableLength,
+  );
+  const version = payload[0];
+  const flags1x = payload[4];
+  if (version === undefined || flags1x === undefined) {
     vendorBlock.error = 'AMD VSDB too short';
     return vendorBlock;
   }
 
-  const dataByte = (index: number): number | undefined =>
-    reader.u8(startAddress + index);
+  const minRefreshRateHz = payload[2];
+  const extendedMaxLow = payload[0x0a];
+  const extendedMaxHigh = payload[0x0b];
+  const maxRefreshRateHz =
+    version >= 3 &&
+    extendedMaxLow !== undefined &&
+    extendedMaxHigh !== undefined
+      ? ((extendedMaxHigh & 0x03) << 8) | extendedMaxLow
+      : payload[3];
+  const maximumLuminanceCode = payload[6];
+  const minimumLuminanceCode = payload[7];
 
-  const versionMajor = dataByte(3);
-  const versionMinor = dataByte(4);
-  const minRefreshRateHz = dataByte(5);
-  const maxRefreshRateHz = dataByte(6);
-  const flags1x = dataByte(7);
-  const flags2x = dataByte(8);
-  const maximumLuminanceCode = dataByte(9);
-  const minimumLuminanceCode = dataByte(10);
-
-  vendorBlock.amdVersionMajor = versionMajor;
-  vendorBlock.amdVersionMinor = versionMinor;
-  if (versionMajor !== undefined && versionMinor !== undefined) {
-    vendorBlock.amdVersionString = `${versionMajor}.${versionMinor}`;
-  }
+  vendorBlock.amdVersionMajor = version;
+  vendorBlock.amdVersionString = String(version);
+  vendorBlock.amdFeatureCaps = payload[1];
 
   vendorBlock.amdMinRefreshRateHz = minRefreshRateHz;
   vendorBlock.amdMaxRefreshRateHz = maxRefreshRateHz;
-  vendorBlock.vrrMinHz = minRefreshRateHz;
-  vendorBlock.vrrMaxHz = maxRefreshRateHz;
+  if (minRefreshRateHz) {
+    vendorBlock.vrrMinHz = minRefreshRateHz;
+  }
+  if (maxRefreshRateHz) {
+    vendorBlock.vrrMaxHz = maxRefreshRateHz;
+  }
 
   vendorBlock.amdFlags1x = flags1x;
-  vendorBlock.amdFlags2x = flags2x;
+  vendorBlock.amdFlags2x = payload[5];
 
   vendorBlock.amdMaximumLuminanceCode = maximumLuminanceCode;
   vendorBlock.amdMaximumLuminanceCdPerM2 =
@@ -517,20 +527,24 @@ function parseVendorDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
+  collectionEnd: number,
 ): Cta861VendorBlock {
   const vendorBlock: Cta861VendorBlock = {
     tag: DATA_BLOCK_TYPE.VENDOR_SPECIFIC,
     dataLength: blockLength,
   };
 
-  const vsdbAddress = startAddress - 1;
-  const IEEE_REG_IDENTIFIER_1 = 1;
-  const IEEE_REG_IDENTIFIER_2 = 2;
-  const IEEE_REG_IDENTIFIER_3 = 3;
+  const availableLength = Math.min(blockLength, collectionEnd - startAddress);
+  const ouiHigh =
+    availableLength >= 3 ? reader.u8(startAddress + 2) : undefined;
+  if (ouiHigh === undefined) {
+    vendorBlock.error = 'Vendor-specific data block too short';
+    return vendorBlock;
+  }
   vendorBlock.ieeeOui =
-    (reader.u8OrZero(vsdbAddress + IEEE_REG_IDENTIFIER_3) << 16) |
-    (reader.u8OrZero(vsdbAddress + IEEE_REG_IDENTIFIER_2) << 8) |
-    reader.u8OrZero(vsdbAddress + IEEE_REG_IDENTIFIER_1);
+    (ouiHigh << 16) |
+    (reader.u8OrZero(startAddress + 1) << 8) |
+    reader.u8OrZero(startAddress);
 
   if (vendorBlock.ieeeOui === IEEE_OUI_TYPE.DOLBY_VISION.value) {
     vendorBlock.supportsDolbyVision = true;
@@ -567,7 +581,7 @@ function parseVendorDataBlock(
     return parseVendorDataBlockAMD(
       reader,
       startAddress,
-      blockLength,
+      availableLength,
       vendorBlock,
     );
   }
@@ -1362,10 +1376,9 @@ export function parseCta861Extensions(
   context: ExtensionParseContext,
   warnings: ParsedEdidWarning[],
 ): AnyCta861DataBlock[] {
-  const START_DATA_BLOCK = 4;
-  const startAddress = START_DATA_BLOCK;
-  const dataBlockLength = extBlock.dtdStart - START_DATA_BLOCK;
-  if (dataBlockLength < 0) {
+  const startAddress = 4;
+  const endAddress = Math.min(extBlock.dtdStart, EDID_BLOCK_LENGTH - 1);
+  if (endAddress < startAddress) {
     warn(
       warnings,
       'parse_error',
@@ -1376,7 +1389,6 @@ export function parseCta861Extensions(
     );
     return [];
   }
-  const endAddress = startAddress + dataBlockLength;
   const dataBlockCollection: AnyCta861DataBlock[] = [];
 
   const TAG_CODE_MASK = 0x07;
@@ -1417,7 +1429,12 @@ export function parseCta861Extensions(
         dataBlock = undefined;
       }
     } else if (blockTagCode === DATA_BLOCK_TYPE.VENDOR_SPECIFIC.value) {
-      dataBlock = parseVendorDataBlock(reader, index + 1, blockLength);
+      dataBlock = parseVendorDataBlock(
+        reader,
+        index + 1,
+        blockLength,
+        endAddress,
+      );
     } else if (blockTagCode === DATA_BLOCK_TYPE.SPEAKER_ALLOCATION.value) {
       dataBlock = parseSpeakerDataBlock(reader, index + 1, blockLength);
     } else if (blockTagCode === DATA_BLOCK_TYPE.EXTENDED_TAG.value) {

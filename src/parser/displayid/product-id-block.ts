@@ -238,26 +238,8 @@ function parseProductIdBlockImpl(
   const yearRaw = bytes[offYear]!;
 
   const manufacture: ManufactureInfo = ((): ManufactureInfo => {
-    const isValidYearValue = yearRaw >= 0x0f;
-
-    if (weekRaw === 0x00) {
-      // No week specified; year may still be 0 (unused) or a year offset
-      if (yearRaw === 0x00) {
-        return { kind: 'unspecified' };
-      }
-      if (!isValidYearValue) {
-        return { kind: 'unspecified' };
-      }
-      return {
-        kind: 'manufacture-date',
-        yearOfManufacture: 2000 + yearRaw,
-      };
-    }
-
     if (weekRaw === 0xff) {
-      // Model year specified in 0x0D
-      if (!isValidYearValue) {
-        // Odd, but keep it safe
+      if (yearRaw < 0x0f) {
         return { kind: 'model-year' };
       }
       return {
@@ -266,13 +248,22 @@ function parseProductIdBlockImpl(
       };
     }
 
+    // Accept nonzero manufacture years below 2015 for compatibility with
+    // DisplayID 1.3's worked example and edid-decode's handling of both tags.
+    if (weekRaw === 0x00) {
+      if (yearRaw === 0x00) {
+        return { kind: 'unspecified' };
+      }
+      return {
+        kind: 'manufacture-date',
+        yearOfManufacture: 2000 + yearRaw,
+      };
+    }
+
     const maxWeek = isDisplayId1 ? 54 : 52;
-    if (weekRaw >= 1 && weekRaw <= maxWeek) {
-      if (!isValidYearValue) {
-        return {
-          kind: 'manufacture-date',
-          weekOfManufacture: weekRaw,
-        };
+    if (weekRaw <= maxWeek) {
+      if (yearRaw === 0x00) {
+        return { kind: 'manufacture-date', weekOfManufacture: weekRaw };
       }
       return {
         kind: 'manufacture-date',

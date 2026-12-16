@@ -23,8 +23,16 @@ import type {
   Chromaticity,
   DeviceTechnologyEnum,
 } from './display-params-block';
-import type { Type1AspectRatioTagEnum } from './type-1-timing-detailed';
-import type { Type7AspectRatioEnum } from './type-7-timing-detailed';
+import type {
+  Type1AspectRatioTagEnum,
+  Type1DetailedTimingDescriptor,
+} from './type-1-timing-detailed';
+import type { Type2DetailedTimingDescriptor } from './type-2-timing-detailed';
+import type { Type6DetailedTimingDescriptor } from './type-6-timing-detailed';
+import type {
+  Type7AspectRatioEnum,
+  Type7DetailedTimingDescriptor,
+} from './type-7-timing-detailed';
 import type { TimingFormulaAlgorithmEnum } from './type-9-timing-formula';
 
 export type KnownKey<T extends string | EnumLike | object> = Exclude<
@@ -158,6 +166,7 @@ export interface AggregateTiming {
   isInterlaced?: false;
   horizontalActivePixels: number;
   verticalActiveLines: number;
+  /** Vertical refresh rate in Hz (fields per second for interlaced timings). */
   refreshRateHz?: number;
   supportsVideoOptimizedRefreshRate?: boolean;
   stereo3dSupport?: Stereo3dSupportKind;
@@ -309,6 +318,37 @@ function timingKey(timing: AggregateTiming): string {
   ]
     .map((value) => value ?? '')
     .join('|');
+}
+
+function getDetailedTimingRefreshRateHz(
+  timing:
+    | Type1DetailedTimingDescriptor
+    | Type2DetailedTimingDescriptor
+    | Type6DetailedTimingDescriptor
+    | Type7DetailedTimingDescriptor,
+): number | undefined {
+  const isType7 = 'pixelClockKHz' in timing;
+  // Normalize to integer kHz so equivalent clocks deduplicate across formats.
+  const pixelClockKHz = isType7
+    ? timing.pixelClockKHz
+    : Math.round(timing.pixelClockMPps * 1000);
+  const horizontalTotal =
+    timing.horizontalActivePixels +
+    (isType7 ? timing.horizontalBlankPixels : timing.hBlankPx);
+  const verticalTotal =
+    timing.verticalActiveLines +
+    (isType7 ? timing.verticalBlankLines : timing.vBlankLines);
+  const isInterlaced = isType7
+    ? timing.isInterlaced
+    : timing.flags.isInterlaced;
+  // DisplayID stores vertical totals per frame, even for interlaced timings.
+  const fieldsPerFrame = isInterlaced ? 2 : 1;
+  const refreshRateHz =
+    (pixelClockKHz * 1000 * fieldsPerFrame) / (horizontalTotal * verticalTotal);
+
+  return Number.isFinite(refreshRateHz) && refreshRateHz > 0
+    ? refreshRateHz
+    : undefined;
 }
 
 export function aggregateDisplayIdData(
@@ -672,6 +712,7 @@ export function aggregateDisplayIdData(
               isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
+              refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),
               stereo3dSupport: toStereo3dSupportKind(
                 descriptor.flags.stereoSupport,
               ),
@@ -686,6 +727,7 @@ export function aggregateDisplayIdData(
               isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
+              refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),
               stereo3dSupport: knownOrUndefined(
                 descriptor.flags.stereoSupport.name,
               ),
@@ -714,6 +756,7 @@ export function aggregateDisplayIdData(
               isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
+              refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),
               stereo3dSupport: toStereo3dSupportKind(
                 descriptor.flags.stereoSupport,
               ),
@@ -729,6 +772,7 @@ export function aggregateDisplayIdData(
               isInterlaced: descriptor.isInterlaced ? undefined : false,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
+              refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),
               stereo3dSupport: knownOrUndefined(
                 descriptor.stereo3dSupport.name,
               ),
