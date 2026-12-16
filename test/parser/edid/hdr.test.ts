@@ -29,6 +29,7 @@ import { parseEdid } from '#src/parser/edid/parse-edid';
 import {
   calculateChecksum,
   createFullEdidArray,
+  FAKE_1080P60,
   fixChecksums,
   LG_C9_SIMPLIFIED,
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
@@ -199,33 +200,85 @@ describe('HDR Static Metadata Data Block Parsing', () => {
       expect(hdrBlock?.supportsHDR10).not.toBe(true);
     });
 
-    it('should parse luminance values', () => {
-      const hdrEdid = new Array<number>(128).fill(0);
-      hdrEdid[0] = 0x00;
-      hdrEdid[1] = 0xff;
-      hdrEdid[2] = 0xff;
-      hdrEdid[3] = 0xff;
-      hdrEdid[4] = 0xff;
-      hdrEdid[5] = 0xff;
-      hdrEdid[6] = 0xff;
-      hdrEdid[7] = 0x00;
-      hdrEdid[126] = 1;
-      hdrEdid[127] = calculateChecksum(hdrEdid);
+    it.each([
+      {
+        name: 'three reported luminance values',
+        codes: [0x60, 0x40, 0xff],
+        values: [400, 200, 4],
+      },
+      {
+        name: 'three unspecified luminance codes',
+        codes: [0, 0, 0],
+        values: [undefined, undefined, undefined],
+      },
+      {
+        name: 'a minimum code and an unspecified peak',
+        codes: [0, 0x40, 0xff],
+        values: [undefined, 200, undefined],
+      },
+      {
+        name: 'a peak and two unspecified luminance codes',
+        codes: [0x60, 0, 0],
+        values: [400, undefined, undefined],
+      },
+      {
+        name: 'a peak as the sole luminance field',
+        codes: [0x60],
+        values: [400, undefined, undefined],
+      },
+      {
+        name: 'peak and frame-average fields',
+        codes: [0x60, 0x40],
+        values: [400, 200, undefined],
+      },
+    ])('parses HDR static metadata with $name', ({ codes, values }) => {
+      const base = createFullEdidArray(FAKE_1080P60);
+      base[126] = 1;
+      base[127] = calculateChecksum(base);
+      const ctaExtension = buildCtaExtension([
+        ...buildDataBlock(7, [0x06, 0x0c, 0x01, ...codes]),
+        ...buildDataBlock(2, [16]),
+      ]);
 
-      const ctaExtension = buildCtaExtension(
-        buildDataBlock(7, [0x06, 0x0c, 0x01, 0x78, 0x5a, 0x1e]),
-      );
-
-      const parsed = parseEdid(new Uint8Array(hdrEdid.concat(ctaExtension)));
-
+      const parsed = parseEdid(Uint8Array.from([...base, ...ctaExtension]));
       const hdrBlock = getDataBlocks(parsed)
         .filter(isExtendedTagBlock)
         .find((block) => getExtendedTagValue(block) === 6);
 
-      expect(hdrBlock).toBeDefined();
-      expect(hdrBlock?.desiredContentMaxLuminanceCode).toBe(0x78);
-      expect(hdrBlock?.desiredContentMaxFrameAverageLuminanceCode).toBe(0x5a);
-      expect(hdrBlock?.desiredContentMinLuminanceCode).toBe(0x1e);
+      expect(hdrBlock?.supportsHDR10).toBe(true);
+      expect([
+        hdrBlock?.desiredContentMaxLuminanceCode,
+        hdrBlock?.desiredContentMaxFrameAverageLuminanceCode,
+        hdrBlock?.desiredContentMinLuminanceCode,
+      ]).toEqual([codes[0], codes[1], codes[2]]);
+      expect([
+        hdrBlock?.desiredContentMaxLuminanceCdPerM2,
+        hdrBlock?.desiredContentMaxFrameAverageLuminanceCdPerM2,
+        hdrBlock?.desiredContentMinLuminanceCdPerM2,
+      ]).toEqual(values);
+    });
+
+    it('bounds the HDR luminance fields by the CTA data block collection', () => {
+      const base = createFullEdidArray(FAKE_1080P60);
+      base[126] = 1;
+      base[127] = calculateChecksum(base);
+      const dtd = base.slice(54, 72);
+      const hdrBlockBytes = buildDataBlock(7, [0x06, 0x0c, 0x01, 0x60]);
+      hdrBlockBytes[0] = (7 << 5) | 6; // The claimed frame average and minimum overlap the DTD.
+      const ctaExtension = buildCtaExtension([...hdrBlockBytes, ...dtd], {
+        dtdStart: 4 + hdrBlockBytes.length,
+      });
+
+      const parsed = parseEdid(Uint8Array.from([...base, ...ctaExtension]));
+      const hdrBlock = getDataBlocks(parsed)
+        .filter(isExtendedTagBlock)
+        .find((block) => getExtendedTagValue(block) === 6);
+
+      expect(hdrBlock?.desiredContentMaxLuminanceCdPerM2).toBe(400);
+      expect(
+        hdrBlock?.desiredContentMaxFrameAverageLuminanceCode,
+      ).toBeUndefined();
+      expect(hdrBlock?.desiredContentMinLuminanceCode).toBeUndefined();
     });
   });
 

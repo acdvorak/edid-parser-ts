@@ -784,28 +784,19 @@ export interface Cta861ExtendedTagBlock {
   /** HDR static metadata types the display understands (e.g. HDR10/CTA Type 1). */
   supportedStaticMetadataDescriptors?: StaticMetaDescLabel[];
 
-  /**
-   * Static HDR metadata hint: desired maximum content luminance (raw CTA-861
-   * code, not nits).
-   */
+  /** Raw CTA-861 desired maximum content luminance code. Zero means unspecified. */
   desiredContentMaxLuminanceCode?: number;
 
   /** Desired maximum content luminance converted to cd/m^2. */
   desiredContentMaxLuminanceCdPerM2?: number;
 
-  /**
-   * Static HDR metadata hint: desired maximum frame-average luminance (raw
-   * CTA-861 code, not nits).
-   */
+  /** Raw CTA-861 maximum frame-average luminance code. Zero means unspecified. */
   desiredContentMaxFrameAverageLuminanceCode?: number;
 
   /** Desired maximum frame-average luminance converted to cd/m^2. */
   desiredContentMaxFrameAverageLuminanceCdPerM2?: number;
 
-  /**
-   * Static HDR metadata hint: desired minimum content luminance (raw CTA-861
-   * code, not nits).
-   */
+  /** Raw CTA-861 desired minimum content luminance code. Zero means unspecified. */
   desiredContentMinLuminanceCode?: number;
 
   /** Desired minimum content luminance converted to cd/m^2. */

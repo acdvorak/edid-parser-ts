@@ -937,29 +937,33 @@ function parseHDRStaticMetadataDataBlock(
     }
   }
 
+  // Preserve the raw code when zero marks an unspecified luminance.
   if (blockLength >= 4) {
     const maxLum = reader.u8(startAddress + 3);
     if (maxLum !== undefined) {
       extendedTagBlock.desiredContentMaxLuminanceCode = maxLum;
       extendedTagBlock.desiredContentMaxLuminanceCdPerM2 =
-        decodeCtaLuminanceCodeToCdPerM2(maxLum);
+        decodeCtaLuminanceCodeToCdPerM2(maxLum || undefined);
     }
+  }
+
+  if (blockLength >= 5) {
     const maxFrameAvgLum = reader.u8(startAddress + 4);
     if (maxFrameAvgLum !== undefined) {
       extendedTagBlock.desiredContentMaxFrameAverageLuminanceCode =
         maxFrameAvgLum;
       extendedTagBlock.desiredContentMaxFrameAverageLuminanceCdPerM2 =
-        decodeCtaLuminanceCodeToCdPerM2(maxFrameAvgLum);
+        decodeCtaLuminanceCodeToCdPerM2(maxFrameAvgLum || undefined);
     }
   }
 
-  if (blockLength >= 5) {
+  if (blockLength >= 6) {
     const minLum = reader.u8(startAddress + 5);
     if (minLum !== undefined) {
       extendedTagBlock.desiredContentMinLuminanceCode = minLum;
       extendedTagBlock.desiredContentMinLuminanceCdPerM2 =
         decodeCtaMinLuminanceCodeToCdPerM2(
-          minLum,
+          minLum || undefined,
           extendedTagBlock.desiredContentMaxLuminanceCdPerM2,
         );
     }
@@ -1237,6 +1241,7 @@ function parseExtendedTagDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
+  collectionEnd: number,
   context: ExtensionParseContext,
 ): Cta861ExtendedTagBlock {
   const extendedTagBlock: Cta861ExtendedTagBlock = {
@@ -1303,7 +1308,7 @@ function parseExtendedTagDataBlock(
     return parseHDRStaticMetadataDataBlock(
       reader,
       startAddress,
-      blockLength,
+      Math.min(blockLength, collectionEnd - startAddress),
       extendedTagBlock,
     );
   } else if (
@@ -1442,6 +1447,7 @@ export function parseCta861Extensions(
         reader,
         index + 1,
         blockLength,
+        endAddress,
         context,
       );
     } else {
@@ -1505,6 +1511,7 @@ export function parseCta861Extensions(
         reader,
         dataStart,
         blockLength,
+        endAddress,
         context,
       );
       dataBlockCollection.push(scdbBlock);
