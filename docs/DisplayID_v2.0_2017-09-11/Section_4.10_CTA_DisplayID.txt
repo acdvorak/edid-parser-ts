@@ -1,0 +1,77 @@
+## 4.10 CTA DisplayID Data Block
+
+Identification code 81h shall be used for the optional DisplayID block that describes how
+to encapsulate CTA data blocks onto a DisplayID data block framework.
+
+Table 4-50 describes how to map CTA blocks with an appropriate block tag code, associated block
+length, and the block payload on the CTA DisplayID data block. This shall allow leverage of
+CTA-861-defined speaker allocation, audio descriptor, colorimetry data block, and others, as-is,
+without redefining them in DisplayID.
+
+Table 4-50: CTA Data Block Encapsulation
++-------------+-------+----------------------------------------------------+------+-----+
+|   Offset    | Bit # | Description/Format                                 | Flag | Tag |
++=============+=======+====================================================+======+=====+
+|     00h     |  7:0  | Data Block Identification                          |      |  ✔  |
+|             |       | Value is 81h.                                      |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|     01h     | Block Revision and Other Data                              |      |     |
+|             +-------+----------------------------------------------------+------+-----+
+|             |  2:0  | Block Revision                                     |      |     |
+|             |       | Revision ranges from 0 through 7.                  |      |     |
+|             |       | 000b = Revision 0 (default).                       |      |     |
+|             +-------+----------------------------------------------------+------+-----+
+|             |  7:3  | RESERVED                                           |  ✔   |  ✔  |
+|             |       | Block-specific. Cleared to all 0s.                 |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|     02h     |  7:0  | Number of Payload Bytes                            |      |     |
+|             |       | Number of payload bytes ranges from 0 through 248. |      |     |
+|             |       | Value ranges from 00h through F8h.                 |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|     03h     | CTA Block 1 Tag Code and Block 1 Length                    |      |     |
+|             +-------+----------------------------------------------------+------+-----+
+|             |  4:0  | Block Length                                       |      |     |
+|             |       | Associated data block length (e.g., L1).           |      |     |
+|             |       | Value ranges from 00h through 1Fh.                 |      |     |
+|             +-------+----------------------------------------------------+------+-----+
+|             |  7:5  | Tag Code                                           |      |     |
+|             |       | Based on the latest CTA-861.                       |      |     |
+|             |       | Value ranges from 000b through 111b.               |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|     04h     |  7:0  | CTA Block 1 Descriptor 1                           |      |     |
+|             |       | Descriptor.                                        |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|     05h     |  7:0  | CTA Block 1 Descriptor 2                           |      |     |
+|             |       | Descriptor.                                        |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|      …      |       | …                                                  |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|   1 + L1    |  7:0  | CTA Block 1 Descriptor L1                          |      |     |
+|             |       | Descriptor.                                        |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+
+Table 4-50: CTA Data Block Encapsulation (Continued)
++-------------+-------+----------------------------------------------------+------+-----+
+|   Offset    | Bit # | Description/Format                                 | Flag | Tag |
++=============+=======+====================================================+======+=====+
+|   2 + L1    | CTA Block 2 Tag Code and Block 2 Length                    |      |     |
+|             +-------+----------------------------------------------------+------+-----+
+|             |  4:0  | Block Length                                       |      |     |
+|             |       | Associated block length (e.g., L2).                |      |     |
+|             |       | Value ranges from 00h through 1Fh.                 |      |     |
+|             +-------+----------------------------------------------------+------+-----+
+|             |  7:5  | Tag Code                                           |      |     |
+|             |       | Based on the latest CTA-861.                       |      |     |
+|             |       | Value ranges from 000b through 111b.               |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|   3 + L1    |  7:0  | CTA Block 2 Descriptor 1                           |      |     |
+|             |       | Descriptor.                                        |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|   4 + L1    |  7:0  | CTA Block 2 Descriptor 2                           |      |     |
+|             |       | Descriptor.                                        |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+|      …      |       | …                                                  |      |     |
++-------------+-------+----------------------------------------------------+------+-----+
+| 2 + L1 + L2 |  7:0  | CTA Block 2 Descriptor L2                          |      |     |
+|             |       | Descriptor.                                        |      |     |
++-------------+-------+----------------------------------------------------+------+-----+

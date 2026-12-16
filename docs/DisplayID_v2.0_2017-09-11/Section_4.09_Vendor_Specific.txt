@@ -1,0 +1,67 @@
+## 4.9 Vendor-specific Data Block
+
+The Vendor-specific data block shall be used for proprietary implementations that are not supported
+by DisplayID v2.0. The data block can also be used for a standards organization-specific data block.
+This block should be used only when the required data cannot be conveyed by a standard data
+block that has already been defined by VESA or the CTA. The vendor is then encouraged
+to propose a new standard data block to VESA. Vendor-specific is an optional data block
+in Base sections.
+
+The data block shall conform to the format listed in Table 4-48 to ensure that the DisplayID
+structure's generic parser works correctly. The Number of Payload bytes for this block shall
+include the three bytes needed for a unique Manufacturer/Vendor ID in addition to the size
+of the vendor-specific data.
+
+Appendix B shows the VESA Vendor-specific data block that exposes the embedded
+DisplayPort-specific data structure.
+
+Table 4-48: Vendor-specific Data Block Fields
++-----------+-------+-----------------------------------------------------------+---------------+-----+
+|  Offset   | Bit # | Description/Format                                        | Defined in    | Tag |
++===========+=======+===========================================================+===============+=====+
+|    00h    |  7:0  | Vendor-specific Data Block                                |               |  ✔  |
+|           |       | Value is 7Eh.                                             |               |     |
++-----------+-------+-----------------------------------------------------------+---------------+-----+
+|    01h    | Block Revision and Other Data                                     |               |     |
+|           +-------+-----------------------------------------------------------+---------------+-----+
+|           |  2:0  | Block Revision                                            |               |     |
+|           |       | Revision ranges from 0 through 7.                         |               |     |
+|           |       | 000b = Revision 0 (default).                              |               |     |
+|           +-------+-----------------------------------------------------------+---------------+-----+
+|           |  7:3  | RESERVED                                                  |               |     |
+|           |       | Cleared to all 0s.                                        |               |     |
++-----------+-------+-----------------------------------------------------------+---------------+-----+
+|    02h    |  7:0  | Number of Payload Bytes in Block                          |               |     |
+|           |       | Number of payload bytes within the data block ranges from |               |     |
+|           |       | 3 through 248.                                            |               |     |
+|           |       | Value ranges from 03h through F8h.                        |               |     |
++-----------+-------+-----------------------------------------------------------+---------------+-----+
+| 05h - 03h | 23:0  | Manufacturer/Vendor ID                                    | Section 4.9.1 |     |
+|           |       | Descriptor.                                               |               |     |
++-----------+-------+-----------------------------------------------------------+---------------+-----+
+|  06h - …  |       | Vendor-specific Data                                      |               |     |
++-----------+-------+-----------------------------------------------------------+---------------+-----+
+
+## 4.9.1 Manufacturer/Vendor ID Field
+
+The Manufacturer/Vendor ID field listed in Table 4-48 is a required element of the
+Vendor-specific data block. The Manufacturer/Vendor ID field contains the display manufacturer's
+3-byte IEEE OUI code, which identifies the display's manufacturer or vendor. Table 4-49 lists the
+field format.
+
+The IEEE issues IEEE OUIs. Contact the IEEE at http://standards.ieee.org/develop/regauth/oui/
+for registration and/or further details.
+
+Table 4-49: Manufacturer/Vendor ID Field Format
++--------+--------+-------+---------------------------------------------------+
+| Offset | Byte # | Bit # | Description/Format                                |
++========+========+=======+===================================================+
+|  03h   |   0    |  7:0  | IEEE OUI First Byte                               |
+|        |        |       | Byte code. Byte length ranges from 0 through 255. |
++--------+--------+-------+---------------------------------------------------+
+|  04h   |   1    |  7:0  | IEEE OUI Second Byte                              |
+|        |        |       | Byte code. Byte length ranges from 0 through 255. |
++--------+--------+-------+---------------------------------------------------+
+|  05h   |   2    |  7:0  | IEEE OUI Third Byte                               |
+|        |        |       | Byte code. Byte length ranges from 0 through 255. |
++--------+--------+-------+---------------------------------------------------+

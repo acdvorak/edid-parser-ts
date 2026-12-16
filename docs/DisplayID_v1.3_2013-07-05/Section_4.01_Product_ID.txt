@@ -1,0 +1,149 @@
+# 4.1 Product Identification Data Block
+
+<TABLE START>
+Tag Code           00h                 Revision     0
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        R    R    R    R    R    R
+Optional (O)
+Restrictions       No more than one Product Identification Data Block may be provided in any DisplayID
+                   structure.
+<TABLE END>
+
+All DisplayID Type Identifiers currently require a Product Identification Data Block to be provided as
+the first data block in the base section.
+
+The Product Identification Data Block is made up of several fields used to uniquely identify the
+monitor. The size and order of the fields is shown in Table 4-1 with all addresses relative to the
+beginning of the block.
+
+Table 4-1: Product Identification Data Block
+<TABLE START>
+  Offset   |       Value       | Description/format                         |
+-----------+-------------------+--------------------------------------------+--------------
+   00h     |        00h        | PRODUCT IDENTIFICATION DATA BLOCK          | TAG
+   01h     |  7 6 5 4 3 2 1 0  | BLOCK Revision and Other Data              |
+           |  _ _ _ _ _ 0 0 0  | REVISION '0'                               | VALUES 0 → 7
+           |  0 0 0 0 0 _ _ _  | RESERVED                                   |
+   02h     |     0Ch → F8h     | Number of Payload Bytes in BLOCK           | 12 → 248
+03h → 05h  |    DESCRIPTOR     | Vendor ID                                  | Section 4.1.1
+06h → 07h  |    DESCRIPTOR     | Product Code                               | Section 4.1.2
+08h → 0Bh  |    DESCRIPTOR     | Serial Number                              | Section 4.1.3
+   0Ch     |    DESCRIPTOR     | Week of Manufacture / Model Tag            | Section 4.1.4
+   0Dh     |    DESCRIPTOR     | Year of Manufacture / Model Year           | Section 4.1.4
+   0Eh     |    DESCRIPTOR     | Size of Product ID String                  | Section 4.1.5
+   0Fh     |    DESCRIPTOR     | Product ID String (optional)               | Section 4.1.6
+<TABLE END>
+
+## 4.1.1 Manufacturer/Vendor ID
+
+The Manufacturer/Vendor ID Field is a required element of the Product Identification Data Block. The
+Manufacturer/Vendor ID name field, shown in Table 4-2, contains the display manufacturer's three
+character code. The field contains three bytes identifying the display's manufacturer or vendor. This is
+the same as the ISA (Industry Standard Architecture) Plug 'N' Play ID for that company.
+
+ISA manufacturer PNPIDs are issued by Microsoft. Contact Microsoft by e-mail, fax, or website at:
+          E-mail:    pnpid@microsoft.com
+          Fax:       425-936-7329, Attention: PNPID in Building 27
+          URL:        http://www.microsoft.com/whdc/system/pnppwr/pnp/pnpid.mspx
+
+Table 4-2: Manufacturer/Vendor ID Format
+<TABLE START>
+ Offset  |    Value     | Description
+---------+--------------+--------------
+  03h    |  ASCII Code  | Character 1
+  04h    |  ASCII Code  | Character 2
+  05h    |  ASCII Code  | Character 3
+<TABLE END>
+
+## 4.1.2 Product Code
+
+The product code is a required element of the Product Identification Data Block. The Product Code ID
+Field, shown in Table 4-2, contains a 2-byte vendor-assigned product code. This is used to differentiate
+between different models from the same manufacturer. If this field is used to represent a Product ID
+Code (for example a model number), then the number is shall be stored in hex format with the least
+significant byte listed first.
+
+Table 4-2: Product ID Code Format
+<TABLE START>
+ Offset  |    Value     | Description
+---------+--------------+----------------------
+  06h    |  00h → FFh   | Product ID Code: LSB
+  07h    |  00h → FFh   | Product ID Code: MSB
+<TABLE END>
+
+## 4.1.3 Serial Number
+
+The serial number is an optional element of the Product Identification Data Block. The serial number is
+a 32-bit serial number used to differentiate between individual instances of the same model of display
+product. When used, the bit order for this field follows that shown in Table 4-3. The four bytes of the
+serial number are listed with least significant byte (LSB) first. The range of this serial number is 0 to
+4,294,967,295. This serial number is a number only --- it is not intended to represent ASCII codes. If
+this field is not used, then a value of "00h, 00h, 00h, 00h" shall be entered.
+
+Table 4-3: Serial Number Format
+<TABLE START>
+Offset | Bit 7 | Bit 6 | Bit 5 | Bit 4 | Bit 3 | Bit 2 | Bit 1 | Bit 0 | Description
+-------+-------+-------+-------+-------+-------+-------+-------+-------+-----------------
+ 08h   |   7   |   6   |   5   |   4   |   3   |   2   |   1   |   0   | ID Serial Number
+ 09h   |  15   |  14   |  13   |  12   |  11   |  10   |   9   |   8   |
+ 0Ah   |  23   |  22   |  21   |  20   |  19   |  18   |  17   |  16   |
+ 0Bh   |  31   |  30   |  29   |  28   |  27   |  26   |  25   |  24   |
+<TABLE END>
+
+## 4.1.4 Week and Year of Manufacture/Model Year
+
+Week and Year of Manufacture Fields are required elements of the Product Identification Data Block.
+The Week of Manufacture Field, when used to indicate week, is set to a value in the range of 1 → 54.
+If no week is declared, the value shall be set to 00h or if model year is to be declared, the value shall be
+set to FFh and byte 0Dh shall indicate the model year.
+
+Otherwise the Year of Manufacture Field is used to represent the Gregorian calendar year the display
+was manufactured. The value used to indicate the year, in either case, is stored as an offset from the
+year 2000 as derived from the following equation:
+
+                                 Stored Value = (Year of Manufacture - 2000)
+
+Table 4-4: Week & Year of Manufacture or Model Year Format
+<TABLE START>
+ Offset  |  Value/FLAG  | Description                          |
+---------+--------------+--------------------------------------+--------------------
+  0Ch    |     00h      | No Week Specified                    | FLAG
+         |  01h → 36h   | Week of Year Manufactured            |
+         |  37h → FEh   | RESERVED                             |
+         |     FFh      | Model Year is Specified in byte 0Dh  | FLAG
+  0Dh    |  00h → 0Eh   | RESERVED                             |
+         |  0Fh → FFh   | Model Year                           | If [byte 0Ch] = FFh
+         |              | Gregorian Year                       | If [byte 0Ch] ≠ FFh
+<TABLE END>
+
+The Week of Manufacture field (address 0Ch), if used, is set to a value in the range of 1-54. If this field
+is not used, the value shall be set to 0.
+
+The Year of Manufacture field (address 0Dh), if used, provides the year of the display's manufacture.
+The value that is stored is an offset from the year 2000 (i.e., the value stored is [Year of Manufacture –
+2000]). For example, a display manufactured in 2006 would contain the value 06h (as a binary number:
+00000110) in this byte. If not used, this byte shall be set to 00h.
+
+## 4.1.5 Size of Product ID String
+
+The size of the Product ID String is a required element of the Product Identification Data Block. The
+size of the Product ID String field provides the length of the Product ID String in bytes. If the length is
+set as 00h then Product ID String field does not exist.
+
+## 4.1.6 Product ID String
+
+The Product ID String is an optional element of the Product Identification Data Block. The Product ID
+String field (starting at address 0Eh within the data block) may be used to provide additional model or
+product identification information, in the form of an ASCII character string of variable length up to a
+maximum size that fills up a section. The first character of the string is stored at address 0Fh, the second
+at 10h, and so forth.
+
+Table 4-5: Product ID String and Size
+<TABLE START>
+ Offset  |  Value/FLAG  | Description                             |
+---------+--------------+-----------------------------------------+---------
+  0Eh    |  01h → E9h   | Size of Product Alphanumeric ID string  | 1 → 233
+         |     00h      | No String Specified (NOT NORMAL USE)    | FLAG
+ 0Fh …   |  00h → FFh   | Alphanumeric ID string                  |
+<TABLE END>

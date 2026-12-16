@@ -1,0 +1,333 @@
+## 4.7 Tiled Display Topology Data Block
+
+The Tiled Display Topology data block shall be used to describe whether tiled displays are
+implemented in a single enclosure, –or– as a collection of separate physical displays configured
+within a tiled display topology. The Source device may use information provided by the data
+block to determine the best way to automatically configure the display and/or to provide useful
+information to the user with regard to display configuration. The Tiled Display Topology data
+block is optional in a Base section.
+
+Table 4-37 lists the size and order of each field, with all addresses relative to the beginning of the
+data block.
+
+Table 4-37: Tiled Display Topology Data Block Fields
++-----------+----------+----------------------------------------------------------+---------------+-----+
+|  Offset   |  Bit #   | Description/Format                                       | Defined in    | Tag |
++===========+==========+==========================================================+===============+=====+
+|    00h    |   7:0    | Tiled Display Topology Data Block                        |               |  ✔  |
+|           |          | Value is 28h.                                            |               |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+|    01h    | Block Revision and Other Data                                       |               |     |
+|           +----------+----------------------------------------------------------+---------------+-----+
+|           |   2:0    | Block Revision                                           |               |     |
+|           |          | Revision ranges from 0 through 7.                        |               |     |
+|           |          | 000b = Revision 0 (default).                             |               |     |
+|           +----------+----------------------------------------------------------+---------------+-----+
+|           |   7:3    | RESERVED                                                 |               |     |
+|           |          | Cleared to all 0s.                                       |               |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+|    02h    |   7:0    | Number of Payload Bytes in Block                         |               |     |
+|           |          | 16h = Data block is composed of 22 payload bytes.        |               |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+|    03h    |   7:0    | Tiled Display and Tile Capabilities                      | Section 4.7.1 |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+| 06h, 04h  | 7:4, 7:0 | Tiled Display Topology                                   | Section 4.7.2 |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+| 06h - 05h | 3:0, 7:0 | Tile Location                                            | Section 4.7.2 |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+| 0Ah - 07h |   31:0   | Tile Size                                                | Section 4.7.3 |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+| 0Fh - 0Bh |   39:0   | Tile Pixel Multiplier and Tile Bezel-related Information | Section 4.7.4 |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+| 18h - 10h |   71:0   | Tiled Display Topology ID                                | Section 4.7.5 |     |
++-----------+----------+----------------------------------------------------------+---------------+-----+
+
+## 4.7.1 Tiled Display and Tile Capabilities Field
+
+The Tiled Display and Tile Capabilities field details the tiled display behavior of various tile
+configurations (driven by the Source device) that shall expose the tiled display physical enclosure
+information. Table 4-14 lists the field formats.
+
+Table 4-38: Tiled Display and Tile Capabilities Field Format
++--------+-------+------------------------------------------------------------------------------------------------+
+| Offset | Bit # | Description/Format                                                                             |
++========+=======+================================================================================================+
+|  03h   |  2:0  | Tile Behavior when It Is the Only Tile Receiving an Image from the Source                      |
+|        |       | 000b = Behavior cannot be described by other values defined in this revision of the            |
+|        |       | data block.                                                                                    |
+|        |       | 001b = Image is displayed at the location specified by the Tile Location field                 |
+|        |       | (offsets 06h - 05h).                                                                           |
+|        |       | 010b = Image is scaled to fit the entire tiled display.                                        |
+|        |       | 011b = Image is cloned to all other tiles within the entire tiled display.                     |
+|        |       | All other values are RESERVED.                                                                 |
+|        +-------+------------------------------------------------------------------------------------------------+
+|        |  4:3  | Tile Behavior when More than One Tile and Fewer than Total Number of Tiles                     |
+|        |       | are Driven by the Source                                                                       |
+|        |       | Note:  When the total number of tiles is two, this field (bits 4:3) becomes don't care         |
+|        |       |   because the number of tiles driven by the Source device cannot be more than                  |
+|        |       |   one and fewer than the total number of tiles.                                                |
+|        |       | 00b = Behavior cannot be described by other values defined in this revision of the             |
+|        |       | data block.                                                                                    |
+|        |       | 01b = When this tile is receiving an image, the image is displayed at the location             |
+|        |       | specified by the Tile Location field (offsets 06h - 05h).                                      |
+|        |       | All other values are RESERVED.                                                                 |
+|        +-------+------------------------------------------------------------------------------------------------+
+|        |  4:0  | Tile Behavior when Subsets of the Tiles of the Entire Tiled Display Are Receiving              |
+|        |       | Images from the Source                                                                         |
+|        |       | Note:  If all tiles are receiving images from the Source device, each image is displayed       |
+|        |       |   at the location specified by the Tile Location field (offsets 06h - 05h).                    |
+|        +-------+------------------------------------------------------------------------------------------------+
+|        |   5   | RESERVED                                                                                       |
+|        |       | Cleared to 0.                                                                                  |
+|        +-------+------------------------------------------------------------------------------------------------+
+|        |   6   | Tile Bezel Descriptor                                                                          |
+|        |       | 0 = Tile Bezel Information descriptor is not available. Offsets 0Ch through 0Fh shall          |
+|        |       | be cleared to all 0s.                                                                          |
+|        |       | Note:  The Tile Pixel Multiplier shall be cleared to all 0s for this case.                     |
+|        |       | 1 = Offsets 0Ch through 0Fh contain the Tile Bezel Information descriptor. The Tile            |
+|        |       | Pixel Multiplier in the Tile Pixel Multiplier and Tile Bezel-related Information field at      |
+|        |       | offset 0Bh shall be a non-zero value. When bit 7 is set to 1, this bit shall also be set to 1. |
+|        +-------+------------------------------------------------------------------------------------------------+
+|        |   7   | Physical Display Enclosure                                                                     |
+|        |       | 0 = Tiled display consists of multiple physical display enclosures.                            |
+|        |       | 1 = Tiled display is within a single physical display enclosure.                               |
++--------+-------+------------------------------------------------------------------------------------------------+
+
+Note:         If a Sink device exposes a non-native mode in DisplayID, the Source device may send
+              that mode as-is and the Sink device shall appropriately handle stitching of the tiles
+              across the seam for a single enclosure display case. The stitching shall work across
+              all supported scaling options that the Sink device exposes for that resolution in
+              the on-screen display. If the Sink device cannot handle stitching across the seam with
+              a scaled image for a given resolution, the Sink device should do one of the following:
+              •   Not report the mode in DisplayID, –or–
+              •   If the mode is reported in DisplayID, the Sink device should center the image
+                  and not expose the scaling option in the on-screen display for that resolution
+
+## 4.7.2 Tiled Display Topology and Tile Location Fields
+
+These fields describe the tiled display topology and tile location. The lower four bits and upper
+two bits of the Tiled Display Topology fields are located at offsets 04h and 06h, respectively.
+The lower four bits and upper two bits of the Tile Location fields are located at offsets 05h and 06h,
+respectively. Table 4-39 lists the field formats.
+
+Table 4-39: Tiled Display Topology and Tile Location Field Formats
++--------+-------+-------------------------------------------------------------------------------------------+
+| Offset | Bit # | Description/Format                                                                        |
++========+=======+===========================================================================================+
+|  04h   | Total Number of Tiles (Low Bits)                                                                  |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  3:0  | Total Number of Vertical Tiles 3:0                                                        |
+|        |       | Value ranges from 0h through Fh.                                                          |
+|        |       | Used in combination with bits 5:4 in offset 06h (high bits) to define the total number    |
+|        |       | of vertical tiles, which ranges from 1 through 64.                                        |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  7:4  | Total Number of Horizontal Tiles 3:0                                                      |
+|        |       | Value ranges from 0h through Fh.                                                          |
+|        |       | Used in combination with bits 7:6 in offset 06h (high bits) to define the total number    |
+|        |       | of horizontal tiles, which ranges from 1 through 64.                                      |
++--------+-------+-------------------------------------------------------------------------------------------+
+|  05h   | Tile Location (Low Bits)                                                                          |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  3:0  | Vertical Tile Location 3:0                                                                |
+|        |       | Value ranges from 0h through Fh.                                                          |
+|        |       | Used in combination with bits 1:0 in offset 06h (high bits) to define the vertical tile   |
+|        |       | location, which ranges from 1 through 64.                                                 |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  7:4  | Horizontal Tile Location 3:0                                                              |
+|        |       | Value ranges from 0h through Fh.                                                          |
+|        |       | Used in combination with bits 3:2 in offset 06h (high bits) to define the horizontal tile |
+|        |       | location, which ranges from 1 through 64.                                                 |
++--------+-------+-------------------------------------------------------------------------------------------+
+
+Table 4-39: Tiled Display Topology and Tile Location Field Formats (Continued)
++--------+-------+-------------------------------------------------------------------------------------------+
+| Offset | Bit # | Description/Format                                                                        |
++========+=======+===========================================================================================+
+|  06h   | Tile Location and Total Number of Tiles (High Bits)                                               |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  1:0  | Vertical Tile Location 5:4                                                                |
+|        |       | Value ranges from 0h through 3h.                                                          |
+|        |       | Used in combination with bits 3:0 in offset 05h (low bits) to define the vertical tile    |
+|        |       | location, which ranges from 1 through 64.                                                 |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  3:2  | Horizontal Tile Location 5:4                                                              |
+|        |       | Value ranges from 0h through 3h.                                                          |
+|        |       | Used in combination with bits 7:4 in offset 05h (low bits) to define the horizontal tile  |
+|        |       | location, which ranges from 1 through 64.                                                 |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  5:4  | Total Number of Vertical Tiles 5:4                                                        |
+|        |       | Value ranges from 0h through 3h.                                                          |
+|        |       | Used in combination with bits 3:0 in offset 04h (low bits) to define the total number     |
+|        |       | of vertical tiles, which ranges from 1 through 64.                                        |
+|        +-------+-------------------------------------------------------------------------------------------+
+|        |  7:6  | Total Number of Horizontal Tiles 5:4                                                      |
+|        |       | Value ranges from 0h through 3h.                                                          |
+|        |       | Used in combination with bits 7:4 in offset 04h (low bits) to define the total number     |
+|        |       | of horizontal tiles, which ranges from 1 through 64.                                      |
++--------+-------+-------------------------------------------------------------------------------------------+
+
+## 4.7.3 Tile Size Field
+
+The Tile Size field describes the horizontal and vertical size of individual tiles (and not the size
+of the entire tiled display) at native resolution. Table 4-40 lists the field formats.
+
+Table 4-40: Tile Size Field Formats
++--------+--------+-------+-----------------------------------------------------------------------+
+| Offset | Byte # | Bit # | Description/Format                                                    |
++========+========+=======+=======================================================================+
+|  07h   |   0    |  7:0  | Horizontal Size 7:0                                                   |
+|        |        |       | Value ranges from 00h through FFh.                                    |
+|        |        |       | Used in combination with bits 7:0 in offset 08h (high bits) to define |
+|        |        |       | the horizontal tile size, which ranges from 1 through 65,536 pixels.  |
++--------+--------+-------+-----------------------------------------------------------------------+
+|  08h   |   1    |  7:0  | Horizontal Size 15:8                                                  |
+|        |        |       | Value ranges from 00h through FFh.                                    |
+|        |        |       | Used in combination with bits 7:0 in offset 07h (low bits) to define  |
+|        |        |       | the horizontal tile size, which ranges from 1 through 65,536 pixels.  |
++--------+--------+-------+-----------------------------------------------------------------------+
+|  09h   |   2    |  7:0  | Vertical Size 7:0                                                     |
+|        |        |       | Value ranges from 00h through FFh.                                    |
+|        |        |       | Used in combination with bits 7:0 in offset 0Ah (high bits) to define |
+|        |        |       | the vertical tile size, which ranges from 1 through 65,536 lines.     |
++--------+--------+-------+-----------------------------------------------------------------------+
+|  0Ah   |   3    |  7:0  | Vertical Size 15:8                                                    |
+|        |        |       | Value ranges from 00h through FFh.                                    |
+|        |        |       | Used in combination with bits 7:0 in offset 09h (low bits) to define  |
+|        |        |       | the vertical tile size, which ranges from 1 through 65,536 lines.     |
++--------+--------+-------+-----------------------------------------------------------------------+
+
+## 4.7.4 Tile Pixel Multiplier and Tile Bezel-related Information Fields
+
+These fields describe the Tile Pixel Multiplier and Tile Bezel-related information. If bezel
+information is indicated to be present (i.e., bit 6 of the Tiled Display and Tile Capabilities field
+is set to 1), the Tile Pixel Multiplier value shall be non-zero. Table 4-41 lists the field formats.
+Note:       The bezel size in pixels calculation was originally based on the Tile Pixel Multiplier
+            representing a unit of pixels per centimeter and bezel size in millimeters; however,
+            if required, any generic multiplier can be used to achieve higher pixel precision.
+
+Table 4-41: Tile Pixel Multiplier and Tile Bezel-related Information Field Formats
++--------+--------+-------+---------------------------------------------------------------------------------+
+| Offset | Byte # | Bit # | Description/Format                                                              |
++========+========+=======+=================================================================================+
+|  0Bh   |   0    |  7:0  | Tile Pixel Multiplier                                                           |
+|        |        |       | Value ranges from 00h through FFh for pixel multipliers of 0 through 255.       |
++--------+--------+-------+---------------------------------------------------------------------------------+
+|  0Ch   |   1    |  7:0  | Tile Top Bezel Size                                                             |
+|        |        |       | Top Bezel in pixels = (Tile Pixel Multiplier × Tile Top Bezel Size × 0.1)       |
+|        |        |       | Value ranges from 00h through FFh for bezel sizes of 0 through 255.             |
++--------+--------+-------+---------------------------------------------------------------------------------+
+|  0Dh   |   2    |  7:0  | Tile Bottom Bezel Size                                                          |
+|        |        |       | Bottom Bezel in pixels = (Tile Pixel Multiplier × Tile Bottom Bezel Size × 0.1) |
+|        |        |       | Value ranges from 00h through FFh for bezel sizes of 0 through 255.             |
++--------+--------+-------+---------------------------------------------------------------------------------+
+|  0Eh   |   3    |  7:0  | Tile Right Bezel Size                                                           |
+|        |        |       | Right Bezel in pixels = (Tile Pixel Multiplier × Tile Right Bezel Size × 0.1)   |
+|        |        |       | Value ranges from 00h through FFh for bezel sizes of 0 through 255.             |
++--------+--------+-------+---------------------------------------------------------------------------------+
+|  0Fh   |   4    |  7:0  | Tile Left Bezel Size                                                            |
+|        |        |       | Left Bezel in pixels = (Tile Pixel Multiplier × Tile Left Bezel Size × 0.1)     |
+|        |        |       | Value ranges from 00h through FFh for bezel sizes of 0 through 255.             |
++--------+--------+-------+---------------------------------------------------------------------------------+
+
+## 4.7.5 Tiled Display Topology ID-related Fields
+
+The Tiled Display Manufacturer/Vendor ID, Tiled Display Product ID Code, and Tiled Display
+Serial Number fields comprise the Tiled Display Topology ID field descriptors. The Source device
+uses these descriptors to uniquely identify the topology of single enclosure and multiple enclosure
+(i.e., a group of discrete displays) topologies. These fields shall be populated with valid, unique
+values. For single enclosure topologies, these fields should match the Product Identification data
+block fields (although even if the Serial Number field in the Product Identification data block is
+unused, the Tiled Display Serial Number shall be populated with a unique value). For multiple
+enclosure topologies, these fields may differ from the Product Identification data block fields
+because the fields are expected to be unique to each discrete display. Table 4-42 lists the
+field formats.
+Note:         Associating tiles with a specific tiled display is necessary to be able to produce expected
+              behavior when more than one tiled display is connected to a Source device. Without this
+              correct association, tiles from different tiled displays may be grouped together by the
+              Source device, thereby resulting in tiled images potentially being sent to, and displayed
+              on, the wrong physical display device.
+
+Table 4-42: Tiled Display Topology ID-related Field Formats
++-----------+--------+-------+----------------------------------------+
+|  Offset   | Byte # | Bit # | Description/Format                     |
++===========+========+=======+========================================+
+| 12h - 10h |  2:0   | 23:0  | Tiled Display Manufacturer/Vendor ID   |
+|           |        |       | Descriptor.                            |
++-----------+--------+-------+----------------------------------------+
+| 14h - 13h |  4:3   | 15:0  | Tiled Display Product ID Code          |
+|           |        |       | Descriptor.                            |
++-----------+--------+-------+----------------------------------------+
+| 18h - 15h |  8:5   | 31:0  | Tiled Display Serial Number            |
+|           |        |       | Descriptor.                            |
++-----------+--------+-------+----------------------------------------+
+
+### 4.7.5.1 Tiled Display Manufacturer/Vendor ID Field
+
+The Tiled Display Manufacturer/Vendor ID field listed in Table 4-43 is a required element of the
+Tiled Display Topology data block. The Tiled Display Manufacturer/Vendor ID field contains
+the display manufacturer's 3-byte IEEE OUI code, which identifies the display's manufacturer
+or vendor. Table 4-43 lists the field format.
+
+The IEEE issues IEEE OUIs. Contact the IEEE at http://standards.ieee.org/develop/regauth/oui/
+for registration and/or further details.
+
+Table 4-43: Tiled Display Manufacturer/Vendor ID Field Format
++--------+--------+-------+----------------------------------------+
+| Offset | Byte # | Bit # | Description/Format                     |
++========+========+=======+========================================+
+|  10h   |   0    |  7:0  | IEEE OUI First Byte                    |
+|        |        |       | Byte code.                             |
++--------+--------+-------+----------------------------------------+
+|  11h   |   1    |  7:0  | IEEE OUI Second Byte                   |
+|        |        |       | Byte code.                             |
++--------+--------+-------+----------------------------------------+
+|  12h   |   2    |  7:0  | IEEE OUI Third Byte                    |
+|        |        |       | Byte code.                             |
++--------+--------+-------+----------------------------------------+
+
+### 4.7.5.2 Tiled Display Product ID Code Field
+
+The Tiled Display Product ID Code field listed in Table 4-42 is a required element of the
+Tiled Display Topology data block. The Tiled Display Product ID Code field contains a
+2-byte vendor-assigned product code. The field's length helps to differentiate between multiple
+models from the same manufacturer. If this field is used to represent a Product ID code (e.g.,
+a model number), the number shall be stored in hexadecimal format with the LSB listed first.
+Table 4-44 lists the field format.
+
+Table 4-44: Tiled Display Product ID Code Field Format
++--------+--------+-------+----------------------------------------+
+| Offset | Byte # | Bit # | Description/Format                     |
++========+========+=======+========================================+
+|  13h   |   0    |  7:0  | Product ID Code LSB                    |
+|        |        |       | Value ranges from 00h through FFh.     |
++--------+--------+-------+----------------------------------------+
+|  14h   |   1    |  7:0  | Product ID Code MSB                    |
+|        |        |       | Value ranges from 00h through FFh.     |
++--------+--------+-------+----------------------------------------+
+
+### 4.7.5.3 Tiled Display Serial Number Field
+
+The Tiled Display Serial Number field listed in Table 4-42 is a required element of the Tiled
+Display Topology data block. The Tiled Display Serial Number field is a 32-bit serial number that
+shall be used to differentiate between individual instances of the same display product model. This
+field's bit order follows the order listed in Table 4-45. The four bytes of the serial number are listed
+with the LSB first. The serial number ranges from 1 through 4,294,967,295. This serial number
+shall be a number only – it shall not represent an ASCII code. Value "00h, 00h, 00h, 00h"
+is RESERVED and shall not be used.
+Note:       Unlike the Serial Number field in the Product Identification data block, a value of 0
+            does not indicate that this field is unused.
+
+Table 4-45: Tiled Display Serial Number Field Format
++--------+--------+---------------------------------------+----------------------------------------+
+| Offset | Byte # |                 Bit #                 | Description                            |
+|        |        +----+----+----+----+----+----+----+----+                                        |
+|        |        | 7  | 6  | 5  | 4  | 3  | 2  | 1  | 0  |                                        |
++========+========+====+====+====+====+====+====+====+====+========================================+
+|  15h   |   0    | 7  | 6  | 5  | 4  | 3  | 2  | 1  | 0  | ID Serial Number                       |
++--------+--------+----+----+----+----+----+----+----+----+                                        |
+|  16h   |   1    | 15 | 14 | 13 | 12 | 11 | 10 | 9  | 8  |                                        |
++--------+--------+----+----+----+----+----+----+----+----+                                        |
+|  17h   |   2    | 23 | 22 | 21 | 20 | 19 | 18 | 17 | 16 |                                        |
++--------+--------+----+----+----+----+----+----+----+----+                                        |
+|  18h   |   3    | 31 | 30 | 29 | 28 | 27 | 26 | 25 | 24 |                                        |
++--------+--------+----+----+----+----+----+----+----+----+----------------------------------------+
