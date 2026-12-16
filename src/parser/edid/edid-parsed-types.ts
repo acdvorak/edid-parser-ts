@@ -319,6 +319,6 @@ export interface ProductInfo {
   /** Manufacturing week number (1-54), when provided. */
   manufactureWeek?: number;
 
-  /** Manufacturing year (e.g. 2024), when provided. */
+  /** Manufacturing year or model year from the base block. */
   manufactureYear?: number;
 }

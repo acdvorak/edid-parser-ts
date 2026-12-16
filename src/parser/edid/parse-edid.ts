@@ -346,9 +346,11 @@ function getSerialNumberInt(reader: BlockReader): number {
   );
 }
 
-function getManufactureWeek(reader: BlockReader): number {
+function getManufactureWeek(reader: BlockReader): number | undefined {
   const MANUFACTURE_WEEK = 16;
-  return reader.u8OrZero(MANUFACTURE_WEEK);
+  const MODEL_YEAR_FLAG = 0xff;
+  const week = reader.u8OrZero(MANUFACTURE_WEEK);
+  return week === MODEL_YEAR_FLAG ? undefined : week;
 }
 
 function getManufactureYear(reader: BlockReader): number {

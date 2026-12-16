@@ -22,7 +22,7 @@ export type EdidDumpRelativeFilePath =
   `submodules/linuxhw-edid/Digital/${string}/${string}/${string}`;
 
 export async function loadEdidDump(
-  edidDumpFilePath: EdidDumpRelativeFilePath,
+  edidDumpFilePath: EdidDumpRelativeFilePath | URL,
 ): Promise<ParsedEdid> {
   const textFileContent: string = await readFile(edidDumpFilePath, 'utf8');
 
@@ -84,6 +84,10 @@ export async function loadEdidDump(
   }
 
   return parseEdid(bytes.subarray(0, count));
+}
+
+export async function loadBinaryEdid(binaryFilePath: URL): Promise<ParsedEdid> {
+  return parseEdid(await readFile(binaryFilePath));
 }
 
 export interface EdidSampleImageSize {
