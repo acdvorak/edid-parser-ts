@@ -4,7 +4,6 @@ import type {
   DisplayIdPrimaryUseCaseLabel,
   DisplayIdProductTypeLabel,
   ParsedEdid,
-  ParsedExtensionBlock,
 } from '#src/parser/edid/index';
 import type { EnumLike } from '#src/util/enums';
 import { liposuction } from '#src/util/liposuction';
@@ -141,6 +140,7 @@ export interface AggregateDisplayParameters {
 export interface AggregateProductId {
   productType?: DisplayIdProductTypeLabel;
   primaryUseCase?: DisplayIdPrimaryUseCaseLabel;
+  pnpId?: string;
   ouiString?: string;
   manufactureYear?: number;
   manufactureWeek?: number;
@@ -312,7 +312,7 @@ function timingKey(timing: AggregateTiming): string {
 }
 
 export function aggregateDisplayIdData(
-  parsed: ParsedEdid | ParsedExtensionBlock[],
+  parsed: Pick<ParsedEdid, 'extensions'> | ParsedEdid['extensions'],
 ): AggregateDisplayIdData {
   if (!Array.isArray(parsed)) {
     return aggregateDisplayIdData(parsed.extensions);
@@ -366,6 +366,7 @@ export function aggregateDisplayIdData(
     },
 
     productId: {
+      pnpId: undefined,
       ouiString: undefined,
       manufactureYear: undefined,
       manufactureWeek: undefined,
@@ -588,6 +589,7 @@ export function aggregateDisplayIdData(
         }
 
         case 'product_identification':
+          aggregate.productId.pnpId ??= dataBlock.pnpId;
           aggregate.productId.ouiString ??= dataBlock.ouiString;
           aggregate.productId.manufactureYear ??= dataBlock.manufactureYear;
           aggregate.productId.manufactureWeek ??= dataBlock.manufactureWeek;

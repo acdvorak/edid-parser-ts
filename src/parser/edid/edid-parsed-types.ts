@@ -10,10 +10,7 @@ import type * as DisplayId from '#src/parser/displayid/index';
 import type { VendorInfo } from '#src/vendor/vendor-types';
 
 import type { AnyCta861DataBlock } from './cta-861-ext-types';
-import type {
-  DisplayIdExtensionData,
-  DisplayIdInfo,
-} from './displayid-ext-types';
+import type { DisplayIdExtensionData } from './displayid-ext-types';
 import type {
   BasicDisplayParams,
   ChromaticityCoordinates,
@@ -249,11 +246,11 @@ export interface ParsedExtensionBlock extends BaseExtensionBlock {
 }
 
 /**
- * Top-level result of parsing an EDID blob (Extended Display Identification Data).
+ * Result of parsing an EDID blob with `keepRawBytes: true`.
  *
  * Includes the parsed base block, any extension blocks, and non-fatal warnings.
  */
-export interface ParsedEdid {
+export interface ParsedEdidWithRawBytes {
   /** Raw EDID bytes that were parsed. */
   bytes: Uint8Array;
 
@@ -293,9 +290,29 @@ export interface ParsedEdid {
    */
   nativeResolution?: NativeResolution;
 
-  displayIdInfoV1?: DisplayIdInfo;
-  displayIdInfoV2?: AggregateDisplayIdData;
+  /** Capabilities aggregated across the parsed DisplayID extensions. */
+  displayIdInfo: AggregateDisplayIdData;
 }
+
+// The compact parser result omits the Uint8Array properties removed by nukeBytes.
+// Preserve primitive brands, discriminated unions, and array/tuple shapes.
+type WithoutRawBytes<T> = T extends string | number | boolean | bigint | symbol
+  ? T
+  : T extends readonly unknown[]
+    ? { [Key in keyof T]: WithoutRawBytes<T[Key]> }
+    : T extends object
+      ? {
+          [Key in keyof T as NonNullable<T[Key]> extends Uint8Array
+            ? never
+            : Key]: WithoutRawBytes<T[Key]>;
+        }
+      : T;
+
+/** Result of parsing an EDID blob with raw byte arrays omitted. */
+export type ParsedEdid = WithoutRawBytes<ParsedEdidWithRawBytes>;
+
+/** CTA data block in a compact parser result. */
+export type ParsedCta861DataBlock = WithoutRawBytes<AnyCta861DataBlock>;
 
 export interface ProductInfo {
   /** Manufacturer-defined product code (model identifier). */

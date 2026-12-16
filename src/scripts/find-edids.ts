@@ -7,7 +7,6 @@ import { sortJsonc } from 'sort-jsonc';
 import type { Entries, Tagged } from 'type-fest';
 
 import type {
-  ProductIdBlock,
   Type1DetailedTimingDescriptor,
   Type7DetailedTimingDescriptor,
   Type9FormulaTimingDescriptor,
@@ -82,15 +81,7 @@ class DisplayIdLargestBytesVisitor implements EdidVisitor {
       const bExtensions = b.extensions.filter(
         (ext) => ext.tag === DISPLAYID_EXTENSION_TAG,
       );
-      const aByteCount = aExtensions.reduce(
-        (prev, cur) => prev + cur.bytes.byteLength,
-        0,
-      );
-      const bByteCount = bExtensions.reduce(
-        (prev, cur) => prev + cur.bytes.byteLength,
-        0,
-      );
-      return bByteCount - aByteCount;
+      return bExtensions.length - aExtensions.length;
     });
 
     const top10 = entries.slice(0, 10);
@@ -170,14 +161,6 @@ class DisplayIdProductVisitor implements EdidVisitor {
   visit(parsed: ParsedEdid, relativePath: RelativeFilePath): void {
     const edidDebugInfo = new DebugInfoForOneFile();
     const dispDebugInfo = new DebugInfoForOneFile();
-
-    if (
-      parsed.displayIdInfoV1 &&
-      Object.keys(parsed.displayIdInfoV1).length > 1
-    ) {
-      // TODO(acdvorak)
-      // console.log(relativePath, parsed.displayIdInfo);
-    }
 
     const dids = getDisplayIdBlocks(parsed);
 
@@ -324,11 +307,10 @@ class DisplayIdProductVisitor implements EdidVisitor {
             {
               const allEntries = Object.entries(
                 block,
-              ) as Entries<ProductIdBlock>;
+              ) as Entries<typeof block>;
 
               const goodEntries = allEntries.filter(([key, value]) => {
                 if (
-                  key === 'bytes' ||
                   key === 'kind' ||
                   key === 'revision' ||
                   key === 'tag'

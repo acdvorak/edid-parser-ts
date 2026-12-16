@@ -7,31 +7,26 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { Entries } from 'type-fest';
-
 import type { EdidVendorId } from '#gen/vids/merged-vid-types';
 
 import { aggregateDisplayIdData } from '#src/parser/displayid/aggregate-displayid-data';
-import type * as DisplayId from '#src/parser/displayid/index';
 import { nukeBytes } from '#src/util/bytes';
-import { ascending } from '#src/util/sort';
 import { isTruthy } from '#src/util/truthy';
 import { getVendorInfo } from '#src/vendor/get-vendor-info';
 
 import { parseCta861Extensions as parseCtaDataBlockCollection } from './cta-861-ext-parser-internal';
 import type { Cta861VideoBlock } from './cta-861-ext-types';
 import {
+  DISPLAYID_DATA_BLOCKS_OFFSET,
   DISPLAYID_PRIMARY_USE_CASE_LABELS as DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID,
   DISPLAYID_PRODUCT_TYPE_LABELS as DISPLAYID_PRODUCT_TYPE_LABELS_FROM_DISPLAYID,
+  MAX_DISPLAYID_PAYLOAD_LENGTH,
   parseDisplayIdDataBlocks as parseDisplayIdDataBlocksFromDisplayId,
 } from './displayid-ext-parser-internal';
 import type {
   DisplayIdExtensionData,
-  DisplayIdInfo,
   DisplayIdPrimaryUseCaseCode,
-  DisplayIdPrimaryUseCaseLabel,
   DisplayIdProductTypeCode,
-  DisplayIdProductTypeLabel,
 } from './displayid-ext-types';
 import type {
   BasicDisplayParams,
@@ -54,6 +49,7 @@ import type {
   FeatureSupport,
   ParsedBaseEdidBlock,
   ParsedEdid,
+  ParsedEdidWithRawBytes,
   ParsedExtensionBlock,
   ProductInfo,
 } from './edid-parsed-types';
@@ -1280,7 +1276,9 @@ function parseDisplayIdExtension(
   const extTag = reader.u8OrZero(0);
   const revision = reader.u8OrZero(1);
   const payloadLength = reader.u8OrZero(2);
-  const dtdStart = Math.min(127, 5 + payloadLength);
+  const dtdStart =
+    DISPLAYID_DATA_BLOCKS_OFFSET +
+    Math.min(MAX_DISPLAYID_PAYLOAD_LENGTH, payloadLength);
 
   const extBlock: ParsedExtensionBlock = {
     blockNumber: extIndex + 1,
@@ -1326,6 +1324,7 @@ function parseDisplayIdExtension(
   const parsedData = parseDisplayIdDataBlocksFromDisplayId(
     reader,
     payloadLength,
+    version,
     ctx.warnings,
   );
   did.dataBlocks = parsedData.dataBlocks;
@@ -1559,133 +1558,11 @@ function maxDisplayIdVersion(
   return current === undefined || next > current ? next : current;
 }
 
-function buildDisplayIdInfo(extensions: ParsedExtensionBlock[]): DisplayIdInfo {
-  let displayProductTypeLabel: DisplayIdProductTypeLabel | undefined =
-    undefined;
-  let primaryUseCaseLabel: DisplayIdPrimaryUseCaseLabel | undefined = undefined;
-  const minRefreshRateHz = new Set<number>();
-  const maxRefreshRateHz = new Set<number>();
-  let productIdCodeLe: number | undefined = undefined;
-  let serialNumberLe: number | undefined = undefined;
-  let manufactureYear: number | undefined = undefined;
-  let productId: string | undefined = undefined;
-  const imageWidthMm: number | undefined = undefined;
-  const imageHeightMm: number | undefined = undefined;
-  const nativeHorizontalPixels: number | undefined = undefined;
-  const nativeVerticalPixels: number | undefined = undefined;
-  const nativeColorChromaticity: ChromaticityCoordinates | undefined =
-    undefined;
-  const nativeColorDepthBitsPerColor: ColorChannelBitDepth | undefined =
-    undefined;
-  const deviceTechnologyLabel:
-    | keyof typeof DisplayId.DeviceTechnologyEnum
-    | undefined = undefined;
-  let interfaceTypeLabel:
-    | keyof typeof DisplayId.PhysicalInterfaceTypeEnum
-    | undefined = undefined;
-  const supportedRgbBitsPerColor = new Set<ColorChannelBitDepth>();
-  const supportedYCbCr444BitsPerColor = new Set<ColorChannelBitDepth>();
-  const supportedYCbCr422BitsPerColor = new Set<ColorChannelBitDepth>();
-  let contentProtectionScheme:
-    | keyof typeof DisplayId.ContentProtectionSchemeEnum
-    | undefined = undefined;
-
-  for (const ext of extensions) {
-    const did = ext.displayId;
-    if (!did) {
-      continue;
-    }
-
-    if (did.displayProductTypeLabel !== 'no_product_type') {
-      displayProductTypeLabel ||= did.displayProductTypeLabel;
-    }
-    primaryUseCaseLabel ||= did.primaryUseCaseLabel;
-
-    for (const dataBlock of did.dataBlocks) {
-      if (dataBlock.kind === 'adaptive_sync') {
-        for (const descriptor of dataBlock.descriptors) {
-          if (descriptor.minRefreshRateHz) {
-            minRefreshRateHz.add(descriptor.minRefreshRateHz);
-          }
-          if (descriptor.maxRefreshRateHz) {
-            maxRefreshRateHz.add(descriptor.maxRefreshRateHz);
-          }
-        }
-        continue;
-      }
-
-      if (dataBlock.kind === 'product_identification') {
-        productIdCodeLe ||= dataBlock.productIdCodeLe;
-        manufactureYear ||= dataBlock.manufactureYear;
-        productId ||= dataBlock.productNameAscii;
-        serialNumberLe ||= dataBlock.serialNumberLe;
-        continue;
-      }
-
-      if (dataBlock.kind === 'display_parameters') {
-        // TODO(acdvorak): Implement
-        continue;
-      }
-
-      if (dataBlock.kind === 'display_interface') {
-        interfaceTypeLabel ||= dataBlock.physicalInterfaceType.name;
-        contentProtectionScheme ||= dataBlock.contentProtectionScheme.name;
-        continue;
-      }
-
-      if (dataBlock.kind === 'display_interface_features') {
-        // TODO(acdvorak): Log
-      }
-    }
-  }
-
-  const info: DisplayIdInfo = {
-    productTypeLabel: displayProductTypeLabel,
-    primaryUseCaseLabel,
-    minRefreshRatesHz: ascending(minRefreshRateHz),
-    maxRefreshRatesHz: ascending(maxRefreshRateHz),
-    productIdCodeLe,
-    manufactureYear,
-    productIdAscii: productId,
-    imageWidthMm,
-    imageHeightMm,
-    nativeHorizontalPixels,
-    nativeVerticalPixels,
-    nativeColorChromaticity,
-    nativeColorDepthBitsPerColor,
-    deviceTechnologyLabel,
-    physicalInterfaceTypeLabel: interfaceTypeLabel,
-    supportedRgbBitsPerColor: ascending(supportedRgbBitsPerColor),
-    supportedYCbCr444BitsPerColor: ascending(supportedYCbCr444BitsPerColor),
-    supportedYCbCr422BitsPerColor: ascending(supportedYCbCr422BitsPerColor),
-    contentProtectionSchemeLabel: contentProtectionScheme,
-  };
-
-  const entries = Object.entries(info) as Entries<DisplayIdInfo>;
-  for (const [key, value] of entries) {
-    if (value == null) {
-      // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-      delete info[key];
-    }
-    if (Array.isArray(value)) {
-      if (value.length === 0) {
-        // eslint-disable-next-line @typescript-eslint/no-dynamic-delete
-        delete info[key];
-      } else {
-        // info[key] = value.sort();
-      }
-    }
-  }
-
-  return info;
-}
-
 function buildFeatureSupport(
   baseBlock: ParsedBaseEdidBlock,
   extensions: ParsedExtensionBlock[],
   basicDisplayParams: BasicDisplayParams | undefined,
   nativeResolution: NativeResolution | undefined,
-  displayIdInfo: DisplayIdInfo | undefined,
 ): FeatureSupport {
   const colorGamuts = new Set<ColorGamut>();
 
@@ -1697,13 +1574,6 @@ function buildFeatureSupport(
     inferColorGamutFromChromaticity(baseBlock.chromaticity);
   if (inferredGamutFromBaseBlock) {
     colorGamuts.add(inferredGamutFromBaseBlock);
-    colorGamuts.add('srgb');
-  }
-
-  const inferredGamutFromDisplayId: ColorGamut | undefined =
-    inferColorGamutFromChromaticity(displayIdInfo?.nativeColorChromaticity);
-  if (inferredGamutFromDisplayId) {
-    colorGamuts.add(inferredGamutFromDisplayId);
     colorGamuts.add('srgb');
   }
 
@@ -2069,10 +1939,24 @@ export interface ParseEdidOptions {
   keepRawBytes?: boolean;
 }
 
+type EdidInput = number[] | Uint8Array | ArrayBuffer;
+
 export function parseEdid(
-  data: number[] | Uint8Array | ArrayBuffer,
+  data: EdidInput,
+  options: ParseEdidOptions & { keepRawBytes: true },
+): ParsedEdidWithRawBytes;
+export function parseEdid(
+  data: EdidInput,
+  options?: ParseEdidOptions & { keepRawBytes?: false },
+): ParsedEdid;
+export function parseEdid(
+  data: EdidInput,
   options?: ParseEdidOptions,
-): ParsedEdid {
+): ParsedEdid | ParsedEdidWithRawBytes;
+export function parseEdid(
+  data: EdidInput,
+  options?: ParseEdidOptions,
+): ParsedEdid | ParsedEdidWithRawBytes {
   const bytes = new Uint8Array(data);
   const warnings: ParsedEdidWarning[] = [];
   const ctx: ReadContext = { bytes, warnings };
@@ -2153,16 +2037,14 @@ export function parseEdid(
 
   const isHeaderValid = baseBlock.isHeaderValid;
   const isChecksumValid = baseBlock.isChecksumValid;
-  const displayIdInfo = buildDisplayIdInfo(extensions);
   const featureSupport = buildFeatureSupport(
     baseBlock,
     extensions,
     basicDisplayParams,
     nativeResolution,
-    displayIdInfo,
   );
 
-  const parsed: ParsedEdid = {
+  const parsed: ParsedEdidWithRawBytes = {
     bytes,
     warnings,
     isHeaderValid,
@@ -2175,8 +2057,7 @@ export function parseEdid(
     productInfo,
     basicDisplayParams,
     nativeResolution,
-    displayIdInfoV1: displayIdInfo,
-    displayIdInfoV2: aggregateDisplayIdData(extensions),
+    displayIdInfo: aggregateDisplayIdData(extensions),
   };
 
   if (!options?.keepRawBytes) {

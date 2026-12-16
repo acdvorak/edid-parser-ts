@@ -42,6 +42,7 @@ import type {
 import type { UnknownDisplayIdBlock } from './unknown-displayid-block';
 
 export * from './adaptive-sync-block';
+export type { AggregateDisplayIdData } from './aggregate-displayid-data';
 export * from './color-characteristics-block';
 export * from './common';
 export * from './cta-861-displayid-block';

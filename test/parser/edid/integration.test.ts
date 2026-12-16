@@ -19,8 +19,8 @@ import {
   isVideoBlock,
 } from '#src/parser/edid/edid-parser-utils-internal';
 import type {
-  AnyCta861DataBlock,
   Cta861ExtendedTagBlock,
+  ParsedCta861DataBlock,
   ParsedEdid,
 } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
@@ -33,9 +33,9 @@ import {
   SAMSUNG_Q800T_8K60_HDMI21_GAMING,
 } from '#test/edid-test-data';
 
-function getDataBlocks(parsed: ParsedEdid): AnyCta861DataBlock[] {
+function getDataBlocks(parsed: ParsedEdid): ParsedCta861DataBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(
-    (block): block is AnyCta861DataBlock => Boolean(block),
+    (block) => block !== undefined,
   );
 }
 

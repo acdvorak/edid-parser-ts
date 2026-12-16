@@ -13,8 +13,8 @@
 import { describe, expect, it } from 'vitest';
 
 import type {
-  AnyCta861DataBlock,
   Cta861ExtendedTagBlock,
+  ParsedCta861DataBlock,
   ParsedEdid,
 } from '#src/parser/edid';
 import {
@@ -61,9 +61,9 @@ function buildDataBlock(tagCode: number, payload: number[]): number[] {
   return [(tagCode << 5) + payload.length, ...payload];
 }
 
-function getDataBlocks(parsed: ParsedEdid, index = 0): AnyCta861DataBlock[] {
+function getDataBlocks(parsed: ParsedEdid, index = 0): ParsedCta861DataBlock[] {
   return (parsed.extensions[index]?.dataBlockCollection ?? []).filter(
-    (block): block is AnyCta861DataBlock => Boolean(block),
+    (block) => block !== undefined,
   );
 }
 

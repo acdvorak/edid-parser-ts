@@ -34,7 +34,7 @@ describe('DisplayID - Data Aggregation', () => {
       'submodules/linuxhw-edid/Digital/Sharp/SHP15A6/FEF29142E696',
     );
 
-    expect(parsed.displayIdInfoV2).toEqual<AggregateDisplayIdData>({
+    expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       adaptiveSync: {
         // TODO(acdvorak): Combine min+max into range pairs
         minRefreshRatesHz: [48, 60],
@@ -116,7 +116,7 @@ describe('DisplayID - Data Aggregation', () => {
       'submodules/linuxhw-edid/Digital/Goldstar/GSM9E9B/822285E249A9',
     );
 
-    expect(parsed.displayIdInfoV2).toEqual<AggregateDisplayIdData>({
+    expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       hardwareInterfaceFeatures: {
         physicalInterfaces: [{ kind: 'hdmi_a', version: 2.1 }],
         contentProtections: [{ kind: 'hdcp', version: 2.3 }],
@@ -153,7 +153,7 @@ describe('DisplayID - Data Aggregation', () => {
       'submodules/linuxhw-edid/Digital/ViewSonic/VSC2E3B/7A940FEC0AD7',
     );
 
-    expect(parsed.displayIdInfoV2).toEqual<AggregateDisplayIdData>({
+    expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       hardwareInterfaceFeatures: {
         physicalInterfaces: [{ kind: 'displayport', version: 1.4 }],
         contentProtections: [{ kind: 'hdcp', version: 2.0 }],
@@ -184,7 +184,7 @@ describe('DisplayID - Data Aggregation', () => {
       'submodules/linuxhw-edid/Digital/VXN/VXN1421/9806D4987E3C',
     );
 
-    expect(parsed.displayIdInfoV2).toEqual<AggregateDisplayIdData>({
+    expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
         panelTechnology: 'organic_led',
         horizontalImageSizeMm: 300,
@@ -280,7 +280,7 @@ describe('DisplayID - Data Aggregation', () => {
       'submodules/linuxhw-edid/Digital/LG Display/LGD07C9/3B200BDE82F1',
     );
 
-    expect(parsed.displayIdInfoV2).toEqual<AggregateDisplayIdData>({
+    expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
         panelTechnology: 'active_matrix_lcd',
         horizontalImageSizeMm: 301.6,
@@ -316,7 +316,7 @@ describe('DisplayID - Data Aggregation', () => {
       'submodules/linuxhw-edid/Digital/LG Display/LGD07C9/3B200BDE82F1',
     );
 
-    expect(parsed.displayIdInfoV2).toEqual<AggregateDisplayIdData>({
+    expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
         panelTechnology: 'active_matrix_lcd',
         horizontalImageSizeMm: 301.6,
@@ -397,7 +397,7 @@ describe('DisplayID - Data Aggregation', () => {
       'submodules/linuxhw-edid/Digital/Sharp/SHP158F/684D1BE35A9B',
     );
 
-    expect(parsed.displayIdInfoV2).toEqual<AggregateDisplayIdData>({
+    expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
         panelTechnology: 'active_matrix_lcd',
         horizontalImageSizeMm: 288,
@@ -466,7 +466,7 @@ describe('DisplayID - Data Aggregation', () => {
     async (relativeFilePath, expectedObject) => {
       const parsed = await loadEdidDump(relativeFilePath);
 
-      expect(parsed.displayIdInfoV2).toMatchObject<AggregateDisplayIdData>(
+      expect(parsed.displayIdInfo).toMatchObject<AggregateDisplayIdData>(
         expectedObject,
       );
     },

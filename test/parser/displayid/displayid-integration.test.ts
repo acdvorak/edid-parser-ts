@@ -1,13 +1,13 @@
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
+import { parseEdid } from '#src/index';
 import type {
   Type1DetailedTimingBlock,
   Type1DetailedTimingDescriptor,
   Type7DetailedTimingBlock,
 } from '#src/parser/displayid';
 import type { ParsedExtensionBlock } from '#src/parser/edid';
-import { parseEdid } from '#src/parser/edid/parse-edid';
 
 import {
   BOE_CQ_NE173QHM_NZ1_BYTES, // DisplayID 1.3
@@ -24,7 +24,195 @@ const getDisplayIdExtensions = (bytes: Uint8Array): ParsedExtensionBlock[] => {
   );
 };
 
+const productIdV1 = [
+  0x00,
+  0x00,
+  0x11, // Tag, revision, and payload size
+  0x42,
+  0x4f,
+  0x45, // BOE
+  0xf9,
+  0x09, // Product code
+  0x78,
+  0x56,
+  0x34,
+  0x12, // Serial
+  54,
+  25, // Manufacture week and year (since 2000)
+  5,
+  0x50,
+  0x41,
+  0x4e,
+  0x45,
+  0x4c, // PANEL
+];
+
+// Preserve the first Type I Detailed Timing from the captured DisplayID section.
+const type1Timing = BOE_CQ_NE173QHM_NZ1_BYTES.slice(128 + 5, 128 + 5 + 23);
+
+function checksum(bytes: Uint8Array): number {
+  return -bytes.reduce((sum, byte) => sum + byte, 0) & 0xff;
+}
+
+function makeDisplayIdEdid(
+  revision: number,
+  payload: ArrayLike<number>,
+): Uint8Array {
+  const bytes = BOE_CQ_NE173QHM_NZ1_BYTES.slice(0, 256);
+  const extension = bytes.subarray(128);
+  extension.fill(0);
+  extension.set([0x70, revision, payload.length, 0x02, 0x00]);
+  extension.set(payload, 5);
+  const checksumOffset = 5 + payload.length;
+  extension[checksumOffset] = checksum(extension.subarray(1, checksumOffset));
+  extension[127] = checksum(extension.subarray(0, 127));
+  return bytes;
+}
+
 describe('DisplayID integration', () => {
+  it.each([0x13, 0x01])(
+    'decodes a Product Identification block and its following Type I timing in 1.x revision %i',
+    (revision) => {
+      const parsed = parseEdid(
+        makeDisplayIdEdid(revision, [...productIdV1, ...type1Timing, 0, 0, 0]),
+      );
+      const extension = parsed.extensions[0];
+
+      expect(parsed.warnings).toEqual([]);
+      expect(extension?.isChecksumValid).toBe(true);
+      expect(extension?.displayId?.dataBlocks).toMatchObject([
+        {
+          kind: 'product_identification',
+          tag: 0x00,
+          pnpId: 'BOE',
+          productIdCodeLe: 0x09f9,
+          serialNumberLe: 0x12345678,
+          manufactureWeek: 54,
+          manufactureYear: 2025,
+          productNameAscii: 'PANEL',
+        },
+        {
+          kind: 'type_1_detailed_timing',
+          descriptors: [
+            { horizontalActivePixels: 2560, verticalActiveLines: 1440 },
+          ],
+        },
+      ]);
+      expect(extension?.numDtds).toBe(1);
+      expect(parsed.displayIdInfo.productId).toMatchObject({ pnpId: 'BOE' });
+    },
+  );
+
+  it('decodes the IEEE OUI on a DisplayID 2.0 Product Identification block', () => {
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x20, [
+        0x20,
+        0x00,
+        0x0c,
+        0x00,
+        0x1a,
+        0x2b, // IEEE OUI
+        0x34,
+        0x12,
+        0x00,
+        0x00,
+        0x00,
+        0x00,
+        32,
+        25,
+        0x00,
+      ]),
+    );
+
+    expect(parsed.warnings).toEqual([]);
+    expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+      { kind: 'product_identification', tag: 0x20, ouiString: '00-1A-2B' },
+    ]);
+    expect(parsed.displayIdInfo.productId).toMatchObject({
+      ouiString: '00-1A-2B',
+    });
+  });
+
+  it('reports an empty Product Identification block before a valid timing', () => {
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x13, [0, 0, 0, ...type1Timing]),
+    );
+
+    expect(parsed.warnings).toMatchObject([
+      { code: 'parse_error', blockIndex: 1, offset: 5 },
+    ]);
+    expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+      { kind: 'unknown_displayid_block', tag: 0x00 },
+      { kind: 'type_1_detailed_timing' },
+    ]);
+  });
+
+  it('keeps both timings when an in-bounds Display Interface block cannot be decoded', () => {
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x13, [
+        ...type1Timing,
+        0x0f,
+        0x00,
+        0x00,
+        ...type1Timing,
+      ]),
+    );
+
+    expect(parsed.warnings).toMatchObject([
+      {
+        code: 'parse_error',
+        blockIndex: 1,
+        offset: 28,
+        detail: { tag: 0x0f, blockLength: 0 },
+      },
+    ]);
+    const extension = parsed.extensions[0];
+    expect(extension?.extensionType).toBe('displayid');
+    expect(extension?.displayId?.dataBlocks).toMatchObject([
+      { kind: 'type_1_detailed_timing' },
+      { kind: 'unknown_displayid_block', tag: 0x0f },
+      { kind: 'type_1_detailed_timing' },
+    ]);
+    expect(extension?.numDtds).toBe(2);
+  });
+
+  it('reports a block that overruns the declared payload and keeps earlier timings', () => {
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x13, [...type1Timing, 0x04, 0x00, 0x01]),
+    );
+
+    expect(parsed.warnings).toMatchObject([
+      {
+        code: 'parse_error',
+        blockIndex: 1,
+        offset: 28,
+        detail: { tag: 0x04, blockLength: 1 },
+      },
+    ]);
+    expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+      { kind: 'type_1_detailed_timing' },
+    ]);
+  });
+
+  it('keeps the DisplayID checksum outside the payload when the section length is oversized', () => {
+    const payload = new Uint8Array(121);
+    payload.set([0x7d, 0x00, 115]);
+    payload.set([0x7f, 0x00, 0x01], 118);
+    const bytes = makeDisplayIdEdid(0x13, payload);
+    bytes[128 + 2] = 122;
+    bytes[255] = checksum(bytes.subarray(128, 255));
+
+    const parsed = parseEdid(bytes);
+
+    expect(parsed.warnings).toMatchObject([
+      { code: 'parse_error', blockIndex: 1, offset: 2 },
+      { code: 'parse_error', blockIndex: 1, offset: 123 },
+    ]);
+    expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+      { kind: 'unknown_displayid_block', tag: 0x7d },
+    ]);
+  });
+
   it('parses LG_31MU97_BYTES DisplayID 1.1 extension data', () => {
     // submodules/linuxhw-edid/Digital/Goldstar/GSM76E7/B73B27992095
 

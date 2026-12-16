@@ -19,9 +19,9 @@ import {
   isVideoBlock,
 } from '#src/parser/edid/edid-parser-utils-internal';
 import type {
-  AnyCta861DataBlock,
   Cta861ExtendedTagBlock,
   EotfLabel,
+  ParsedCta861DataBlock,
   ParsedEdid,
 } from '#src/parser/edid/index';
 import { parseEdid } from '#src/parser/edid/parse-edid';
@@ -62,9 +62,9 @@ function buildDataBlock(tagCode: number, payload: number[]): number[] {
   return [(tagCode << 5) + payload.length, ...payload];
 }
 
-function getDataBlocks(parsed: ParsedEdid): AnyCta861DataBlock[] {
+function getDataBlocks(parsed: ParsedEdid): ParsedCta861DataBlock[] {
   return (parsed.extensions[0]?.dataBlockCollection ?? []).filter(
-    (block): block is AnyCta861DataBlock => Boolean(block),
+    (block) => block !== undefined,
   );
 }
 

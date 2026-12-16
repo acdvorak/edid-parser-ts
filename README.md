@@ -19,8 +19,9 @@ Or I'm dead.
 
 This library exports two API functions:
 
-- `parseEdid(bytes)` - Fully decodes EDID blocks, including CTA-861 extensions,
-  colorimetry, and HDR static/dynamic metadata.
+- `parseEdid(bytes)` decodes base EDID, CTA-861 extensions, and supported
+  DisplayID 1.x and 2.0 blocks. The result includes colorimetry and HDR
+  metadata.
 - `getVendorInfo(vid)` - Returns the name of the display manufacturer.
   - All well-known or notable vendors have short, UI-friendly brand names (e.g.,
     "Samsung" instead of "Samsung Electronics Co., Ltd."), sourced from several
@@ -44,10 +45,10 @@ console.log(getVendorInfo('SAM'));
 console.log(parsedEdid);
 ```
 
-will output:
+The complete capture produces output that includes these fields.
 
 ```js
-{ vid: 'SAM', goodName: 'Samsung' }
+{ vid: 'SAM', goodName: 'Samsung', shortBrandName: 'Samsung' /* ... */ }
 ```
 
 ```jsonc
@@ -96,7 +97,6 @@ will output:
   "productInfo": {
     "productCode": 29605,
     "serialNumberInt": 16780800,
-    "serialNumberStr": "...",
     "modelName": "QCQ95S",
     "manufactureWeek": 1,
     "manufactureYear": 2023,
@@ -159,8 +159,8 @@ will output:
 
   "extensions": [
     {
-      "extTagByte": 2,
-      "revisionNumber": 3,
+      "tag": 2,
+      "revision": 3,
       "supportsUnderscan": true,
       "supportsBasicAudio": true,
       "supportsYCbCr444": true,
@@ -279,6 +279,32 @@ will output:
   ],
 }
 ```
+
+## Migrating from 1.x
+
+`parseEdid(bytes)` returns compact decoded data by default. Pass
+`{ keepRawBytes: true }` to include the source buffers as `Uint8Array` values.
+
+```ts
+import { parseEdid } from '@acdvorak/edid-parser-ts';
+import type { EDID } from '@acdvorak/edid-parser-ts';
+
+const parsed: EDID.ParsedEdidWithRawBytes = parseEdid(SAMSUNG_S95C_EDID_BYTES, {
+  keepRawBytes: true,
+});
+```
+
+| 1.x                                             | 2.0                                                                  |
+| ----------------------------------------------- | -------------------------------------------------------------------- |
+| Root type imports `ParsedEdid` and `VendorInfo` | `EDID.ParsedEdid` and `Vendor.VendorInfo`                            |
+| `baseBlock.rawBytes` and extension `rawBytes`   | `baseBlock.bytes` and extension `bytes` when raw bytes are requested |
+| Extension `extTagByte` and `revisionNumber`     | Extension `tag` and `revision`                                       |
+
+Import `EDID`, `DisplayID`, and `Vendor` with `import type`.
+
+`displayIdInfo` summarizes product identification, timings, display parameters,
+and interface features across the DisplayID extensions. The individual blocks
+are available under each extension's `displayId.dataBlocks`.
 
 # ⁉️ What is EDID?
 
@@ -462,10 +488,11 @@ guarantee.
 
 # 🛠️ Development
 
-Install dependencies:
+Install dependencies and initialize the EDID fixtures used by the tests.
 
 ```bash
-npm install
+npm ci
+git submodule update --init submodules/linuxhw-edid
 ```
 
 Run the unit tests:

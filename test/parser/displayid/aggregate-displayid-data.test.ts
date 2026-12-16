@@ -40,10 +40,10 @@ function makeDisplayIdData(
   };
 }
 
-function makeParsedEdid(extensions: ParsedExtensionBlock[]): ParsedEdid {
-  return {
-    extensions,
-  } as ParsedEdid;
+function makeParsedEdid(
+  extensions: ParsedExtensionBlock[],
+): Pick<ParsedEdid, 'extensions'> {
+  return { extensions };
 }
 
 describe('aggregateDisplayIdData', () => {

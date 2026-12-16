@@ -1,5 +1,5 @@
 /**
- * @fileoverview DisplayID 2.0 spec, section 4.1: Product Identification Data Block
+ * @fileoverview DisplayID 1.x and 2.x Product Identification Data Block
  */
 
 import {
@@ -9,12 +9,20 @@ import {
 
 import type { DisplayIdBlockBase } from './common';
 
+export const DISPLAYID_1_PRODUCT_ID_TAG = 0x00 as const;
 export const DISPLAYID_PRODUCT_ID_TAG = 0x20 as const;
+
+type ProductIdTag =
+  | typeof DISPLAYID_1_PRODUCT_ID_TAG
+  | typeof DISPLAYID_PRODUCT_ID_TAG;
 
 export interface ProductIdBlock extends DisplayIdBlockBase {
   kind: 'product_identification';
-  tag: typeof DISPLAYID_PRODUCT_ID_TAG;
+  tag: ProductIdTag;
   revision: number;
+  /** Three-letter Plug and Play vendor ID in DisplayID 1.x. */
+  pnpId?: string;
+  /** IEEE OUI in DisplayID 2.x. */
   ouiString?: string;
   productIdCodeLe?: number;
   manufactureYear?: number;
@@ -27,7 +35,7 @@ export type ManufactureInfo =
   | {
       kind: 'manufacture-date';
 
-      /** 1..52 */
+      /** 1..54 in DisplayID 1.x, 1..52 in DisplayID 2.x. */
       weekOfManufacture?: number;
 
       /** Gregorian year (2000 + raw) */
@@ -54,7 +62,7 @@ export type ManufactureInfo =
 
 export interface ParseProductIdOptions {
   /**
-   * If true, enforce that the tag is 0x20 (throw otherwise).
+   * If true, enforce that the tag is 0x00 or 0x20 (throw otherwise).
    * Default: true
    */
   strictTag?: boolean;
@@ -81,10 +89,7 @@ export interface ParseProductIdOptions {
 interface InternalProductIdBlock {
   /* Header (common DisplayID data block header layout) */
 
-  /**
-   * must be 0x20.
-   */
-  tag: typeof DISPLAYID_PRODUCT_ID_TAG;
+  tag: ProductIdTag;
 
   /**
    * bits 2:0 of byte 1.
@@ -102,15 +107,8 @@ interface InternalProductIdBlock {
   totalLength: number;
 
   /* Fields (offsets relative to start of block) */
-  manufacturerOui: {
-    /** offset 0x03 */
-    b0: number;
-    /** offset 0x04 */
-    b1: number;
-    /** offset 0x05 */
-    b2: number;
-    bytes: [number, number, number];
-  };
+  /** Offsets 0x03..0x05. ASCII PNP ID in DisplayID 1.x, IEEE OUI in 2.x. */
+  manufacturerIdBytes: [number, number, number];
 
   /**
    * Vendor-assigned product ID code (LSB first) offsets 0x06..0x07.
@@ -167,7 +165,7 @@ function bytesToAsciiWithEscapes(input: Uint8Array): string {
 }
 
 /**
- * Parse DisplayID 2.0 Product Identification Data Block (tag 0x20).
+ * Parse a DisplayID Product Identification Data Block.
  * Expects the block to include the 3-byte header:
  * - byte0: tag
  * - byte1: revision/reserved
@@ -195,8 +193,11 @@ function parseProductIdBlockImpl(
   const payloadLength = bytes[startOffset + 2]!;
   const totalLength = 3 + payloadLength;
 
-  if (strictTag && tag !== DISPLAYID_PRODUCT_ID_TAG) {
-    throw new Error(`Unexpected tag 0x${tag.toString(16)} (expected 0x20)`);
+  const isDisplayId1 = tag === DISPLAYID_1_PRODUCT_ID_TAG;
+  if (strictTag && !isDisplayId1 && tag !== DISPLAYID_PRODUCT_ID_TAG) {
+    throw new Error(
+      `Unexpected tag 0x${tag.toString(16)} (expected 0x00 or 0x20)`,
+    );
   }
 
   const revision = b1 & 0x07;
@@ -217,18 +218,13 @@ function parseProductIdBlockImpl(
   }
 
   // Fixed offsets per Table 4-1
-  const offOui = startOffset + 0x03;
+  const offManufacturerId = startOffset + 0x03;
   const offProductId = startOffset + 0x06;
   const offSerial = startOffset + 0x08;
   const offWeek = startOffset + 0x0c;
   const offYear = startOffset + 0x0d;
   const offNameLen = startOffset + 0x0e;
   const offName = startOffset + 0x0f;
-
-  // Manufacturer/Vendor ID (IEEE OUI), required
-  const oui0 = bytes[offOui + 0]!;
-  const oui1 = bytes[offOui + 1]!;
-  const oui2 = bytes[offOui + 2]!;
 
   // Product ID Code, required (LSB first)
   const productIdCodeLe = readU16LE(bytes, offProductId) || 0;
@@ -270,8 +266,8 @@ function parseProductIdBlockImpl(
       };
     }
 
-    // 0x01..0x34 are valid weeks (1..52)
-    if (weekRaw >= 0x01 && weekRaw <= 0x34) {
+    const maxWeek = isDisplayId1 ? 54 : 52;
+    if (weekRaw >= 1 && weekRaw <= maxWeek) {
       if (!isValidYearValue) {
         return {
           kind: 'manufacture-date',
@@ -285,7 +281,7 @@ function parseProductIdBlockImpl(
       };
     }
 
-    // Reserved values 0x35..0xFE: keep raw only, no interpretation
+    // Keep reserved values in the raw bytes.
     return { kind: 'unspecified' };
   })();
 
@@ -311,17 +307,16 @@ function parseProductIdBlockImpl(
   }
 
   return {
-    tag: DISPLAYID_PRODUCT_ID_TAG,
+    tag: isDisplayId1 ? DISPLAYID_1_PRODUCT_ID_TAG : DISPLAYID_PRODUCT_ID_TAG,
     revision,
     payloadLength,
     totalLength,
 
-    manufacturerOui: {
-      b0: oui0,
-      b1: oui1,
-      b2: oui2,
-      bytes: [oui0, oui1, oui2],
-    },
+    manufacturerIdBytes: [
+      bytes[offManufacturerId]!,
+      bytes[offManufacturerId + 1]!,
+      bytes[offManufacturerId + 2]!,
+    ],
 
     productIdCodeLe,
 
@@ -341,9 +336,10 @@ export function parseProductIdBlock(bytes: Uint8Array): ProductIdBlock {
   const parsed = parseProductIdBlockImpl(bytes);
 
   const {
+    tag,
     revision,
     manufacture,
-    manufacturerOui,
+    manufacturerIdBytes,
     productIdCodeLe,
     productNameAscii,
     serialNumberLe,
@@ -351,9 +347,18 @@ export function parseProductIdBlock(bytes: Uint8Array): ProductIdBlock {
 
   const { modelYear, weekOfManufacture, yearOfManufacture } = manufacture;
 
-  const ouiString = manufacturerOui.bytes
-    .map((b) => b.toString(16).padStart(2, '0').toUpperCase())
-    .join('-');
+  let pnpId: string | undefined;
+  let ouiString: string | undefined;
+  if (tag === DISPLAYID_1_PRODUCT_ID_TAG) {
+    const decodedId = String.fromCharCode(...manufacturerIdBytes);
+    if (/^[A-Z]{3}$/.test(decodedId)) {
+      pnpId = decodedId;
+    }
+  } else {
+    ouiString = manufacturerIdBytes
+      .map((byte) => byte.toString(16).padStart(2, '0').toUpperCase())
+      .join('-');
+  }
 
   let manufactureYear = modelYear ?? yearOfManufacture;
   if (manufactureYear && manufactureYear > new Date().getFullYear() + 2) {
@@ -362,13 +367,14 @@ export function parseProductIdBlock(bytes: Uint8Array): ProductIdBlock {
 
   return {
     kind: 'product_identification',
-    tag: DISPLAYID_PRODUCT_ID_TAG,
+    tag,
     revision,
     bytes,
 
     manufactureYear,
     manufactureWeek: weekOfManufacture,
 
+    pnpId,
     ouiString,
     productIdCodeLe,
     serialNumberLe,
@@ -378,6 +384,9 @@ export function parseProductIdBlock(bytes: Uint8Array): ProductIdBlock {
 
 export function isProductIdBlock(
   tag: number,
-): tag is typeof DISPLAYID_PRODUCT_ID_TAG {
-  return tag === DISPLAYID_PRODUCT_ID_TAG;
+  version: number | undefined,
+): tag is ProductIdTag {
+  return version !== undefined && version < 2
+    ? tag === DISPLAYID_1_PRODUCT_ID_TAG
+    : tag === DISPLAYID_PRODUCT_ID_TAG;
 }

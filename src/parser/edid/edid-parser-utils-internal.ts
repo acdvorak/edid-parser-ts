@@ -10,7 +10,6 @@
 import { isTruthy } from '#src/util/truthy';
 
 import type {
-  AnyCta861DataBlock,
   Cta861AudioBlock,
   Cta861DataBlockTypeMap,
   Cta861ExtendedDataBlockTypeMap,
@@ -20,13 +19,12 @@ import type {
   Cta861VideoBlock,
   IeeeOuiTypeMap,
 } from './cta-861-ext-types';
-import type { DisplayIdExtensionData } from './displayid-ext-types';
 import type { XyPixelRatio } from './edid-base-types';
 import type {
   ParsedEdidWarning,
   ParsedEdidWarningCode,
 } from './edid-common-types';
-import type { ParsedEdid, ParsedExtensionBlock } from './edid-parsed-types';
+import type { ParsedCta861DataBlock, ParsedEdid } from './edid-parsed-types';
 
 export const EDID_BLOCK_LENGTH = 128;
 
@@ -191,8 +189,8 @@ export function readF16Le(
 const DISPLAYID_EXTENSION_TAG = 0x70;
 
 export function getDisplayIdBlocks(
-  parsed: ParsedEdid | ParsedExtensionBlock[],
-): DisplayIdExtensionData[] {
+  parsed: Pick<ParsedEdid, 'extensions'> | ParsedEdid['extensions'],
+): Array<NonNullable<ParsedEdid['extensions'][number]['displayId']>> {
   if (!Array.isArray(parsed)) {
     return getDisplayIdBlocks(parsed.extensions);
   }
@@ -206,33 +204,46 @@ export function getDisplayIdBlocks(
 }
 
 export function isAudioBlock(
-  block: AnyCta861DataBlock | null | undefined,
+  block: ParsedCta861DataBlock | null | undefined,
 ): block is Cta861AudioBlock {
-  return block?.tag.value === DATA_BLOCK_TYPE.AUDIO.value;
+  return (
+    block?.tag.value === DATA_BLOCK_TYPE.AUDIO.value && 'string' in block.tag
+  );
 }
 
 export function isVideoBlock(
-  block: AnyCta861DataBlock | null | undefined,
+  block: ParsedCta861DataBlock | null | undefined,
 ): block is Cta861VideoBlock {
-  return block?.tag.value === DATA_BLOCK_TYPE.VIDEO.value;
+  return (
+    block?.tag.value === DATA_BLOCK_TYPE.VIDEO.value && 'string' in block.tag
+  );
 }
 
 export function isVendorBlock(
-  block: AnyCta861DataBlock | null | undefined,
+  block: ParsedCta861DataBlock | null | undefined,
 ): block is Cta861VendorBlock {
-  return block?.tag.value === DATA_BLOCK_TYPE.VENDOR_SPECIFIC.value;
+  return (
+    block?.tag.value === DATA_BLOCK_TYPE.VENDOR_SPECIFIC.value &&
+    'string' in block.tag
+  );
 }
 
 export function isSpeakerBlock(
-  block: AnyCta861DataBlock | null | undefined,
+  block: ParsedCta861DataBlock | null | undefined,
 ): block is Cta861SpeakerBlock {
-  return block?.tag.value === DATA_BLOCK_TYPE.SPEAKER_ALLOCATION.value;
+  return (
+    block?.tag.value === DATA_BLOCK_TYPE.SPEAKER_ALLOCATION.value &&
+    'string' in block.tag
+  );
 }
 
 export function isExtendedTagBlock(
-  block: AnyCta861DataBlock | null | undefined,
+  block: ParsedCta861DataBlock | null | undefined,
 ): block is Cta861ExtendedTagBlock {
-  return block?.tag.value === DATA_BLOCK_TYPE.EXTENDED_TAG.value;
+  return (
+    block?.tag.value === DATA_BLOCK_TYPE.EXTENDED_TAG.value &&
+    'string' in block.tag
+  );
 }
 
 export function computeDiagonalMm(

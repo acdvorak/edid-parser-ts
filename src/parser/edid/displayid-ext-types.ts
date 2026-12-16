@@ -7,9 +7,6 @@ import type { ValueOf } from 'type-fest';
 
 import type * as DisplayId from '#src/parser/displayid/index';
 
-import type { ChromaticityCoordinates } from './edid-base-types';
-import type { ColorChannelBitDepth } from './edid-common-types';
-
 /** DisplayID product types from the extension header (DisplayID 1.x). */
 export interface DisplayIdProductTypeMap {
   readonly 0x00: 'no_product_type';
@@ -71,34 +68,4 @@ export interface DisplayIdExtensionData {
 
   /** Parsed DisplayID Data Blocks. */
   dataBlocks: DisplayId.AnyDisplayIdBlock[];
-}
-
-export interface DisplayIdInfo {
-  productTypeLabel?: DisplayIdProductTypeLabel;
-  primaryUseCaseLabel?: DisplayIdPrimaryUseCaseLabel;
-
-  minRefreshRatesHz?: number[];
-  maxRefreshRatesHz?: number[];
-
-  productIdCodeLe?: number;
-  serialNumberLe?: number;
-  manufactureYear?: number;
-  manufactureWeek?: number;
-  productIdAscii?: string;
-
-  imageWidthMm?: number;
-  imageHeightMm?: number;
-  nativeHorizontalPixels?: number;
-  nativeVerticalPixels?: number;
-  nativeColorChromaticity?: ChromaticityCoordinates;
-  nativeColorDepthBitsPerColor?: ColorChannelBitDepth;
-
-  deviceTechnologyLabel?: keyof typeof DisplayId.DeviceTechnologyEnum;
-  physicalInterfaceTypeLabel?: keyof typeof DisplayId.PhysicalInterfaceTypeEnum;
-
-  supportedRgbBitsPerColor?: ColorChannelBitDepth[];
-  supportedYCbCr444BitsPerColor?: ColorChannelBitDepth[];
-  supportedYCbCr422BitsPerColor?: ColorChannelBitDepth[];
-
-  contentProtectionSchemeLabel?: keyof typeof DisplayId.ContentProtectionSchemeEnum;
 }

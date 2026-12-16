@@ -3,8 +3,6 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import { warn } from 'console';
-
 import type * as DisplayId from '#src/parser/displayid/index';
 import * as displayId from '#src/parser/displayid/index';
 
@@ -13,8 +11,12 @@ import type {
   DisplayIdPrimaryUseCaseMap,
   DisplayIdProductTypeMap,
 } from './displayid-ext-types';
-import type { ParsedEdidWarning } from './edid-common-types';
-import type { BlockReader } from './edid-parser-utils-internal';
+import type { DisplayIdVersion, ParsedEdidWarning } from './edid-common-types';
+import { type BlockReader, warn } from './edid-parser-utils-internal';
+
+export const DISPLAYID_DATA_BLOCKS_OFFSET = 5;
+export const MAX_DISPLAYID_PAYLOAD_LENGTH = 121;
+const DATA_BLOCK_HEADER_LENGTH = 3;
 
 export const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
   0x00: 'no_product_type',
@@ -37,6 +39,7 @@ export const DISPLAYID_PRIMARY_USE_CASE_LABELS: DisplayIdPrimaryUseCaseMap = {
 export function parseDisplayIdDataBlocks(
   reader: BlockReader,
   payloadLength: number,
+  version: DisplayIdVersion | undefined,
   warnings: ParsedEdidWarning[],
 ): {
   dataBlocks: DisplayId.AnyDisplayIdBlock[];
@@ -47,21 +50,51 @@ export function parseDisplayIdDataBlocks(
   const timingDescriptors: DisplayId.AnyDisplayIdTimingDescriptor[] = [];
   const ctaDataBlocks: AnyCta861DataBlock[] = [];
 
-  const payloadEnd = Math.min(127, 5 + payloadLength);
-  let dataBlockOffset = 5;
+  const payloadEnd =
+    DISPLAYID_DATA_BLOCKS_OFFSET +
+    Math.min(MAX_DISPLAYID_PAYLOAD_LENGTH, payloadLength);
+  if (payloadLength > MAX_DISPLAYID_PAYLOAD_LENGTH) {
+    warn(
+      warnings,
+      'parse_error',
+      'DisplayID payload length exceeds the extension bounds.',
+      reader.blockIndex,
+      2,
+      { payloadLength, maxPayloadLength: MAX_DISPLAYID_PAYLOAD_LENGTH },
+    );
+  }
 
-  while (dataBlockOffset + 2 < payloadEnd) {
-    const tag = reader.u8OrZero(dataBlockOffset) as
-      | DisplayId.DisplayIdBlockTag
-      | 0;
-    const revision = reader.u8OrZero(dataBlockOffset + 1);
-    const blockLength = reader.u8OrZero(dataBlockOffset + 2);
-
-    if (tag === 0x00 || blockLength === 0) {
+  let dataBlockOffset = DISPLAYID_DATA_BLOCKS_OFFSET;
+  while (dataBlockOffset < payloadEnd) {
+    const payloadOffset = dataBlockOffset + DATA_BLOCK_HEADER_LENGTH;
+    if (payloadOffset > payloadEnd) {
+      if (
+        reader.slice(dataBlockOffset, payloadEnd).some((byte) => byte !== 0)
+      ) {
+        warn(
+          warnings,
+          'parse_error',
+          'Truncated DisplayID data block header.',
+          reader.blockIndex,
+          dataBlockOffset,
+        );
+      }
       break;
     }
 
-    const payloadOffset = dataBlockOffset + 3;
+    const tag = reader.u8OrZero(dataBlockOffset);
+    const revision = reader.u8OrZero(dataBlockOffset + 1);
+    const blockLength = reader.u8OrZero(dataBlockOffset + 2);
+
+    if (
+      tag === 0x00 &&
+      revision === 0 &&
+      blockLength === 0 &&
+      reader.slice(payloadOffset, payloadEnd).every((byte) => byte === 0)
+    ) {
+      break;
+    }
+
     const payloadEndOffset = payloadOffset + blockLength;
 
     if (payloadEndOffset > payloadEnd) {
@@ -83,61 +116,77 @@ export function parseDisplayIdDataBlocks(
 
     const bytes = reader.slice(dataBlockOffset, payloadEndOffset);
 
-    let parsedDataBlock: DisplayId.AnyDisplayIdBlock;
+    let parsedDataBlock: DisplayId.AnyDisplayIdBlock | undefined;
 
-    if (displayId.isType1DetailedTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType1DetailedTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isType2DetailedTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType2DetailedTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isType3DetailedTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType3ShortTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isType4ShortTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType4ShortTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isType5ShortTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType5ShortTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isType6DetailedTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType6DetailedTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isType7DetailedTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType7DetailedTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isType8EnumeratedTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType8EnumeratedTimingBlock(bytes);
-    } else if (displayId.isType9FormulaTimingBlock(tag)) {
-      parsedDataBlock = displayId.parseType9FormulaTimingBlock(bytes);
-      timingDescriptors.push(...parsedDataBlock.descriptors);
-    } else if (displayId.isAdaptiveSyncBlock(tag)) {
-      parsedDataBlock = displayId.parseAdaptiveSyncBlock(bytes);
-    } else if (displayId.isColorCharacteristicsBlock(tag)) {
-      parsedDataBlock = displayId.parseColorCharacteristicsBlock(bytes);
-    } else if (displayId.isCta861DisplayIdBlock(tag)) {
-      parsedDataBlock = displayId.parseCta861DisplayIdBlock(bytes);
-      ctaDataBlocks.push(...parsedDataBlock.ctaBlocks);
-    } else if (displayId.isDisplayInterfaceBlock(tag)) {
-      parsedDataBlock = displayId.parseDisplayInterfaceBlock(bytes);
-    } else if (displayId.isDisplayInterfaceFeaturesBlock(tag)) {
-      parsedDataBlock = displayId.parseDisplayInterfaceFeaturesBlock(bytes);
-    } else if (displayId.isDisplayParamsBlock(tag)) {
-      parsedDataBlock = displayId.parseDisplayParamsBlock(bytes);
-    } else if (displayId.isDynamicVideoTimingsBlock(tag)) {
-      parsedDataBlock = displayId.parseDynamicVideoTimingsBlock(bytes);
-    } else if (displayId.isProductIdBlock(tag)) {
-      parsedDataBlock = displayId.parseProductIdBlock(bytes);
-    } else {
-      parsedDataBlock = {
+    try {
+      if (displayId.isType1DetailedTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType1DetailedTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isType2DetailedTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType2DetailedTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isType3DetailedTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType3ShortTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isType4ShortTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType4ShortTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isType5ShortTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType5ShortTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isType6DetailedTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType6DetailedTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isType7DetailedTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType7DetailedTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isType8EnumeratedTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType8EnumeratedTimingBlock(bytes);
+      } else if (displayId.isType9FormulaTimingBlock(tag)) {
+        parsedDataBlock = displayId.parseType9FormulaTimingBlock(bytes);
+        timingDescriptors.push(...parsedDataBlock.descriptors);
+      } else if (displayId.isAdaptiveSyncBlock(tag)) {
+        parsedDataBlock = displayId.parseAdaptiveSyncBlock(bytes);
+      } else if (displayId.isColorCharacteristicsBlock(tag)) {
+        parsedDataBlock = displayId.parseColorCharacteristicsBlock(bytes);
+      } else if (displayId.isCta861DisplayIdBlock(tag)) {
+        parsedDataBlock = displayId.parseCta861DisplayIdBlock(bytes);
+        ctaDataBlocks.push(...parsedDataBlock.ctaBlocks);
+      } else if (displayId.isDisplayInterfaceBlock(tag)) {
+        parsedDataBlock = displayId.parseDisplayInterfaceBlock(bytes);
+      } else if (displayId.isDisplayInterfaceFeaturesBlock(tag)) {
+        parsedDataBlock = displayId.parseDisplayInterfaceFeaturesBlock(bytes);
+      } else if (displayId.isDisplayParamsBlock(tag)) {
+        parsedDataBlock = displayId.parseDisplayParamsBlock(bytes);
+      } else if (displayId.isDynamicVideoTimingsBlock(tag)) {
+        parsedDataBlock = displayId.parseDynamicVideoTimingsBlock(bytes);
+      } else if (displayId.isProductIdBlock(tag, version)) {
+        parsedDataBlock = displayId.parseProductIdBlock(bytes);
+      }
+    } catch (error) {
+      warn(
+        warnings,
+        'parse_error',
+        'Failed to parse DisplayID data block.',
+        reader.blockIndex,
+        dataBlockOffset,
+        {
+          tag,
+          revision,
+          blockLength,
+          error: error instanceof Error ? error.message : String(error),
+        },
+      );
+    }
+
+    dataBlocks.push(
+      parsedDataBlock ?? {
         kind: 'unknown_displayid_block',
         tag,
         revision,
         bytes,
-      } satisfies DisplayId.UnknownDisplayIdBlock;
-    }
-
-    dataBlocks.push(parsedDataBlock);
+      },
+    );
     dataBlockOffset = payloadEndOffset;
   }
 

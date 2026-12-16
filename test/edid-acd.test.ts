@@ -39,7 +39,7 @@ describe('EDID Parser - ACD Test Data', () => {
     }
 
     expect(parsed).toMatchObject<
-      PartialDeep<ParsedEdid, { recurseIntoArrays: true }>
+      PartialDeep<typeof parsed, { recurseIntoArrays: true }>
     >({
       isHeaderValid: true,
       isChecksumValid: true,
@@ -152,7 +152,7 @@ describe('EDID Parser - ACD Test Data', () => {
     expect(parsed.bytes.byteLength).toBe(256);
 
     expect(parsed).toMatchObject<
-      PartialDeep<ParsedEdid, { recurseIntoArrays: true }>
+      PartialDeep<typeof parsed, { recurseIntoArrays: true }>
     >({
       warnings: [],
       isHeaderValid: true,
@@ -240,7 +240,7 @@ describe('EDID Parser - ACD Test Data', () => {
     expect(parsed.bytes.byteLength).toBe(256);
 
     expect(parsed).toMatchObject<
-      PartialDeep<ParsedEdid, { recurseIntoArrays: true }>
+      PartialDeep<typeof parsed, { recurseIntoArrays: true }>
     >({
       warnings: [],
       isHeaderValid: true,
@@ -504,7 +504,7 @@ describe('EDID Parser - ACD Test Data', () => {
         serialNumberStr: 'xkcd4everzzzz',
         unspecifiedStrings: ['alphanumeric9'],
       },
-      displayIdInfoV2: {
+      displayIdInfo: {
         productId: {
           productType: 'display_panel_or_other_transducer',
         },
