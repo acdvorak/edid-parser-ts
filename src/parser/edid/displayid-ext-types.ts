@@ -25,7 +25,7 @@ export type DisplayIdProductTypeLabel = ValueOf<DisplayIdProductTypeMap>;
 // TODO(acdvorak): Refactor
 /** DisplayID primary use-case from the extension header (DisplayID 2.0). */
 export interface DisplayIdPrimaryUseCaseMap {
-  readonly 0x00: 'generic_display';
+  readonly 0x00: 'same_as_base_section';
   readonly 0x01: 'test_structure_test_equipment_only';
   readonly 0x02: 'generic_display';
   readonly 0x05: 'desktop_gaming_display';
@@ -60,7 +60,7 @@ export interface DisplayIdExtensionData {
    */
   primaryUseCaseCode?: DisplayIdPrimaryUseCaseCode;
 
-  /** Human-readable DisplayID 2.0 Primary Use Case label, when recognized. */
+  /** Recognized DisplayID 2.x primary use case or base-section inheritance. */
   primaryUseCaseLabel?: DisplayIdPrimaryUseCaseLabel;
 
   /** DisplayID extension-count byte (header byte 4). */

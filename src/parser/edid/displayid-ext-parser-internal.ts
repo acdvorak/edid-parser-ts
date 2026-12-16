@@ -28,7 +28,7 @@ export const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
 
 // TODO(acdvorak): Refactor
 export const DISPLAYID_PRIMARY_USE_CASE_LABELS: DisplayIdPrimaryUseCaseMap = {
-  0x00: 'generic_display',
+  0x00: 'same_as_base_section',
   0x01: 'test_structure_test_equipment_only',
   0x02: 'generic_display',
   0x05: 'desktop_gaming_display',

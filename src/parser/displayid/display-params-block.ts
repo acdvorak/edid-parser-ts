@@ -96,32 +96,13 @@ export enum LuminanceInfoEnum {
   reserved_3 = 3,
 }
 
-/**
- * NOTE: Enum values match the behavior of `edid-decode`, the canonical
- * reference parser, which uses 0-indexed values.
- *
- * This differs from the official DisplayID 2.0 specification, which uses
- * 1-indexed values:
- *
- * > **Native Color Depth**
- * >
- * > Value shall be selected based on the Sink device's ability to use
- * > all available bits per component (bpc) for display output rendering.
- * >
- * > - `000b` = `Not defined`. Source device shall apply display interface-specific rules.
- * > - `001b` = `6bpc`.
- * > - `010b` = `8bpc`.
- * > - `011b` = `10bpc`.
- * > - `100b` = `12bpc`.
- * > - `101b` = `16bpc`.
- * > - `110b` and `111b` = `RESERVED`.
- */
+/** Native color-depth codes from DisplayID 2.0 Table 4-14. */
 export enum NativeColorDepthEnum {
-  bpc_6 = 0,
-  bpc_8 = 1,
-  bpc_10 = 2,
-  bpc_12 = 3,
-  bpc_14 = 4,
+  not_defined = 0,
+  bpc_6 = 1,
+  bpc_8 = 2,
+  bpc_10 = 3,
+  bpc_12 = 4,
   bpc_16 = 5,
   reserved_6 = 6,
   reserved_7 = 7,

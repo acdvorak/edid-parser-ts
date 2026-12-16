@@ -436,16 +436,16 @@ export async function findInterestingEdids(
 
   for await (const relativePath of glob(globPattern, { cwd })) {
     const fileUrl = pathToFileURL(resolve(cwd, relativePath));
+    let parsed: ParsedEdid;
     try {
       const fileStat = await stat(fileUrl);
       if (!fileStat.isFile()) {
         continue;
       }
+      parsed = await loadEdidDump(fileUrl);
     } catch {
       continue;
     }
-
-    const parsed = await loadEdidDump(fileUrl);
 
     for (const visitor of visitors) {
       visitor.visit(parsed, relativePath as RelativeFilePath);

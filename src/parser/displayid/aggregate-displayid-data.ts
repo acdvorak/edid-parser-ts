@@ -22,6 +22,7 @@ import type {
 import type {
   Chromaticity,
   DeviceTechnologyEnum,
+  DisplayParamsBlock,
 } from './display-params-block';
 import type {
   Type1AspectRatioTagEnum,
@@ -135,7 +136,7 @@ export interface AggregateDisplayParameters {
   nativeHorizontalPixelCount?: number;
   nativeVerticalPixelCount?: number;
 
-  nativeColorChannelBitDepth?: ColorChannelBitDepth;
+  nativeColorChannelBitDepth?: ColorChannelBitDepth | 6;
 
   nativeLuminance?: AggregateNativeLuminance;
 
@@ -147,7 +148,10 @@ export interface AggregateDisplayParameters {
 
 export interface AggregateProductId {
   productType?: DisplayIdProductTypeLabel;
-  primaryUseCase?: DisplayIdPrimaryUseCaseLabel;
+  primaryUseCase?: Exclude<
+    DisplayIdPrimaryUseCaseLabel,
+    'same_as_base_section'
+  >;
   pnpId?: string;
   ouiString?: string;
   manufactureYear?: number;
@@ -163,7 +167,8 @@ export interface AggregateTiming {
   /** "Type 9 Timing Formula" only. */
   algorithm?: TimingFormulaAlgorithmKind;
   isPreferred?: boolean;
-  isInterlaced?: false;
+  /** Whether the timing uses interlaced scan, when specified by its block. */
+  isInterlaced?: boolean;
   horizontalActivePixels: number;
   verticalActiveLines: number;
   /** Vertical refresh rate in Hz (fields per second for interlaced timings). */
@@ -208,10 +213,12 @@ function knownOrUndefined<T extends string>(
   return value as KnownKey<T>;
 }
 
-function toColorChannelBitDepth(
-  value: string | undefined,
-): ColorChannelBitDepth | undefined {
+function toNativeColorChannelBitDepth(
+  value: DisplayParamsBlock['nativeColorDepth']['name'],
+): AggregateDisplayParameters['nativeColorChannelBitDepth'] {
   switch (value) {
+    case 'bpc_6':
+      return 6;
     case 'bpc_8':
       return 8;
     case 'bpc_10':
@@ -312,7 +319,7 @@ function timingKey(timing: AggregateTiming): string {
     timing.aspectRatio,
     timing.algorithm,
     timing.isPreferred === true ? 1 : 0,
-    timing.isInterlaced === false ? 0 : '',
+    timing.isInterlaced,
     timing.supportsVideoOptimizedRefreshRate === true ? 1 : 0,
     timing.stereo3dSupport,
   ]
@@ -469,7 +476,10 @@ export function aggregateDisplayIdData(
     ) {
       aggregate.productId.productType ??= did.displayProductTypeLabel;
     }
-    if (did.primaryUseCaseLabel !== undefined) {
+    if (
+      did.primaryUseCaseLabel !== undefined &&
+      did.primaryUseCaseLabel !== 'same_as_base_section'
+    ) {
       aggregate.productId.primaryUseCase ??= did.primaryUseCaseLabel;
     }
 
@@ -525,7 +535,7 @@ export function aggregateDisplayIdData(
               dataBlock.nativeVerticalPixelCount;
           }
 
-          const nativeColorDepth = toColorChannelBitDepth(
+          const nativeColorDepth = toNativeColorChannelBitDepth(
             dataBlock.nativeColorDepth.name,
           );
           if (nativeColorDepth !== undefined) {
@@ -709,7 +719,7 @@ export function aggregateDisplayIdData(
                 descriptor.flags.aspectRatioTag.name,
               ),
               isPreferred: descriptor.flags.isPreferred,
-              isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
+              isInterlaced: descriptor.flags.isInterlaced,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
               refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),
@@ -724,7 +734,7 @@ export function aggregateDisplayIdData(
           for (const descriptor of dataBlock.descriptors) {
             addTiming({
               isPreferred: descriptor.flags.isPreferred,
-              isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
+              isInterlaced: descriptor.flags.isInterlaced,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
               refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),
@@ -753,7 +763,7 @@ export function aggregateDisplayIdData(
           for (const descriptor of dataBlock.descriptors) {
             addTiming({
               isPreferred: descriptor.flags.isPreferred,
-              isInterlaced: descriptor.flags.isInterlaced ? undefined : false,
+              isInterlaced: descriptor.flags.isInterlaced,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
               refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),
@@ -769,7 +779,7 @@ export function aggregateDisplayIdData(
             addTiming({
               aspectRatio: knownOrUndefined(descriptor.aspectRatio.name),
               isPreferred: descriptor.isPreferred,
-              isInterlaced: descriptor.isInterlaced ? undefined : false,
+              isInterlaced: descriptor.isInterlaced,
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
               refreshRateHz: getDetailedTimingRefreshRateHz(descriptor),

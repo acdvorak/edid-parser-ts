@@ -2,10 +2,11 @@ import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
 import { parseEdid } from '#src/index';
-import type {
-  Type1DetailedTimingBlock,
-  Type1DetailedTimingDescriptor,
-  Type7DetailedTimingBlock,
+import {
+  DISPLAYID_DISPLAY_PARAMS_TAG,
+  type Type1DetailedTimingBlock,
+  type Type1DetailedTimingDescriptor,
+  type Type7DetailedTimingBlock,
 } from '#src/parser/displayid';
 import type { ParsedExtensionBlock } from '#src/parser/edid';
 
@@ -57,11 +58,12 @@ function checksum(bytes: Uint8Array): number {
 function makeDisplayIdEdid(
   revision: number,
   payload: ArrayLike<number>,
+  headerByte3 = 0x02,
 ): Uint8Array {
   const bytes = BOE_CQ_NE173QHM_NZ1_BYTES.slice(0, 256);
   const extension = bytes.subarray(128);
   extension.fill(0);
-  extension.set([0x70, revision, payload.length, 0x02, 0x00]);
+  extension.set([0x70, revision, payload.length, headerByte3, 0x00]);
   extension.set(payload, 5);
   const checksumOffset = 5 + payload.length;
   extension[checksumOffset] = checksum(extension.subarray(1, checksumOffset));
@@ -138,6 +140,7 @@ describe('DisplayID integration', () => {
 
     expect(parsed.displayIdInfo.timings).toMatchObject([
       {
+        isInterlaced: true,
         horizontalActivePixels: 1920,
         verticalActiveLines: 1080,
         refreshRateHz: 60,
@@ -389,6 +392,52 @@ describe('DisplayID integration', () => {
     }
   });
 
+  it.each([
+    { code: 0, name: 'not_defined', bpc: undefined },
+    { code: 1, name: 'bpc_6', bpc: 6 },
+    { code: 2, name: 'bpc_8', bpc: 8 },
+    { code: 3, name: 'bpc_10', bpc: 10 },
+    { code: 4, name: 'bpc_12', bpc: 12 },
+    { code: 5, name: 'bpc_16', bpc: 16 },
+    { code: 6, name: 'reserved_6', bpc: undefined },
+    { code: 7, name: 'reserved_7', bpc: undefined },
+  ])(
+    'decodes DisplayID native depth code $code as $name',
+    ({ code, name, bpc }) => {
+      const block = new Uint8Array(0x20);
+      block.set([DISPLAYID_DISPLAY_PARAMS_TAG, 0, 0x1d]);
+      block[0x1e] = 0x10 | code;
+
+      const parsed = parseEdid(makeDisplayIdEdid(0x20, block));
+      expect(parsed.extensions[0]?.displayId?.dataBlocks[0]).toMatchObject({
+        kind: 'display_parameters',
+        nativeColorDepth: { value: code, name },
+        displayDeviceTechnology: { value: 1, name: 'active_matrix_lcd' },
+      });
+      expect(
+        parsed.displayIdInfo.displayParameters?.nativeColorChannelBitDepth,
+      ).toBe(bpc);
+    },
+  );
+
+  it.each([
+    { code: 0, label: 'same_as_base_section', primaryUseCase: undefined },
+    { code: 2, label: 'generic_display', primaryUseCase: 'generic_display' },
+  ])(
+    'decodes DisplayID primary use case code $code as $label',
+    ({ code, label, primaryUseCase }) => {
+      const parsed = parseEdid(makeDisplayIdEdid(0x20, [], code));
+
+      expect(parsed.extensions[0]?.displayId).toMatchObject({
+        primaryUseCaseCode: code,
+        primaryUseCaseLabel: label,
+      });
+      expect(parsed.displayIdInfo.productId?.primaryUseCase).toBe(
+        primaryUseCase,
+      );
+    },
+  );
+
   it('parses SAMSUNG_ODYSSEY_G75F_BYTES DisplayID 2.0 extension data', () => {
     // submodules/linuxhw-edid/Digital/Samsung/SAM796F/EF3F6557F80C
 
@@ -436,29 +485,29 @@ describe('DisplayID integration', () => {
       revision: 0,
     });
 
-    const genericDisplay = displayIdExtensions.find((extension) => {
+    const continuation = displayIdExtensions.find((extension) => {
       return extension.displayId?.headerByte3 === 0;
     })!.displayId!;
 
-    expect(genericDisplay).toBeDefined();
-    expect(genericDisplay.payloadLength).toBe(121);
-    expect(genericDisplay.primaryUseCaseCode).toBe(0);
-    expect(genericDisplay.primaryUseCaseLabel).toBe('generic_display');
-    expect(genericDisplay.dataBlocks).toHaveLength(1);
+    expect(continuation).toBeDefined();
+    expect(continuation.payloadLength).toBe(121);
+    expect(continuation.primaryUseCaseCode).toBe(0);
+    expect(continuation.primaryUseCaseLabel).toBe('same_as_base_section');
+    expect(continuation.dataBlocks).toHaveLength(1);
 
-    const genericBlock0 = genericDisplay
+    const continuationBlock = continuation
       .dataBlocks[0] as Type7DetailedTimingBlock;
-    expect(genericBlock0).toMatchObject({
+    expect(continuationBlock).toMatchObject({
       kind: 'type_7_detailed_timing',
       tag: 34,
       revision: 0,
     });
-    expect(genericBlock0.descriptors).toHaveLength(4);
-    expect(genericBlock0.descriptors[0]).toMatchObject({
+    expect(continuationBlock.descriptors).toHaveLength(4);
+    expect(continuationBlock.descriptors[0]).toMatchObject({
       horizontalActivePixels: 1920,
       verticalActiveLines: 1080,
     });
-    expect(genericBlock0.descriptors[2]).toMatchObject({
+    expect(continuationBlock.descriptors[2]).toMatchObject({
       horizontalActivePixels: 3440,
       verticalActiveLines: 1440,
     });

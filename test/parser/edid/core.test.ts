@@ -495,6 +495,129 @@ describe('EDID Parser Core Tests', () => {
         expect(parsed.featureSupport.maxSrrHz).toBe(60);
       },
     );
+
+    it('uses DisplayID timings for the static refresh range and preserves scan modes', () => {
+      const base = buildBaseEdid(
+        [0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00],
+        { extensions: 1 },
+      );
+      base[18] = 1;
+      base[19] = 4;
+      base.fill(0x01, 38, 54);
+      base[38] = 0xd1;
+      base[39] = 0xc0; // 1920x1080 at 60 Hz.
+      base[127] = calculateChecksum(base);
+
+      function type6Timing(
+        pixelClockKHz: number,
+        interlaced = false,
+      ): number[] {
+        const encodedClock = pixelClockKHz - 1;
+        return [
+          encodedClock & 0xff,
+          (encodedClock >>> 8) & 0xff,
+          encodedClock >>> 16,
+          0x7f,
+          0x07, // 1920 active pixels.
+          0x37,
+          0x04, // 1080 active lines.
+          0x17,
+          0x57,
+          0x01, // 280 horizontal blanking pixels, 88 front porch.
+          0x2b,
+          0x2c,
+          0x03, // Horizontal sync width, vertical blanking and porch.
+          interlaced ? 0x84 : 0x04, // Interlace flag and vertical sync width.
+        ];
+      }
+
+      const interlacedTiming = type6Timing(74_250, true); // 60 fields per second.
+      const detailedTimings = [
+        ...interlacedTiming,
+        ...type6Timing(148_500), // 60 Hz progressive with the same dimensions.
+        ...interlacedTiming, // Duplicate timing.
+        ...type6Timing(59_400), // 24 Hz.
+        ...type6Timing(356_400), // 144 Hz.
+      ];
+      const payload = [
+        0x13,
+        0x00,
+        detailedTimings.length,
+        ...detailedTimings,
+        // Type V short timing at 1920x1080 and 60 Hz, without a scan-mode flag.
+        0x11,
+        0x00,
+        0x07,
+        0x00,
+        0x00,
+        0x7f,
+        0x07,
+        0x37,
+        0x04,
+        59,
+      ];
+      const section = [0x13, payload.length, 0x02, 0x00, ...payload];
+      const sectionChecksum =
+        -section.reduce((sum, byte) => sum + byte, 0) & 0xff;
+      const ext = buildExtensionBlock([0x70, ...section, sectionChecksum]);
+      const parsed = parseEdid(new Uint8Array([...base, ...ext]));
+
+      expect(parsed.featureSupport).toMatchObject({
+        minSrrHz: 24,
+        maxSrrHz: 144,
+        supportsVRR: false,
+      });
+      expect(
+        parsed.displayIdInfo.timings?.map(({ isInterlaced, refreshRateHz }) => [
+          isInterlaced,
+          refreshRateHz,
+        ]),
+      ).toEqual([
+        [true, 60],
+        [false, 60],
+        [false, 24],
+        [false, 144],
+        [undefined, 60],
+      ]);
+    });
+
+    it('uses Type III frame and field rates for the static refresh range', () => {
+      const base = buildBaseEdid(
+        [0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00],
+        { extensions: 1 },
+      );
+      base[18] = 1;
+      base[19] = 4;
+      base.fill(0x01, 38, 54);
+      base[38] = 0xd1;
+      base[39] = 0xc0; // 1920x1080 at 60 Hz.
+      base[127] = calculateChecksum(base);
+
+      const dataBlock = [
+        0x05,
+        0x00,
+        0x06, // Type III, two 3-byte descriptors.
+        0x14,
+        0xef,
+        0x17, // Reduced blanking, 1920 active pixels, 24 frames/s.
+        0x04,
+        0xef,
+        0xf7, // Standard blanking, 1920 active pixels, 120 fields/s.
+      ];
+      const section = [0x13, dataBlock.length, 0x02, 0x00, ...dataBlock];
+      const ext = buildExtensionBlock([
+        0x70,
+        ...section,
+        calculateChecksum(section),
+      ]);
+      const parsed = parseEdid(new Uint8Array([...base, ...ext]));
+
+      expect(parsed.featureSupport).toMatchObject({
+        minSrrHz: 24,
+        maxSrrHz: 120,
+        supportsVRR: false,
+      });
+    });
   });
 
   describe('Warnings', () => {

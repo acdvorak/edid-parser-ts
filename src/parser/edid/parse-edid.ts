@@ -9,7 +9,10 @@
 
 import type { EdidVendorId } from '#gen/vids/merged-vid-types';
 
-import { aggregateDisplayIdData } from '#src/parser/displayid/aggregate-displayid-data';
+import {
+  aggregateDisplayIdData,
+  type AggregateTiming,
+} from '#src/parser/displayid/aggregate-displayid-data';
 import { nukeBytes } from '#src/util/bytes';
 import { isTruthy } from '#src/util/truthy';
 import { getVendorInfo } from '#src/vendor/get-vendor-info';
@@ -1565,6 +1568,7 @@ function buildFeatureSupport(
   extensions: ParsedExtensionBlock[],
   basicDisplayParams: BasicDisplayParams | undefined,
   nativeResolution: NativeResolution | undefined,
+  displayIdTimings: readonly AggregateTiming[],
 ): FeatureSupport {
   const colorGamuts = new Set<ColorGamut>();
 
@@ -1651,6 +1655,10 @@ function buildFeatureSupport(
     addSrrRate(getDtdRefreshRateHz(dtd));
   }
 
+  for (const timing of displayIdTimings) {
+    addSrrRate(timing.refreshRateHz);
+  }
+
   for (const ext of extensions) {
     if (ext.tag === DISPLAYID_EXTENSION_TAG) {
       const version = parseDisplayIdVersionFromRevision(ext.revision);
@@ -1678,6 +1686,14 @@ function buildFeatureSupport(
         if (dataBlock.kind === 'dynamic_video_timing_range_limits') {
           addSrrRate(dataBlock.minimumVerticalRefreshRateHz);
           addSrrRate(dataBlock.maximumVerticalRefreshRateHz);
+          continue;
+        }
+
+        if (dataBlock.kind === 'type_3_short_timing') {
+          // Type III explicitly encodes a frame or field rate.
+          for (const descriptor of dataBlock.descriptors) {
+            addSrrRate(descriptor.refreshRateHz);
+          }
           continue;
         }
 
@@ -2031,11 +2047,13 @@ export function parseEdid(
 
   const isHeaderValid = baseBlock.isHeaderValid;
   const isChecksumValid = baseBlock.isChecksumValid;
+  const displayIdInfo = aggregateDisplayIdData(extensions);
   const featureSupport = buildFeatureSupport(
     baseBlock,
     extensions,
     basicDisplayParams,
     nativeResolution,
+    displayIdInfo.timings ?? [],
   );
 
   const parsed: ParsedEdidWithRawBytes = {
@@ -2051,7 +2069,7 @@ export function parseEdid(
     productInfo,
     basicDisplayParams,
     nativeResolution,
-    displayIdInfo: aggregateDisplayIdData(extensions),
+    displayIdInfo,
   };
 
   if (!options?.keepRawBytes) {

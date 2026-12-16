@@ -46,7 +46,7 @@ describe('DisplayID - Data Aggregation', () => {
         verticalImageSizeMm: 242.4,
         nativeHorizontalPixelCount: 3840,
         nativeVerticalPixelCount: 2400,
-        nativeColorChannelBitDepth: 10,
+        nativeColorChannelBitDepth: 8,
         nativeGammaEotf: 2.2,
         chromaticity: {
           primary1: {
@@ -229,7 +229,7 @@ describe('DisplayID - Data Aggregation', () => {
         verticalImageSizeMm: 200,
         nativeHorizontalPixelCount: 3120,
         nativeVerticalPixelCount: 2080,
-        nativeColorChannelBitDepth: 12,
+        nativeColorChannelBitDepth: 10,
         nativeGammaEotf: 2.2,
         nativeLuminance: {
           max10PctCdM2: 1015,
@@ -326,7 +326,7 @@ describe('DisplayID - Data Aggregation', () => {
         verticalImageSizeMm: 188.5,
         nativeHorizontalPixelCount: 2560,
         nativeVerticalPixelCount: 1600,
-        nativeColorChannelBitDepth: 12,
+        nativeColorChannelBitDepth: 10,
         nativeGammaEotf: 2.2,
         chromaticity: anyChromaticity(),
       },
@@ -363,7 +363,7 @@ describe('DisplayID - Data Aggregation', () => {
         verticalImageSizeMm: 188.5,
         nativeHorizontalPixelCount: 2560,
         nativeVerticalPixelCount: 1600,
-        nativeColorChannelBitDepth: 12,
+        nativeColorChannelBitDepth: 10,
         nativeGammaEotf: 2.2,
         chromaticity: {
           primary1: {
@@ -445,7 +445,7 @@ describe('DisplayID - Data Aggregation', () => {
         verticalImageSizeMm: 180,
         nativeHorizontalPixelCount: 2560,
         nativeVerticalPixelCount: 1600,
-        nativeColorChannelBitDepth: 12,
+        nativeColorChannelBitDepth: 10,
         nativeGammaEotf: 2.2,
         nativeLuminance: {
           max10PctCdM2: 500,

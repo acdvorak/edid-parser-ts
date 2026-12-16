@@ -62,7 +62,7 @@ describe('parseDisplayParamsBlock', () => {
       true,
     );
     expect(block.nativeMinLuminance.isReservedNegative).toBe(true);
-    expect(block.nativeColorDepth.value).toBe(2);
+    expect(block.nativeColorDepth).toEqual({ value: 2, name: 'bpc_8' });
     expect(block.displayDeviceTechnology.value).toBe(1);
     expect(block.nativeGammaEotf.gamma).toBe(2.2);
   });
