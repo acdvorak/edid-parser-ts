@@ -13,6 +13,7 @@ import {
   aggregateDisplayIdData,
   type AggregateTiming,
 } from '#src/parser/displayid/aggregate-displayid-data';
+import { SeamlessDynamicVideoTimingSupportEnum } from '#src/parser/displayid/dynamic-video-timing-block';
 import { nukeBytes } from '#src/util/bytes';
 import { isTruthy } from '#src/util/truthy';
 import { getVendorInfo } from '#src/vendor/get-vendor-info';
@@ -1314,16 +1315,20 @@ function parseDisplayIdExtension(
     dataBlocks: [],
   };
 
+  // Continuation sections clear both the type/use-case byte and the count.
+  const invalidContinuation = headerByte3 === 0 && extensionCount !== 0;
   if (version !== undefined && version >= 2) {
     const code = headerByte3 as DisplayIdPrimaryUseCaseCode;
-    did.primaryUseCaseCode = code;
-    did.primaryUseCaseLabel =
-      DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID[code];
+    did.primaryUseCaseCode = headerByte3;
+    did.primaryUseCaseLabel = invalidContinuation
+      ? undefined
+      : DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID[code];
   } else {
     const code = headerByte3 as DisplayIdProductTypeCode;
-    did.displayProductTypeCode = code;
-    did.displayProductTypeLabel =
-      DISPLAYID_PRODUCT_TYPE_LABELS_FROM_DISPLAYID[code];
+    did.displayProductTypeCode = headerByte3;
+    did.displayProductTypeLabel = invalidContinuation
+      ? undefined
+      : DISPLAYID_PRODUCT_TYPE_LABELS_FROM_DISPLAYID[code];
   }
 
   const parsedData = parseDisplayIdDataBlocksFromDisplayId(
@@ -1684,8 +1689,18 @@ function buildFeatureSupport(
         }
 
         if (dataBlock.kind === 'dynamic_video_timing_range_limits') {
-          addSrrRate(dataBlock.minimumVerticalRefreshRateHz);
-          addSrrRate(dataBlock.maximumVerticalRefreshRateHz);
+          const minHz = dataBlock.minimumVerticalRefreshRateHz;
+          const maxHz = dataBlock.maximumVerticalRefreshRateHz;
+          addSrrRate(minHz);
+          addSrrRate(maxHz);
+          if (
+            dataBlock.flags.seamlessDynamicVideoTimingSupport.value ===
+              SeamlessDynamicVideoTimingSupportEnum.supported &&
+            minHz < maxHz
+          ) {
+            addVrrMin(minHz);
+            addVrrMax(maxHz);
+          }
           continue;
         }
 

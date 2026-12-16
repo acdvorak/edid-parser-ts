@@ -150,7 +150,7 @@ export interface AggregateDisplayParameters {
 }
 
 export interface AggregateProductId {
-  productType?: DisplayIdProductTypeLabel;
+  productType?: Exclude<DisplayIdProductTypeLabel, 'extension_section'>;
   primaryUseCase?: Exclude<
     DisplayIdPrimaryUseCaseLabel,
     'same_as_base_section'
@@ -178,6 +178,7 @@ export interface AggregateTiming {
   verticalActiveLines: number;
   /** Vertical refresh rate in Hz (fields per second for interlaced timings). */
   refreshRateHz?: number;
+  /** Whether the display also supports this rate multiplied by 1000/1001. */
   supportsVideoOptimizedRefreshRate?: boolean;
   stereo3dSupport?: Stereo3dSupportKind;
 }
@@ -473,7 +474,7 @@ export function aggregateDisplayIdData(
   for (const did of dids) {
     if (
       did.displayProductTypeLabel !== undefined &&
-      did.displayProductTypeLabel !== 'no_product_type'
+      did.displayProductTypeLabel !== 'extension_section'
     ) {
       aggregate.productId.productType ??= did.displayProductTypeLabel;
     }
@@ -754,6 +755,8 @@ export function aggregateDisplayIdData(
               horizontalActivePixels: descriptor.horizontalActivePixels,
               verticalActiveLines: descriptor.verticalActiveLines,
               refreshRateHz: descriptor.refreshRateHz,
+              supportsVideoOptimizedRefreshRate:
+                descriptor.options.supports1000Over1001,
               stereo3dSupport: toStereo3dSupportKind(
                 descriptor.options.stereoSupport,
               ),

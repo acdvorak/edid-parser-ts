@@ -3,20 +3,19 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import type { ValueOf } from 'type-fest';
+import type { LiteralUnion, ValueOf } from 'type-fest';
 
 import type * as DisplayId from '#src/parser/displayid/index';
 
 /** DisplayID product types from the extension header (DisplayID 1.x). */
 export interface DisplayIdProductTypeMap {
-  readonly 0x00: 'no_product_type';
+  readonly 0x00: 'extension_section';
   readonly 0x02: 'display_panel_or_other_transducer';
   readonly 0x03: 'standalone_display_device';
   readonly 0x06: 'direct_drive_monitor';
-  readonly 0x07: 'extension_section';
 }
 
-/** DisplayID product type value from the extension header (DisplayID 1.x). */
+/** Recognized DisplayID 1.x product type codes, including the continuation marker. */
 export type DisplayIdProductTypeCode = keyof DisplayIdProductTypeMap;
 
 /** DisplayID product type label from the extension header (DisplayID 1.x). */
@@ -49,21 +48,21 @@ export interface DisplayIdExtensionData {
   /**
    * DisplayID 1.x Product Type code (same raw value as {@link headerByte3}).
    */
-  displayProductTypeCode?: DisplayIdProductTypeCode;
+  displayProductTypeCode?: LiteralUnion<DisplayIdProductTypeCode, number>;
 
-  /** Human-readable DisplayID 1.x Product Type label, when recognized. */
+  /** Recognized DisplayID 1.x product type or continuation marker. */
   displayProductTypeLabel?: DisplayIdProductTypeLabel;
 
   /**
    * DisplayID 2.0 Primary Use Case code (same raw value as
    * {@link headerByte3}).
    */
-  primaryUseCaseCode?: DisplayIdPrimaryUseCaseCode;
+  primaryUseCaseCode?: LiteralUnion<DisplayIdPrimaryUseCaseCode, number>;
 
   /** Recognized DisplayID 2.x primary use case or base-section inheritance. */
   primaryUseCaseLabel?: DisplayIdPrimaryUseCaseLabel;
 
-  /** DisplayID extension-count byte (header byte 4). */
+  /** Number of following sections in a base section, zero in a continuation. */
   extensionCount: number;
 
   /** Parsed DisplayID Data Blocks. */

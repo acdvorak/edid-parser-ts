@@ -133,7 +133,7 @@ describe('EDID Parser - ACD Test Data', () => {
             headerByte3: 0,
             extensionCount: 0,
             displayProductTypeCode: 0,
-            displayProductTypeLabel: 'no_product_type',
+            displayProductTypeLabel: 'extension_section',
           },
         },
       ],

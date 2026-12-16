@@ -206,7 +206,7 @@ describe('aggregateDisplayIdData', () => {
     });
 
     const didB = makeDisplayIdData({
-      displayProductTypeLabel: 'no_product_type',
+      displayProductTypeLabel: 'extension_section',
       primaryUseCaseLabel: 'generic_display',
       dataBlocks: [
         asDataBlock({

@@ -4,6 +4,8 @@ import { describe, expect, it } from 'vitest';
 import { parseEdid } from '#src/index';
 import {
   DISPLAYID_DISPLAY_PARAMS_TAG,
+  DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
+  DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
   DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
   type Type1DetailedTimingBlock,
   type Type1DetailedTimingDescriptor,
@@ -56,19 +58,28 @@ function checksum(bytes: Uint8Array): number {
   return -bytes.reduce((sum, byte) => sum + byte, 0) & 0xff;
 }
 
+function makeDisplayIdSection(
+  revision: number,
+  payload: ArrayLike<number>,
+  headerByte3: number,
+  extensionCount: number,
+): Uint8Array {
+  const extension = new Uint8Array(128);
+  extension.set([0x70, revision, payload.length, headerByte3, extensionCount]);
+  extension.set(payload, 5);
+  const checksumOffset = 5 + payload.length;
+  extension[checksumOffset] = checksum(extension.subarray(1, checksumOffset));
+  extension[127] = checksum(extension.subarray(0, 127));
+  return extension;
+}
+
 function makeDisplayIdEdid(
   revision: number,
   payload: ArrayLike<number>,
   headerByte3 = 0x02,
 ): Uint8Array {
   const bytes = BOE_CQ_NE173QHM_NZ1_BYTES.slice(0, 256);
-  const extension = bytes.subarray(128);
-  extension.fill(0);
-  extension.set([0x70, revision, payload.length, headerByte3, 0x00]);
-  extension.set(payload, 5);
-  const checksumOffset = 5 + payload.length;
-  extension[checksumOffset] = checksum(extension.subarray(1, checksumOffset));
-  extension[127] = checksum(extension.subarray(0, 127));
+  bytes.set(makeDisplayIdSection(revision, payload, headerByte3, 0), 128);
   return bytes;
 }
 
@@ -148,6 +159,115 @@ describe('DisplayID integration', () => {
       },
     ]);
   });
+
+  it('preserves fractional-refresh support when deduplicating Type V timings', () => {
+    const timing = [0x00, 0x7f, 0x07, 0x37, 0x04, 59]; // 1920 × 1080 at 60 Hz.
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x13, [
+        DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
+        0x00,
+        21,
+        0x00,
+        ...timing,
+        0x10, // Also supports 60 × 1000/1001 Hz.
+        ...timing,
+        0x10,
+        ...timing,
+      ]),
+    );
+
+    expect(parsed.warnings).toEqual([]);
+    expect(parsed.displayIdInfo.timings).toMatchObject([
+      { refreshRateHz: 60, supportsVideoOptimizedRefreshRate: false },
+      { refreshRateHz: 60, supportsVideoOptimizedRefreshRate: true },
+    ]);
+  });
+
+  it.each([
+    { revision: 0, min: 48, max: 144, flags: 0x80, supportsVRR: true },
+    { revision: 1, min: 48, max: 300, flags: 0x81, supportsVRR: true },
+    { revision: 0, min: 48, max: 144, flags: 0x00, supportsVRR: false },
+    { revision: 0, min: 60, max: 60, flags: 0x80, supportsVRR: false },
+    { revision: 0, min: 60, max: 48, flags: 0x80, supportsVRR: false },
+  ])(
+    'reports VRR as $supportsVRR for a dynamic timing range of $min–$max Hz with flags $flags',
+    ({ revision, min, max, flags, supportsVRR }) => {
+      const parsed = parseEdid(
+        makeDisplayIdEdid(0x20, [
+          DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
+          revision,
+          9,
+          0x0f,
+          0x27,
+          0x00, // 10,000 kHz minimum pixel clock (minus one).
+          0x7f,
+          0x4f,
+          0x12, // 1,200,000 kHz maximum pixel clock (minus one).
+          min,
+          max & 0xff,
+          flags,
+        ]),
+      );
+
+      expect(parsed.warnings).toEqual([]);
+      expect(parsed.featureSupport).toMatchObject({
+        supportsVRR,
+        minVrrHz: supportsVRR ? min : undefined,
+        maxVrrHz: supportsVRR ? max : undefined,
+      });
+    },
+  );
+
+  it('decodes the zero product type of a DisplayID 1.x continuation', () => {
+    const base = BOE_CQ_NE173QHM_NZ1_BYTES.slice(0, 128);
+    base[126] = 2;
+    base[127] = checksum(base.subarray(0, 127));
+    const parsed = parseEdid(
+      new Uint8Array([
+        ...base,
+        ...makeDisplayIdSection(0x13, productIdV1, 0x03, 1),
+        ...makeDisplayIdSection(0x13, type1Timing, 0x00, 0),
+      ]),
+    );
+
+    expect(parsed.warnings).toEqual([]);
+    expect(parsed.extensions[1]?.displayId).toMatchObject({
+      headerByte3: 0,
+      extensionCount: 0,
+      displayProductTypeCode: 0,
+      displayProductTypeLabel: 'extension_section',
+      dataBlocks: [{ kind: 'type_1_detailed_timing' }],
+    });
+    expect(parsed.displayIdInfo.productId?.productType).toBe(
+      'standalone_display_device',
+    );
+    expect(parsed.displayIdInfo.timings).toHaveLength(1);
+  });
+
+  it('leaves DisplayID 1.x reserved product type 7 unclassified', () => {
+    const parsed = parseEdid(makeDisplayIdEdid(0x13, type1Timing, 0x07));
+
+    expect(parsed.extensions[0]?.displayId).toMatchObject({
+      headerByte3: 7,
+      displayProductTypeCode: 7,
+      displayProductTypeLabel: undefined,
+    });
+    expect(parsed.displayIdInfo.productId?.productType).toBeUndefined();
+    expect(parsed.displayIdInfo.timings).toHaveLength(1);
+  });
+
+  it.each([0x13, 0x20])(
+    'leaves a zero section type with a nonzero extension count unclassified in DisplayID version byte %i',
+    (revision) => {
+      const bytes = BOE_CQ_NE173QHM_NZ1_BYTES.slice(0, 256);
+      bytes.set(makeDisplayIdSection(revision, [], 0, 1), 128);
+      const section = parseEdid(bytes).extensions[0]?.displayId;
+
+      expect(section).toMatchObject({ headerByte3: 0, extensionCount: 1 });
+      expect(section?.displayProductTypeLabel).toBeUndefined();
+      expect(section?.primaryUseCaseLabel).toBeUndefined();
+    },
+  );
 
   const type7Timing = [
     0x4f,
@@ -515,7 +635,7 @@ describe('DisplayID integration', () => {
       expect(displayId?.headerByte3).toBe(0);
       expect(displayId?.extensionCount).toBe(0);
       expect(displayId?.displayProductTypeCode).toBe(0);
-      expect(displayId?.displayProductTypeLabel).toBe('no_product_type');
+      expect(displayId?.displayProductTypeLabel).toBe('extension_section');
       expect(displayId?.dataBlocks).toHaveLength(1);
 
       const timingBlock = displayId?.dataBlocks[0] as Type1DetailedTimingBlock;
@@ -558,7 +678,7 @@ describe('DisplayID integration', () => {
       expect(displayId?.headerByte3).toBe(0);
       expect(displayId?.extensionCount).toBe(0);
       expect(displayId?.displayProductTypeCode).toBe(0);
-      expect(displayId?.displayProductTypeLabel).toBe('no_product_type');
+      expect(displayId?.displayProductTypeLabel).toBe('extension_section');
       expect(displayId?.dataBlocks).toHaveLength(1);
 
       const timingBlock = displayId?.dataBlocks[0] as Type1DetailedTimingBlock;

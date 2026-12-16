@@ -19,11 +19,10 @@ export const MAX_DISPLAYID_PAYLOAD_LENGTH = 121;
 const DATA_BLOCK_HEADER_LENGTH = 3;
 
 export const DISPLAYID_PRODUCT_TYPE_LABELS: DisplayIdProductTypeMap = {
-  0x00: 'no_product_type',
+  0x00: 'extension_section',
   0x02: 'display_panel_or_other_transducer',
   0x03: 'standalone_display_device',
   0x06: 'direct_drive_monitor',
-  0x07: 'extension_section',
 };
 
 // TODO(acdvorak): Refactor
