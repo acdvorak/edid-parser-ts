@@ -41,7 +41,7 @@
     "test": "vitest",
     "test:dev": "vitest --watch",
     "typecheck": "tsc --build --noEmit tsconfig.json",
-    "update": "tsx src/scripts/update-vid-dbs.ts",
+    "update": "tsx --tsconfig tsconfig.src.json src/scripts/update-vid-dbs.ts",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {

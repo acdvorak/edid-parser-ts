@@ -82,6 +82,13 @@ describe('getVendorInfo', () => {
     },
   );
 
+  it.each([
+    ['ADC', 'Anchor Datacomm'],
+    ['BEO', 'Bang & Olufsen'],
+  ] as const)('uses the corrected hwdata name for %s', (vid, name) => {
+    expect(getVendorInfo(vid).hwdataName).toBe(name);
+  });
+
   it('returns the VID itself for unknown/invalid values', () => {
     const info = getVendorInfo('XXX' as EdidVendorId);
 

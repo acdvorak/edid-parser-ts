@@ -77,7 +77,8 @@ function makeMapsAndTypes(
   ].sort(insensitive);
 
   const upper = dataset.toUpperCase();
-  const pascal = toTitleCase(dataset);
+  // The public merged types use the Edid prefix.
+  const pascal = dataset === 'merged' ? 'Edid' : toTitleCase(dataset);
 
   const constJson = toJSON(Object.fromEntries(entries)).trim();
   const constTs = `
@@ -483,6 +484,12 @@ async function updateLansweeperDb(): Promise<void> {
   console.log(typesPath);
 }
 
+// Match the known typos by VID and spelling so upstream name updates flow through.
+const HWDATA_NAME_CORRECTIONS = new Map([
+  ['ADC', { typo: 'Acnhor Datacomm', name: 'Anchor Datacomm' }],
+  ['BEO', { typo: 'Baug & Olufsen', name: 'Bang & Olufsen' }],
+]);
+
 async function updateHwdataDb(): Promise<void> {
   const pnpIdsPath = resolve(ROOT_DIR, 'submodules/hwdata-edid/pnp.ids');
 
@@ -508,11 +515,14 @@ async function updateHwdataDb(): Promise<void> {
     const vid = line.substring(0, 3);
     const name = sanitizeName(line.substring(4));
 
-    if (!/^[A-Z]{3}$/.test(vid) || !name) {
+    // UEFI lists VQ@ for Vision Quest. Keep the A-Z requirement for registry
+    // entries while the code actually used by the manufacturer is unverified.
+    if (!is3LetterVid(vid) || !name) {
       continue;
     }
 
-    entries.push([vid, name]);
+    const correction = HWDATA_NAME_CORRECTIONS.get(vid);
+    entries.push([vid, correction?.typo === name ? correction.name : name]);
   }
 
   const { constTs, typesTs } = makeMapsAndTypes('hwdata', entries);
