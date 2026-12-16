@@ -1,0 +1,1654 @@
+----------------------------------------------------------------------------------- PDF page 1 of 44
+
+        VESA Enhanced Display Data Channel
+                (E-DDC) Standard
+
+                                                       Version 1.3
+                                                11 September, 2017
+                                                        www.vesa.org
+
+Purpose
+The purpose of this Standard is to define a communication channel between an electronic display (e.g., a CRT,
+LCD, etc. type of display) and a host system. The channel may be used to carry configuration information
+to enable “plug and play” and allow optimum use of the display. The channel may also carry display
+control information.
+
+Summary
+Today’s computing and consumer electronic environments demand that systems support user-friendly configuration
+with minimal user intervention. With the growing popularity of intuitive and simpler software user interfaces,
+hardware manufacturers are responding with plug-and-play systems and peripherals. However, for the user
+to receive full benefit from these advances, standardization is necessary. VESA, as the prominent standards
+organization for graphics sub-systems, has developed a communication channel between the host and display.
+This communication channel offers basic configuration information plus a standard way of communicating
+advanced functionality.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 1 of 44
+
+----------------------------------------------------------------------------------- PDF page 2 of 44
+
+Contents
+Purpose .......................................................................................... 1
+
+Summary .......................................................................................... 1
+Preface .......................................................................................... 7
+Intellectual Property ............................................................................ 7
+Trademarks ....................................................................................... 7
+Support for this Standard ........................................................................ 7
+Patents .......................................................................................... 7
+Acknowledgments .................................................................................. 8
+Revision History ................................................................................. 8
+
+Section 1 Overview ............................................................................... 9
+  1.1 Summary .................................................................................... 9
+  1.2 Background ................................................................................ 10
+  1.3 Significant Changes in Current E-DDC Version .............................................. 11
+  1.4 Terms, Abbreviations, Acronyms, and Initialisms ........................................... 11
+  1.5 Conventions ............................................................................... 12
+    1.5.1 Precedence ............................................................................ 12
+    1.5.2 Keywords .............................................................................. 12
+    1.5.3 Numbering ............................................................................. 12
+  1.6 Reference Documents ....................................................................... 13
+
+Section 2 Definitions ........................................................................... 15
+  2.1 Data Formats .............................................................................. 15
+    2.1.1 Enhanced Extended Display Identification Data (E-EDID) ................................ 15
+    2.1.2 Enhanced Extended Display Identification Data Extension Blocks ........................ 15
+    2.1.3 Display Identification (DisplayID) .................................................... 15
+  2.2 Communication Protocols ................................................................... 15
+    2.2.1 I2C Bus ............................................................................... 16
+    2.2.2 Display Data Channel (DDC) ............................................................ 16
+    2.2.3 DDC Addresses ......................................................................... 17
+    2.2.4 Enhanced DDC (E-DDC) .................................................................. 17
+    2.2.5 Segment Pointer (60h) ................................................................. 18
+    2.2.6 Typical Operation Sequences ........................................................... 18
+    2.2.7 DDC Command Interface (DDC/CI) ........................................................ 20
+  2.3 Display Types ............................................................................. 21
+    2.3.1 Non-DDC Display ....................................................................... 21
+    2.3.2 DDC Display ........................................................................... 21
+    2.3.3 Enhanced DDC Display .................................................................. 21
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 2 of 44
+
+----------------------------------------------------------------------------------- PDF page 3 of 44
+
+  2.4 Host System Types ......................................................................... 22
+    2.4.1 Non-DDC Host .......................................................................... 22
+    2.4.2 DDC Host .............................................................................. 22
+    2.4.3 E-DDC Host ............................................................................ 22
+
+Section 3 Coexistence of EDID and DisplayID Structures .......................................... 23
+  3.1 Example Host Operation .................................................................... 24
+
+Section 4 Signal Termination and Timing Guidelines .............................................. 25
+  4.1 Signal Termination ........................................................................ 25
+  4.2 Timing .................................................................................... 25
+    4.2.1 DDC/E-DDC Timing ...................................................................... 25
+    4.2.2 EDID/DisplayID Availability ........................................................... 25
+
+Section 5 Data Transfer Protocols ............................................................... 26
+  5.1 DDC and E-DDC ............................................................................. 26
+    5.1.1 Basic Operation for E-DDC Access of EDID .............................................. 27
+    5.1.2 Basic Operation for E-DDC Access of DisplayID ......................................... 27
+
+Section 6 Command Structures .................................................................... 28
+  6.1 DDC Read at the Current Address ........................................................... 29
+  6.2 DDC Random Read ........................................................................... 30
+  6.3 DDC Sequential Read ....................................................................... 31
+  6.4 E-DDC Random Read ......................................................................... 32
+  6.5 E-DDC Sequential Read ..................................................................... 33
+
+Section 7 Physical Connections – Video Interfaces ............................................... 34
+  7.1 VGA ....................................................................................... 34
+    7.1.1 Mechanical ............................................................................ 34
+    7.1.2 VGA Connector Pin Assignment .......................................................... 35
+    7.1.3 Power Requirements .................................................................... 35
+  7.2 Digital Visual Interface (DVI) ............................................................ 36
+    7.2.1 DVI Connector Pin Assignment .......................................................... 36
+    7.2.2 Power Requirements .................................................................... 36
+  7.3 High-Definition Multimedia Interface (HDMI) ............................................... 36
+    7.3.1 HDMI Connector Pin Assignment ......................................................... 36
+    7.3.2 Power Requirements .................................................................... 36
+  7.4 DisplayPort ............................................................................... 37
+
+Section 8 E-DDC System and Display Considerations ............................................... 38
+  8.1 Interoperability .......................................................................... 38
+    8.1.1 DDC Host System Connected to an E-DDC Display ......................................... 38
+    8.1.2 E-DDC Host System Connected to a DDC Display .......................................... 38
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 3 of 44
+
+----------------------------------------------------------------------------------- PDF page 4 of 44
+
+Section 9 E-DDC Compliance ...................................................................... 39
+  9.1 Older Designs ............................................................................. 39
+  9.2 New Display Designs ....................................................................... 39
+  9.3 New Host Sub-system Designs ............................................................... 39
+  9.4 I2C Bus ................................................................................... 39
+  9.5 E-DDC Unique Features ..................................................................... 40
+    9.5.1 Segment Pointer ....................................................................... 40
+    9.5.2 Power Pin ............................................................................. 40
+    9.5.3 EDID/DisplayID Available with Display Powered Off ..................................... 40
+  9.6 Coexistence of E-DDC, DDC/CI, and HDCP .................................................... 41
+
+Appendix A Frequently Asked Questions (Informative) ............................................. 42
+
+Appendix B Main Contributor History (Previous Versions) ......................................... 44
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 4 of 44
+
+----------------------------------------------------------------------------------- PDF page 5 of 44
+
+Tables
+Table 1: Main Contributors to E-DDC v1.3 ......................................................... 8
+Table 2: Revision History ........................................................................ 8
+
+Table 1-1: Terms, Abbreviations, Acronyms, and Initialisms Used in this Standard ................ 11
+Table 1-2: Keywords ............................................................................. 12
+Table 1-3: Numbering ............................................................................ 12
+Table 1-4: Reference Documents .................................................................. 13
+
+Table 2-1: Summary of DDC Communication Modes ................................................... 16
+Table 2-2: Normative Addresses .................................................................. 17
+Table 2-3: Typical DDC Command Sequence for Reading an EDID Structure ........................... 19
+Table 2-4: Typical E-DDC Command Sequence for Reading an EDID Structure ......................... 19
+
+Table 5-1: DDC and E-DDC Device Addresses – EDID ................................................ 26
+Table 5-2: DDC and E-DDC Device Addresses – DisplayID ........................................... 26
+
+Table 7-1: 15-pin D-sub Connector Pin Assignment ................................................ 35
+Table 7-2: E-DDC Pin Assignment on DVI Connector ................................................ 36
+Table 7-3: E-DDC Pin Assignment on HDMI Type A Connector ........................................ 36
+
+Table 9-1: Segment Pointer Tests ................................................................ 40
+Table 9-2: Power Pin Tests ...................................................................... 40
+Table 9-3: EDID and/or DisplayID Read with No Display Power ..................................... 40
+
+Table A-1: Frequently Asked Questions about E-DDC and the VGA Interface ......................... 42
+
+Table B-1: Main Contributor History (Previous Versions) ......................................... 44
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 5 of 44
+
+----------------------------------------------------------------------------------- PDF page 6 of 44
+
+Figures
+Figure 2-1: E-DDC Segment Pointer and Block Layout .............................................. 20
+
+Figure 6-1: DDC Read at the Current Address ..................................................... 29
+Figure 6-2: DDC Random Read ..................................................................... 30
+Figure 6-3: DDC Sequential Read ................................................................. 31
+Figure 6-4: E-DDC Random Read ................................................................... 32
+Figure 6-5: E-DDC Sequential Read ............................................................... 33
+
+Figure 7-1: VGA Socket .......................................................................... 34
+Figure 7-2: DisplayPort Mapping of I2C to Auxiliary Channel ..................................... 37
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 6 of 44
+
+----------------------------------------------------------------------------------- PDF page 7 of 44
+
+Preface
+Intellectual Property
+                  Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.
+                  While every precaution has been taken in the preparation of this Standard, the Video Electronics
+                  Standards Association and its contributors assume no responsibility for errors or omissions,
+                  and make no warranties, expressed or implied, of functionality or suitability for any purpose.
+
+Trademarks
+                  All trademarks used within this document are the property of their respective owners.
+                  DisplayPort is a trademark and VESA is a registered trademark of the Video Electronics
+                  Standards Association.
+                  HDMI and High Definition Multimedia Interface are trademarks or registered trademarks
+                  of HDMI Licensing Administrator, Inc. in the United States and other countries.
+                  I2C is a trademark of NXP Semiconductors (formerly Philips Semiconductors).
+
+Support for this Standard
+                  Clarifications and application notes might exist that further support this Standard. To obtain the
+                  latest Standard and any support documentation, contact VESA.
+                  If you have a product that incorporates E-DDC, ask the company that manufactured your product
+                  for assistance. If you are a manufacturer, VESA can assist you with any clarification that you
+                  might require.
+                  Submit all comments or reported errors to support@vesa.org.
+
+Patents
+                  VESA® draws attention to the fact that compliance with this Standard might involve the use of a
+                  patent or other intellectual property right (collectively, “IPR”). VESA takes no position concerning
+                  the evidence, validity, and/or scope of this IPR. At the time of publication, there are currently no
+                  IPRs specific to E-DDC to list in this Standard.
+                  Attention is drawn to the possibility that some of the elements of this VESA Standard might be the
+                  subject of IPRs external to this Standard. VESA shall not be held responsible for identifying any
+                  or all such IPRs, and has made no inquiry into the possible existence of any such IPR.
+                  THIS STANDARD IS BEING OFFERED WITHOUT ANY WARRANTY WHATSOEVER,
+                  AND IN PARTICULAR, ANY WARRANTY OF NON-INFRINGEMENT IS EXPRESSLY
+                  DISCLAIMED. ANY IMPLEMENTATION OF THIS STANDARD SHALL BE MADE
+                  ENTIRELY AT THE IMPLEMENTER’S OWN RISK, AND NEITHER VESA, NOR ANY
+                  OF ITS MEMBERS OR SUBMITTERS, SHALL HAVE ANY LIABILITY WHATSOEVER
+                  TO ANY IMPLEMENTER OR THIRD PARTY FOR ANY DAMAGES OF ANY NATURE
+                  WHATSOEVER DIRECTLY OR INDIRECTLY ARISING FROM THE IMPLEMENTATION
+                  OF THIS STANDARD.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 7 of 44
+
+----------------------------------------------------------------------------------- PDF page 8 of 44
+
+Acknowledgments
+          This document would not have been possible without the efforts of VESA’s DisplayID Task Group.
+          Table 1 lists the individuals and their companies that contributed significant time and knowledge
+          to this version of the Standard.
+
+                            Table 1: Main Contributors to E-DDC v1.3
+
++------------------------+--------------------+-----------------------+
+| Company                | Name               | Contribution          |
++========================+====================+=======================+
+| AMD                    | Syed Athar Hussain | Task Group Vice-chair |
++------------------------+--------------------+-----------------------+
+| Apple, Inc.            | Bob Ridenour       | Task Group Chair      |
++------------------------+--------------------+-----------------------+
+| Analogix Semiconductor | Mehran Badii       | Technical Content     |
++------------------------+--------------------+-----------------------+
+| Avatar Tech Pubs       | Trish McDermott    | Technical Writer      |
++------------------------+--------------------+-----------------------+
+| Broadcom Corporation   | Chris Pasqualino   | Technical Content     |
++------------------------+--------------------+-----------------------+
+| Microsoft Corporation  | Marcus Andrews     | Technical Content     |
++------------------------+--------------------+-----------------------+
+| NVIDIA Corporation     | Kai Chen           | Technical Content     |
++------------------------+--------------------+-----------------------+
+| Sony Corporation       | Robert Blanchard   | Technical Content     |
++------------------------+--------------------+-----------------------+
+
+Revision History
+
+                   Table 2: Revision History
+
++--------------------+---------+---------------------------------------------------------------------------------+
+| Date               | Version | Description                                                                     |
++====================+=========+=================================================================================+
+| September 11, 2017 | 1.3     | • Mandates that DisplayID shall be exposed only at address A4h. Use of address  |
+|                    |         | A0h for DisplayID is deprecated in this version. Other relevant changes were    |
+|                    |         | made to enforce the A4h change.                                                 |
+|                    |         | • Updated to VESA Standard style.                                               |
++--------------------+---------+---------------------------------------------------------------------------------+
+| December 26, 2007  | 1.2     | Expands the Standard’s scope to encompass DisplayID and DisplayPort, and        |
+|                    |         | corrects and clarifies text in several places.                                  |
++--------------------+---------+---------------------------------------------------------------------------------+
+| March 24, 2004     | 1.1     | Updated to encompass the Standard’s usage in consumer electronic products and   |
+|                    |         | video interfaces other than VGA, with text clarified in several places.         |
++--------------------+---------+---------------------------------------------------------------------------------+
+| September 2, 1999  | 1.0     | Initial release of the Standard, derived from the VESA DDC Standard v3.0. Major |
+|                    |         | changes were the addition of E-DDC protocols, removal of the DDC1 protocol,     |
+|                    |         | and clarification to the DDC power requirements.                                |
++--------------------+---------+---------------------------------------------------------------------------------+
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 8 of 44
+
+----------------------------------------------------------------------------------- PDF page 9 of 44
+
+1 Overview
+1.1               Summary
+                  Display Data Channel (DDC) is a subset of the I2C bus that is used to provide bidirectional
+                  communication between a host device and an attached display. In their basic form, the capabilities
+                  are limited to allowing the host to request and read the EDID and/or DisplayID structures from
+                  the display. (EDID and DisplayID are different, unique structures. Either or both may be present
+                  in a display to communicate capability information to the host.)
+                  In the original DDC Standard, the host could access only a limited address space, which
+                  constrained the EDID or DisplayID structure size. E-DDC is fully backward-compatible with DDC,
+                  but enables a significantly larger usable address space.
+                  Notes:      The content and format of EDID structures are not defined in this Standard. For
+                              information regarding EDID structures, see E-EDID Standard and, where applicable,
+                              the various VESA E-EDID extension block standards and the CTA E-EDID extension
+                              defined in CTA-861-G.
+                              The content and format of DisplayID structures are also not defined in this Standard.
+                              For information about DisplayID structures, see DisplayID Standard and, where
+                              applicable, additional data blocks defined in CTA-861-G.
+
+                  In addition to providing access to EDID and DisplayID structures, DDC also allows more-advanced
+                  communication between the display and host. This enables the host to control many aspects of the
+                  display capabilities and functions. For details regarding this communication mode, see DDC/CI
+                  Standard. For command details, see MCCS Standard.
+                  Note:       The word “Monitor” in the MCCS acronym should not be taken to mean that it applies
+                              only to computer displays. Many MCCS commands are applicable to any electronic
+                              display and some are defined exclusively for television use.
+
+                  DDC has been widely implemented in a number of video interfaces, including VGA (15-pin
+                  high-density D-sub), DVI, and HDMI. Emulation support is also provided in DP Standard.
+                  This Standard provides a detailed description of how to use and implement E-DDC. This Standard
+                  does not specify how DDC master devices interface with the host CPU, and GPU address and
+                  I/O spaces.
+                  The VESA task group responsible for developing this Standard has recognized the necessity
+                  for some display devices to convey capability information using both the EDID and DisplayID
+                  structures. The method described herein can be summarized as follows:
+                  •   An EDID structure, if present, is located at I2C slave address pairs A0h/A1h
+                  •   A DisplayID structure, if present, is located at I2C slave address pairs A4h/A5h
+
+                  Further details are provided in Section 3.
+                  Note:       Earlier versions of the DDC and E-DDC standards introduced and supported a
+                              simple unidirectional (display to host) mode called DDC1 – VESA no longer supports
+                              this mode.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.   Page 9 of 44
+
+---------------------------------------------------------------------------------- PDF page 10 of 44
+
+1.2               Background
+                  Early personal computer monitor identification schemes were capable of handling only a limited
+                  number of display types and parameters. Because these schemes carried minimal information about
+                  the display’s capabilities, they were of limited value.
+                  Earlier versions of the DDC and EDID Standards defined a communication method and
+                  configuration data appropriate for traditional CRT displays, but were limited in their support
+                  of other display types and the amount of data that the display could address. Over time, VESA
+                  introduced enhanced versions of the DDC and EDID Standards, E-DDC and E-EDID, respectively,
+                  with new capabilities.
+                  As new display technologies have been introduced to the market, support for communication
+                  methods and configuration information suitable for these displays has become a necessity. In
+                  recent years, digital display interfaces supporting many use cases, including desktop displays and
+                  televisions, have adopted E-DDC to provide communication between the host and display
+                  to transfer structures, as well as to support other features such as HDCP content protection.
+                  As display technologies, capabilities, and features have evolved, it has become more difficult
+                  to adequately and accurately describe display capabilities with EDID structures that retain fixed
+                  fields and characteristics suited to the CRT era, and in some cases may be limited in size due to
+                  interoperability concerns. DisplayID addresses many of these shortcomings and is designed around
+                  the requirements of modern digital displays.
+                  Advantages provided by DisplayID include the following:
+                  •   Modular
+                      •    Manufacturer selects which data blocks are appropriate for the product
+                  •   Flexible data block size
+                      •    Many of the block definitions have variable lengths so that they can be used for either
+                           simple or advanced display capabilities
+                  •   Efficient
+                      •    Block types and sizes are matched to the individual display type’s requirements
+                      •    Overall size is determined by the product requirements
+                  •   No assumptions with regard to the display technology in use
+
+                  Nonetheless, DisplayID structures are expected to coexist with EDID structures for some time.
+                  Some displays, depending on the market and supported capabilities, may provide only a single
+                  structure (either EDID or DisplayID). Other displays are expected to provide both EDID and
+                  DisplayID structures to provide expected interoperability with legacy hosts, while still clearly
+                  exposing new capabilities for hosts that can take advantage of them.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 10 of 44
+
+---------------------------------------------------------------------------------- PDF page 11 of 44
+
+1.3     Significant Changes in Current E-DDC Version
+        This version updates E-DDC Standard with clarifications and corrections, particularly in the
+        addresses used to support EDID and DisplayID structures to minimize interoperability issues.
+        Changes may be summarized as follows:
+        •   Updated reference documents
+        •   Removed informative and outdated connector information
+        •   Clarified the status of deprecated, legacy versions of DDC-like interfaces
+        •   Clarified that EDID structures are always located at address pair A0h/A1h
+        •   Clarified that DisplayID structures are always located at address pair A4h/A5h
+
+1.4     Terms, Abbreviations, Acronyms, and Initialisms
+      Table 1-1: Terms, Abbreviations, Acronyms, and Initialisms Used in this Standard
+
++-----------+-------------------------------------------------------------------------------------------------+
+| Term      | Description                                                                                     |
++===========+=================================================================================================+
+| AUX CH    | DisplayPort AUXiliary CHannel.                                                                  |
++-----------+-------------------------------------------------------------------------------------------------+
+| DDC       | Display Data Channel. Subset of the I²C bus that is used to provide bidirectional communication |
+|           | between a host device and an attached display.                                                  |
++-----------+-------------------------------------------------------------------------------------------------+
+| DisplayID | Display IDentification.                                                                         |
++-----------+-------------------------------------------------------------------------------------------------+
+| DP++      | DisplayPort Dual-Mode.                                                                          |
++-----------+-------------------------------------------------------------------------------------------------+
+| DPRX      | DisplayPort Receiver.                                                                           |
++-----------+-------------------------------------------------------------------------------------------------+
+| DPTX      | DisplayPort Transmitter.                                                                        |
++-----------+-------------------------------------------------------------------------------------------------+
+| E-EDID    | Enhanced Extended Display Identification Data.                                                  |
++-----------+-------------------------------------------------------------------------------------------------+
+| I²C bus   | Inter-Integrated Circuit bus. Standard two-wire (clock and data) serial data bus.               |
+|           | (See I²C Bus r6 for details.)                                                                   |
++-----------+-------------------------------------------------------------------------------------------------+
+| SOG       | Synchronization On Green.                                                                       |
++-----------+-------------------------------------------------------------------------------------------------+
+| VCP       | Virtual Control Panel.                                                                          |
++-----------+-------------------------------------------------------------------------------------------------+
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 11 of 44
+
+---------------------------------------------------------------------------------- PDF page 12 of 44
+
+1.5     Conventions
+1.5.1   Precedence
+        If there is a conflict between text, figures, and tables, the precedence shall be tables, figures, and
+        then text.
+
+1.5.2   Keywords
+        Table 1-2 lists keywords that differentiate between the levels of requirements and options within
+        this Standard.
+
+                                                Table 1-2: Keywords
+
++----------+-----------------------------------------------------------------------------------+
+| Keyword  | Definition                                                                        |
++==========+===================================================================================+
+| May      | Indicates a choice with no implied preference.                                    |
++----------+-----------------------------------------------------------------------------------+
+| N/A      | Indicates that a field or value is not applicable and has no defined value, and   |
+|          | shall not be checked or used by the recipient.                                    |
++----------+-----------------------------------------------------------------------------------+
+| Optional | Describes features not mandated by this Standard. However, if an optional         |
+|          | feature is implemented, the feature shall be implemented as defined by this       |
+|          | Standard (optional normative).                                                    |
++----------+-----------------------------------------------------------------------------------+
+| RESERVED | Indicates reserved bits, bytes, words, fields, and code values that are set aside |
+|          | for future standardization. Their use and interpretation may be specified by      |
+|          | future extensions to this Standard and, unless otherwise stated, shall not be     |
+|          | used or adapted by vendor implementation. A reserved bit, byte, word, or field    |
+|          | shall be cleared to 0 by the sender and shall be ignored by the receiver.         |
+|          | RESERVED field values shall not be sent by the sender and, if received,           |
+|          | shall be ignored by the receiver.                                                 |
++----------+-----------------------------------------------------------------------------------+
+| Shall    | Indicates a mandatory requirement. Designers are mandated to implement all        |
+|          | such requirements to ensure interoperability with other compliant devices.        |
++----------+-----------------------------------------------------------------------------------+
+| Should   | Indicates flexibility of choice with a preferred alternative. Equivalent to the   |
+|          | phrases “is recommended” and “it is recommended that.”                            |
++----------+-----------------------------------------------------------------------------------+
+
+1.5.3   Numbering
+        Table 1-3 lists the different types of numbering used within this Standard.
+
+                                              Table 1-3: Numbering
+
++------------------+-----------------------------------------------------------------------------+
+| Numbering Format | Definition                                                                  |
++==================+=============================================================================+
+| Binary           | Numbers that are immediately followed by a lowercase “b” (e.g., 01b).       |
++------------------+-----------------------------------------------------------------------------+
+| Decimal          | Numbers that are not immediately followed by either a “b” or “h” (e.g., 5). |
++------------------+-----------------------------------------------------------------------------+
+| Hexadecimal      | Numbers that are immediately followed by a lowercase “h” (e.g., A0h).       |
++------------------+-----------------------------------------------------------------------------+
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 12 of 44
+
+---------------------------------------------------------------------------------- PDF page 13 of 44
+
+1.6   Reference Documents
+      Table 1-4 lists the various reference documents that are used within this Standard. Users of this
+      Standard are advised to ensure that they have the latest versions/revisions of reference standards/
+      specifications and documents.
+
+                              Table 1-4: Reference Documents
+
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| Document                                             | Version/Revision[a] | Publication        | Referenced         |
+|                                                      |                     | Date               | As                 |
++======================================================+=====================+====================+====================+
+| ANSI/CTA-861, A DTV Profile for Uncompressed         | Revision G          | November 1, 2016   | CTA-861-G          |
+| High Speed Digital Interface – see global.ihs.com    |                     |                    |                    |
+| (formerly known as CEA-861)                          |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| Digital Display Working Group,                       | Revision 1.0        | April 2, 1999      | DVI r1.0           |
+| Digital Visual Interface (DVI) Specification         |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| High-Bandwidth Digital Content Protection System –   | Revision 1.4        | July 8, 2009       | HDCP r1.4          |
+| see www.digital-cp.com                               |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| High-Bandwidth Digital Content Protection System,    | Revision 2.2        | February 13, 2013  | HDCP to HDMI r2.2  |
+| Mapping HDCP to HDMI – see www.digital-cp.com        |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| High-Definition Multimedia Interface Specification – | Version 1.4b        | October 11, 2011   | HDMI v1.4b         |
+| see www.hdmi.org                                     | Version 2.0b        | March 3, 2016      | HDMI v2.0b         |
+|                                                      |                     |                    | HDMI Specification |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| I²C-bus specification and user manual –              | Revision 6          | April 4, 2014      | I²C Bus r6         |
+| see www.nxp.com                                      |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| Microsoft Plug and Play for Windows 2000             | White Paper         | December 2001      |                    |
+| and Windows XP                                       |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA DisplayPort (DP) Standard[b]                    | Version 1.4[c]      | February 23, 2016  | DP Standard        |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA Display Data Channel Command Interface          | Version 1.1         | October 2004       | DDC/CI Standard    |
+| (DDC/CI) Standard[b]                                 |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA DisplayID Standard[b]                           | Version 2.0         | September 11, 2017 | DisplayID Standard |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA DisplayPort Dual-Mode Standard[b]               | Version 1.1         | February 8, 2013   | DP++ Standard      |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA Enhanced Extended Display Identification Data   | Release A.2         | September 25, 2006 | E-EDID Standard    |
+| (E-EDID) Standard (which defines EDID r1.4)[b]       |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA Glossary of Terms and Acronyms Specification[b] | Current             | Current            |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA Intellectual Property Rights (IPR) Policy[b]    | 200D                | March 27, 2017     |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+| VESA Monitor Control Command Set                     | Version 2.2a        | January 13, 2011   | MCCS Standard      |
+| (MCCS) Standard[b]                                   |                     |                    |                    |
++------------------------------------------------------+---------------------+--------------------+--------------------+
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 13 of 44
+
+---------------------------------------------------------------------------------- PDF page 14 of 44
+
+Table 1-4: Reference Documents (Continued)
+
++---------------------------------------------+---------------------+---------------+------------------+
+| Document                                    | Version/Revision[a] | Publication   | Referenced       |
+|                                             |                     | Date          | As               |
++=============================================+=====================+===============+==================+
+| VESA Plug & Play (PnP) Standard for the     | Release A           | June 2004     | PnP Standard     |
+| Display/Graphics Subsystem[b]               |                     |               |                  |
++---------------------------------------------+---------------------+---------------+------------------+
+| VESA Video BIOS Extensions for Display Data | Version 1.1         | November 1999 | VBE/DDC Standard |
+| Channel (VBE/DDC) Standard[b]               |                     |               |                  |
++---------------------------------------------+---------------------+---------------+------------------+
+
+a. All references include subsequently published errata, specification change notices or engineering change notices, etc.
+b. See www.vesa.org/vesa-member/downloads/.
+c. This version of the referenced Standard is correct at the time of publication of this Standard. In the event that a later version
+   of the referenced Standard is published, reference should be made to the latest published version.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 14 of 44
+
+---------------------------------------------------------------------------------- PDF page 15 of 44
+
+2 Definitions
+                  In the following sections, unless otherwise specified, “EDID” refers to all revisions of EDID –
+                  revision 1 up to and including the latest revision of E-EDID Standard.
+
+2.1               Data Formats
+2.1.1             Enhanced Extended Display Identification Data (E-EDID)
+                  E-EDID Standard defines a 128-byte EDID structure that contains the display identity and basic
+                  display specifications. The Standard also defines support for a number of 128-byte extensions that
+                  allow additional information to be conveyed.
+
+2.1.2             Enhanced Extended Display Identification Data Extension Blocks
+                  In the past, a number of VESA Standards have been approved that define EDID extension blocks;
+                  however, all are now deprecated and no longer supported.
+                  Note:       VESA does not anticipate development of any new EDID extension block standards.
+
+                  The CTA has also developed an EDID extension block for use by digital television products
+                  compliant with CTA-861-G.
+
+2.1.3             Display Identification (DisplayID)
+                  DisplayID Standard defines a number of blocks and an overall framework. The DisplayID
+                  framework is of variable length and is formed by selecting the appropriate blocks and
+                  the appropriate level of detail within each of the variable-length blocks to describe the
+                  display’s capabilities.
+
+2.2               Communication Protocols
+                  The original DDC Standard supported two modes – a simple mode called DDC1 and an
+                  I2C bus-based mode called DDC2.
+                  Table 2-1 summarizes several terms that have been used for versions of DDC2 with different
+                  features and capabilities.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 15 of 44
+
+---------------------------------------------------------------------------------- PDF page 16 of 44
+
+                                 Table 2-1: Summary of DDC Communication Modes
+
+  Name[a]                                   Purpose                                                  Comment
+   DDC        Display Data Channel                                                  Generic term; see Section 2.2.2
+   DDC1       Original unidirectional mode (display → host)                         Not supported by VESA
+   DDC2       Original bidirectional mode; host able to request EDID data           Not supported by VESA
+  DDC2B       Generic term for all bidirectional DDC modes                          Not supported by VESA
+  DDC2Bi      Original name for command interface mode                              Old terminology, replaced by DDC/CI
+  E-DDC[b]      Enhanced DDC, a bidirectional mode, supporting access to EDID         Recommended for all new display designs
+              and/or DisplayID data structures up to 32KB
+ DDC/CI[c]      Command interface uses I2C single master communications and           Recommended for new display designs
+              allows MCCS Virtual Control Panel (VCP) codes and associated          when support for MCCS VCP codes
+              data to be sent to or received from a display                         is required
+
+a. Terminology on a gray background should not be used.
+   In this table the shaded names are DDC1, DDC2, DDC2B and DDC2Bi.
+b. E-DDC is the base level of support recommended for all new display designs. Some designs may implement
+   DDC/CI to provide additional functionality.
+c. DDC/CI does not replace the need for E-DDC support; DDC/CI provides an extension to E-DDC.
+
+2.2.1             I2C Bus
+                  A standard two-wire (clock and data) serial data bus. (See I²C Bus r6 for details.)
+                  Notes:      All display devices on an I2C bus are allocated, fixed slave addresses
+
+                              The EDID I2C slave address pair for display capability information is A0h/A1h.
+                              A display that does not support display capability discovery using an EDID structure
+                              shall NACK reads and/or writes to these addresses.
+                              The DisplayID I2C slave address pair for display capability information is A4h/A5h.
+                              A display that does not support display capability discovery using a DisplayID structure
+                              shall NACK reads and/or writes to these addresses.
+
+2.2.2             Display Data Channel (DDC)
+                  DDC is an I2C-based protocol that is used on a bidirectional data channel between the host
+                  and display.
+                  DDC is used by DP Standard, DP++ Standard, and HDMI Specification for purposes beyond
+                  EDID data transport. The I2C slave/device addresses used by these standards/specifications are
+                  listed in Table 2-2. The intended purposes of these addresses are described in those respective
+                  standards/specifications.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 16 of 44
+
+---------------------------------------------------------------------------------- PDF page 17 of 44
+
+2.2.3   DDC Addresses
+        Using DDC, each I2C slave address pair (e.g., A0h/A1h) allows 256 bytes of data to be accessed.
+        Larger address spaces of up to 32KB can be accessed by using the E-DDC segment pointer
+        (see Section 2.2.4 and Section 2.2.5).
+        Table 2-2 lists the DDC addresses that are defined by DDC/CI Standard, DP Standard,
+        DP++ Standard, and HDMI Specification.
+
+                                       Table 2-2: Normative Addresses
+
++--------------------------------+-------------------------------------------------------+
+| I²C Slave Address Pair/Address | Specification                                         |
++================================+=======================================================+
+| 74h/75h                        | RESERVED for HDCP (Primary Link Port)                 |
++--------------------------------+-------------------------------------------------------+
+| 76h/77h                        | RESERVED for HDCP (Secondary Link Port)               |
++--------------------------------+-------------------------------------------------------+
+| 80h/81h                        | RESERVED for DisplayPort (Dual-Mode Video Adapter)[a] |
++--------------------------------+-------------------------------------------------------+
+| A0h/A1h                        | EDID                                                  |
++--------------------------------+-------------------------------------------------------+
+| A4h/A5h                        | DisplayID                                             |
++--------------------------------+-------------------------------------------------------+
+| A8h/A9h                        | RESERVED for HDMI                                     |
++--------------------------------+-------------------------------------------------------+
+| 60h                            | E-DDC Segment Pointer (see Section 2.2.5)             |
++--------------------------------+-------------------------------------------------------+
+| 6Eh/6Fh                        | RESERVED for DDC/CI communication (e.g., MCCS)        |
++--------------------------------+-------------------------------------------------------+
+
+                  a. To avoid address collisions, implementers should ensure that the DDC bus is isolated from other
+                     internal I2C buses.
+
+2.2.4             Enhanced DDC (E-DDC)
+                  Like DDC, E-DDC is also an I2C-based protocol that is used on a bidirectional data channel
+                  between the host and display.
+                  I2C address 60h is used as a segment pointer register (see Section 2.2.5) to allow larger amounts
+                  of data to be retrieved than is possible using only DDC. This mode is backward-compatible
+                  with DDC.
+                  Note:       The segment pointer register is shared by both the EDID and DisplayID display
+                              capabilities’ I2C slave addresses.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 17 of 44
+
+---------------------------------------------------------------------------------- PDF page 18 of 44
+
+2.2.5             Segment Pointer (60h)
+                  E-DDC allows access of up to 32KB of data. This is accomplished by using a combination of one
+                  of the A0h/A1h or A4h/A5h address pairs and a segment pointer.
+                  The segment pointer acts as an adjustable offset so that the A0h/A1h or A4h/A5h address pair
+                  can be used to access many different 256-byte ranges within the display capability memory space.
+                  (See Figure 2-1 on page 20 for a graphical representation.)
+                  The segment pointer is a 1-byte value at address 60h. If the segment pointer is equal to 00h, the
+                  commands that use address pair A0h/A1h or A4h/A5h shall access the first range, which includes
+                  the first two 128-byte blocks in the EDID structure –or– the first 256 bytes in DisplayID
+                  memory space.
+                  Note:       The default value in the segment pointer is 00h, which ensures backward-compatibility
+                              with DDC operation.
+
+                  Each successive segment pointer value allows access to the next 256 bytes in the display capability
+                  memory space.
+                  Notes:      The segment pointer register is effectively a “write-only register” because it is reset
+                              to 00h (default) at the completion of each command sequence. In this context,
+                              a “command sequence” is:
+                              •   A write operation to load the appropriate value into the segment pointer, and
+                              •   One or more read operations to transfer the EDID and/or DisplayID selected by the
+                                  combination of the segment pointer value and a display capability slave address
+
+2.2.6             Typical Operation Sequences
+                  The following operation sequences are typical; however other command sequences are possible,
+                  depending on the implementation (e.g., some implementations may support auto-incrementing
+                  beyond the 128-byte boundary, thereby allowing a single sequential read operation to access
+                  256 bytes of data).
+                  Two examples are provided:
+                  •   DDC operation to read a base EDID plus one extension block (i.e., 256 bytes of data;
+                      see Section 2.2.6.1)
+                  Note:       With DDC, the maximum amount of addressable data is 256 bytes.
+                  •   E-DDC operation to read a base EDID plus four extension blocks (i.e., 640 bytes of data;
+                      see Section 2.2.6.2)
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 18 of 44
+
+---------------------------------------------------------------------------------- PDF page 19 of 44
+
+2.2.6.1   DDC Operation
+          Table 2-3 lists a typical DDC command sequence that is needed for reading an EDID structure
+          that contains the base EDID plus one extension block (i.e., 256 bytes of data).
+
+          Table 2-3: Typical DDC Command Sequence for Reading an EDID Structure
+
++-----------------------+-----------------+-------------+
+| E-DDC Sequential Read | Description     | Word Offset |
++=======================+=================+=============+
+| First 128 bytes       | See Section 6.3 | 00h         |
++-----------------------+-----------------+-------------+
+| Second 128 bytes      | See Section 6.3 | 80h         |
++-----------------------+-----------------+-------------+
+
+2.2.6.2   E-DDC Operation
+          Table 2-4 lists a typical E-DDC command sequence that is needed for reading an EDID structure
+          that contains the base EDID plus four extension blocks (i.e., 640 bytes of data), as shown in
+          Figure 2-1.
+
+          Table 2-4: Typical E-DDC Command Sequence for Reading an EDID Structure
+
++-----------------------+------------------------------------------+---------+--------+
+| E-DDC Sequential Read | Description                              | Segment | Word   |
+|                       |                                          | Pointer | Offset |
++=======================+==========================================+=========+========+
+| First 128 bytes       | EDID base block – see Section 6.3        | 00h     | 00h    |
++-----------------------+------------------------------------------+---------+--------+
+| Second 128 bytes      | First extension block – see Section 6.3  | 00h     | 80h    |
++-----------------------+------------------------------------------+---------+--------+
+| Third 128-byte block  | Second extension block – see Section 6.5 | 01h     | 00h    |
++-----------------------+------------------------------------------+---------+--------+
+| Fourth 128-byte block | Third extension block – see Section 6.5  | 01h     | 80h    |
++-----------------------+------------------------------------------+---------+--------+
+| Fifth 128-byte block  | Fourth extension block – see Section 6.5 | 02h     | 00h    |
++-----------------------+------------------------------------------+---------+--------+
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 19 of 44
+
+---------------------------------------------------------------------------------- PDF page 20 of 44
+
+Segment Pointer Register (1 byte) at I2C bus address 60h
+
+    Segment pointer   EDID memory space (128 bytes per block)   I2C bus addresses
+    ---------------   --------------------------------------   -----------------
+                 0   Blocks 0 and 1                           A0h/A1h or A4h/A5h
+                 1   Blocks 2 and 3                           A0h/A1h or A4h/A5h
+                 2   Blocks 4 and 5                           A0h/A1h or A4h/A5h
+                 3   Blocks 6 and 7                           A0h/A1h or A4h/A5h
+                 4   Block 8 and continuation                 A0h/A1h or A4h/A5h
+                 …   …
+               127   Blocks 254 and 255                       A0h/A1h or A4h/A5h
+
+Figure 2-1: E-DDC Segment Pointer and Block Layout
+
+2.2.7             DDC Command Interface (DDC/CI)
+                  DDC/CI is an extension of the DDC mode that is used for the host’s interactive display control.
+                  The extension’s protocols provide a mechanism for sending a wide range of commands to the
+                  display, many of which have associated data that may be sent to or received from the display.
+                  (See DDC/CI Standard and MCCS Standard for details.)
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 20 of 44
+
+---------------------------------------------------------------------------------- PDF page 21 of 44
+
+2.3               Display Types
+                  See Section 3 for rules that govern the coexistence of EDID and DisplayID structures.
+
+2.3.1             Non-DDC Display
+                  A non-DDC display is a display that does not have DDC capabilities. Not typically used,
+                  with the exception being televisions that do not have an external digital interface.
+
+2.3.2             DDC Display
+                  A DDC display:
+                  •   Is DDC-capable
+                  •   Contains EDID data (128 bytes) and optionally an EDID extension block (128 bytes)
+                      at I2C address pair A0h/A1h, and/or a DisplayID (variable length to maximum of 256 bytes) at
+                      I2C address pair A4h/A5h
+
+2.3.3             Enhanced DDC Display
+                  An E-DDC display:
+                  •   Supports E-DDC addressing with a segment pointer register at address 60h
+                  •   Contains EDID r1.3 or higher data and up to 255 extension blocks of 128 bytes each
+                      (up to 32KB total EDID memory) at I2C address pair A0h/A1h and/or a DisplayID
+                      (variable length to maximum of 32KB) at I2C address pair A4h/A5h
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 21 of 44
+
+---------------------------------------------------------------------------------- PDF page 22 of 44
+
+2.4               Host System Types
+2.4.1             Non-DDC Host
+                  A non-DDC host is a host that does not have DDC capabilities. Not typically used, with the
+                  exception being consumer electronic hosts (e.g., set top box, DVD player, etc.) that do not have
+                  an external digital interface.
+
+2.4.2             DDC Host
+                  A DDC host is a host that uses DDC protocol and reads up to 256 bytes from the EDID and/or
+                  DisplayID locations for display capability information at address pairs A0h/A1h and/or A4h/A5h,
+                  respectively.
+
+2.4.3             E-DDC Host
+                  An E-DDC host is a host that uses E-DDC protocols, including being able to write to a segment
+                  pointer to access display capability memory spaces:
+                  •   Reads EDID data from a display capability memory block defined by the combination of the
+                      segment pointer value and I2C address pair A0h/A1h, and
+                  •   Reads E-EDID extensions from a display capability memory block defined by the combination
+                      of the segment pointer value and I2C address pair A0h/A1h, –and/or–
+                  •   Reads DisplayID (variable length) from a display capability memory block defined by the
+                      combination of the segment pointer value and I2C address pair A4h/A5h
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 22 of 44
+
+---------------------------------------------------------------------------------- PDF page 23 of 44
+
+3 Coexistence of EDID and DisplayID
+  Structures
+                  With the introduction of DisplayID, there are multiple ways to describe and access structures. The
+                  following requirements are designed to ensure backward-compatibility and predictable coexistence
+                  of EDID and DisplayID structures. Manufacturers may include either, or both, EDID and
+                  DisplayID structures with confidence that products will have the intended interoperability.
+                  •   EDID structure, if present, shall be located at DDC address pair A0h/A1h
+                  •   DisplayID structure, if present, shall be located at DDC address pair A4h/A5h
+
+                  Displays that present only an EDID structure may not be able to expose all of the display’s
+                  available capabilities (e.g., detailed timings larger than 4095 pixels wide). Displays that present
+                  only a DisplayID structure may not interoperate well with non-DisplayID-capable legacy hosts.
+                  Thus, for most existing applications, displays should present both structures:
+                  •   Capabilities described in the EDID structure should be tailored to maximize interoperability
+                      with legacy host devices
+                  •   Capabilities described in the DisplayID structure should be tailored to maximize the available
+                      functionality for newer DisplayID-capable host devices
+
+                  If legacy compatibility is not a consideration (e.g., embedded systems, new transports, or devices
+                  that for other reasons are not able or required to support legacy host devices), the display should
+                  present only a DisplayID structure.
+                  Capabilities exposed in the DisplayID structure are not required to be a strict superset
+                  of capabilities exposed in the EDID structure. For example, the EDID structure may include
+                  a larger list of smaller timings intended to provide support for older host devices, while
+                  the DisplayID structure may not include smaller timings because they may not be used
+                  by newer DisplayID-capable host devices.
+                  Note:       Connection of a non-DisplayID-capable host device to a display device that presents
+                              only a DisplayID structure will result in a “plug and play” failure. Depending
+                              on the transport requirements and/or host policy, this may result in operation only
+                              at a “fail-safe” video mode such as 640x480.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 23 of 44
+
+---------------------------------------------------------------------------------- PDF page 24 of 44
+
+3.1               Example Host Operation
+                  The operating scheme for a host device that supports both EDID and DisplayID structures should
+                  be as follows:
+                  1   Attempt to read a DisplayID structure from DDC address A4h.
+                  2   If a valid DisplayID structure is found, determine display capabilities by parsing the
+                      DisplayID structure and then stop.
+                  3   If there is no response at DDC address A4h, –or– a valid DisplayID structure is not found,
+                      attempt to read an EDID structure from DDC address A0h.
+                  4   If a valid EDID structure is found, determine display capabilities by parsing the EDID structure
+                      and then stop.
+                  5   If there is no response at DDC address A0h, –or– there is no valid EDID structure found,
+                      determine default display capabilities according to transport-specific requirements and/or
+                      host policy (e.g., 640x480).
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 24 of 44
+
+---------------------------------------------------------------------------------- PDF page 25 of 44
+
+4 Signal Termination and
+  Timing Guidelines
+4.1               Signal Termination
+                  Use the following signal terminations for reliable operation:
+                  •   Host devices should provide pull-up resistors that are:
+                      •    Greater than or equal to 1.5KΩ, and
+                      •    Less than or equal to 2.2KΩ
+                      to a +5V reference –or– a 3mA current source for the SCL and SDA open drain signals
+                  •   All SCL and SDA pull-up resistors should be located within the host system, except for
+                      a 47KΩ pull-up resistor on the display’s SCL line
+
+4.2               Timing
+4.2.1             DDC/E-DDC Timing
+                  In DDC/E-DDC timing, data is synchronized with the clock signal, and timing shall comply with
+                  I²C Bus r6. (See I²C Bus r6 for details.)
+
+4.2.2             EDID/DisplayID Availability
+                  The display shall be capable of providing EDID and/or DisplayID structures over the DDC or
+                  E-DDC channel whenever the DDC +5V or AUX_PWR +3.3V signal is present (i.e., VGA pin 9,
+                  DVI pin 14, HDMI Type A pin 18, and/or DP external connector pin 20, as listed in Section 7),
+                  as appropriate. EDID and/or DisplayID structures should be available as soon as possible, and
+                  shall be available within 20ms from the time that +5 or +3.3V power (as appropriate) is present.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 25 of 44
+
+---------------------------------------------------------------------------------- PDF page 26 of 44
+
+5 Data Transfer Protocols
+5.1               DDC and E-DDC
+                  DDC is a serial communication channel that is located between the display and host operating
+                  in master-slave mode. The host is the master. The display is the slave.
+
+                  The host uses I2C command structures to read EDID and an EDID extension (if present) –or–
+                  a DisplayID from the display using slave address pair A0h/A1h or A4h/A5h.
+                  E-DDC uses the same command structure, with one addition – a segment pointer is used to allow
+                  addressing outside the A0h/A1h or A4h/A5h address pair’s 256-byte limit. The E-DDC protocol
+                  writes the appropriate value into the segment pointer register before the remainder of the
+                  DDC command.
+
+                                Table 5-1: DDC and E-DDC Device Addresses – EDID
+   Display            EDID Base Address               Data Size           EDID Extension Address              Data Size
+    Type
+      DDC         Device: A0h                          128 bytes     Device: A0h                               128 bytes
+                  Word offset: 00h                                   Word offset: 80h
+    E-DDC         Segment pointer: 00h                 128 bytes     Segment pointer: Range of 00h – 7Fh       128 bytes
+                  Device: A0h                                        Device: A0h
+                  Word offset: 00h                                   Word offset: 00h or 80h
+
+                             Table 5-2: DDC and E-DDC Device Addresses – DisplayID[a]
+   Display             DisplayID Address              Data Size               DisplayID Address               Data Size
+    Type
+      DDC         Device: A4h                          128 bytes     Device: A4h                               128 bytes
+                  Word offset: 00h                                   Word offset: 80h
+    E-DDC         Segment pointer: 00h                 128 bytes     Segment pointer: Range of 00h – 7Fh       128 bytes
+                  Device: A4h                                        Device: A4h
+                  Word offset: 00h                                   Word offset: 00h or 80h
+a. As noted in Section 2.1.3, DisplayID has variable length (see DisplayID Standard for details). The use of “128 bytes”
+   is for convenience; however, the actual data size is implementation-specific.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 26 of 44
+
+---------------------------------------------------------------------------------- PDF page 27 of 44
+
+5.1.1             Basic Operation for E-DDC Access of EDID
+                  Read EDID:
+                  •   SET Segment 0, device A0h, start address 00h, READ 128 bytes
+                      •    IF there is no valid response, THEN display does not support EDID
+                      •    IF extension flag (byte 126 of base EDID) is not equal to 0, THEN EDID extension
+                           block(s) of 128 bytes each can be read at subsequent segments and start addresses
+
+                           For example, a single optional EDID block can be read with the following command:
+
+                           Segment 0, device A0h, start address 80h, READ 128 bytes
+
+5.1.2             Basic Operation for E-DDC Access of DisplayID
+                  Read DisplayID:
+                  •   SET Segment 0, device A4h, start address 00h, READ 128 bytes
+                      •    IF there is no valid response, THEN display does not support DisplayID
+                      •    IF there is a valid response, THEN check DisplayID structure length – if DisplayID
+                           is greater than 128 bytes, read the remainder of the structure at subsequent segments
+                           and start addresses
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 27 of 44
+
+---------------------------------------------------------------------------------- PDF page 28 of 44
+
+6 Command Structures
+                  I²C Bus r6 should be read to obtain a full understanding of command structures; this section
+                  provides only an introduction.
+                  DDC (excluding the no longer supported DDC1 mode) and E-DDC operations use address pair
+                  A0h/A1h and/or A4h/A5h to access the EDID and/or DisplayID memory space, respectively.
+                  Note:       Although it is common to refer to A0h/A1h or A4h/A5h as “addresses” or “an address
+                              pair,” they are more than addresses. The seven most significant bits (msbs) are the
+                              address. The least significant bit (lsb) defines whether a write or read is to be performed.
+
+                  If the lsb of A0h/A1h or A4h/A5h is 0, a write is to be performed. If the lsb of A0h/A1h is 1,
+                  a read is to be performed.
+                  Note:       This Standard does not require that displays support a write using address A0h or A4h.
+                              The decision of whether to support a write is left to the display developer.
+
+                  As shown in Section 2.2, E-DDC also uses a segment pointer register at address 60h to redirect the
+                  A0h/A1h or A4h/A5h address pairs to different 256-byte blocks within the EDID memory space.
+                  Section 6.1 through Section 6.5 show the command structures for reads of a single byte or sequence
+                  of bytes for both DDC and E-DDC operations. Except in cases where the segment pointer is used
+                  to access data beyond the first 256 bytes contained in Segment 0, there is no difference between
+                  a DDC or E-DDC command structure.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 28 of 44
+
+---------------------------------------------------------------------------------- PDF page 29 of 44
+
+6.1               DDC Read at the Current Address
+                  The following describes the simplest form of DDC read, a DDC read data from the DDC read
+                  address. This syntax may be used to either access data from a default segment, –or– to access data
+                  from the segment address defined by a previous operation that specifies the segment address and
+                  the segment address has not been subsequently reset.
+
+H: S, A1h   ->   D: ACK
+    D: data byte (n)   ->   H: No ACK, P
+
+    A1h = 1010 0001 (DDC read address)
+    H = host (master), D = display
+    S = start bit, P = stop bit
+    ACK = acknowledgement, No ACK = no acknowledgement (NACK)
+
+Figure 6-1: DDC Read at the Current Address
+
+                  Note:       Figure 6-1 shows access of the EDID display capability memory space. To access
+                              the DisplayID display capability memory space, substitute A5h for A1h.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 29 of 44
+
+---------------------------------------------------------------------------------- PDF page 30 of 44
+
+6.2               DDC Random Read
+                  In the most basic form of DDC read, DDC random read, the host initiates the transfer by writing
+                  the word offset (A0h) followed by a read (A1h) command. The display then responds with the
+                  data from the selected byte.
+
+H: S, A0h   ->   D: ACK   ->   H: word offset value   ->   D: ACK
+    H: S, A1h   ->   D: ACK
+    D: data byte       ->   H: No ACK, P
+
+    A0h = 1010 0000 (DDC write address)
+    A1h = 1010 0001 (DDC read address)
+    H = host (master), D = display
+    S = start bit, P = stop bit
+    ACK = acknowledgement, No ACK = no acknowledgement (NACK)
+
+Figure 6-2: DDC Random Read
+
+                  Note:       Figure 6-2 shows access of the EDID display capability memory space. To access the
+                              DisplayID display capability memory space, substitute A5h for A1h and A4h for A0h.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 30 of 44
+
+---------------------------------------------------------------------------------- PDF page 31 of 44
+
+6.3               DDC Sequential Read
+                  In the most common form of DDC read, DDC sequential read, the host initiates the transfer
+                  by writing to a word offset (e.g., A0h) followed by a read command (e.g., A1h). The display
+                  then responds with a sequence of data bytes with the word offset auto-incremented between
+                  successive bytes.
+
+H: S, A0h   ->   D: ACK   ->   H: word offset value (n)   ->   D: ACK
+    H: S, A1h   ->   D: ACK
+    D: data byte n       ->   H: ACK
+    D: data byte (n+1)   ->   H: ACK   ->   …
+    D: data byte (n+x)   ->   H: No ACK, P
+
+    A0h = 1010 0000 (DDC write address)
+    A1h = 1010 0001 (DDC read address)
+    H = host (master), D = display
+    S = start bit, P = stop bit
+    ACK = acknowledgement, No ACK = no acknowledgement (NACK)
+
+Figure 6-3: DDC Sequential Read
+
+                  Notes:      In most cases, the word offset shall default to 0 so that writing a word offset value
+                              is required only when the data starts at an offset other than 0.
+                              Figure 6-3 shows access of the EDID display capability memory space. To access the
+                              DisplayID display capability memory space, substitute A5h for A1h and A4h for A0h.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 31 of 44
+
+---------------------------------------------------------------------------------- PDF page 32 of 44
+
+6.4               E-DDC Random Read
+                  Like the corresponding DDC random read (see Section 6.2), this is the most basic E-DDC read.
+                  It differs from the DDC random read only with respect to writing the segment pointer register
+                  at address 60h at the start of the command structure.
+                  The host initiates the transfer by writing a value to the segment pointer register at address 60h. The
+                  host continues the transfer by writing the word offset (A0h) followed by a read (A1h) command,
+                  after which the display responds with the data from the selected byte.
+
+H: S, 060h   ->   D: R1   ->   H: segment pointer value   ->   D: R2
+    H: S, A0h   ->   D: ACK   ->   H: word offset value   ->   D: ACK
+    H: S, A1h   ->   D: ACK
+    D: data byte       ->   H: No ACK, P
+
+    A0h = 1010 0000 (DDC write address)
+    A1h = 1010 0001 (DDC read address)
+    060h = 0110 0000 (segment pointer address)
+    R1 = do not care
+    R2 = do not care for segment 0, ACK for segment 1 and higher
+    H = host (master), D = display
+    S = start bit, P = stop bit
+    ACK = acknowledgement, No ACK = no acknowledgement (NACK)
+
+Figure 6-4: E-DDC Random Read
+
+                  Notes:      The segment pointer is required to default to 00h so that it is only necessary to use
+                              the complete command structure when reading data from Segment 1 and higher.
+                              Figure 6-4 shows access of the EDID display capability memory space. To access the
+                              DisplayID display capability memory space, substitute A5h for A1h and A4h for A0h.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 32 of 44
+
+---------------------------------------------------------------------------------- PDF page 33 of 44
+
+6.5               E-DDC Sequential Read
+                  Like the corresponding DDC sequential read (see Section 6.3), this is the most common E-DDC
+                  read. It differs from the DDC sequential read only with respect to writing the segment pointer
+                  register at address 60h at the start of the command structure.
+                  The host initiates the transfer by writing a value to the segment pointer register at address 60h. The
+                  host continues the transfer by writing to the word offset (A0h) followed by a read command (A1h),
+                  after which the display responds with a sequence of data bytes with the word offset
+                  auto-incremented between successive bytes.
+
+H: S, 060h   ->   D: R1   ->   H: segment pointer value   ->   D: R2
+    H: S, A0h   ->   D: ACK   ->   H: word offset value (n)   ->   D: ACK
+    H: S, A1h   ->   D: ACK
+    D: data byte n       ->   H: ACK
+    D: data byte (n+1)   ->   H: ACK   ->   …
+    D: data byte (n+x)   ->   H: No ACK, P
+
+    A0h = 1010 0000 (DDC write address)
+    A1h = 1010 0001 (DDC read address)
+    060h = 0110 0000 (segment pointer address)
+    R1 = do not care
+    R2 = do not care for segment 0, ACK for segment 1 and higher
+    H = host (master), D = display
+    S = start bit, P = stop bit
+    ACK = acknowledgement, No ACK = no acknowledgement (NACK)
+
+Figure 6-5: E-DDC Sequential Read
+
+                  Notes:      The segment pointer is required to default to 00h so that it is only necessary to use the
+                              complete command structure when reading data from Segment 1 and higher.
+                              Figure 6-5 shows access of the EDID display capability memory space. To access the
+                              DisplayID display capability memory space, substitute A5h for A1h and A4h for A0h.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 33 of 44
+
+---------------------------------------------------------------------------------- PDF page 34 of 44
+
+7 Physical Connections –
+  Video Interfaces
+                  E-DDC and DDC/CI can be implemented on any video interface that supports E-DDC Standard.
+                  Examples include 15-pin VGA, DVI, and HDMI.
+                  DP Standard also supports E-DDC via emulation such that the implementation details are different
+                  (see Section 7.4).
+                  Implementation details for the VGA interface are specified here. Basic implementation details for
+                  other interface standards are provided as well; however, the appropriate Standard should be read
+                  to ensure that the latest information is being used for these interfaces.
+                  Note:       In the event of a conflict between the information provided here and that
+                              contained in the Standard for the relevant interface, the contents of that Standard
+                              shall be considered correct.
+
+7.1               VGA
+7.1.1             Mechanical
+                  The mechanical specification for the standard 15-position VGA-type connector is modified in the
+                  following ways to support DDC/E-DDC:
+                  •   Socket #9 shall be recessed by 0.050 inches
+                  •   The host-side connector color (plastic part) shall be royal blue to clearly indicate that the
+                      socket is DDC/E-DDC-compatible (see Figure 7-1)
+
+The socket has three rows of five staggered contacts and a jack screw on either side.
+
+Figure 7-1: VGA Socket
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 34 of 44
+
+---------------------------------------------------------------------------------- PDF page 35 of 44
+
+7.1.2   VGA Connector Pin Assignment
+
+                 Table 7-1: 15-pin D-sub Connector Pin Assignment
+
++-------+------------------------------+---------------------------------+-------------------------------+
+| Pin # | Legacy VGA                   | DDC/E-DDC Host                  | DDC/E-DDC Display             |
++=======+==============================+=================================+===============================+
+| 1     | Red video                    | Red video                       | Red video                     |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 2     | Green video                  | Green video[a]                  | Green video[a]                |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 3     | Blue video                   | Blue video                      | Blue video                    |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 4     | Monitor identification bit 2 | Monitor identification bit 2    | RESERVED – No connection      |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 5     | Test (ground)                | Return (ground)                 | Return (ground)               |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 6     | Red video return             | Red video return                | Red video return              |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 7     | Green video return           | Green video return              | Green video return            |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 8     | Blue video return            | Blue video return               | Blue video return             |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 9     | No connection                | DDC Power (+5V supply)          | DDC Power (+5V load)          |
+|       | (mechanical key)             | (required; see Section 7.1.3.1) | (see Section 7.1.3.2)         |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 10    | Synchronization return       | Synchronization return          | Synchronization return        |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 11    | Monitor Identification bit 0 | Monitor Identification bit 0    | RESERVED – No connection      |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 12    | Monitor Identification bit 1 | DDC Serial Data (SDA) Line      | DDC Serial Data (SDA) Line    |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 13    | Horizontal synchronization   | Horizontal synchronization[b]   | Horizontal synchronization[b] |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 14    | Vertical synchronization     | Vertical synchronization        | Vertical synchronization      |
++-------+------------------------------+---------------------------------+-------------------------------+
+| 15    | Monitor Identification bit 3 | DDC Serial Clock (SCL) Line     | DDC Serial Clock (SCL) Line   |
++-------+------------------------------+---------------------------------+-------------------------------+
+
+a. This line may carry a synchronization on green (SOG) signal if the display (indicated in the base EDID block) and host
+   both support SOG.
+b. This line may carry a composite synchronization signal if the display (indicated in the base EDID block) and host both
+   support composite synchronization.
+
+7.1.3             Power Requirements
+
+7.1.3.1           Host
+                  All host devices, including battery-powered devices, shall supply +5V ±5% on pin 9 whenever the
+                  video port is active. Host devices shall supply a minimum of 50mA, with overcurrent protection
+                  to limit the maximum supplied current to 1A (1000mA).
+
+7.1.3.2           Display
+                  When the display is not AC-powered –or– the power switch is in the OFF position, the display may
+                  draw up to 50mA at +5V from pin 9.
+                  When the display is AC-powered and the power switch is the ON position, the display shall not
+                  draw more than 1mA at +5V from pin 9.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 35 of 44
+
+---------------------------------------------------------------------------------- PDF page 36 of 44
+
+7.2     Digital Visual Interface (DVI)
+        Information about DVI is provided for convenience only. In the event of a conflict, see the latest
+        version of DVI Specification for normative requirements.
+
+7.2.1   DVI Connector Pin Assignment
+
+                             Table 7-2: E-DDC Pin Assignment on DVI Connector
+
++------------+-----------------------------+
+| Pin Number | Signal                      |
++============+=============================+
+| 6          | DDC Serial Clock (SCL) Line |
++------------+-----------------------------+
+| 7          | DDC Serial Data (SDA) Line  |
++------------+-----------------------------+
+| 14         | DDC Power (+5V)             |
++------------+-----------------------------+
+| 15         | DDC Ground (+5V return)     |
++------------+-----------------------------+
+
+7.2.2   Power Requirements
+        DVI r1.0 may provide additional requirements and/or details regarding DDC power-related voltage
+        and current limits.
+
+7.3     High-Definition Multimedia Interface (HDMI)
+        Information about HDMI is provided for convenience only. In the event of a conflict, see the latest
+        version of HDMI Specification for normative requirements.
+
+7.3.1   HDMI Connector Pin Assignment
+
+                        Table 7-3: E-DDC Pin Assignment on HDMI Type A Connector
+
++------------+-----------------------------+
+| Pin Number | Signal                      |
++============+=============================+
+| 15         | DDC Serial Clock (SCL) Line |
++------------+-----------------------------+
+| 16         | DDC Serial Data (SDA) Line  |
++------------+-----------------------------+
+| 17         | DDC Ground (+5V return)     |
++------------+-----------------------------+
+| 18         | DDC Power (+5V)             |
++------------+-----------------------------+
+
+7.3.2             Power Requirements
+                  HDMI v2.0b may provide additional requirements and/or details regarding DDC power-related
+                  voltage and current limits.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 36 of 44
+
+---------------------------------------------------------------------------------- PDF page 37 of 44
+
+7.4               DisplayPort
+                  Information about DisplayPort is provided for convenience only. In the event of a conflict, see the
+                  latest version of DP Standard for normative requirements.
+                  The DisplayPort interface standard provides support for the E-DDC protocol, but does not
+                  implement the E-DDC electrical interface that is based on the I2C bus. Instead, DisplayPort uses
+                  its auxiliary sideband channel (AUX CH) to carry E-DDC commands and data. This mapping of
+                  I2C bus transactions to and from the DP AUX CH is transparent and requires no additional action
+                  by native I2C devices that may be present in the host or display.
+                  Figure 7-2, taken from DP Standard, shows a logical block diagram of the AUX CH portion
+                  of a DP link between a desktop and display.
+
+                                  Desktop                                        Desktop Display
+                            ( DP Source Device )                                ( DP Sink Device )
+
+                                   DPTX                     AUX CH                 DPRX
+                             (AUX CH Requester/                               (AUX CH Replier/
+                                 I2C Slave)              DisplayPort             I2C Master
+                                                            Cable
+                                           I2C Bus                                       I2C Bus
+
+                                       GPU                                            EDID
+                                  (I 2C Master)                                   (I 2C Slave)
+
+Desktop (DP Source Device)                      Desktop Display (DP Sink Device)
+
+GPU (I2C Master)                                EDID (I2C Slave)
+      |                                               |
+    I2C Bus                                         I2C Bus
+      |                                               |
+DPTX (AUX CH Requester, I2C Slave) <-----> DPRX (AUX CH Replier, I2C Master)
+                              AUX CH over DisplayPort cable
+
+Figure 7-2: DisplayPort Mapping of I2C to Auxiliary Channel
+
+                  In the desktop, an I2C bus associated with the Graphic Processing Unit (GPU) connects to the
+                  DP transmitter (DPTX). The DPTX acts as an I2C slave, but also maps the I2C command and
+                  data structure on the AUX CH.
+                  In the DP receiver (DPRX), the AUX CH maps the command and data structure back to I2C format
+                  and acts as a master for the local I2C slave device.
+                  In this example, the GPU (I2C master) and EDID (I2C slave) have no way of knowing that they are
+                  not directly communicating with one another, and that E-DDC transactions are being carried over
+                  the DP AUX CH.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 37 of 44
+
+---------------------------------------------------------------------------------- PDF page 38 of 44
+
+8 E-DDC System and Display
+  Considerations
+8.1               Interoperability
+                  There are two scenarios in which the display and host system can support different versions
+                  of DDC Standard or E-DDC Standard. This raises issues of compatibility and interoperability
+                  between versions, which are discussed in the sections that follow.
+
+8.1.1             DDC Host System Connected to an E-DDC Display
+                  The first scenario of potential concern is that of a DDC-compliant host connected to a display
+                  that supports E-DDC Standard. This situation is addressed by the full backward-compatibility
+                  of E-DDC Standard.
+                  A unique situation can potentially occur in which a DDC graphics sub-system uses a driver
+                  (software or firmware) to utilize the enhanced features of E-DDC. In this situation, it is possible
+                  that a system reset can be initiated while the driver is performing an E-EDID (and/or DisplayID)
+                  operation in which the segment pointer register has been set to point to a segment other than
+                  Segment 0.
+                  If the E-EDID (and/or DisplayID) operation has not completed by the time that the host resets, the
+                  segment pointer register will not be reset and the graphics controller BIOS would then be unable
+                  to recognize the display. To address this issue, E-DDC Standard requires that the segment pointer
+                  register shall be reset to 00h when a NACK or STOP condition is received.
+
+8.1.2             E-DDC Host System Connected to a DDC Display
+                  The second scenario is one in which the graphics controller supports E-EDID Standard (and/or
+                  DisplayID Standard), and the monitor is DDC-compliant only.
+                  In this case, the system issues the START condition and the DDC address byte for the E-EDID
+                  command for the segment pointer register at 60h; however, the display will not respond to this
+                  address – in effect, the display issues a NACK.
+                  Because NACK is a valid response, the host will continue by writing the segment pointer.
+                  Note:       Because the host cannot assume that there are any segments other than Segment 0,
+                              the segment pointer register must be set for Segment 0 to read EDID and/or DisplayID.
+
+                  The display will once again not respond, in effect issuing a NACK. Also here, the NACK is a valid
+                  response and the host will continue with the read process.
+                  The remainder of the process is identical to a DDC EDID (and/or DisplayID) read operation and the
+                  display will respond with its EDID (and/or DisplayID).
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 38 of 44
+
+---------------------------------------------------------------------------------- PDF page 39 of 44
+
+9 E-DDC Compliance
+                  Compliance with this Standard requires that all requirements specified in Section 1.1 through
+                  Section 8 are met.
+
+9.1               Older Designs
+                  Older DDC displays and graphics sub-system designs will generally comply with DDC Standard
+                  v1.0, 2.0, or 3.0 only, and not support the new features added in E-DDC Standard.
+                  Designs based on the DDC1 protocol are not compliant with E-DDC Standard. DDC1 is no longer
+                  supported by VESA and should not be used for new designs.
+
+9.2               New Display Designs
+                  New DDC monitor designs should comply with E-DDC Standard, including the ability for
+                  a host to read EDID and DisplayID structures when the display is powered off to enable plug
+                  and play operation.
+                  Note:       Displays are not required to implement the segment pointer if all data can be accessed
+                              in Segment 0.
+
+9.3               New Host Sub-system Designs
+                  New DDC host designs should comply with E-DDC Standard.
+                  Note:       Designs compliant with DDC Standard v3.0 or earlier may not be able to access all data
+                              within an E-DDC display.
+
+9.4               I2C Bus
+                  Correct I2C operation in VGA, DVI, HDMI, etc., interfaces should be verified using commercial
+                  serial bus test equipment from a reputable manufacturer.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 39 of 44
+
+---------------------------------------------------------------------------------- PDF page 40 of 44
+
+9.5     E-DDC Unique Features
+        Section 9.5.1 through Section 9.5.3 outline compliance procedures for the unique
+        E-DDC Standard features.
+
+9.5.1   Segment Pointer
+        Correct operation of the segment pointer register at address 60h has several test stages; compliance
+        requires that all test stages are successfully completed.
+
+                               Table 9-1: Segment Pointer Tests
+
++-----------------------------------------------+-------------------------------------------------------------------------------+
+| Test                                          | Requirement                                                                   |
++===============================================+===============================================================================+
+| Value written to the segment pointer register | Ensure that the correct area of EDID and/or DisplayID memory space is         |
+|                                               | accessed when different values are written to the segment pointer register.   |
++-----------------------------------------------+-------------------------------------------------------------------------------+
+| Segment pointer register reset (normal)       | Verify that the segment pointer register is reset to 00h at the end of each   |
+|                                               | command (normal operation).                                                   |
++-----------------------------------------------+-------------------------------------------------------------------------------+
+| Segment pointer register reset                | Verify that the segment pointer register is reset to 00h on receipt of a NACK |
+| (NACK and STOP conditions)                    | or STOP condition (see Section 2.2.5).                                        |
++-----------------------------------------------+-------------------------------------------------------------------------------+
+| Write to address 60h when the segment         | Verify that the first 256 bytes of EDID and/or DisplayID memory space can     |
+| pointer register does not exist               | be read following an attempt to write to a non-existent segment pointer       |
+|                                               | register (see Section 2.2.5).                                                 |
++-----------------------------------------------+-------------------------------------------------------------------------------+
+
+9.5.2   Power Pin
+
+                    Table 9-2: Power Pin Tests
+
++------------------------+----------------------------------------------------------------------------+
+| Test                   | Requirement                                                                |
++========================+============================================================================+
+| +5V available          | Verify that the +5-V supply is available.                                  |
+|                        | See Section 7.1.3 for VGA interface requirements. See appropriate c for    |
+|                        | requirements on other interfaces.                                          |
++------------------------+----------------------------------------------------------------------------+
+| Overcurrent protection | Verify that overcurrent protection on the +5-V line operates as specified. |
+|                        | See Section 7.1.3 for VGA interface requirements. See appropriate          |
+|                        | standard/specification for requirements on other interfaces.               |
++------------------------+----------------------------------------------------------------------------+
+
+9.5.3   EDID/DisplayID Available with Display Powered Off
+
+             Table 9-3: EDID and/or DisplayID Read with No Display Power
+
++-----------------------------------------+----------------------------------------------------------+
+| Test                                    | Requirement                                              |
++=========================================+==========================================================+
+| Read EDID and/or DisplayID with display | Verify that EDID and/or DisplayID can be read correctly. |
+| in powered-off state.[a]                |                                                          |
++-----------------------------------------+----------------------------------------------------------+
+
+a. In the case of hybrid devices using fiberoptic and/or wireless communication for part of an interface, it may not
+   be possible to read EDID and/or DisplayID with the display powered off.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 40 of 44
+
+---------------------------------------------------------------------------------- PDF page 41 of 44
+
+9.6               Coexistence of E-DDC, DDC/CI, and HDCP
+                  Care must be taken if E-DDC is used to implement multiple features. For example, E-DDC
+                  may be used for reading the EDID, display control (see DDC/CI Standard and MCCS Standard),
+                  and key exchange in an HDCP system.
+                  HDCP has a number of maximum response times for communication. If these maximum response
+                  times are exceeded, communication will be interrupted (see HDCP Specification r1.2 or higher).
+                  Caution:        E-DDC implementers shall ensure that they are compliant with the appropriate
+                                  Standards and, in particular, that I2C bus control is released whenever possible.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 41 of 44
+
+---------------------------------------------------------------------------------- PDF page 42 of 44
+
+A Frequently Asked Questions
+  (Informative)
+
+     Table A-1: Frequently Asked Questions about E-DDC and the VGA Interface
+
++-----------------------------------------------+-----------------------------------------------------------+-----------------+
+| Question                                      | Answer                                                    | See Also        |
++===============================================+===========================================================+=================+
+| Why is +5V on VGA connector pin 9             | This allows for EDID and/or DisplayID to be               | Section 7.1.3   |
+| mandatory for hosts and/or graphic cards?     | available to the host, even if the user has not powered   |                 |
+|                                               | on the display (i.e., it enables display plug and play by |                 |
+|                                               | making it independent of the host and display             |                 |
+|                                               | power-on sequence).                                       |                 |
+|                                               | It has become common for system management                |                 |
+|                                               | software to interrogate peripheral devices for product    |                 |
+|                                               | type and serial number as a form of asset                 |                 |
+|                                               | management. This is usually scheduled for nighttime;      |                 |
+|                                               | however, if the display is powered off, data cannot be    |                 |
+|                                               | collected. Providing +5V allows the display’s DDC         |                 |
+|                                               | circuit to remain active even when the display itself     |                 |
+|                                               | is powered off.                                           |                 |
++-----------------------------------------------+-----------------------------------------------------------+-----------------+
+| Is +5-V output mandatory for                  | To claim compliance with DDC Standard v2.0                | Section 7.1.3.1 |
+| portable computers?                           | and higher, portable computers must provide the           |                 |
+|                                               | +5-V output.                                              |                 |
++-----------------------------------------------+-----------------------------------------------------------+-----------------+
+| Is +5V from the host required to be           | No, +5V must be provided whenever the host video          | Section 7.1.3.1 |
+| continuously active?                          | port is active, –or– when the host is attempting to read  |                 |
+|                                               | the monitor’s EDID data.                                  |                 |
+|                                               | To conserve battery power, hosts running on battery       |                 |
+|                                               | power may disable the +5-V output when the host           |                 |
+|                                               | video port is inactive.                                   |                 |
++-----------------------------------------------+-----------------------------------------------------------+-----------------+
+| Will the +5-V supply continue to be required? | As noted in Section 7.1.3, there is currently a           | Section 7.1.3   |
+|                                               | requirement for the host device to supply +5V ±5% to      |                 |
+|                                               | the display to ensure that the EDID data can be read,     |                 |
+|                                               | regardless of whether the display is powered on or off.   |                 |
++-----------------------------------------------+-----------------------------------------------------------+-----------------+
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 42 of 44
+
+---------------------------------------------------------------------------------- PDF page 43 of 44
+
+Table A-1: Frequently Asked Questions about E-DDC and the VGA Interface (Continued)
+
++------------------------------------+---------------------------------------------------------+----------------------+
+| Question                           | Answer                                                  | See Also             |
++====================================+=========================================================+======================+
+| Is clock stretching required?      | Yes, E-DDC Standard compliance requires that I²C        | Section 2.2.1        |
+|                                    | Bus r6 requirements be fully met.                       |                      |
++------------------------------------+---------------------------------------------------------+----------------------+
+| What are the intended uses for the | The +5-V output is needed as a power source for a       | Section 7.1.3[a][b]  |
+| +5-V output?                       | display’s DDC and EDID circuits when the host is        |                      |
+|                                    | attempting to read the monitor’s EDID data and the      |                      |
+|                                    | display’s own local power supply is not powered on.     |                      |
+|                                    | This capability is especially important when a host     |                      |
+|                                    | is initially booting up –or– when a mobile host user    |                      |
+|                                    | enables the external video port, so that the host can   |                      |
+|                                    | properly detect the type of display attached.           |                      |
+|                                    | This is the main use of +5V defined in                  |                      |
+|                                    | E-DDC Standard. (A display’s DDC and EDID               |                      |
+|                                    | circuits should always be powered from the display’s    |                      |
+|                                    | own local power supply whenever it is available.)       |                      |
+|                                    | E-DDC Standard does not directly define or constrain    |                      |
+|                                    | other possible uses for the +5-V output, provided       |                      |
+|                                    | that the load limits specified in Section 7.1.3 are     |                      |
+|                                    | not exceeded.                                           |                      |
+|                                    | For example, when the display is powered on, +5-V       |                      |
+|                                    | output may be used as a logic signal to control display |                      |
+|                                    | power states (i.e., the +5-V output is signaling to the |                      |
+|                                    | display whether the host video port is active, so that  |                      |
+|                                    | the display can decide when to go into a reduced        |                      |
+|                                    | power mode. This is the reason why the +5-V output      |                      |
+|                                    | must be continuously provided whenever the host         |                      |
+|                                    | video port is active.) Because the host might be a      |                      |
+|                                    | portable device running on battery power, the total     |                      |
+|                                    | load on the +5V from the host must be limited to a      |                      |
+|                                    | maximum of 1mA when the display has local power.        |                      |
++------------------------------------+---------------------------------------------------------+----------------------+
+
+a. Check DP Standard for similar guidance.
+b. Check DVI r1.0 and HDMI Specification for similar guidance for those interfaces.
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 43 of 44
+
+---------------------------------------------------------------------------------- PDF page 44 of 44
+
+B Main Contributor History
+  (Previous Versions)
+
+         Table B-1: Main Contributor History (Previous Versions)
+
++-----------------------------+--------------------+-----------------------+----------+
+| Company                     | Name               | Contribution          | Version  |
++=============================+====================+=======================+==========+
+| AMD                         | Syed Athar Hussain | Technical Content     | 1.2      |
++-----------------------------+--------------------+-----------------------+----------+
+| ATI Technologies, Inc.      | Syed Athar Hussain | Technical Content     | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+| Chrontel, Inc.              | Chi Tai Hong       | Technical Content     | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+| Dell                        | Joe Goodart        | Technical Content     | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+| EnTech Taiwan               | Ashley Saldanha    | Task Group Chair      | 1.2      |
++-----------------------------+--------------------+-----------------------+----------+
+| Genesis Microchip           | Graham Loveridge   | Technical Content     | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+|                             | Jim Webb           | Technical Content     | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+| HP, Inc.                    | Bob Myers          | Technical Content     | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+| Ian Miller Consultancy      | Ian Miller         | Document Editor       | 1.2      |
++-----------------------------+--------------------+-----------------------+----------+
+| Intel Corporation           | David Johnson      | Technical Content     | 1.0      |
++-----------------------------+--------------------+-----------------------+----------+
+|                             | Chandra Kondura    | Technical Content     | 1.2      |
++-----------------------------+--------------------+-----------------------+----------+
+|                             | Matt Sottek        | Technical Content     | 1.2      |
++-----------------------------+--------------------+-----------------------+----------+
+| Kontron                     | Christian Hofmann  | Technical Content     | 1.2      |
++-----------------------------+--------------------+-----------------------+----------+
+| Microchip Technology        | Nathan John        | Technical Content     | 1.0      |
++-----------------------------+--------------------+-----------------------+----------+
+|                             | Rick Stoneking     | Technical Content     | 1.0      |
++-----------------------------+--------------------+-----------------------+----------+
+| NEC Corporation             | Jack Hosek         | Technical Content     | 1.0      |
++-----------------------------+--------------------+-----------------------+----------+
+| Nokia                       | Anders Frisk       | Technical Content     | 1.0      |
++-----------------------------+--------------------+-----------------------+----------+
+| Samsung Information Systems | Ian Miller         | Workgroup Leader      | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+| Tech Source                 | Joe Lamm           | Technical Content     | 1.1      |
++-----------------------------+--------------------+-----------------------+----------+
+| Toshiba Corporation         | John Matsumoto     | Technical Content     | 1.0      |
++-----------------------------+--------------------+-----------------------+----------+
+| ViewSonic                   | Alain d’Hautecourt | Technical Content     | 1.1, 1.2 |
++-----------------------------+--------------------+-----------------------+----------+
+| Xponent                     | Jim Webb           | Task Group Vice-chair | 1.2      |
++-----------------------------+--------------------+-----------------------+----------+
+
+VESA Enhanced Display Data Channel (E-DDC) Standard                                      Version 1.3
+Copyright © 1999 – 2017 Video Electronics Standards Association. All rights reserved.  Page 44 of 44

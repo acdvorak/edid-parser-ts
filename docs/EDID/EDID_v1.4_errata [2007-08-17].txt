@@ -1,0 +1,139 @@
+------------------------------------------------------------------------------------ PDF page 1 of 4
+
+                                                                                       E-EDID Errata
+
+39899 Balentine Drive, Suite 125                                                 Phone: 510 651 5122
+Newark, CA 94560                                                                   Fax: 510 651 5127
+
+                                VESA Enhanced Extended Display
+                                  Identification Data Standard
+
+                            E-EDID Standard Release A, Revision 2
+                                          Errata
+                                               August 17, 2007
+
+Purpose
+This document provides updated information relevant to the VESA E-EDID standard. It contains the
+following sections:
+
+    •   Clarification & known errors in the E-EDID standard Release A, Revision 2
+    •   Other comments / guidance
+
+E-EDID Rel. A, Rev. 2 Errata
+©Copyright 1994 - 2007 Video Electronics Standards Association                           Page 1 of 4
+
+------------------------------------------------------------------------------------ PDF page 2 of 4
+
+Preface
+
+Intellectual Property
+Copyright © 1994 - 2007, Video Electronics Standards Association. All rights reserved.
+
+While every precaution has been taken in the preparation of this document, the Video Electronics Standards
+Association and its contributors assume no responsibility for errors or omissions, and make no warranties,
+expressed or implied, of functionality or suitability for any purpose.
+
+Trademarks
+All trademarks used within this document are the property of their respective owners. VESA is a registered
+trademark of the Video Electronics Standards Association.
+
+Patents
+VESA draws attention to the fact that it is claimed that compliance with this specification may involve the use
+of a patent or other intellectual property right (collectively, “IPR”) concerning the XXXX protocol. VESA
+takes no position concerning the evidence, validity, and scope of this IPR.
+Attention is drawn to the possibility that some of the elements of this VESA Specification may be the subject
+of IPR other than those identified above. VESA must not be held responsible for identifying any or all such
+IPR, and has made no inquiry into the possible existence of any such IPR.
+THIS SPECIFICATION IS BEING OFFERED WITHOUT ANY WARRANTY WHATSOEVER, AND IN
+PARTICULAR, ANY WARRANTY OF NON-INFRINGEMENT IS EXPRESSLY DISCLAIMED. ANY
+IMPLEMENTATION OF THIS SPECIFICATION MUST BE MADE ENTIRELY AT THE
+IMPLEMENTER’S OWN RISK, AND NEITHER VESA, NOR ANY OF ITS MEMBERS OR SUBMITTERS,
+MUST HAVE ANY LIABILITY WHATSOEVER TO ANY IMPLEMENTER OR THIRD PARTY FOR
+ANY DAMAGES OF ANY NATURE WHATSOEVER DIRECTLY OR INDIRECTLY ARISING FROM
+THE IMPLEMENTATION OF THIS SPECIFICATION.
+
+Support
+Clarifications and application notes to support the E-EDID standard may be written. To obtain the latest
+standard and any support documentation, contact VESA.
+
+All comments or reported errors should be submitted in writing to VESA using one of the following methods.
+
+•   Fax :       510 651 5127, direct this note to Technical Support at VESA
+
+•   e-mail      support@vesa.org
+
+•   mail to     Technical Support
+                Video Electronics Standards Association
+                39899 Balentine Drive, Suite 125
+                Newark, CA 94560
+
+E-EDID Rel. A, Rev. 2 Errata
+©Copyright 1994 - 2007 Video Electronics Standards Association                           Page 2 of 4
+
+------------------------------------------------------------------------------------ PDF page 3 of 4
+
+Acknowledgments
+This document would not have been possible without the efforts of the VESA Display Systems Committee’s
+EDID Task Group. In particular, the following individuals and their companies have contributed significant
+time and knowledge.
+
+Syed Athar Hussain                        AMD                                  Editor
+Joe Goodart                               Dell
+James R. Webb                             DisplayLabs
+Nick Willow                              Intel
+Ian Miller                                Member Emeritus
+Robert Blanchard                          Sony
+Alain d’Hautecourt                        ViewSonic                            Task Group Chair
+
+E-EDID Rel. A, Rev. 2 Errata
+©Copyright 1994 - 2007 Video Electronics Standards Association                           Page 3 of 4
+
+------------------------------------------------------------------------------------ PDF page 4 of 4
+
+1 Clarification & Known Errors in the E-EDID standard
+Note that section(s) in bold print are those which differ from the current E-EDID standard.
+Double asterisks mark bold text in the quotations below.
+
+1.1      MODE SUPPORT VALIDATION WITH MONITOR RANGE LIMIT
+
+In the E-EDID Standard (Release A, Revision 2), there is some discrepancy around how range limit
+information is to be used with respect to validation of video timing modes explicitly reported in EDID. Notes
+2 and 7 (following Table 3.26) have caused some confusion concerning the relationship between video timing
+modes explicitly reported in EDID and the range limits. The following changes are recommended to be
+included in the next revision of the VESA E-EDID Standard.
+
+Current text reads:
+
+      “2. Any timing outside these limits may cause the display to enter a self-protection mode (out of range
+         error) or may cause damage to the display. The host shall always verify that an intended timing falls
+         within these limits before the timing is applied --- assumes that the Display Range Limits are
+         defined.”
+
+Change text to read:
+
+      “2. Any timing outside these limits may cause the display to enter a self-protection mode (out of range
+         error) or may cause damage to the display. The host shall always verify that an intended timing falls
+         within these limits before the timing is applied --- assumes that the Display Range Limits are defined.
+         **There are displays that support DMTs outside of the range limits. In this case, display range
+         limits verification is not required.** ”
+
+And current text reads:
+
+      “7. All video timing modes (listed in BASE EDID or timing extensions) shall be supported by the display
+         and the frequencies for the listed video timing modes shall fall within the minimum and maximum
+         horizontal and vertical frequency range limits.”
+
+Change text to read:
+
+      **“7. All Video Timing Modes explicitly listed in BASE EDID or extension blocks must be supported
+         by the display. For a continuous frequency display (for example, a display that supports the
+         GTF or CVT standard), a connected video source must generate timings that fall within the
+         minimum and maximum horizontal and vertical frequency range limits and must not exceed
+         the maximum pixel clock. The exception is sources that generate explicitly listed Timing Modes
+         that fall outside indicated range limits.”**
+
+2 Other Comments/guidance
+No comments/guidance
+
+E-EDID Rel. A, Rev. 2 Errata
+©Copyright 1994 - 2007 Video Electronics Standards Association                           Page 4 of 4
