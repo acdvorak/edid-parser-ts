@@ -1,5 +1,5 @@
 /**
- * @fileoverview DisplayID 2.1 spec, section X.X: Adaptive Sync Data Blocks
+ * @fileoverview DisplayID 2.1 Adaptive-Sync Data Block
  *
  * @see https://vesa.org/wp-content/uploads/2023/11/VESA-October-2023-Seoul-Workshop-Presentations.pdf
  */
@@ -10,13 +10,7 @@ import type { DisplayIdBlockBase } from './common';
 
 export const DISPLAYID_ADAPTIVE_SYNC_TAG = 0x2b as const;
 
-/**
- * DisplayID 2.1 Adaptive-Sync Data Block (format value 0x2B).
- *
- * Notes:
- * - The block carries 1+ "operation mode" descriptors (N).
- * - Each descriptor payload is M bytes; for Revision 0, M is 5 bytes.
- */
+/** DisplayID 2.1 Adaptive-Sync Data Block (format value 0x2B). */
 export interface AdaptiveSyncBlock extends DisplayIdBlockBase {
   kind: 'adaptive_sync';
 
@@ -26,7 +20,7 @@ export interface AdaptiveSyncBlock extends DisplayIdBlockBase {
   /** Block revision number (Revision 0 is known/defined here). */
   revision: AdaptiveSyncBlockRevision;
 
-  /** Payload bytes per descriptor (M). For Revision 0, this is 5. */
+  /** Bytes after the descriptor's flags byte, including any extra bytes. */
   payloadBytesPerDescriptor: number;
 
   /** Number of operation mode descriptors (N). */
@@ -42,10 +36,7 @@ export enum AdaptiveSyncBlockRevision {
   rev_0 = 0,
 }
 
-/**
- * One Adaptive-Sync "operation mode" descriptor (M bytes).
- * For Revision 0, M = 5 bytes.
- */
+/** Fields in the six-byte base of a revision 0 Adaptive-Sync descriptor. */
 export interface AdaptiveSyncDescriptor {
   /**
    * Whether the range is the native panel range or a non-native (e.g., scaled)
@@ -144,8 +135,7 @@ export enum AdaptiveSyncVTotalModeSupportEnum {
 }
 
 const HEADER_LENGTH = 3;
-const REV0_DESCRIPTOR_PAYLOAD_BYTES = 5;
-const REV0_DESCRIPTOR_LENGTH = REV0_DESCRIPTOR_PAYLOAD_BYTES + 1;
+const REV0_DESCRIPTOR_LENGTH = 6;
 
 function parseAdaptiveSyncDescriptor(
   descriptor: Uint8Array,
@@ -209,17 +199,10 @@ export function parseAdaptiveSyncBlock(bytes: Uint8Array): AdaptiveSyncBlock {
     );
   }
 
-  const payloadBytesPerDescriptorCode = (revAndOther >> 4) & 0b111;
-  const payloadBytesPerDescriptor = 5 + payloadBytesPerDescriptorCode;
+  // Bits 6:4 count the extra bytes after each descriptor's six-byte base.
+  const descriptorLength =
+    REV0_DESCRIPTOR_LENGTH + ((revAndOther & 0x70) >>> 4);
   const payloadLengthBytes = bytes[2]!;
-
-  if (payloadBytesPerDescriptor !== REV0_DESCRIPTOR_PAYLOAD_BYTES) {
-    throw new Error(
-      `Adaptive-Sync rev 0 requires payloadBytesPerDescriptor=${REV0_DESCRIPTOR_PAYLOAD_BYTES}, got ${payloadBytesPerDescriptor}`,
-    );
-  }
-
-  const descriptorLength = payloadBytesPerDescriptor + 1;
 
   if (payloadLengthBytes < descriptorLength) {
     throw new Error(
@@ -250,17 +233,12 @@ export function parseAdaptiveSyncBlock(bytes: Uint8Array): AdaptiveSyncBlock {
   }
 
   const descriptors: AdaptiveSyncDescriptor[] = [];
-
-  for (let i = 0; i < descriptorCount; i += 1) {
-    const offset = HEADER_LENGTH + i * descriptorLength;
-    const descriptor = bytes.slice(offset, offset + descriptorLength);
-
-    if (descriptor.length !== REV0_DESCRIPTOR_LENGTH) {
-      throw new RangeError(
-        `Adaptive-Sync descriptor ${i} truncated: expected ${REV0_DESCRIPTOR_LENGTH} bytes, got ${descriptor.length}`,
-      );
-    }
-
+  for (
+    let offset = HEADER_LENGTH;
+    offset < expectedLength;
+    offset += descriptorLength
+  ) {
+    const descriptor = bytes.subarray(offset, offset + REV0_DESCRIPTOR_LENGTH);
     descriptors.push(parseAdaptiveSyncDescriptor(descriptor));
   }
 
@@ -269,7 +247,7 @@ export function parseAdaptiveSyncBlock(bytes: Uint8Array): AdaptiveSyncBlock {
     tag: DISPLAYID_ADAPTIVE_SYNC_TAG,
     revision: AdaptiveSyncBlockRevision.rev_0,
     bytes,
-    payloadBytesPerDescriptor,
+    payloadBytesPerDescriptor: descriptorLength - 1,
     descriptorCount,
     descriptors,
   };

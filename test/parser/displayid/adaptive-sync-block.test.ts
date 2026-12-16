@@ -88,4 +88,19 @@ describe('parseAdaptiveSyncBlock', () => {
 
     expect(() => parseAdaptiveSyncBlock(bytes)).toThrow(/truncated/i);
   });
+
+  it.each([
+    { declared: 6, actual: 6, error: /at least one descriptor/ },
+    { declared: 13, actual: 13, error: /not divisible by descriptor length 7/ },
+    { declared: 14, actual: 13, error: /truncated/ },
+    { declared: 14, actual: 15, error: /trailing bytes/ },
+  ])(
+    'rejects $declared declared bytes and $actual actual bytes for seven-byte descriptors',
+    ({ declared, actual, error }) => {
+      const bytes = new Uint8Array(3 + actual);
+      bytes.set([DISPLAYID_ADAPTIVE_SYNC_TAG, 0x10, declared]);
+
+      expect(() => parseAdaptiveSyncBlock(bytes)).toThrow(error);
+    },
+  );
 });

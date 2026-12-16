@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { parseEdid } from '#src/index';
 import {
+  DISPLAYID_ADAPTIVE_SYNC_TAG,
   DISPLAYID_DISPLAY_PARAMS_TAG,
   DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
   DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
@@ -17,6 +18,7 @@ import {
   BOE_CQ_NE173QHM_NZ1_BYTES, // DisplayID 1.3
   BOE_NJ_NE160QDM_NYC_BYTES, // DisplayID 1.2
   LG_31MU97_BYTES, // DisplayID 1.1
+  loadEdidDump,
   SAMSUNG_ODYSSEY_G75F_BYTES, // DisplayID 2.0
 } from '#test/edid-test-data';
 
@@ -181,6 +183,53 @@ describe('DisplayID integration', () => {
       { refreshRateHz: 60, supportsVideoOptimizedRefreshRate: false },
       { refreshRateHz: 60, supportsVideoOptimizedRefreshRate: true },
     ]);
+  });
+
+  it.each([1, 7])(
+    'reports both Adaptive-Sync ranges with %i extra bytes per descriptor',
+    (extraByteCount) => {
+      const extraBytes = new Uint8Array(extraByteCount).fill(0xa5);
+      const first = [0x05, 1, 48, 143, 0, 2, ...extraBytes];
+      const second = [0x04, 3, 40, 43, 1, 4, ...extraBytes];
+      const parsed = parseEdid(
+        makeDisplayIdEdid(0x21, [
+          DISPLAYID_ADAPTIVE_SYNC_TAG,
+          extraByteCount << 4,
+          first.length + second.length,
+          ...first,
+          ...second,
+        ]),
+      );
+
+      expect(parsed.warnings).toEqual([]);
+      expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+        {
+          kind: 'adaptive_sync',
+          descriptorCount: 2,
+          payloadBytesPerDescriptor: 5 + extraByteCount,
+          descriptors: [
+            { minRefreshRateHz: 48, maxRefreshRateHz: 144 },
+            { minRefreshRateHz: 40, maxRefreshRateHz: 300 },
+          ],
+        },
+      ]);
+      expect(parsed.featureSupport).toMatchObject({
+        supportsVRR: true,
+        minVrrHz: 40,
+        maxVrrHz: 300,
+      });
+    },
+  );
+
+  it('recovers the Adaptive-Sync range from a captured 12-byte BOE descriptor', async () => {
+    const parsed = await loadEdidDump(
+      'submodules/linuxhw-edid/Digital/BOE/BOE0D09/5EC0EBD66EA2',
+    );
+
+    expect(parsed.displayIdInfo.adaptiveSync).toEqual({
+      minRefreshRatesHz: [30],
+      maxRefreshRatesHz: [120],
+    });
   });
 
   it.each([
