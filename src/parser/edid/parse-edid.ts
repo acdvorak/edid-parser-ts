@@ -1282,7 +1282,7 @@ function parseDisplayIdExtension(
   const extTag = reader.u8OrZero(0);
   const revision = reader.u8OrZero(1);
   const payloadLength = reader.u8OrZero(2);
-  const dtdStart =
+  const sectionChecksumOffset =
     DISPLAYID_DATA_BLOCKS_OFFSET +
     Math.min(MAX_DISPLAYID_PAYLOAD_LENGTH, payloadLength);
 
@@ -1290,7 +1290,7 @@ function parseDisplayIdExtension(
     blockNumber: extIndex + 1,
     tag: extTag,
     revision,
-    dtdStart,
+    dtdStart: sectionChecksumOffset,
     numDtds: 0,
     supportsUnderscan: false,
     supportsBasicAudio: false,
@@ -1343,6 +1343,22 @@ function parseDisplayIdExtension(
   extBlock.numDtds = parsedData.timingDescriptors.length;
   if (parsedData.ctaDataBlocks.length > 0) {
     extBlock.dataBlockCollection = parsedData.ctaDataBlocks;
+  }
+
+  if (payloadLength <= MAX_DISPLAYID_PAYLOAD_LENGTH) {
+    // The section starts at the revision byte, after the EDID extension tag.
+    const sectionSum = extBlock.bytes
+      .subarray(1, sectionChecksumOffset + 1)
+      .reduce((sum, byte) => sum + byte, 0);
+    if ((sectionSum & 0xff) !== 0) {
+      warn(
+        ctx.warnings,
+        'checksum_failed',
+        'DisplayID section checksum failed.',
+        reader.blockIndex,
+        sectionChecksumOffset,
+      );
+    }
   }
 
   const extChecksum = reader.u8(127);

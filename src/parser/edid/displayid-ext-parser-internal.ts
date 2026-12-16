@@ -201,6 +201,16 @@ export function parseDisplayIdDataBlocks(
         }
       } else if (displayId.isDynamicVideoTimingsBlock(tag)) {
         parsedDataBlock = displayId.parseDynamicVideoTimingsBlock(bytes);
+        for (const message of parsedDataBlock.warnings) {
+          warn(
+            warnings,
+            'parse_error',
+            message,
+            reader.blockIndex,
+            dataBlockOffset,
+            { tag, revision, blockLength },
+          );
+        }
       } else if (displayId.isProductIdBlock(tag, version)) {
         parsedDataBlock = displayId.parseProductIdBlock(bytes);
       }

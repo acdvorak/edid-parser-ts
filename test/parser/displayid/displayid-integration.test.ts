@@ -313,6 +313,48 @@ describe('DisplayID integration', () => {
     },
   );
 
+  it('includes dynamic timing decoder warnings with their block location', () => {
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x20, [
+        DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
+        0x08, // Revision 0 with a reserved header bit set.
+        9,
+        0x0f,
+        0x27,
+        0x00,
+        0x7f,
+        0x4f,
+        0x12,
+        48,
+        144,
+        0x84, // Seamless operation with a reserved flags bit set.
+      ]),
+    );
+
+    const messages: unknown[] = [
+      expect.stringContaining('reserved bits 7:3'),
+      expect.stringContaining('reserved flags bits 6:0'),
+    ];
+    expect(parsed.extensions[0]?.displayId?.dataBlocks[0]).toMatchObject({
+      kind: 'dynamic_video_timing_range_limits',
+      warnings: messages,
+    });
+    expect(parsed.warnings).toMatchObject(
+      messages.map((message) => ({
+        code: 'parse_error',
+        message,
+        blockIndex: 1,
+        offset: 5,
+        detail: { tag: DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG, revision: 0 },
+      })),
+    );
+    expect(parsed.featureSupport).toMatchObject({
+      supportsVRR: true,
+      minVrrHz: 48,
+      maxVrrHz: 144,
+    });
+  });
+
   it('decodes the zero product type of a DisplayID 1.x continuation', () => {
     const base = BOE_CQ_NE173QHM_NZ1_BYTES.slice(0, 128);
     base[126] = 2;
@@ -728,6 +770,23 @@ describe('DisplayID integration', () => {
     ]);
     expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
       { kind: 'type_1_detailed_timing' },
+    ]);
+  });
+
+  it('warns about an invalid DisplayID section checksum with a valid EDID extension checksum', () => {
+    const bytes = makeDisplayIdEdid(0x13, type1Timing);
+    const checksumOffset = 5 + type1Timing.length;
+    bytes[128 + checksumOffset] = bytes[128 + checksumOffset]! ^ 1;
+    bytes[255] = checksum(bytes.subarray(128, 255));
+
+    const parsed = parseEdid(bytes);
+
+    expect(parsed.extensions[0]).toMatchObject({
+      isChecksumValid: true,
+      numDtds: 1,
+    });
+    expect(parsed.warnings).toMatchObject([
+      { code: 'checksum_failed', blockIndex: 1, offset: checksumOffset },
     ]);
   });
 
