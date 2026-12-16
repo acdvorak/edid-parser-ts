@@ -143,7 +143,7 @@ export interface LuminanceField {
   isNegativeZeroNoData: boolean;
   isReservedNegative: boolean;
 
-  /* decoded cd/m^2 (null if no-data or reserved-negative) */
+  /* decoded cd/m^2 (null when absent or invalid) */
   cdM2: number | null;
 }
 
@@ -224,10 +224,8 @@ function parseLuminanceField(bytes: Uint8Array, off: number): LuminanceField {
   const isNegative = (rawU16 & 0x8000) !== 0;
   const isReservedNegative = isNegative && !isNegativeZeroNoData;
 
-  let cdM2: number | null = null;
-  if (!isNegativeZeroNoData && !isReservedNegative) {
-    cdM2 = halfToNumber(rawU16);
-  }
+  const decoded = halfToNumber(rawU16);
+  const cdM2 = !isNegative && Number.isFinite(decoded) ? decoded : null;
 
   return { rawU16, isNegativeZeroNoData, isReservedNegative, cdM2 };
 }

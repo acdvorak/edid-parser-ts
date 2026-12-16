@@ -6,13 +6,18 @@
 import type * as DisplayId from '#src/parser/displayid/index';
 import * as displayId from '#src/parser/displayid/index';
 
+import { parseHDRStaticMetadataDataBlock } from './cta-861-ext-parser-internal';
 import type { AnyCta861DataBlock } from './cta-861-ext-types';
 import type {
   DisplayIdPrimaryUseCaseMap,
   DisplayIdProductTypeMap,
 } from './displayid-ext-types';
 import type { DisplayIdVersion, ParsedEdidWarning } from './edid-common-types';
-import { type BlockReader, warn } from './edid-parser-utils-internal';
+import {
+  type BlockReader,
+  EXTENDED_DATA_BLOCK_TYPE,
+  warn,
+} from './edid-parser-utils-internal';
 
 export const DISPLAYID_DATA_BLOCKS_OFFSET = 5;
 export const MAX_DISPLAYID_PAYLOAD_LENGTH = 121;
@@ -151,13 +156,49 @@ export function parseDisplayIdDataBlocks(
         parsedDataBlock = displayId.parseColorCharacteristicsBlock(bytes);
       } else if (displayId.isCta861DisplayIdBlock(tag)) {
         parsedDataBlock = displayId.parseCta861DisplayIdBlock(bytes);
-        ctaDataBlocks.push(...parsedDataBlock.ctaBlocks);
+        for (const child of parsedDataBlock.ctaBlocks) {
+          if (
+            child.tag.value ===
+              displayId.Cta861DisplayIdChildBlockTagCodeEnum.tag_7 &&
+            child.descriptors[0] ===
+              EXTENDED_DATA_BLOCK_TYPE.HDR_STATIC_METADATA.value
+          ) {
+            // The CTA payload starts one byte after the embedded header.
+            ctaDataBlocks.push(
+              parseHDRStaticMetadataDataBlock(
+                reader,
+                dataBlockOffset + child.byteOffset + 1,
+                child.length,
+              ),
+            );
+          } else {
+            ctaDataBlocks.push(child);
+          }
+        }
       } else if (displayId.isDisplayInterfaceBlock(tag)) {
         parsedDataBlock = displayId.parseDisplayInterfaceBlock(bytes);
       } else if (displayId.isDisplayInterfaceFeaturesBlock(tag)) {
         parsedDataBlock = displayId.parseDisplayInterfaceFeaturesBlock(bytes);
       } else if (displayId.isDisplayParamsBlock(tag)) {
         parsedDataBlock = displayId.parseDisplayParamsBlock(bytes);
+        const luminanceFields = [
+          'nativeMaxLuminanceFullCoverage',
+          'nativeMaxLuminance10PercentRect',
+          'nativeMinLuminance',
+        ] as const;
+        for (const field of luminanceFields) {
+          const luminance = parsedDataBlock[field];
+          if (luminance.cdM2 === null && !luminance.isNegativeZeroNoData) {
+            warn(
+              warnings,
+              'parse_error',
+              'Invalid DisplayID native luminance value.',
+              reader.blockIndex,
+              dataBlockOffset,
+              { field, rawU16: luminance.rawU16 },
+            );
+          }
+        }
       } else if (displayId.isDynamicVideoTimingsBlock(tag)) {
         parsedDataBlock = displayId.parseDynamicVideoTimingsBlock(bytes);
       } else if (displayId.isProductIdBlock(tag, version)) {

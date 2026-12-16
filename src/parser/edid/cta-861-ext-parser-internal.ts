@@ -894,11 +894,14 @@ function parseSpeakerDataBlock(
   return speakerBlock;
 }
 
-function parseHDRStaticMetadataDataBlock(
+export function parseHDRStaticMetadataDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  extendedTagBlock: Cta861ExtendedTagBlock,
+  extendedTagBlock: Cta861ExtendedTagBlock = {
+    tag: DATA_BLOCK_TYPE.EXTENDED_TAG,
+    dataLength: blockLength,
+  },
 ): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.HDR_STATIC_METADATA;
 

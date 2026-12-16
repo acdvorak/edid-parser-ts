@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { parseEdid } from '#src/index';
 import {
   DISPLAYID_ADAPTIVE_SYNC_TAG,
+  DISPLAYID_CTA_861_TAG,
   DISPLAYID_DISPLAY_PARAMS_TAG,
   DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
   DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
@@ -230,6 +231,51 @@ describe('DisplayID integration', () => {
       minRefreshRatesHz: [30],
       maxRefreshRatesHz: [120],
     });
+  });
+
+  it('reports HDR10 and luminance from a captured EDID with embedded CTA metadata', async () => {
+    const parsed = await loadEdidDump(
+      'submodules/linuxhw-edid/Digital/EDO/EDO1420/2601BEF2BAB6',
+    );
+
+    expect(parsed.featureSupport.supportsHDR10).toBe(true);
+    expect(
+      parsed.extensions.flatMap(
+        (extension) => extension.dataBlockCollection ?? [],
+      ),
+    ).toContainEqual(
+      expect.objectContaining({
+        extendedTag: { string: 'HDR STATIC METADATA', value: 6 },
+        desiredContentMaxLuminanceCode: 0x8b,
+        desiredContentMaxFrameAverageLuminanceCdPerM2: 800,
+        desiredContentMinLuminanceCode: 7,
+      }),
+    );
+  });
+
+  it('preserves raw embedded CTA bytes and leaves zero HDR luminance unspecified', () => {
+    const hdr = [0x06, 0x04, 0x01, 0, 0x40, 0xff];
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x20, [DISPLAYID_CTA_861_TAG, 0, 7, 0xe6, ...hdr]),
+      { keepRawBytes: true },
+    );
+    const extension = parsed.extensions[0];
+
+    expect(parsed.warnings).toEqual([]);
+    expect(extension?.displayId?.dataBlocks[0]).toMatchObject({
+      kind: 'cta_861_displayid',
+      ctaBlocks: [{ descriptors: Uint8Array.from(hdr) }],
+    });
+    expect(extension?.dataBlockCollection).toMatchObject([
+      {
+        supportsHDR10: true,
+        desiredContentMaxLuminanceCode: 0,
+        desiredContentMaxLuminanceCdPerM2: undefined,
+        desiredContentMaxFrameAverageLuminanceCdPerM2: 200,
+        desiredContentMinLuminanceCode: 0xff,
+        desiredContentMinLuminanceCdPerM2: undefined,
+      },
+    ]);
   });
 
   it.each([
@@ -594,6 +640,48 @@ describe('DisplayID integration', () => {
       { kind: 'type_7_detailed_timing' },
     ]);
     expect(parsed.extensions[0]?.numDtds).toBe(1);
+  });
+
+  it('warns about nonfinite native luminance and keeps the valid display parameters', () => {
+    const displayParams = new Uint8Array(0x20);
+    displayParams.set([DISPLAYID_DISPLAY_PARAMS_TAG, 0, 0x1d]);
+    displayParams.set([0x00, 0x7c, 0x00, 0x7e, 0x00, 0x3c], 0x18);
+    const parsed = parseEdid(makeDisplayIdEdid(0x20, displayParams));
+
+    expect(parsed.warnings).toMatchObject([
+      {
+        code: 'parse_error',
+        blockIndex: 1,
+        offset: 5,
+        detail: { field: 'nativeMaxLuminanceFullCoverage', rawU16: 0x7c00 },
+      },
+      {
+        code: 'parse_error',
+        blockIndex: 1,
+        offset: 5,
+        detail: { field: 'nativeMaxLuminance10PercentRect', rawU16: 0x7e00 },
+      },
+    ]);
+    expect(parsed.extensions[0]?.displayId?.dataBlocks[0]).toMatchObject({
+      kind: 'display_parameters',
+      nativeMaxLuminanceFullCoverage: { rawU16: 0x7c00, cdM2: null },
+      nativeMaxLuminance10PercentRect: { rawU16: 0x7e00, cdM2: null },
+    });
+    expect(parsed.displayIdInfo.displayParameters?.nativeLuminance).toEqual({
+      minCdM2: 1,
+    });
+  });
+
+  it('accepts the negative-zero sentinel for absent native luminance', () => {
+    const displayParams = new Uint8Array(0x20);
+    displayParams.set([DISPLAYID_DISPLAY_PARAMS_TAG, 0, 0x1d]);
+    displayParams.set([0x00, 0x80, 0x00, 0x80, 0x00, 0x80], 0x18);
+    const parsed = parseEdid(makeDisplayIdEdid(0x20, displayParams));
+
+    expect(parsed.warnings).toEqual([]);
+    expect(
+      parsed.displayIdInfo.displayParameters?.nativeLuminance,
+    ).toBeUndefined();
   });
 
   it('keeps both timings when an in-bounds Display Interface block cannot be decoded', () => {
