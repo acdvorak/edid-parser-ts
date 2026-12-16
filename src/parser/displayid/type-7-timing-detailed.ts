@@ -8,10 +8,13 @@ import { type DisplayIdBlockBase, Stereo3dSupportEnum } from './common';
 
 export const DISPLAYID_TYPE_7_DETAILED_TIMING_TAG = 0x22 as const;
 
+const BASE_DESCRIPTOR_LENGTH = 20;
+const MAX_PAYLOAD_LENGTH = 248;
+
 /**
- * DisplayID 2.0 Type VII Timing - Detailed Timing Data Block (tag 0x22).
+ * DisplayID Type VII Timing - Detailed Timing Data Block (tag 0x22).
  *
- * Parses one block containing N 20-byte detailed timing descriptors.
+ * Each descriptor has a 20-byte base and may include trailing extension bytes.
  */
 export interface Type7DetailedTimingBlock extends DisplayIdBlockBase {
   kind: 'type_7_detailed_timing';
@@ -51,7 +54,7 @@ export enum Type7AspectRatioEnum {
 }
 
 /**
- * One 20-byte Type VII Detailed Timing Descriptor.
+ * The 20-byte base fields of one Type VII Detailed Timing Descriptor.
  *
  * Note: Border fields are not present in DisplayID 2.0 Type VII and are
  * implicitly zero.
@@ -184,20 +187,31 @@ export function parseType7DetailedTimingBlock(
 
   const revOther = bytes[offset + 1]!;
   const revision = revOther & 0b111;
+  // Header bits 6:4 count the extension bytes after each base descriptor.
+  const descriptorLength = BASE_DESCRIPTOR_LENGTH + ((revOther & 0x70) >>> 4);
 
   const payloadLength = bytes[offset + 2]!;
+  const payloadStart = offset + 3;
+  const payloadEnd = payloadStart + payloadLength;
 
-  if (payloadLength < 20 || payloadLength > 240 || payloadLength % 20 !== 0) {
+  if (
+    payloadLength < descriptorLength ||
+    payloadLength > MAX_PAYLOAD_LENGTH ||
+    payloadLength % descriptorLength !== 0 ||
+    payloadEnd > bytes.length
+  ) {
     throw new Error(`Type VII payloadLength invalid: ${payloadLength}`);
   }
 
-  const descCount = payloadLength / 20;
   const descriptors: Type7DetailedTimingDescriptor[] = [];
-
-  let p = offset + 3;
-  for (let i = 0; i < descCount; i++) {
-    descriptors.push(parseType7DetailedTimingDescriptor(bytes, p));
-    p += 20;
+  for (
+    let descriptorOffset = payloadStart;
+    descriptorOffset < payloadEnd;
+    descriptorOffset += descriptorLength
+  ) {
+    descriptors.push(
+      parseType7DetailedTimingDescriptor(bytes, descriptorOffset),
+    );
   }
 
   return {

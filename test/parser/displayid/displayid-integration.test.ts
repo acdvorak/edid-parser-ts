@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { parseEdid } from '#src/index';
 import {
   DISPLAYID_DISPLAY_PARAMS_TAG,
+  DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
   type Type1DetailedTimingBlock,
   type Type1DetailedTimingDescriptor,
   type Type7DetailedTimingBlock,
@@ -146,6 +147,47 @@ describe('DisplayID integration', () => {
         refreshRateHz: 60,
       },
     ]);
+  });
+
+  it('includes an extended Type VII descriptor in timings and the refresh range', () => {
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x20, [
+        DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
+        0x10,
+        21, // One Type VII descriptor with one additional byte.
+        0x4f,
+        0x10,
+        0x09, // 594 MHz in kHz minus one.
+        0x04, // Progressive, 16:9.
+        0x7f,
+        0x07,
+        0x17,
+        0x01, // 1920 active + 280 blanking pixels.
+        0x57,
+        0x80,
+        0x2b,
+        0x00, // Horizontal sync offset and width.
+        0x37,
+        0x04,
+        0x2c,
+        0x00, // 1080 active + 45 blanking lines.
+        0x03,
+        0x80,
+        0x04,
+        0x00, // Vertical sync offset and width.
+        0xa5, // Additional descriptor byte.
+      ]),
+    );
+
+    expect(parsed.featureSupport.maxSrrHz).toBe(240);
+    expect(parsed.displayIdInfo.timings).toMatchObject([
+      {
+        horizontalActivePixels: 1920,
+        verticalActiveLines: 1080,
+        refreshRateHz: 240,
+      },
+    ]);
+    expect(parsed.warnings).toEqual([]);
   });
 
   it('decodes the IEEE OUI on a DisplayID 2.0 Product Identification block', () => {
