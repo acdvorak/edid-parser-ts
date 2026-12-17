@@ -12,13 +12,14 @@ import type { ESLintRules } from 'eslint/rules';
 import type { PluginSettings as ImportPluginSettings } from 'eslint-import-context';
 import type { IntClosedRange as Int, OmitIndexSignature } from 'type-fest';
 
+import type { Options as RestrictTemplateExpressionsOptions } from './node_modules/@typescript-eslint/eslint-plugin/dist/rules/restrict-template-expressions';
 import type { CompatibleConfigArray } from './node_modules/typescript-eslint/dist/compatibility-types';
 
 /**
  * Defines a specific restriction zone within the ESLint configuration.
  *
- * @module `import/no-restricted-paths`
- * @see https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-restricted-paths.md
+ * @module `import-x/no-restricted-paths`
+ * @see https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-restricted-paths.md
  */
 export interface ImportNoRestrictedPathsZone {
   /**
@@ -49,8 +50,8 @@ export interface ImportNoRestrictedPathsZone {
  * The configuration object for the 'no-restricted-paths' rule.
  * This corresponds to the single item in the ESLint rule's options array.
  *
- * @module `import/no-restricted-paths`
- * @see https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-restricted-paths.md
+ * @module `import-x/no-restricted-paths`
+ * @see https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-restricted-paths.md
  */
 export interface ImportNoRestrictedPathsOptions {
   /**
@@ -70,8 +71,8 @@ export interface ImportNoRestrictedPathsOptions {
  * Enforces having one or more empty lines after the last top-level `import`
  * statement or `require` call.
  *
- * @module `import/newline-after-import`
- * @see https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/newline-after-import.md
+ * @module `import-x/newline-after-import`
+ * @see https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/newline-after-import.md
  */
 export interface ImportNewlineAfterImportOptions {
   /**
@@ -100,8 +101,8 @@ export interface ImportNewlineAfterImportOptions {
 /**
  * Forbid a module from importing a module with a dependency path back to itself.
  *
- * @module `import/no-cycle`
- * @see https://github.com/import-js/eslint-plugin-import/blob/main/docs/rules/no-cycle.md
+ * @module `import-x/no-cycle`
+ * @see https://github.com/un-ts/eslint-plugin-import-x/blob/master/docs/rules/no-cycle.md
  */
 export interface ImportNoCycleOptions {
   /**
@@ -261,21 +262,12 @@ type ESLintRuleMap = {
   [K in ESLintRuleName]: ESLintRules[K];
 };
 
-type ESLintRuleEntryOptions<T> =
-  T extends ESLinter.RuleEntry<[Partial<infer O>]>
-    ? { [K in keyof O]?: O[K] }
-    : never;
-
-type ExtractAllowArrayElement<T> =
-  T extends ESLinter.RuleEntry<[Partial<infer O>]>
-    ? O extends { allow?: ReadonlyArray<infer E> }
-      ? E
-      : never
-    : never;
-
-type ESNoEmptyFunctionAllowKind = ExtractAllowArrayElement<
-  ESLintRules['no-empty-function']
+type ESNoEmptyFunctionOptions = NonNullable<
+  Extract<ESLintRules['no-empty-function'], unknown[]>[1]
 >;
+type ESNoEmptyFunctionAllowKind = NonNullable<
+  ESNoEmptyFunctionOptions['allow']
+>[number];
 
 ////////////////////////////////////////////////////////////////////////////////
 
@@ -290,7 +282,7 @@ type TSLintRuleOptionsFor<TOpts> =
     : never;
 
 type TSRuleConfig<K extends TSLintRuleName> = RuleConfig<
-  TSLintRuleOptionsFor<TSLintRules[K]>
+  [...TSLintRuleOptionsFor<TSLintRules[K]>]
 >;
 
 type TSNoEmptyFunctionAllowKind =
@@ -299,85 +291,40 @@ type TSNoEmptyFunctionAllowKind =
   | 'decoratedFunctions'
   | 'overrideMethods';
 
-type ESNoEmptyFunctionOptions = ESLintRuleEntryOptions<
-  ESLintRules['no-empty-function']
->;
-
-type TSNoEmptyFunctionOptions = Omit<ESNoEmptyFunctionOptions, 'allow'> & {
-  allow?: Array<ESNoEmptyFunctionAllowKind | TSNoEmptyFunctionAllowKind>;
-};
+interface TSNoEmptyFunctionOptions {
+  allow?: Array<
+    | Exclude<
+        ESNoEmptyFunctionAllowKind,
+        'privateConstructors' | 'protectedConstructors'
+      >
+    | TSNoEmptyFunctionAllowKind
+  >;
+}
 
 export type TSLintRuleMap = {
-  [K in `@typescript-eslint/${TSLintRuleName}`]: K extends `@typescript-eslint/${infer R}`
-    ? 'no-empty-function' extends R
-      ? RuleConfig<[TSNoEmptyFunctionOptions]>
-      : TSRuleConfig<R & TSLintRuleName>
-    : never;
+  [
+    R in TSLintRuleName as `@typescript-eslint/${R}`
+  ]: R extends 'no-empty-function'
+    ? RuleConfig<[TSNoEmptyFunctionOptions]>
+    : R extends 'restrict-template-expressions'
+      ? RuleConfig<RestrictTemplateExpressionsOptions>
+      : TSRuleConfig<R>;
 };
 
 ////////////////////////////////////////////////////////////////////////////////
 
-/**
- * @see `node_modules/eslint-plugin-import/lib/index.js`
- */
-type ImportRuleName =
-  | 'consistent-type-specifier-style'
-  | 'default'
-  | 'dynamic-import-chunkname'
-  | 'enforce-node-protocol-usage'
-  | 'export'
-  | 'exports-last'
-  | 'extensions'
-  | 'first'
-  | 'group-exports'
-  | 'imports-first'
-  | 'max-dependencies'
-  | 'named'
-  | 'namespace'
-  | 'newline-after-import'
-  | 'no-absolute-path'
-  | 'no-amd'
-  | 'no-anonymous-default-export'
-  | 'no-commonjs'
-  | 'no-cycle'
-  | 'no-default-export'
-  | 'no-deprecated'
-  | 'no-duplicates'
-  | 'no-dynamic-require'
-  | 'no-empty-named-blocks'
-  | 'no-extraneous-dependencies'
-  | 'no-import-module-exports'
-  | 'no-internal-modules'
-  | 'no-mutable-exports'
-  | 'no-named-as-default-member'
-  | 'no-named-as-default'
-  | 'no-named-default'
-  | 'no-named-export'
-  | 'no-namespace'
-  | 'no-nodejs-modules'
-  | 'no-relative-packages'
-  | 'no-relative-parent-imports'
-  | 'no-restricted-paths'
-  | 'no-self-import'
-  | 'no-unassigned-import'
-  | 'no-unresolved'
-  | 'no-unused-modules'
-  | 'no-useless-path-segments'
-  | 'no-webpack-loader-syntax'
-  | 'order'
-  | 'prefer-default-export'
-  | 'unambiguous';
+type ImportRuleName = keyof typeof import('eslint-plugin-import-x').rules;
 
 type ImportRuleMap = {
-  [K in `import/${ImportRuleName}`]: 'import/no-restricted-paths' extends K
+  [K in `import-x/${ImportRuleName}`]: 'import-x/no-restricted-paths' extends K
     ? RuleConfig<[ImportNoRestrictedPathsOptions]>
-    : 'import/newline-after-import' extends K
+    : 'import-x/newline-after-import' extends K
       ? RuleConfig<[ImportNewlineAfterImportOptions]>
-      : 'import/no-cycle' extends K
+      : 'import-x/no-cycle' extends K
         ? RuleConfig<[ImportNoCycleOptions]>
-        : 'import/first' extends K
+        : 'import-x/first' extends K
           ? RuleConfig<never[]>
-          : 'import/no-duplicates' extends K
+          : 'import-x/no-duplicates' extends K
             ? RuleConfig<
                 [{ considerQueryString?: boolean; 'prefer-inline'?: boolean }]
               >
@@ -418,10 +365,10 @@ export interface CustomESLintConfigObject extends ConfigObject<AllRulesMap> {
 
   // @keep-sorted
   plugins?: {
+    'import-x'?: ESPlugin;
     'simple-import-sort'?: ESPlugin;
     'starchart-rules'?: ESPlugin;
     command?: ESPlugin;
-    import?: ESPlugin;
   };
 
   settings?: ImportPluginSettings & {

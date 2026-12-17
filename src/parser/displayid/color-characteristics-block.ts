@@ -194,10 +194,9 @@ export function parseColorCharacteristicsBlock(
 
   let cursor = 4;
 
-  let standardColorSpaceIdValue: StandardColorSpaceIdEnum | number | undefined;
+  let standardColorSpaceIdValue: number | undefined;
   if (numPrimaries === 0) {
-    const id = readU8(bytes, cursor);
-    standardColorSpaceIdValue = id <= 8 ? (id as StandardColorSpaceIdEnum) : id;
+    standardColorSpaceIdValue = readU8(bytes, cursor);
     cursor += 1;
   }
 

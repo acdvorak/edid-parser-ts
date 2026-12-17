@@ -1,9 +1,8 @@
-import type { Plugin } from '@eslint/core';
 import eslint from '@eslint/js';
 import { defineConfig } from 'eslint/config';
 import prettierConfig from 'eslint-config-prettier';
 import commandPlugin from 'eslint-plugin-command';
-import importPlugin from 'eslint-plugin-import';
+import { importX } from 'eslint-plugin-import-x';
 import simpleImportSortPlugin from 'eslint-plugin-simple-import-sort';
 import tsESLint from 'typescript-eslint';
 
@@ -46,8 +45,8 @@ export default defineConfig([
     files: allFiles,
 
     plugins: {
-      command: commandPlugin as Plugin,
-      import: importPlugin,
+      command: commandPlugin,
+      'import-x': importX,
       'simple-import-sort': simpleImportSortPlugin,
     },
 
@@ -137,11 +136,11 @@ export default defineConfig([
 
       'no-console': ['off', { allow: ['warn', 'error'] }],
 
-      'import/first': 'error',
-      'import/newline-after-import': 'error',
-      'import/no-duplicates': 'error',
+      'import-x/first': 'error',
+      'import-x/newline-after-import': 'error',
+      'import-x/no-duplicates': 'error',
 
-      'import/no-cycle': [
+      'import-x/no-cycle': [
         'error',
         {
           maxDepth: 5,
@@ -183,11 +182,19 @@ export default defineConfig([
   },
 
   {
+    files: [`src/parser/displayid/**/*.${ext}`],
+    rules: {
+      // DisplayID decoders read numeric enum codes directly from the wire.
+      '@typescript-eslint/no-unsafe-enum-assignment': 'off',
+    },
+  },
+
+  {
     files: allFiles,
     ignores: rootFiles,
 
     rules: {
-      'import/no-default-export': 'error',
+      'import-x/no-default-export': 'error',
     },
   },
 

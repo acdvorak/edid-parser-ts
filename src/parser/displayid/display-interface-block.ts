@@ -480,7 +480,7 @@ export function parseDisplayInterfaceBlock(
 
     linkCountOrSubtype: lowNibble,
     ...(interfaceType === PhysicalInterfaceTypeEnum.analog
-      ? { analogSubtype: lowNibble as AnalogInterfaceSubtypeEnum }
+      ? { analogSubtype: lowNibble }
       : null),
 
     interfaceStandardVersion,

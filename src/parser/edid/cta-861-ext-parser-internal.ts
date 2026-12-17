@@ -271,8 +271,8 @@ function parseVendorDataBlockHDMI20(
 ): Cta861VendorBlock {
   const vsdbAddress = startAddress - 1;
 
-  let FIELD_ADDRESS = 0;
-  let FIELD_MASK = 0x0;
+  let FIELD_ADDRESS: number;
+  let FIELD_MASK: number;
 
   FIELD_ADDRESS = 4;
   vendorBlock.hdmi20PayloadVersion = reader.u8OrZero(
@@ -629,10 +629,10 @@ function parseVideoCapabilityDataBlock(
 ): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.VIDEO_CAPABILITY;
 
-  let FIELD_ADDRESS = 0;
-  let FIELD_MASK = 0x0;
-  let FIELD_SHIFT = 0;
-  let fieldData = 0;
+  let FIELD_ADDRESS: number;
+  let FIELD_MASK: number;
+  let FIELD_SHIFT: number;
+  let fieldData: number;
 
   FIELD_ADDRESS = 1;
   FIELD_MASK = 0x80;
@@ -708,8 +708,8 @@ function parseColorimetryDataBlock(
 ): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.COLORIMETRY;
 
-  let FIELD_ADDRESS = 0;
-  let FIELD_MASK = 0x0;
+  let FIELD_ADDRESS: number;
+  let FIELD_MASK: number;
 
   FIELD_ADDRESS = 1;
   FIELD_MASK = 0x80;
@@ -842,10 +842,7 @@ function parseYCbCr420CapabilityMapDataBlock(
   extendedTagBlock.extendedTag =
     EXTENDED_DATA_BLOCK_TYPE.YCBCR420_CAPABILITY_MAP;
 
-  let FIELD_ADDRESS = 0;
-  let FIELD_MASK = 0x0;
   let svdIndex = 0;
-  let YCbCr420Capable = false;
   let YCbCr420svdIndex = 0;
 
   const videoBlock = context.lastVideoBlock;
@@ -855,14 +852,13 @@ function parseYCbCr420CapabilityMapDataBlock(
 
   extendedTagBlock.YCbCr420CapableShortVideoDescriptors = [];
 
-  for (FIELD_ADDRESS = 1; FIELD_ADDRESS < blockLength; FIELD_ADDRESS++) {
+  for (let FIELD_ADDRESS = 1; FIELD_ADDRESS < blockLength; FIELD_ADDRESS++) {
     const dataByte = reader.u8(startAddress + FIELD_ADDRESS);
     if (dataByte === undefined) {
       break;
     }
-    for (FIELD_MASK = 0x01; FIELD_MASK <= 0x80; FIELD_MASK <<= 1) {
-      YCbCr420Capable = dataByte & FIELD_MASK ? true : false;
-      if (YCbCr420Capable) {
+    for (let FIELD_MASK = 0x01; FIELD_MASK <= 0x80; FIELD_MASK <<= 1) {
+      if (dataByte & FIELD_MASK) {
         extendedTagBlock.YCbCr420CapableShortVideoDescriptors[
           YCbCr420svdIndex
         ] = videoBlock.shortVideoDescriptors[svdIndex];

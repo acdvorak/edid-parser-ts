@@ -2,9 +2,8 @@
 
 **Pure TypeScript EDID parser** with zero dependencies.
 
-Exports ESM and CJS bundles.
-
-Supports all JS runtimes (Node, browser, Deno, Bun, etc.).
+Exports ESM and CJS bundles for Node.js 16+, Deno 2+, and Bun 1+. The ESM bundle
+targets ES2020 for use in browsers.
 
 # 🤝 Contributing
 

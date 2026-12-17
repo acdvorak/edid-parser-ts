@@ -6,6 +6,7 @@ import {
   aggregateDisplayIdData,
   type AggregateTiming,
 } from '#src/parser/displayid/aggregate-displayid-data';
+import { Stereo3dSupportEnum } from '#src/parser/displayid/common';
 import type {
   DisplayIdExtensionData,
   ParsedEdid,
@@ -180,7 +181,7 @@ describe('aggregateDisplayIdData', () => {
                 aspectRatioTag: { value: 4 },
                 isPreferred: true,
                 isInterlaced: false,
-                stereoSupport: 0,
+                stereoSupport: Stereo3dSupportEnum.mono_only,
               },
               horizontalActivePixels: 3840,
               verticalActiveLines: 2160,
