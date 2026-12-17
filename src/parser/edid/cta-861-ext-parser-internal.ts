@@ -24,7 +24,6 @@ import {
   DATA_BLOCK_TYPE,
   EDID_BLOCK_LENGTH,
   EXTENDED_DATA_BLOCK_TYPE,
-  type ExtensionParseContext,
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
   warn,
@@ -50,6 +49,11 @@ const STATIC_METADATA_DESCRIPTORS = [
   'Static Metadata Type 1',
 ] as const satisfies StaticMetaDescLabel[];
 
+export interface CtaParseContext {
+  videoDescriptors: Cta861ShortVideoDescriptor[];
+  capabilityMaps: Map<Cta861ExtendedTagBlock, Uint8Array>;
+}
+
 function parseAudioDataBlock(
   reader: BlockReader,
   startAddress: number,
@@ -62,7 +66,9 @@ function parseAudioDataBlock(
   };
 
   const SHORT_AUDIO_DESC_LENGTH = 3;
-  const numberShortAudioDescriptors = blockLength / SHORT_AUDIO_DESC_LENGTH;
+  const numberShortAudioDescriptors = Math.floor(
+    blockLength / SHORT_AUDIO_DESC_LENGTH,
+  );
   let shortAudDescIndex = 0;
   let index = startAddress;
 
@@ -116,11 +122,20 @@ function parseAudioDataBlock(
   return audioBlock;
 }
 
+function decodeShortVideoDescriptor(byte: number): Cta861ShortVideoDescriptor {
+  // 1..64 and 129..192 share VICs 1..64, with bit 7 set in the
+  // native range. The other valid ranges encode the VIC directly.
+  const hasNativeBit = byte >= 129 && byte <= 192;
+  return {
+    vic: hasNativeBit ? byte & 0x7f : byte,
+    isNativeResolution: hasNativeBit,
+  };
+}
+
 function parseVideoDataBlock(
   reader: BlockReader,
   startAddress: number,
   blockLength: number,
-  context: ExtensionParseContext,
 ): Cta861VideoBlock {
   const videoBlock: Cta861VideoBlock = {
     tag: DATA_BLOCK_TYPE.VIDEO,
@@ -130,30 +145,16 @@ function parseVideoDataBlock(
 
   let index = 0;
 
-  const NATIVE_RESOLUTION_MASK = 0x80;
-  const CEA861F_VIC_MASK = 0x40;
-  const LOW_VIC_MASK = 0x3f;
-  const HIGH_VIC_MASK = 0xff;
-
   while (index < blockLength) {
     const dataByte = reader.u8(startAddress + index);
     if (dataByte === undefined) {
       break;
     }
-    const shortVideoDescriptor: Cta861ShortVideoDescriptor = { vic: 0 };
-    if ((dataByte & CEA861F_VIC_MASK) > 0) {
-      shortVideoDescriptor.vic = dataByte & HIGH_VIC_MASK;
-      shortVideoDescriptor.isNativeResolution = false;
-    } else {
-      shortVideoDescriptor.vic = dataByte & LOW_VIC_MASK;
-      shortVideoDescriptor.isNativeResolution =
-        dataByte & NATIVE_RESOLUTION_MASK ? true : false;
-    }
-    videoBlock.shortVideoDescriptors[index] = shortVideoDescriptor;
+    videoBlock.shortVideoDescriptors[index] =
+      decodeShortVideoDescriptor(dataByte);
     index++;
   }
 
-  context.lastVideoBlock = videoBlock;
   return videoBlock;
 }
 
@@ -804,11 +805,6 @@ function parseYCbCr420VideoDataBlock(
 ): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.YCBCR420_VIDEO;
 
-  const NATIVE_RESOLUTION_MASK = 0x80;
-  const CEA861F_VIC_MASK = 0x40;
-  const LOW_VIC_MASK = 0x3f;
-  const HIGH_VIC_MASK = 0xff;
-
   extendedTagBlock.YCbCr420OnlyShortVideoDescriptors = [];
 
   for (let svdIndex = 0; svdIndex < blockLength - 1; svdIndex++) {
@@ -816,59 +812,33 @@ function parseYCbCr420VideoDataBlock(
     if (dataByte === undefined) {
       break;
     }
-    const shortVideoDescriptor: Cta861ShortVideoDescriptor = { vic: 0 };
-    if ((dataByte & CEA861F_VIC_MASK) > 0) {
-      shortVideoDescriptor.vic = dataByte & HIGH_VIC_MASK;
-      shortVideoDescriptor.isNativeResolution = false;
-    } else {
-      shortVideoDescriptor.vic = dataByte & LOW_VIC_MASK;
-      shortVideoDescriptor.isNativeResolution =
-        dataByte & NATIVE_RESOLUTION_MASK ? true : false;
-    }
     extendedTagBlock.YCbCr420OnlyShortVideoDescriptors[svdIndex] =
-      shortVideoDescriptor;
+      decodeShortVideoDescriptor(dataByte);
   }
 
   return extendedTagBlock;
 }
 
-function parseYCbCr420CapabilityMapDataBlock(
-  reader: BlockReader,
-  startAddress: number,
-  blockLength: number,
-  extendedTagBlock: Cta861ExtendedTagBlock,
-  context: ExtensionParseContext,
-): Cta861ExtendedTagBlock {
-  extendedTagBlock.extendedTag =
-    EXTENDED_DATA_BLOCK_TYPE.YCBCR420_CAPABILITY_MAP;
-
-  let svdIndex = 0;
-  let YCbCr420svdIndex = 0;
-
-  const videoBlock = context.lastVideoBlock;
-  if (!videoBlock) {
-    return extendedTagBlock;
-  }
-
-  extendedTagBlock.YCbCr420CapableShortVideoDescriptors = [];
-
-  for (let FIELD_ADDRESS = 1; FIELD_ADDRESS < blockLength; FIELD_ADDRESS++) {
-    const dataByte = reader.u8(startAddress + FIELD_ADDRESS);
-    if (dataByte === undefined) {
-      break;
+export function resolveYCbCr420CapabilityMaps({
+  videoDescriptors,
+  capabilityMaps,
+}: CtaParseContext): void {
+  for (const [block, bitmap] of capabilityMaps) {
+    if (bitmap.length === 0) {
+      // No bitmap means that every SVD supports 4:2:0 sampling.
+      block.YCbCr420CapableShortVideoDescriptors = videoDescriptors.slice();
+      continue;
     }
-    for (let FIELD_MASK = 0x01; FIELD_MASK <= 0x80; FIELD_MASK <<= 1) {
-      if (dataByte & FIELD_MASK) {
-        extendedTagBlock.YCbCr420CapableShortVideoDescriptors[
-          YCbCr420svdIndex
-        ] = videoBlock.shortVideoDescriptors[svdIndex];
-        YCbCr420svdIndex++;
+    const selected = [];
+    for (const [byteIndex, byte] of bitmap.entries()) {
+      for (let bit = 0; bit < 8; bit++) {
+        if (byte & (1 << bit)) {
+          selected.push(videoDescriptors[byteIndex * 8 + bit]);
+        }
       }
-      svdIndex++;
     }
+    block.YCbCr420CapableShortVideoDescriptors = selected;
   }
-
-  return extendedTagBlock;
 }
 
 function parseSpeakerDataBlock(
@@ -1109,53 +1079,55 @@ function parseHDMIForumSCDB(
 ): Cta861ExtendedTagBlock {
   extendedTagBlock.extendedTag = EXTENDED_DATA_BLOCK_TYPE.HDMI_FORUM_SCDB;
 
-  if (blockLength < 3) {
+  // A standard SCDB starts with the extended tag and two reserved bytes.
+  // Recover a compact payload with version 1 directly after the extended tag.
+  const withoutReservedBytes = reader.u8(startAddress + 1) === 1;
+  const payloadStart = withoutReservedBytes ? 1 : 3;
+  const payloadLength = blockLength - payloadStart;
+  if (payloadLength < 2) {
     extendedTagBlock.error = 'HDMI Forum SCDB too short';
     return extendedTagBlock;
   }
 
-  const data: number[] = [];
-  for (let i = 0; i < blockLength; i++) {
-    const value = reader.u8(startAddress + i);
-    data[i] = value ?? Number.NaN;
-  }
+  const dataByte = (index: number): number =>
+    index < payloadLength
+      ? reader.u8OrZero(startAddress + payloadStart + index)
+      : 0;
 
-  const dataByte = (index: number): number => data[index] ?? 0;
-
-  extendedTagBlock.hfSCDBVersion = dataByte(1);
-  extendedTagBlock.maxTMDSCharacterRateMhz = dataByte(2) * 5;
+  extendedTagBlock.hfSCDBVersion = dataByte(0);
+  extendedTagBlock.maxTMDSCharacterRateMhz = dataByte(1) * 5;
 
   extendedTagBlock.hdmiForumFeatures = {};
 
-  if (blockLength > 3) {
-    if (dataByte(3) & 0x80) {
+  if (payloadLength > 2) {
+    if (dataByte(2) & 0x80) {
       extendedTagBlock.hdmiForumFeatures.isScdcPresent = true;
     }
-    if (dataByte(3) & 0x40) {
+    if (dataByte(2) & 0x40) {
       extendedTagBlock.hdmiForumFeatures.isScdcReadRequestCapable = true;
     }
-    if (dataByte(3) & 0x20) {
+    if (dataByte(2) & 0x20) {
       extendedTagBlock.hdmiForumFeatures.supportsCableStatus = true;
     }
-    if (dataByte(3) & 0x10) {
+    if (dataByte(2) & 0x10) {
       extendedTagBlock.hdmiForumFeatures.supportsColorContentBitsPerComponent = true;
     }
-    if (dataByte(3) & 0x08) {
+    if (dataByte(2) & 0x08) {
       extendedTagBlock.hdmiForumFeatures.supportsScrambling340Mcsc = true;
     }
-    if (dataByte(3) & 0x04) {
+    if (dataByte(2) & 0x04) {
       extendedTagBlock.hdmiForumFeatures.supports3DIndependentView = true;
     }
-    if (dataByte(3) & 0x02) {
+    if (dataByte(2) & 0x02) {
       extendedTagBlock.hdmiForumFeatures.supports3DDualView = true;
     }
-    if (dataByte(3) & 0x01) {
+    if (dataByte(2) & 0x01) {
       extendedTagBlock.hdmiForumFeatures.supports3DOSDDisparity = true;
     }
   }
 
-  if (blockLength > 4) {
-    const maxFrlRate = (dataByte(4) & 0xf0) >> 4;
+  if (payloadLength > 3) {
+    const maxFrlRate = (dataByte(3) & 0xf0) >> 4;
     const frlRates = [
       'Not Supported',
       '3 lanes @ 3 Gbps',
@@ -1168,67 +1140,68 @@ function parseHDMIForumSCDB(
     extendedTagBlock.maxFixedRateLink =
       maxFrlRate < frlRates.length ? frlRates[maxFrlRate] : 'Unknown';
 
-    if (dataByte(5) & 0x80) {
+    if (dataByte(4) & 0x80) {
       extendedTagBlock.hdmiForumFeatures.supportsFAPAEndExtended = true;
     }
-    if (dataByte(5) & 0x40) {
+    if (dataByte(4) & 0x40) {
       extendedTagBlock.hdmiForumFeatures.supportsQMS = true;
     }
-    if (dataByte(5) & 0x20) {
+    if (dataByte(4) & 0x20) {
       extendedTagBlock.hdmiForumFeatures.supportsMDelta = true;
     }
-    if (dataByte(5) & 0x10) {
+    if (dataByte(4) & 0x10) {
       extendedTagBlock.hdmiForumFeatures.supportsCinemaVRR = true;
     }
-    if (dataByte(5) & 0x08) {
+    if (dataByte(4) & 0x08) {
       extendedTagBlock.hdmiForumFeatures.supportsNegativeMVRR = true;
     }
-    if (dataByte(5) & 0x04) {
+    if (dataByte(4) & 0x04) {
       extendedTagBlock.hdmiForumFeatures.supportsFastVActive = true;
     }
-    if (dataByte(5) & 0x02) {
+    if (dataByte(4) & 0x02) {
       extendedTagBlock.hdmiForumFeatures.supportsALLM = true;
     }
-    if (dataByte(5) & 0x01) {
+    if (dataByte(4) & 0x01) {
       extendedTagBlock.hdmiForumFeatures.supportsFAPAInBlanking = true;
     }
   }
 
-  if (blockLength > 6) {
-    const vrrMin = dataByte(6) & 0x3f;
-    const vrrMax = ((dataByte(6) & 0xc0) << 2) | dataByte(7);
-
+  if (payloadLength > 5) {
+    const vrrMin = dataByte(5) & 0x3f;
     if (vrrMin > 0) {
       extendedTagBlock.vrrMinHz = vrrMin;
     }
+  }
+  if (payloadLength > 6) {
+    const vrrMax = ((dataByte(5) & 0xc0) << 2) | dataByte(6);
     if (vrrMax > 0) {
       extendedTagBlock.vrrMaxHz = vrrMax;
     }
   }
 
-  if (blockLength > 8) {
-    if (dataByte(8) & 0x80) {
+  if (payloadLength > 7) {
+    if (dataByte(7) & 0x80) {
       extendedTagBlock.hdmiForumFeatures.supportsVESADSC12a = true;
     }
-    if (dataByte(8) & 0x40) {
+    if (dataByte(7) & 0x40) {
       extendedTagBlock.hdmiForumFeatures.supportsCompressedVideo420 = true;
     }
-    if (dataByte(8) & 0x20) {
+    if (dataByte(7) & 0x20) {
       extendedTagBlock.hdmiForumFeatures.supportsQMSTFRmax = true;
     }
-    if (dataByte(8) & 0x10) {
+    if (dataByte(7) & 0x10) {
       extendedTagBlock.hdmiForumFeatures.supportsQMSTFRmin = true;
     }
-    if (dataByte(8) & 0x08) {
+    if (dataByte(7) & 0x08) {
       extendedTagBlock.hdmiForumFeatures.supportsCompressedVideoAnyBpp = true;
     }
-    if (dataByte(8) & 0x04) {
+    if (dataByte(7) & 0x04) {
       extendedTagBlock.hdmiForumFeatures.supports16bpcCompressedVideo = true;
     }
-    if (dataByte(8) & 0x02) {
+    if (dataByte(7) & 0x02) {
       extendedTagBlock.hdmiForumFeatures.supports12bpcCompressedVideo = true;
     }
-    if (dataByte(8) & 0x01) {
+    if (dataByte(7) & 0x01) {
       extendedTagBlock.hdmiForumFeatures.supports10bpcCompressedVideo = true;
     }
   }
@@ -1241,7 +1214,6 @@ function parseExtendedTagDataBlock(
   startAddress: number,
   blockLength: number,
   collectionEnd: number,
-  context: ExtensionParseContext,
 ): Cta861ExtendedTagBlock {
   const extendedTagBlock: Cta861ExtendedTagBlock = {
     tag: DATA_BLOCK_TYPE.EXTENDED_TAG,
@@ -1289,17 +1261,6 @@ function parseExtendedTagDataBlock(
       startAddress,
       blockLength,
       extendedTagBlock,
-    );
-  } else if (
-    extendedBlockTagCode ===
-    EXTENDED_DATA_BLOCK_TYPE.YCBCR420_CAPABILITY_MAP.value
-  ) {
-    return parseYCbCr420CapabilityMapDataBlock(
-      reader,
-      startAddress,
-      blockLength,
-      extendedTagBlock,
-      context,
     );
   } else if (
     extendedBlockTagCode === EXTENDED_DATA_BLOCK_TYPE.HDR_STATIC_METADATA.value
@@ -1374,10 +1335,25 @@ function decodeCtaMinLuminanceCodeToCdPerM2(
   return (maxLuminanceCdPerM2 / 100) * (minCode / 255) ** 2;
 }
 
+function restrictToPayload(
+  reader: BlockReader,
+  start: number,
+  end: number,
+): BlockReader {
+  const u8 = (offset: number): number | undefined =>
+    offset >= start && offset < end ? reader.u8(offset) : undefined;
+  return {
+    ...reader,
+    u8,
+    u8OrZero: (offset) => u8(offset) ?? 0,
+    slice: (from, to) => reader.slice(Math.max(from, start), Math.min(to, end)),
+  };
+}
+
 export function parseCta861Extensions(
   reader: BlockReader,
   extBlock: BaseExtensionBlock,
-  context: ExtensionParseContext,
+  context: CtaParseContext,
   warnings: ParsedEdidWarning[],
 ): AnyCta861DataBlock[] {
   const startAddress = 4;
@@ -1400,6 +1376,7 @@ export function parseCta861Extensions(
   const DATA_BLOCK_LENGTH_MASK = 0x1f;
   let index = startAddress;
   let numberDataBlocks = 0;
+  let sawMalformedLength = false;
   let primaryVideoBlock: Cta861VideoBlock | undefined;
   while (index < endAddress) {
     const headerByte = reader.u8(index);
@@ -1407,19 +1384,47 @@ export function parseCta861Extensions(
       break;
     }
     const blockTagCode = (headerByte >> TAG_CODE_OFFSET) & TAG_CODE_MASK;
-    const blockLength = headerByte & DATA_BLOCK_LENGTH_MASK;
+    const declaredLength = headerByte & DATA_BLOCK_LENGTH_MASK;
+    const payloadStart = index + 1;
+    const blockLength = Math.min(declaredLength, endAddress - payloadStart);
+    if (blockLength !== declaredLength) {
+      sawMalformedLength = true;
+      warn(
+        warnings,
+        'parse_error',
+        'CTA data block length exceeds the collection bounds.',
+        reader.blockIndex,
+        index,
+        { tagCode: blockTagCode, length: declaredLength },
+      );
+    }
+    const payload = restrictToPayload(
+      reader,
+      payloadStart,
+      payloadStart + blockLength,
+    );
 
     let dataBlock: AnyCta861DataBlock | undefined;
 
     if (blockTagCode === DATA_BLOCK_TYPE.AUDIO.value) {
-      dataBlock = parseAudioDataBlock(reader, index + 1, blockLength);
+      if (blockLength % 3 !== 0) {
+        sawMalformedLength = true;
+        warn(
+          warnings,
+          'parse_error',
+          'Truncated CTA short audio descriptor.',
+          reader.blockIndex,
+          payloadStart + blockLength - (blockLength % 3),
+        );
+      }
+      dataBlock = parseAudioDataBlock(payload, payloadStart, blockLength);
     } else if (blockTagCode === DATA_BLOCK_TYPE.VIDEO.value) {
       const parsedVideoBlock = parseVideoDataBlock(
-        reader,
-        index + 1,
+        payload,
+        payloadStart,
         blockLength,
-        context,
       );
+      context.videoDescriptors.push(...parsedVideoBlock.shortVideoDescriptors);
       if (!primaryVideoBlock) {
         primaryVideoBlock = parsedVideoBlock;
         dataBlock = parsedVideoBlock;
@@ -1429,26 +1434,51 @@ export function parseCta861Extensions(
           ...parsedVideoBlock.shortVideoDescriptors,
         );
         primaryVideoBlock.dataLength += parsedVideoBlock.dataLength;
-        context.lastVideoBlock = primaryVideoBlock;
         dataBlock = undefined;
       }
     } else if (blockTagCode === DATA_BLOCK_TYPE.VENDOR_SPECIFIC.value) {
       dataBlock = parseVendorDataBlock(
-        reader,
-        index + 1,
+        payload,
+        payloadStart,
         blockLength,
         endAddress,
       );
     } else if (blockTagCode === DATA_BLOCK_TYPE.SPEAKER_ALLOCATION.value) {
-      dataBlock = parseSpeakerDataBlock(reader, index + 1, blockLength);
+      dataBlock = parseSpeakerDataBlock(payload, payloadStart, blockLength);
     } else if (blockTagCode === DATA_BLOCK_TYPE.EXTENDED_TAG.value) {
-      dataBlock = parseExtendedTagDataBlock(
-        reader,
-        index + 1,
-        blockLength,
-        endAddress,
-        context,
-      );
+      if (declaredLength === 0) {
+        sawMalformedLength = true;
+        warn(
+          warnings,
+          'parse_error',
+          'Missing CTA extended data block tag.',
+          reader.blockIndex,
+          index,
+        );
+      } else if (blockLength > 0) {
+        if (
+          payload.u8(payloadStart) ===
+          EXTENDED_DATA_BLOCK_TYPE.YCBCR420_CAPABILITY_MAP.value
+        ) {
+          const map: Cta861ExtendedTagBlock = {
+            tag: DATA_BLOCK_TYPE.EXTENDED_TAG,
+            dataLength: blockLength,
+            extendedTag: EXTENDED_DATA_BLOCK_TYPE.YCBCR420_CAPABILITY_MAP,
+          };
+          context.capabilityMaps.set(
+            map,
+            payload.slice(payloadStart + 1, payloadStart + blockLength),
+          );
+          dataBlock = map;
+        } else {
+          dataBlock = parseExtendedTagDataBlock(
+            payload,
+            payloadStart,
+            blockLength,
+            endAddress,
+          );
+        }
+      }
     } else {
       warn(
         warnings,
@@ -1469,6 +1499,7 @@ export function parseCta861Extensions(
   }
 
   if (
+    sawMalformedLength &&
     !dataBlockCollection.some((block) => {
       if (!isExtendedTagBlock(block)) {
         return false;
@@ -1507,11 +1538,10 @@ export function parseCta861Extensions(
         continue;
       }
       const scdbBlock = parseExtendedTagDataBlock(
-        reader,
+        restrictToPayload(reader, dataStart, dataEnd),
         dataStart,
         blockLength,
         endAddress,
-        context,
       );
       dataBlockCollection.push(scdbBlock);
       break;

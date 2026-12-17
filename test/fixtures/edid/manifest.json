@@ -1,0 +1,1567 @@
+{
+  "schemaVersion": 1,
+  "selectionDate": "2026-12-16",
+  "upstream": {
+    "repository": "https://github.com/linuxhw/EDID",
+    "commit": "9c0c1bffc9c0f1cb2044115149a5ecb1652803f8",
+    "license": "CC BY 4.0"
+  },
+  "currentDecoder": {
+    "repository": "https://github.com/acdvorak/linux-edid-decoder-macos",
+    "commit": "2c78d725d660dfa4fe6437d33c4f77409f6d0382",
+    "version": "1.33.0-5459",
+    "executableSha256": "2cde9ba33a77716d83f5669438b4d5405edf0e58f52a85bd9c68a1b7d77610ef",
+    "flags": ["--check", "--hide-serial-numbers", "--skip-sha"]
+  },
+  "fixtures": [
+    {
+      "id": "acer-7772",
+      "archivePath": "Digital/Acer/ABO7772/9CEE57F972ED",
+      "originalSha256": "738037648168b88031987f8e05c9b7061f5658b85cbe1ac2b112eab41f222b50",
+      "testedSha256": "8462ab8adeb581aebd36f9cffd9acfd4128fba8b944ff2ac36f8fbd459529175",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2003
+      },
+      "coverage": ["edid-1.3", "base-only"],
+      "reason": "2003 AL712 base-only capture with older digital timing conventions.",
+      "transformations": [
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 113,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "63"
+        }
+      ]
+    },
+    {
+      "id": "adapter-9500",
+      "archivePath": "Digital/Others/HDC9500/C7AC8E9B8C91",
+      "originalSha256": "0e6e6df7454991dec9e27fc045f45daad49d534c8b9abc32c35ea8fb33f114c3",
+      "testedSha256": "163c6d883f25cda03fdce33cab662d4e8d439374f28bcc97fc0e6826f205b8f8",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-legacy",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "Identifies itself as an HDMI adapter and advertises conventional CTA audio and video.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "ag-neovo-9505",
+      "archivePath": "Digital/AG Neovo/AGN9505/CF5C1EF393F0",
+      "originalSha256": "517e77fcf8a65c8891762b0c00fc81cf5909801c2faa612cea137b054cd5ce79",
+      "testedSha256": "f8e8d5748813c1e4dfd85fe49229dc1da78d91aa2fcf885fe1b1b3cf37f6654d",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2022
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-legacy",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "Ordinary 2022 office monitor adds a separate CTA capability signature.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 113,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "be"
+        }
+      ]
+    },
+    {
+      "id": "aoc-1942",
+      "archivePath": "Digital/AOC/AOC1942/D3568C2614FB",
+      "originalSha256": "b42652276656c811db37e75baf1f335998497a4b01ecf35ced0f593a6531c91e",
+      "testedSha256": "b42652276656c811db37e75baf1f335998497a4b01ecf35ced0f593a6531c91e",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2010
+      },
+      "coverage": ["edid-1.3", "missing-extension", "base-only"],
+      "reason": "The base declares an extension that the capture does not contain.",
+      "transformations": []
+    },
+    {
+      "id": "aoc-2036",
+      "archivePath": "Digital/AOC/AOC2036/38670C4EC4FB",
+      "originalSha256": "4fc675000b486e91eede7edcf0616e61d9e78763ae66dd38fe64254c36254996",
+      "testedSha256": "4fc675000b486e91eede7edcf0616e61d9e78763ae66dd38fe64254c36254996",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2009
+      },
+      "coverage": ["edid-1.3", "zero-base-checksum", "base-only"],
+      "reason": "A valid base EDID whose stored checksum is exactly 0x00.",
+      "transformations": []
+    },
+    {
+      "id": "aoc-2402",
+      "archivePath": "Digital/AOC/AOC2402/1460B6AAACB6",
+      "originalSha256": "74b6d60567479cb4c834f0b45799e4b62bbd34dbbf525652a7c29d726cc89bea",
+      "testedSha256": "0f3d9f64ec60b86ec3508522d153fd2e1cd59b176bf17468690c9255abcdd7ba",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2022
+      },
+      "coverage": ["edid-1.3", "base-only"],
+      "reason": "2022 base-only office monitor with established, standard, and detailed timings.",
+      "transformations": [
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "64"
+        }
+      ]
+    },
+    {
+      "id": "apple-a030",
+      "archivePath": "Digital/Apple/APPA030/D08AA6309C0D",
+      "originalSha256": "e2dea167ed550c2f373484fb25484e8bfcb6cc24d891a8bd24bd4f2cf723b11d",
+      "testedSha256": "e2dea167ed550c2f373484fb25484e8bfcb6cc24d891a8bd24bd4f2cf723b11d",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2015
+      },
+      "coverage": ["edid-1.4", "displayport", "base-only"],
+      "reason": "Older Retina internal panel uses base-only DisplayPort EDID.",
+      "transformations": []
+    },
+    {
+      "id": "apple-ae22",
+      "archivePath": "Digital/Apple/APPAE22/7791A79DE7B8",
+      "originalSha256": "8f7a433280bcce8cb98cc2fa35c2ab56352dd05ccd15faf9db535f869cb9757c",
+      "testedSha256": "4ddcd437faff25ca62ae3fe01e2d7b31f1b77babac661ece37e11058177869d8",
+      "byteLength": 768,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2019
+      },
+      "coverage": [
+        "edid-1.4",
+        "hdr",
+        "pq",
+        "tiled",
+        "displayport",
+        "cta-3",
+        "displayid-1.2",
+        "multiple-displayid-sections"
+      ],
+      "reason": "Pro Display XDR with four DisplayID sections, a tiled topology block and vendor-specific tags.",
+      "transformations": [
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "07"
+        },
+        {
+          "kind": "synthetic-container-id",
+          "offset": 264,
+          "replacementHex": "00000000000040008000000000000001"
+        },
+        {
+          "kind": "synthetic-tiled-display-serial",
+          "offset": 326,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "displayid-checksum",
+          "offset": 382,
+          "replacementHex": "41"
+        }
+      ]
+    },
+    {
+      "id": "asus-27bc",
+      "archivePath": "Digital/ASUS/AUS27BC/7C884E2B9E1C",
+      "originalSha256": "5aa68f0abe24fc308abeab17f41a46bebdd14329cf163e61fe6b1d898bff05e1",
+      "testedSha256": "f025b152406af33d0dba53c2eb402749355157b47cc16c4edf56d0f6df9782b7",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "implausible",
+        "year": 2041,
+        "week": 128
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "hdr",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-1.2"
+      ],
+      "reason": "Week 128 and year 2041 are reported by both decoders but implausible as a manufacture date.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 384
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "ef"
+        }
+      ]
+    },
+    {
+      "id": "asus-48e0",
+      "archivePath": "Digital/ASUS/AUS48E0/27029C49BE5C",
+      "originalSha256": "30de1bb4cce6e37752c46e362d3836ba1c9d39c30c467032e6d9306066064c89",
+      "testedSha256": "4f8dcb21e2c970e31fee504e264ca8720b812fa8bd31036c5b0c903995af7fa6",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "unknown"
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "hdr",
+        "hlg",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-1.2"
+      ],
+      "reason": "Modern OLED capture leaves both base date bytes zero. Multiple CTA blocks give it an independent capability signature.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 384
+        }
+      ]
+    },
+    {
+      "id": "auo-a3b2",
+      "archivePath": "Digital/AU Optronics/AUOA3B2/AB25EF963CE5",
+      "originalSha256": "9fc04572b1a173eaf64e23d9576e1794643447e09324ef331a3bd5e10265859c",
+      "testedSha256": "4f547e0b089245a318c679023d65105086534094b600b3b89a12e0aa817a8916",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": ["edid-1.4", "embedded-cta", "displayport", "displayid-2.0"],
+      "reason": "Internal panel with Adaptive-Sync, uncommon zero-length 0x2c and embedded CTA blocks.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-nonstandard-id-descriptor",
+          "offset": 95,
+          "replacementHex": "544553542d50414e454c0a2020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "9a"
+        }
+      ]
+    },
+    {
+      "id": "boe-0d09",
+      "archivePath": "Digital/BOE/BOE0D09/5EC0EBD66EA2",
+      "originalSha256": "0a31d3c92b6d8e3b79af180eb3a037c3d3336d71e967321c13d1c57b6fd1e934",
+      "testedSha256": "0a31d3c92b6d8e3b79af180eb3a037c3d3336d71e967321c13d1c57b6fd1e934",
+      "byteLength": 768,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": [
+        "edid-1.4",
+        "hdr",
+        "pq",
+        "without-base-dtd",
+        "displayport",
+        "exact-repeat",
+        "cta-3",
+        "displayid-2.0"
+      ],
+      "reason": "Internal panel with a 12-byte Adaptive-Sync descriptor, DisplayID Type 7 timings, and separate CTA HDR.",
+      "transformations": []
+    },
+    {
+      "id": "chimei-8201",
+      "archivePath": "Digital/Chimei Innolux/CMN8201/E014042E7609",
+      "originalSha256": "cbaf33fba2842b669adcca0b8b222aac18466ca2933416fe0f41ebb58f7e2688",
+      "testedSha256": "cbaf33fba2842b669adcca0b8b222aac18466ca2933416fe0f41ebb58f7e2688",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2016
+      },
+      "coverage": ["edid-1.4", "displayport", "base-only"],
+      "reason": "Small legacy embedded panel with base-only DisplayPort EDID and no audio extensions.",
+      "transformations": []
+    },
+    {
+      "id": "cisco-0107",
+      "archivePath": "Digital/Cisco/CIS0107/03F1EA0EB1C7",
+      "originalSha256": "4187f2f39a1c22a43c313eddd5273247ffaf86725a207bdbdbbe148ca97d3b8d",
+      "testedSha256": "8c05966f354305c069fad25ba2df0fbb02e3fc9fdac3a05354e7c1702834a7e0",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2020
+      },
+      "coverage": ["edid-1.3", "basic-audio", "hdmi-legacy", "y444", "cta-3"],
+      "reason": "Conference display contains a CTA Video Format Preference Data Block.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 113,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "8c"
+        }
+      ]
+    },
+    {
+      "id": "csot-1416",
+      "archivePath": "Digital/CSOT/CSO1416/DD423164E956",
+      "originalSha256": "aa4baa74517128d824406ca17b16c1e31ad3e3dcbd04a037c0ea03ef915ce180",
+      "testedSha256": "06e2158eb2905925bc866007bcb70a96ea0a09582cadcb9b43e8d994a7ad5905",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2022
+      },
+      "coverage": [
+        "edid-1.4",
+        "invalid-inner-checksum",
+        "displayport",
+        "displayid-1.3"
+      ],
+      "reason": "A valid outer checksum encloses an invalid DisplayID checksum.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "dark-matter-ffff",
+      "archivePath": "Digital/Dark Matter/DMGFFFF/8009DB3D0F33",
+      "originalSha256": "86021dbe8932e8b37eea95f1f11aa59567ced94bcaaf28ee67a77e24354509c3",
+      "testedSha256": "86021dbe8932e8b37eea95f1f11aa59567ced94bcaaf28ee67a77e24354509c3",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2021
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "hdr",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-1.2"
+      ],
+      "reason": "Ultrawide with a reserved-looking product code, DisplayID 1.2 and enumerated timing data.",
+      "transformations": []
+    },
+    {
+      "id": "dell-4147",
+      "archivePath": "Digital/Dell/DEL4147/2AB8DCFC4A8D",
+      "originalSha256": "efd9c5d607e51d5f65465aa7c7162d54f73a09416db4c85030b751a8f9a87de1",
+      "testedSha256": "095a9696fb15bd8ce63bb4c5962010156e075e844cb8023c7f0ab014d4280620",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2020
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "tiled",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-1.2"
+      ],
+      "reason": "UP3218K offers 8K through a tiled DisplayID description.",
+      "transformations": [
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "ae"
+        },
+        {
+          "kind": "synthetic-tiled-display-serial",
+          "offset": 282,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "displayid-checksum",
+          "offset": 382,
+          "replacementHex": "5d"
+        }
+      ]
+    },
+    {
+      "id": "dell-4267-hdmi",
+      "archivePath": "Digital/Dell/DEL4267/135CDBA10A50",
+      "originalSha256": "1990746c8876a722a2fe35223caf87b9fe9ac90d9dcf56d3369c93474efcff78",
+      "testedSha256": "70b2235c837d642a16a3b8db6e87ebe0d8645e48a4e86c9d3195cadae6871db2",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdr",
+        "mapped-420",
+        "pq",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "U2723QE on HDMI, paired with its DisplayPort variant.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "e9"
+        }
+      ]
+    },
+    {
+      "id": "dell-426a-displayport",
+      "archivePath": "Digital/Dell/DEL426A/26D604A8862C",
+      "originalSha256": "f932f5f2f344a5f3382e259b91bb5e279ee4c51ae8aae903200676035d3cb22d",
+      "testedSha256": "c1bee836ef7f37a92ae98402d3d83dee47e0e14023272bf4efdbf808fedaa0ff",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "hdr",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3"
+      ],
+      "reason": "U2723QE on DisplayPort, paired with its HDMI variant.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "f2"
+        }
+      ]
+    },
+    {
+      "id": "dell-d180",
+      "archivePath": "Digital/Dell/DELD180/25918049432C",
+      "originalSha256": "f10271558c803f3b0cfd37085d94dc2cda1b27818140f264c99644c7c9699a11",
+      "testedSha256": "5e02b0e47feced2732ad86cd6f60e3381df0149212e4ab0d9e1f8d61135d0ce6",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2025
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-2.0"
+      ],
+      "reason": "Office monitor carries rare DisplayID Type 9 formula timings and Adaptive-Sync.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 384
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "0b"
+        }
+      ]
+    },
+    {
+      "id": "denon-007a",
+      "archivePath": "Digital/DENON/DON007A/EA2037C2665F",
+      "originalSha256": "d1fa5d1a4642f7734cc60b01018ef5f7b15ea35be9b7ae202551469c19c89c56",
+      "testedSha256": "d1fa5d1a4642f7734cc60b01018ef5f7b15ea35be9b7ae202551469c19c89c56",
+      "byteLength": 512,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdmi-vrr",
+        "hdr",
+        "hlg",
+        "mapped-420",
+        "pq",
+        "y422",
+        "y444",
+        "exact-repeat",
+        "cta-3"
+      ],
+      "reason": "AV receiver carrying multichannel audio, HDMI Forum VRR and ALLM, and HLG.",
+      "transformations": []
+    },
+    {
+      "id": "edo-1420",
+      "archivePath": "Digital/EDO/EDO1420/2601BEF2BAB6",
+      "originalSha256": "94c604231f7c71a0e0a77cdf45e7ac5d24fa091c871c28cba724f7a862838214",
+      "testedSha256": "282a675d6604d2928263d6534c56929556c5c927cd97bdaa836f1c2d11c4c01e",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2025
+      },
+      "coverage": [
+        "edid-1.4",
+        "embedded-cta",
+        "without-base-dtd",
+        "displayport",
+        "displayid-2.0"
+      ],
+      "reason": "Internal panel with HDR carried by CTA-861 inside DisplayID 2.0.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "e8"
+        }
+      ]
+    },
+    {
+      "id": "hitachi-empty-420-map",
+      "archivePath": "Digital/Hitachi/HEC0000/7BB6E1DD5FC1",
+      "originalSha256": "23dcfb8a7c8f892e911812e316d777aa8b9c066d23aadb3bc51bcc56d00445c5",
+      "testedSha256": "cf4d323295f58be895345a4b2a215261752ed9c7be6fc685813220f1f5416f6b",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": [
+        "edid-1.3",
+        "all-420",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdr",
+        "hlg",
+        "pq",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "R43B7120UK TV advertises an empty YCbCr 4:2:0 capability bitmap, which applies to all SVDs.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "hp-4108",
+      "archivePath": "Digital/HP/HWP4108/94E21850B0BC",
+      "originalSha256": "f937127573fd4e256a3bd1243f100a58bb8740082deeda5c29bbbeb22b6f981c",
+      "testedSha256": "65fa4bdbe6fd61e326535d52b5586b520d0fddee93df8cfd57773adce12f1c89",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2010
+      },
+      "coverage": ["edid-1.0", "base-only"],
+      "reason": "Base-only EDID 1.0 capture with an older aspect-ratio encoding.",
+      "transformations": [
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "fa"
+        }
+      ]
+    },
+    {
+      "id": "insignia-5013",
+      "archivePath": "Digital/Others/INS5013/96B4F14C3216",
+      "originalSha256": "47d6528bbd3f1a5e1c971059152ad8a3975e4b36141898daacc6828a5d1eef86",
+      "testedSha256": "47d6528bbd3f1a5e1c971059152ad8a3975e4b36141898daacc6828a5d1eef86",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2021
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-legacy",
+        "invalid-outer-checksum",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "CTA extension has a bad outer checksum alongside useful audio and video data.",
+      "transformations": []
+    },
+    {
+      "id": "lenovo-9051",
+      "archivePath": "Digital/Lenovo/LEN9051/089ADA54309F",
+      "originalSha256": "f34d84aa50b7db4045578dd07fdf336f45bba20e9ed7d2fb2c50e36c073739be",
+      "testedSha256": "f34d84aa50b7db4045578dd07fdf336f45bba20e9ed7d2fb2c50e36c073739be",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2019
+      },
+      "coverage": ["edid-1.4", "displayport", "base-only", "exact-repeat"],
+      "reason": "Contains the raw 0< prefix that the parser removes from a descriptor slot.",
+      "transformations": []
+    },
+    {
+      "id": "lg-5a90",
+      "archivePath": "Digital/Goldstar/GSM5A90/1D3283F29980",
+      "originalSha256": "61ee59a25c44838774730299bbbb06ace2a506902df51d1fe9af33a54f1b0e22",
+      "testedSha256": "61ee59a25c44838774730299bbbb06ace2a506902df51d1fe9af33a54f1b0e22",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2014
+      },
+      "coverage": ["edid-1.3", "cta-1"],
+      "reason": "24GM77 has an unusual CTA revision 1 extension.",
+      "transformations": []
+    },
+    {
+      "id": "lg-5b74",
+      "archivePath": "Digital/Goldstar/GSM5B74/2A83843F8C08",
+      "originalSha256": "a454f2c79f252dc88eaadd11c824b36a320029b7fa6e0e13798bace1f0a48268",
+      "testedSha256": "dab980f819d7d6631501127816a5421c3339e2a82a6d955693318e368187b98b",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2022
+      },
+      "coverage": [
+        "edid-1.4",
+        "tiled",
+        "displayport",
+        "displayid-1.2",
+        "multiple-displayid-sections"
+      ],
+      "reason": "5K UltraFine with a tiled topology block and two DisplayID sections.",
+      "transformations": [
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 95,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "29"
+        },
+        {
+          "kind": "synthetic-container-id",
+          "offset": 151,
+          "replacementHex": "00000000000040008000000000000001"
+        },
+        {
+          "kind": "displayid-checksum",
+          "offset": 254,
+          "replacementHex": "d1"
+        },
+        {
+          "kind": "synthetic-tiled-display-serial",
+          "offset": 282,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "displayid-checksum",
+          "offset": 382,
+          "replacementHex": "f3"
+        }
+      ]
+    },
+    {
+      "id": "lg-76e7",
+      "archivePath": "Digital/Goldstar/GSM76E7/E30B965CE195",
+      "originalSha256": "e1d27875966205713073c25deb21f41d80ac4da305d4ba8dc942c0bfd9188d92",
+      "testedSha256": "4244b191779cfd27378f05fb7fe531e06b5fcffd71dfa729cd519b5bfb92bb52",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2013
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-1.1"
+      ],
+      "reason": "31MU97 provides rare DisplayID revision 1.1.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 384
+        }
+      ]
+    },
+    {
+      "id": "lg-83cd",
+      "archivePath": "Digital/Goldstar/GSM83CD/5594828EA462",
+      "originalSha256": "0aa5e2b5f082eb0bc42b02c9ce4a2b7b6b5fe39a40601eb4ff341119e34ee896",
+      "testedSha256": "650c47a8416f717bb2ab5bc1d442245b38858120822ffb17cfb6b24b8b6b783c",
+      "byteLength": 512,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2025
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdmi-vrr",
+        "hdr",
+        "hlg",
+        "mapped-420",
+        "pq",
+        "y422",
+        "y444",
+        "other-extension-0xf0",
+        "cta-3",
+        "displayid-1.2"
+      ],
+      "reason": "2025 television advertises DisplayID high-refresh timings plus CTA Dolby Vision and HDR static metadata.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 512
+        }
+      ]
+    },
+    {
+      "id": "lg-9e9b",
+      "archivePath": "Digital/Goldstar/GSM9E9B/822285E249A9",
+      "originalSha256": "f4510786f93ab4e60f8f73ab42e360cd4126b3b7cc64e378f446a30d83827c7b",
+      "testedSha256": "ada4887c7bb49fd6b2022892318dd6779b652669872dafcca3c20fe316613c9b",
+      "byteLength": 512,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdmi-vrr",
+        "hdr",
+        "mapped-420",
+        "pq",
+        "y422",
+        "y444",
+        "other-extension-0xf0",
+        "cta-3",
+        "displayid-1.2"
+      ],
+      "reason": "Ultrawide with HDMI 2.1 interface description in DisplayID 1.x.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 512
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 113,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "5a"
+        }
+      ]
+    },
+    {
+      "id": "lg-display-07c9",
+      "archivePath": "Digital/LG Display/LGD07C9/3B200BDE82F1",
+      "originalSha256": "357a68d4d914576166c9e01a434a6fa2deaaabe80b6908a69e06c40c4f5bdd06",
+      "testedSha256": "9494f6b221859b185d5e44f48284b7d2f945d2a318c09c2cd9f811a9eef3556c",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": ["edid-1.4", "embedded-cta", "displayport", "displayid-2.0"],
+      "reason": "Multiple DisplayID parameter blocks provide a native size and color data.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "mi-27b4",
+      "archivePath": "Digital/Mi/XMI27B4/47E309ECF78B",
+      "originalSha256": "5c97e6f91e8ae2aeddb196d2ee388c0823cfcaee90e190d783620c156b6ba75c",
+      "testedSha256": "d5639e1e575b3b7f17f9f33317ace200468e07dc7e564af0900a62e46e3d2acf",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2025
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdmi-vrr",
+        "hdr",
+        "mapped-420",
+        "override",
+        "pq",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "HDMI Forum override raises the extension count from one to two, and HDMI Forum VRR and ALLM coexist with HDR and high refresh.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 384
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "b1"
+        }
+      ]
+    },
+    {
+      "id": "philips-01ea",
+      "archivePath": "Digital/Philips/PHL01EA/03A4224323A6",
+      "originalSha256": "fd1664cf24d003acff2d2ef2d50fb679beca6649b77a3d9291ad0dd91ad24311",
+      "testedSha256": "fd1664cf24d003acff2d2ef2d50fb679beca6649b77a3d9291ad0dd91ad24311",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2018
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdr",
+        "hlg",
+        "mapped-420",
+        "pq",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "TV carries rare HDR dynamic metadata alongside conventional HDR static metadata.",
+      "transformations": []
+    },
+    {
+      "id": "philips-0913",
+      "archivePath": "Digital/Philips/PHL0913/0BFF7084F399",
+      "originalSha256": "cbdc5628a88d813b50220d92d10b09a44ca5ace45868a7740f9c2131373e1b74",
+      "testedSha256": "60f81c9b98d44dcc77051cd149d35d4fd75404b8b78e860b3341067150dc5356",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2025
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3"
+      ],
+      "reason": "A recent DisplayPort office capture with basic audio and no HDR.",
+      "transformations": [
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "39"
+        }
+      ]
+    },
+    {
+      "id": "philips-138d",
+      "archivePath": "Digital/Philips/PHL138D/BACB6EAF1493",
+      "originalSha256": "2b8115435c7a3d4faf4d50bdc34e03dde746f2d9f6586a403c3fa1209c043ca8",
+      "testedSha256": "2b8115435c7a3d4faf4d50bdc34e03dde746f2d9f6586a403c3fa1209c043ca8",
+      "byteLength": 512,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdmi-vrr",
+        "hdr",
+        "hlg",
+        "mapped-420",
+        "override",
+        "pq",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "Intact TV capture with a Forum count override and multiple CTA extension blocks.",
+      "transformations": []
+    },
+    {
+      "id": "philips-4650",
+      "archivePath": "Digital/Philips/PHL4650/B71BE60820B8",
+      "originalSha256": "2ca50284fe815f2bc5f77518586a084981d9daf4ce41fbb7e115519e390a50b1",
+      "testedSha256": "2ca50284fe815f2bc5f77518586a084981d9daf4ce41fbb7e115519e390a50b1",
+      "byteLength": 128,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2005
+      },
+      "coverage": ["edid-1.1", "base-only"],
+      "reason": "Intact EDID 1.1 capture with no CTA extension.",
+      "transformations": []
+    },
+    {
+      "id": "pixio-2800",
+      "archivePath": "Digital/Pixio/WAM2800/863F88C08BB9",
+      "originalSha256": "a8fb7323123684cdf238ab341c5e42379a1c61481911a503762f52e79db6417e",
+      "testedSha256": "8af8f3173d26bc57a16a9ee4788fd18525b590990f072eeb9e7971e34b8aee78",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "embedded-cta",
+        "hdr",
+        "invalid-inner-checksum",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-1.2"
+      ],
+      "reason": "External HDMI capture with DisplayID timing and interface information.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 384
+        }
+      ]
+    },
+    {
+      "id": "roku-0000",
+      "archivePath": "Digital/Roku/RKU0000/3DF0A8006A05",
+      "originalSha256": "b6532e9f5f490c1c514e42ce34d6600b37b0e038f80f5b273429e875c5fa31cc",
+      "testedSha256": "b6532e9f5f490c1c514e42ce34d6600b37b0e038f80f5b273429e875c5fa31cc",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "implausible",
+        "year": 2026,
+        "week": 52
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdmi-vrr",
+        "hdr",
+        "hlg",
+        "mapped-420",
+        "pq",
+        "y422",
+        "y444",
+        "zero-base-checksum",
+        "cta-3"
+      ],
+      "reason": "The encoded week 52 of 2026 comes after capture archival. The TV advertises HLG, a 4:2:0 map, eARC, ALLM and VRR.",
+      "transformations": []
+    },
+    {
+      "id": "samsung-4179",
+      "archivePath": "Digital/Samsung/SDC4179/8C9E721360B6",
+      "originalSha256": "895ae742f0cb3617afab5532c88e46c58aec50ef5c0254823afa4136a0ade460",
+      "testedSha256": "895ae742f0cb3617afab5532c88e46c58aec50ef5c0254823afa4136a0ade460",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2022
+      },
+      "coverage": ["edid-1.4", "embedded-cta", "displayport", "displayid-2.0"],
+      "reason": "Intact mobile panel with DisplayID parameters and DisplayID-carried CTA data.",
+      "transformations": []
+    },
+    {
+      "id": "samsung-75b3",
+      "archivePath": "Digital/Samsung/SAM75B3/4F5D856868D4",
+      "originalSha256": "5b230e547361b516a07b768fb1d8ade7ae5db8ed7bc3e649851b28896d4486a2",
+      "testedSha256": "a38bccd05e0f47073848dcc736bc66b7c4470d9d419ec0f9c497cad0119e7b7f",
+      "byteLength": 512,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "hdmi-allm",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdmi-vrr",
+        "hdr",
+        "hlg",
+        "mapped-420",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3"
+      ],
+      "reason": "S90D TV carries CTA Type 10 timing descriptors and a Forum override.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 512
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "5c"
+        }
+      ]
+    },
+    {
+      "id": "samsung-796f",
+      "archivePath": "Digital/Samsung/SAM796F/EF3F6557F80C",
+      "originalSha256": "641e7a3ea066b71ef963ed9105f689dc76a8de7e235c42fa34cd744969cc3e77",
+      "testedSha256": "39c7c8950e904a56516ea909d726305c909eb4274abc86fd850f1732fff6b462",
+      "byteLength": 512,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2025
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "hdr",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-2.0",
+        "multiple-displayid-sections"
+      ],
+      "reason": "DisplayID color and timing evidence for a Samsung panel.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 512
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 113,
+          "replacementHex": "5445535430303030310a202020"
+        }
+      ]
+    },
+    {
+      "id": "sanyo-0b60",
+      "archivePath": "Digital/Sanyo/SAN0B60/8EA04E3FD731",
+      "originalSha256": "4a9c4734d9dfce6221c4562400f838cf7593174a4c1e6908ba9e53dba76eac76",
+      "testedSha256": "793081b321a3006c0f153727c8bc680eb934ce0f8f005f99383da5b2460941e4",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2008
+      },
+      "coverage": [
+        "edid-1.2",
+        "basic-audio",
+        "hdmi-legacy",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "EDID revision 1.2 paired with CTA audio, video and HDMI signalling.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "sharp-158f",
+      "archivePath": "Digital/Sharp/SHP158F/684D1BE35A9B",
+      "originalSha256": "9fdd23229a418f444de5394813deb8762a42829c883daa4303e614a434948234",
+      "testedSha256": "ee5aaee7c93634be63e248cfa9a73cd8c3e6649e9646ddd52baa55e099c04b9f",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": ["edid-1.4", "embedded-cta", "displayport", "displayid-2.0"],
+      "reason": "Internal panel with DisplayID detail and interface features.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "sharp-15a6",
+      "archivePath": "Digital/Sharp/SHP15A6/FEF29142E696",
+      "originalSha256": "ab280976d339602d729eafac7572fdb2db2f4597b4f7878a53ea43c9a3c31459",
+      "testedSha256": "4102ed9a52741a789756f28dbb6710e62761ef04d83d015e0e29a6462538cb8e",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": ["edid-1.4", "embedded-cta", "displayport", "displayid-2.0"],
+      "reason": "Sharp panel with multiple Adaptive-Sync descriptors and DisplayID preferred timings.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "viewsonic-2e3b",
+      "archivePath": "Digital/ViewSonic/VSC2E3B/7A940FEC0AD7",
+      "originalSha256": "2b8b9566e19aad5bf74e1700cb4a1277e18ce47eab11487df8efc386e57f9622",
+      "testedSha256": "40face2c5ab352891be049cf587e39d5bc56c29ae6e6b2432642e0ebb55ef2c6",
+      "byteLength": 384,
+      "evidence": {
+        "kind": "model",
+        "year": 2020
+      },
+      "coverage": [
+        "edid-1.4",
+        "basic-audio",
+        "hdr",
+        "pq",
+        "y422",
+        "y444",
+        "displayport",
+        "cta-3",
+        "displayid-1.3"
+      ],
+      "reason": "DisplayID physical interface and protection data for a high-refresh ViewSonic.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 384
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 77,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "9b"
+        }
+      ]
+    },
+    {
+      "id": "vizio-0109",
+      "archivePath": "Digital/Vizio/VIZ0109/663FE154FA53",
+      "originalSha256": "1c96efae1bf752fcd21b3a9f2ea394cef5e0fd8346b5e2ce3f741fc43184a77e",
+      "testedSha256": "9c2b3186aa62199c9e4f04e25e68fd14a9b0380e7a533a246b63155149dd3840",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2023
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-forum-sink",
+        "hdmi-legacy",
+        "hdr",
+        "pq",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "Vizio TV carries HDMI Forum sink capabilities in an extended-tag block.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        }
+      ]
+    },
+    {
+      "id": "vizio-1039",
+      "archivePath": "Digital/Vizio/VIZ1039/289E6FF7AAA6",
+      "originalSha256": "e597ef8b85235549b27bb35d2aa484466e5354206ba9f29ef2da18d73e9e3e51",
+      "testedSha256": "e597ef8b85235549b27bb35d2aa484466e5354206ba9f29ef2da18d73e9e3e51",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2020
+      },
+      "coverage": [
+        "edid-1.3",
+        "basic-audio",
+        "hdmi-legacy",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "TV contains an interlaced base detailed timing and ordered CTA native markers.",
+      "transformations": []
+    },
+    {
+      "id": "vxn-1421",
+      "archivePath": "Digital/VXN/VXN1421/9806D4987E3C",
+      "originalSha256": "7a3550c66c1f8357d0e77051728c7bd6f90818e2c377672603ca3d16dd35d3c7",
+      "testedSha256": "921aa48b9a6978daa57efd2dd0274d5d2ee302088833d3fc761a3b26083098d7",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2024
+      },
+      "coverage": [
+        "edid-1.4",
+        "embedded-cta",
+        "without-base-dtd",
+        "displayport",
+        "displayid-2.0"
+      ],
+      "reason": "DisplayID product identification and software interface features. Uses a synthetic serial.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-nonstandard-id-descriptor",
+          "offset": 113,
+          "replacementHex": "544553542d50414e454c0a2020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "17"
+        },
+        {
+          "kind": "synthetic-displayid-serial",
+          "offset": 141,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "displayid-checksum",
+          "offset": 254,
+          "replacementHex": "e6"
+        }
+      ]
+    },
+    {
+      "id": "wacom-1076",
+      "archivePath": "Digital/Wacom/WAC1076/82137335AE18",
+      "originalSha256": "d8fdf49dd5e89d6de30f8b13a39fbce7038df7834bc86a10fa25c4350a2b562d",
+      "testedSha256": "132830278d4eedc10f33191eb0e5fcb8d0b00fe1dc05077464043eed17eac182",
+      "byteLength": 256,
+      "evidence": {
+        "kind": "manufacture",
+        "year": 2022
+      },
+      "coverage": [
+        "edid-1.3",
+        "420-only",
+        "hdmi-forum",
+        "hdmi-legacy",
+        "hdr",
+        "hlg",
+        "pq",
+        "y422",
+        "y444",
+        "cta-3"
+      ],
+      "reason": "Pen display carries CTA Type 7 timing and distinguishes 4:2:0-only VICs from a capability map.",
+      "transformations": [
+        {
+          "kind": "retain-first-verified-unit",
+          "copies": 2,
+          "unitByteLength": 256
+        },
+        {
+          "kind": "synthetic-base-serial",
+          "offset": 12,
+          "replacementHex": "40e20100"
+        },
+        {
+          "kind": "synthetic-serial-descriptor",
+          "offset": 113,
+          "replacementHex": "5445535430303030310a202020"
+        },
+        {
+          "kind": "edid-checksum",
+          "offset": 127,
+          "replacementHex": "3d"
+        }
+      ]
+    }
+  ]
+}

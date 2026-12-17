@@ -771,8 +771,8 @@ export interface Cta861ExtendedTagBlock {
   /**
    * Video modes that can optionally be sent as YCbCr 4:2:0.
    *
-   * This is typically aligned to the most recent Video Data Block and may
-   * include `undefined` entries where a corresponding VIC is not 4:2:0-capable.
+   * Entries follow the order of selected SVDs across the CTA extensions.
+   * An out-of-range bitmap index is represented by an `undefined` entry.
    */
   YCbCr420CapableShortVideoDescriptors?: Array<
     Cta861ShortVideoDescriptor | undefined

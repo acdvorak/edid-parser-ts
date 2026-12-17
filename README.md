@@ -487,17 +487,17 @@ guarantee.
 
 # 🛠️ Development
 
-Install dependencies and initialize the EDID fixtures used by the tests.
+Install the development dependencies.
 
 ```bash
 npm ci
-git submodule update --init submodules/linuxhw-edid
 ```
 
-Run the unit tests:
+Run the tests with Node and the repository's checked-in fixtures. The suite runs
+offline after `npm ci` and needs no submodules or extra CLI tools.
 
 ```bash
-npm run test
+npm test -- --run
 ```
 
 Build the library:
@@ -506,9 +506,11 @@ Build the library:
 npm run build
 ```
 
-Update EDID vendor ID databases:
+Initialize the source datasets to update the EDID vendor ID databases. The Linux
+Hardware dataset also supports capture research and fixture refreshes.
 
 ```bash
+git submodule update --init submodules/linuxhw-edid submodules/hwdata-edid
 npm run update
 ```
 

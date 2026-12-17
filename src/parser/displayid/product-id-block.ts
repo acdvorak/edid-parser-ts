@@ -3,6 +3,7 @@
  */
 
 import {
+  getPlausibleManufactureYear,
   readU16LE,
   readU32LE,
 } from '#src/parser/edid/edid-parser-utils-internal';
@@ -351,18 +352,15 @@ export function parseProductIdBlock(bytes: Uint8Array): ProductIdBlock {
       .join('-');
   }
 
-  let manufactureYear = modelYear ?? yearOfManufacture;
-  if (manufactureYear && manufactureYear > new Date().getFullYear() + 2) {
-    manufactureYear = undefined;
-  }
-
   return {
     kind: 'product_identification',
     tag,
     revision,
     bytes,
 
-    manufactureYear,
+    manufactureYear: getPlausibleManufactureYear(
+      modelYear ?? yearOfManufacture,
+    ),
     manufactureWeek: weekOfManufacture,
 
     pnpId,

@@ -34,8 +34,6 @@ jobs:
       - name: Type check
         run: npm run typecheck
 
-      - name: Fetch EDID test fixtures
-        run: git submodule update --init --depth 1 -- submodules/linuxhw-edid
       - name: Run tests
         run: npm test -- --run
 

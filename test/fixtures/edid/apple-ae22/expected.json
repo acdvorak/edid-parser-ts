@@ -1,0 +1,672 @@
+{
+  "fixtureId": "apple-ae22",
+  "historical": {
+    "bytesSha256": "8f7a433280bcce8cb98cc2fa35c2ab56352dd05ccd15faf9db535f869cb9757c",
+    "reportSha256": "39658c403ed1c3c7e8974d8cb854f88833f704602f4ab23519c36b92eff38c1b",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44578,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019, "week": 1 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "ProDisplayXDR" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999545,
+            "pixelClockKHz": 528020
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 49.999621,
+            "pixelClockKHz": 528020
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.998785,
+            "pixelClockKHz": 237120
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 5
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 1,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 160,
+              "maxFrameAverageLuminanceCode": 107,
+              "minLuminanceCode": 1
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 59.93933,
+              "pixelClockKHz": 527960
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 47.999367,
+              "pixelClockKHz": 527970
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 47.951737,
+              "pixelClockKHz": 528010
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "dataBlocks": [
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 699.4, "height": 393.4 },
+              "nativeResolution": { "width": 6016, "height": 3384 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7f) (Apple), OUI 00-10-FA"
+            },
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 3008, "height": 3384 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.999545,
+                  "pixelClockKHz": 528020,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.999451,
+                  "pixelClockKHz": 481270,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 3,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 176,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.939451,
+                  "pixelClockKHz": 481110,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 49.999584,
+                  "pixelClockKHz": 481190,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.999777,
+                  "pixelClockKHz": 481240,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.951349,
+                  "pixelClockKHz": 481140,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 4,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 10,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.999614,
+                  "pixelClockKHz": 933810,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.939643,
+                  "pixelClockKHz": 933500,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 50,
+                  "pixelClockKHz": 933660,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.999815,
+                  "pixelClockKHz": 933750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.951594,
+                  "pixelClockKHz": 933560,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 5,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 180,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 59.999899,
+                  "pixelClockKHz": 1286010,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 59.939891,
+                  "pixelClockKHz": 1285820,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 49.999953,
+                  "pixelClockKHz": 1285950,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 47.999919,
+                  "pixelClockKHz": 1286010,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 47.951798,
+                  "pixelClockKHz": 1285890,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "DisplayID block 2 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "4ddcd437faff25ca62ae3fe01e2d7b31f1b77babac661ece37e11058177869d8",
+    "reportSha256": "e6946e4f2266a05fd7afdd615addd42e5963d0621ec0ced309e9cbf393836080",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44578,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019, "week": 1 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "ProDisplayXDR" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999545,
+            "pixelClockKHz": 528020
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 49.999621,
+            "pixelClockKHz": 528020
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.998785,
+            "pixelClockKHz": 237120
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 5,
+        "checksum": 7
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 1,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 160,
+              "maxFrameAverageLuminanceCode": 107,
+              "minLuminanceCode": 1
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 59.93933,
+              "pixelClockKHz": 527960
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 47.999367,
+              "pixelClockKHz": 527970
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 47.951737,
+              "pixelClockKHz": 528010
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 65,
+          "dataBlocks": [
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 699.4, "height": 393.4 },
+              "nativeResolution": { "width": 6016, "height": 3384 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7f) (Apple), OUI 00-10-FA"
+            },
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 3008, "height": 3384 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.999545,
+                  "pixelClockKHz": 528020,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.999451,
+                  "pixelClockKHz": 481270,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 3,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 176,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.939451,
+                  "pixelClockKHz": 481110,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 49.999584,
+                  "pixelClockKHz": 481190,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.999777,
+                  "pixelClockKHz": 481240,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.951349,
+                  "pixelClockKHz": 481140,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 4,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 10,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.999614,
+                  "pixelClockKHz": 933810,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.939643,
+                  "pixelClockKHz": 933500,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 50,
+                  "pixelClockKHz": 933660,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.999815,
+                  "pixelClockKHz": 933750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 47.951594,
+                  "pixelClockKHz": 933560,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 5,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 180,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 59.999899,
+                  "pixelClockKHz": 1286010,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 59.939891,
+                  "pixelClockKHz": 1285820,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 49.999953,
+                  "pixelClockKHz": 1285950,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 47.999919,
+                  "pixelClockKHz": 1286010,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 6016,
+                  "height": 3384,
+                  "interlaced": false,
+                  "frameRateHz": 47.951798,
+                  "pixelClockKHz": 1285890,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 5,
+    "effectiveExtensions": 5,
+    "physicallyPresentExtensions": 5
+  }
+}

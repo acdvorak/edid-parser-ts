@@ -1,0 +1,443 @@
+{
+  "fixtureId": "dell-d180",
+  "historical": {
+    "bytesSha256": "f10271558c803f3b0cfd37085d94dc2cda1b27818140f264c99644c7c9699a11",
+    "reportSha256": "69d6dbe2445eed256468c8f8e6d349e1107915034166ab0a1928abc0e9609569",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 53632,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2025, "week": 11 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [680, 333],
+          "green": [313, 636],
+          "blue": [145, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL S2725DS" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 186,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 19, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 2048,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 59.997848,
+              "pixelClockKHz": 147180
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 96,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 9,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 177720,
+                  "label": "CVT",
+                  "preferred": false
+                },
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 148200,
+                  "label": "CVT",
+                  "preferred": false
+                },
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 133320,
+                  "label": "CVT",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 100,
+                  "maxDurationIncreaseMs": 1.25,
+                  "maxDurationDecreaseMs": 1.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "5e02b0e47feced2732ad86cd6f60e3381df0149212e4ab0d9e1f8d61135d0ce6",
+    "reportSha256": "70b81d27be6312b2599d3d31de7aed1a4fed499541b8fb041be5209d1620f9c4",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 53632,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2025, "week": 11 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [680, 333],
+          "green": [313, 636],
+          "blue": [145, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL S2725DS" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 11
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 186,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 19, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 2048,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 59.997848,
+              "pixelClockKHz": 147180
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 96,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 9,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 177720,
+                  "label": "CVT",
+                  "preferred": false
+                },
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 148200,
+                  "label": "CVT",
+                  "preferred": false
+                },
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 133320,
+                  "label": "CVT",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 100,
+                  "maxDurationIncreaseMs": 1.25,
+                  "maxDurationDecreaseMs": 1.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

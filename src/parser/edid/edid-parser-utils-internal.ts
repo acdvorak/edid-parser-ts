@@ -408,7 +408,7 @@ export function calcChecksum(
   for (let index = startAddress; index < endAddress; index++) {
     checksum += bytes[index] ?? 0;
   }
-  return 256 - (checksum % 256);
+  return -checksum & 0xff;
 }
 
 export function validChecksum(
@@ -433,6 +433,14 @@ export function validChecksum(
   return checksum === calculatedChecksum;
 }
 
+export function getPlausibleManufactureYear(
+  year: number | undefined,
+): number | undefined {
+  return year !== undefined && year <= new Date().getFullYear() + 2
+    ? year
+    : undefined;
+}
+
 export interface ReadContext {
   bytes: Uint8Array;
   warnings: ParsedEdidWarning[];
@@ -444,8 +452,4 @@ export interface BlockReader {
   u8: (offset: number) => number | undefined;
   u8OrZero: (offset: number) => number;
   slice: (offset: number, endOffset: number) => Uint8Array;
-}
-
-export interface ExtensionParseContext {
-  lastVideoBlock?: Cta861VideoBlock;
 }

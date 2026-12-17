@@ -11,11 +11,11 @@
  * Copyright (c) 2026 Andrew C. Dvorak <andy@andydvorak.net>
  */
 
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { parseEdid } from '#src/parser/edid/parse-edid';
 
-import { calculateChecksum } from '#test/edid-test-data';
+import { calculateChecksum, loadEdidFixture } from '#test/edid-test-data';
 
 const EDID_BLOCK_LENGTH = 128;
 
@@ -190,6 +190,15 @@ describe('EDID Parser Core Tests', () => {
   });
 
   describe('Manufacture Date', () => {
+    beforeEach(() => {
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date(2026, 5, 15));
+    });
+
+    afterEach(() => {
+      vi.useRealTimers();
+    });
+
     it('parses manufacture week and year correctly', () => {
       const base = buildBaseEdid(
         [
@@ -202,6 +211,59 @@ describe('EDID Parser Core Tests', () => {
       const parsed = parseEdid(new Uint8Array(base));
       expect(parsed.productInfo.manufactureWeek).toBe(25);
       expect(parsed.productInfo.manufactureYear).toBe(2023);
+    });
+
+    it.each([
+      [3, 53, 1990, 53, 1990],
+      [3, 54, 2026, undefined, 2026],
+      [4, 0, 2026, undefined, 2026],
+      [4, 54, 2028, 54, 2028],
+      [4, 55, 2028, undefined, 2028],
+      [4, 1, 2029, 1, undefined],
+      [4, 0xff, 2028, undefined, 2028],
+    ])(
+      'sanitizes EDID 1.%i week %i and year %i',
+      (revision, week, year, expectedWeek, expectedYear) => {
+        const base = buildBaseEdid([
+          0x00,
+          0xff,
+          0xff,
+          0xff,
+          0xff,
+          0xff,
+          0xff,
+          0x00,
+          0x4c,
+          0x2d,
+          0x40,
+          0x70,
+          0x01,
+          0x00,
+          0x00,
+          0x00,
+          week,
+          year - 1990,
+          0x01,
+          revision,
+        ]);
+        const { productInfo } = parseEdid(new Uint8Array(base));
+
+        expect(productInfo.manufactureWeek).toBe(expectedWeek);
+        expect(productInfo.manufactureYear).toBe(expectedYear);
+      },
+    );
+
+    it('omits a manufacture year missing from a truncated base block', () => {
+      const { productInfo } = parseEdid(new Uint8Array(17));
+      expect(productInfo.manufactureYear).toBeUndefined();
+    });
+
+    it('drops the ASUS ROG PG27AQN week 128 and year 2041 while retaining its name', async () => {
+      const { productInfo } = await loadEdidFixture('asus-27bc');
+
+      expect(productInfo.modelName).toBe('ROG PG27AQN');
+      expect(productInfo.manufactureWeek).toBeUndefined();
+      expect(productInfo.manufactureYear).toBeUndefined();
     });
   });
 
@@ -268,6 +330,37 @@ describe('EDID Parser Core Tests', () => {
   });
 
   describe('Checksum Validation', () => {
+    it('accepts the AOC 2036 base block checksum byte 0x00', async () => {
+      const parsed = await loadEdidFixture('aoc-2036');
+
+      expect(parsed.baseBlock.checksum).toBe(0);
+      expect(parsed.isChecksumValid).toBe(true);
+      expect(parsed.warnings).not.toContainEqual(
+        expect.objectContaining({ code: 'checksum_failed' }),
+      );
+    });
+
+    it('accepts a valid extension block checksum byte 0x00', () => {
+      const base = buildBaseEdid(
+        [
+          0x00, 0xff, 0xff, 0xff, 0xff, 0xff, 0xff, 0x00, 0x4c, 0x2d, 0x40,
+          0x70,
+        ],
+        { extensions: 1 },
+      );
+      // The CTA header and HDMI vendor block sum to 256.
+      const extension = buildExtensionBlock([
+        0x02, 0x03, 0x0a, 0x00, 0x65, 0x03, 0x0c, 0x00, 0x1f, 0x5e,
+      ]);
+      expect(extension[127]).toBe(0);
+
+      const parsed = parseEdid(new Uint8Array([...base, ...extension]));
+      expect(parsed.extensions[0]?.isChecksumValid).toBe(true);
+      expect(parsed.warnings).not.toContainEqual(
+        expect.objectContaining({ code: 'checksum_failed' }),
+      );
+    });
+
     it('detects valid checksum', () => {
       const base = new Array<number>(128).fill(0);
       base[0] = 0x00;

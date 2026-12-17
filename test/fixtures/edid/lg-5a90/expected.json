@@ -1,0 +1,244 @@
+{
+  "fixtureId": "lg-5a90",
+  "historical": {
+    "bytesSha256": "61ee59a25c44838774730299bbbb06ace2a506902df51d1fe9af33a54f1b0e22",
+    "reportSha256": "70ae9f32c6b220ea46d9c8a2c768bc71bf6a47e227c8476360705a770078875e",
+    "values": {
+      "base": {
+        "vendorId": "GSM",
+        "productCode": 23184,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2014, "week": 1 },
+        "imageSizeMm": { "width": 530, "height": 300 },
+        "chromaticity": {
+          "red": [662, 338],
+          "green": [317, 632],
+          "blue": [156, 75],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "24GM77" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 119.999084,
+            "pixelClockKHz": 52406
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 119.999886,
+            "pixelClockKHz": 83950
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 119.999931,
+            "pixelClockKHz": 139054
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 120.000185,
+            "pixelClockKHz": 233793
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 119.999896,
+            "pixelClockKHz": 229747
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 203
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 199,
+          "revision": 1,
+          "dataBlocks": [],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 99.930409,
+              "pixelClockKHz": 235500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 119.982181,
+              "pixelClockKHz": 285500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 144.000765,
+              "pixelClockKHz": 325080
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "61ee59a25c44838774730299bbbb06ace2a506902df51d1fe9af33a54f1b0e22",
+    "reportSha256": "a9f5f2eab8a35d508f5eab224a42c5bed047883a8782f7ba5404b7a3d7dce1d1",
+    "values": {
+      "base": {
+        "vendorId": "GSM",
+        "productCode": 23184,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2014, "week": 1 },
+        "imageSizeMm": { "width": 530, "height": 300 },
+        "chromaticity": {
+          "red": [662, 338],
+          "green": [317, 632],
+          "blue": [156, 75],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "24GM77" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 119.999084,
+            "pixelClockKHz": 52406
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 119.999886,
+            "pixelClockKHz": 83950
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 119.999931,
+            "pixelClockKHz": 139054
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 120.000185,
+            "pixelClockKHz": 233793
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 119.999896,
+            "pixelClockKHz": 229747
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 203
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 199,
+          "revision": 1,
+          "dataBlocks": [],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 99.930409,
+              "pixelClockKHz": 235500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 119.982181,
+              "pixelClockKHz": 285500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 144.000765,
+              "pixelClockKHz": 325080
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -44,11 +44,39 @@ if (missing.length > 0) {
   console.error(`The npm tarball is missing ${missing.join(', ')}. Run npm run build before this check.`);
   process.exit(1);
 }
+const allowed = new Set([
+  ...required,
+  ...required.map((path) => `${path}.map`),
+  'LICENSE.txt',
+  'README.md',
+  'package.json',
+]);
+const unexpected = [...packed].filter((path) => !allowed.has(path));
+if (unexpected.length > 0) {
+  console.error(`The npm tarball contains unexpected files: ${unexpected.join(', ')}.`);
+  process.exit(1);
+}
 console.log(filename);
 JS
 )"
 printf '%s\n' '{"name":"edid-tarball-smoke","private":true}' > package.json
 npm install --offline --no-audit --no-fund "./$tarball"
+
+node --input-type=module - <<'JS'
+import assert from 'node:assert/strict';
+import { readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+const dist = 'node_modules/@acdvorak/edid-parser-ts/dist';
+for (const file of readdirSync(dist).filter((name) => name.endsWith('.map'))) {
+  const { sources } = JSON.parse(readFileSync(join(dist, file), 'utf8'));
+  const developmentSources = sources.filter((source) =>
+    /(?:^|\/)(?:src\/scripts|test)\//.test(source.replaceAll('\\', '/')),
+  );
+  assert.deepEqual(developmentSources, [], `${file} includes test or refresh tooling`);
+}
+JS
+
 cp -- "$project_dir/data/acd-crazy-edid.bin" fixture.bin
 
 cat > smoke.mjs <<'JS'

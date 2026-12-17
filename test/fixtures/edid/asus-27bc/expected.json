@@ -1,0 +1,375 @@
+{
+  "fixtureId": "asus-27bc",
+  "historical": {
+    "bytesSha256": "5aa68f0abe24fc308abeab17f41a46bebdd14329cf163e61fe6b1d898bff05e1",
+    "reportSha256": "accec23eda07d19b62bb9f528dbc1b9e0e2296965e062458c01208bec6ad691f",
+    "values": {
+      "base": {
+        "vendorId": "AUS",
+        "productCode": 10172,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2041, "week": 128 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [695, 321],
+          "green": [268, 687],
+          "blue": [147, 52],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "ROG PG27AQN" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 101,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 6
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (NVIDIA), OUI 00-04-4B"
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 120,
+              "maxFrameAverageLuminanceCode": 96,
+              "minLuminanceCode": 31
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 143.998439,
+              "pixelClockKHz": 597690
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 119.982181,
+              "pixelClockKHz": 285500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 240,
+              "pixelClockKHz": 597780
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 103,
+          "dataBlocks": [
+            { "kind": "other", "title": "Display Interface Data Block" },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 239.969753,
+                  "pixelClockKHz": 1056750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 359.980092,
+                  "pixelClockKHz": 1504400,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 360.11286,
+                  "pixelClockKHz": 970000,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2368,
+                  "height": 1332,
+                  "interlaced": false,
+                  "frameRateHz": 239.969221,
+                  "pixelClockKHz": 908750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2368,
+                  "height": 1332,
+                  "interlaced": false,
+                  "frameRateHz": 359.963401,
+                  "pixelClockKHz": 1453250,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "f025b152406af33d0dba53c2eb402749355157b47cc16c4edf56d0f6df9782b7",
+    "reportSha256": "c9e9d15afab2e1ebc4eb370996c470c66b14c3597ddeabe88e15ef9679bccf38",
+    "values": {
+      "base": {
+        "vendorId": "AUS",
+        "productCode": 10172,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2041, "week": 128 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [695, 321],
+          "green": [268, 687],
+          "blue": [147, 52],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "ROG PG27AQN" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 239
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 101,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 6
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (NVIDIA), OUI 00-04-4B"
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 120,
+              "maxFrameAverageLuminanceCode": 96,
+              "minLuminanceCode": 31
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 143.998439,
+              "pixelClockKHz": 597690
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 119.982181,
+              "pixelClockKHz": 285500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 240,
+              "pixelClockKHz": 597780
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 103,
+          "dataBlocks": [
+            { "kind": "other", "title": "Display Interface Data Block" },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 239.969753,
+                  "pixelClockKHz": 1056750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 359.980092,
+                  "pixelClockKHz": 1504400,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 360.11286,
+                  "pixelClockKHz": 970000,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2368,
+                  "height": 1332,
+                  "interlaced": false,
+                  "frameRateHz": 239.969221,
+                  "pixelClockKHz": 908750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2368,
+                  "height": 1332,
+                  "interlaced": false,
+                  "frameRateHz": 359.963401,
+                  "pixelClockKHz": 1453250,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

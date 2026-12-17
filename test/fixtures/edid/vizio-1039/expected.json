@@ -1,0 +1,310 @@
+{
+  "fixtureId": "vizio-1039",
+  "historical": {
+    "bytesSha256": "e597ef8b85235549b27bb35d2aa484466e5354206ba9f29ef2da18d73e9e3e51",
+    "reportSha256": "e705f95e1197f281e73812a0781d51b687e0538cfe69f31bc835fd7aee478fec",
+    "values": {
+      "base": {
+        "vendorId": "VIZ",
+        "productCode": 4153,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2020, "week": 1 },
+        "imageSizeMm": { "width": 1100, "height": 620 },
+        "chromaticity": {
+          "red": [693, 318],
+          "green": [288, 682],
+          "blue": [149, 50],
+          "white": [287, 297]
+        },
+        "textDescriptors": [{ "type": "name", "text": "M506x-H9" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": true,
+            "frameRateHz": 30,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 168
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 136,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 7,
+                  "sampleRatesKHz": [96, 88.2, 48, 44.1, 32],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "One Bit Audio",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [44.1]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 96, 48]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 96, 48]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "e597ef8b85235549b27bb35d2aa484466e5354206ba9f29ef2da18d73e9e3e51",
+    "reportSha256": "d4320c442da5a39d2497eed7382e0d986183759da839d2051ad706642a1e7ccb",
+    "values": {
+      "base": {
+        "vendorId": "VIZ",
+        "productCode": 4153,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2020, "week": 1 },
+        "imageSizeMm": { "width": 1100, "height": 620 },
+        "chromaticity": {
+          "red": [693, 318],
+          "green": [288, 682],
+          "blue": [149, 50],
+          "white": [287, 297]
+        },
+        "textDescriptors": [{ "type": "name", "text": "M506x-H9" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": true,
+            "frameRateHz": 30,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 168
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 136,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 7,
+                  "sampleRatesKHz": [96, 88.2, 48, 44.1, 32],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "One Bit Audio",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [44.1]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 96, 48]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 96, 48]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

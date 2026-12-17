@@ -18,8 +18,11 @@ import { nukeBytes } from '#src/util/bytes';
 import { isTruthy } from '#src/util/truthy';
 import { getVendorInfo } from '#src/vendor/get-vendor-info';
 
-import { parseCta861Extensions as parseCtaDataBlockCollection } from './cta-861-ext-parser-internal';
-import type { Cta861VideoBlock } from './cta-861-ext-types';
+import {
+  type CtaParseContext,
+  parseCta861Extensions as parseCtaDataBlockCollection,
+  resolveYCbCr420CapabilityMaps,
+} from './cta-861-ext-parser-internal';
 import {
   DISPLAYID_DATA_BLOCKS_OFFSET,
   DISPLAYID_PRIMARY_USE_CASE_LABELS as DISPLAYID_PRIMARY_USE_CASE_LABELS_FROM_DISPLAYID,
@@ -62,10 +65,13 @@ import {
   computeDiagonalMm,
   EDID_BLOCK_LENGTH,
   EXTENDED_DATA_BLOCK_TYPE,
+  getChecksum,
+  getPlausibleManufactureYear,
   IEEE_OUI_TYPE,
   isExtendedTagBlock,
   isVendorBlock,
   readU8WithCtx,
+  validChecksum,
 } from './edid-parser-utils-internal';
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -205,52 +211,6 @@ function validateHeader(reader: BlockReader): boolean {
 
 ////////////////////////////////////////////////////////////////////////////////
 
-// #region - Checksums
-
-function getChecksum(reader: BlockReader): number {
-  const CHECKSUM = 127;
-  return reader.u8OrZero(CHECKSUM);
-}
-
-function calcChecksum(bytes: Uint8Array, block: number): number | undefined {
-  const startAddress = block * EDID_BLOCK_LENGTH;
-  const endAddress = startAddress + EDID_BLOCK_LENGTH - 1;
-  if (bytes.length < endAddress + 1) {
-    return undefined;
-  }
-  let checksum = 0;
-  for (let index = startAddress; index < endAddress; index++) {
-    checksum += bytes[index] ?? 0;
-  }
-  return 256 - (checksum % 256);
-}
-
-function validChecksum(
-  ctx: ReadContext,
-  block: number,
-  blockIndexForWarning: number,
-): boolean | undefined {
-  const checksumOffset = (block + 1) * EDID_BLOCK_LENGTH - 1;
-  const checksum = readU8WithCtx(
-    ctx,
-    checksumOffset,
-    blockIndexForWarning,
-    127,
-  );
-  if (checksum === undefined) {
-    return undefined;
-  }
-  const calculatedChecksum = calcChecksum(ctx.bytes, block);
-  if (calculatedChecksum === undefined) {
-    return undefined;
-  }
-  return checksum === calculatedChecksum;
-}
-
-// #endregion - Checksums
-
-////////////////////////////////////////////////////////////////////////////////
-
 // #region - Parsing
 
 interface ReadContext {
@@ -264,10 +224,6 @@ interface BlockReader {
   u8: (offset: number) => number | undefined;
   u8OrZero: (offset: number) => number;
   slice: (offset: number, endOffset: number) => Uint8Array;
-}
-
-interface ExtensionParseContext {
-  lastVideoBlock?: Cta861VideoBlock;
 }
 
 interface ParsedMonitorDescriptors {
@@ -346,16 +302,22 @@ function getSerialNumberInt(reader: BlockReader): number {
   );
 }
 
-function getManufactureWeek(reader: BlockReader): number | undefined {
+function getManufactureWeek(
+  reader: BlockReader,
+  edidRevision: number,
+): number | undefined {
   const MANUFACTURE_WEEK = 16;
-  const MODEL_YEAR_FLAG = 0xff;
   const week = reader.u8OrZero(MANUFACTURE_WEEK);
-  return week === MODEL_YEAR_FLAG ? undefined : week;
+  const maxWeek = edidRevision < 4 ? 53 : 54;
+  return week >= 1 && week <= maxWeek ? week : undefined;
 }
 
-function getManufactureYear(reader: BlockReader): number {
+function getManufactureYear(reader: BlockReader): number | undefined {
   const MANUFACTURE_YEAR = 17;
-  return reader.u8OrZero(MANUFACTURE_YEAR) + 1990;
+  const encodedYear = reader.u8(MANUFACTURE_YEAR);
+  return encodedYear === undefined
+    ? undefined
+    : getPlausibleManufactureYear(1990 + encodedYear);
 }
 
 function getBasicDisplayParams(reader: BlockReader): BasicDisplayParams {
@@ -539,7 +501,7 @@ function getStandardDisplayModes(reader: BlockReader): StandardDisplayMode[] {
     if (byte1 === undefined || byte2 === undefined) {
       break;
     }
-    if (byte1 !== 0x01 && byte2 !== 0x01) {
+    if (byte1 > 0x01) {
       const standardDisplayModes: StandardDisplayMode = {};
       standardDisplayModes.xResolutionPx = (byte1 + 31) * 8;
 
@@ -1149,6 +1111,7 @@ function parseBaseBlock(
   const vid = getVendorId(reader);
   const monitorDescriptors = getMonitorDescriptors(reader, 54, 126);
   const vendorInfo = getVendorInfo(vid);
+  const edidRevision = getEdidRevision(reader);
   const productInfo: ProductInfo = {
     productCode: getProductCode(reader),
     modelName: monitorDescriptors.modelName || undefined,
@@ -1158,7 +1121,7 @@ function parseBaseBlock(
       monitorDescriptors.unspecifiedStrings.length > 0
         ? monitorDescriptors.unspecifiedStrings
         : undefined,
-    manufactureWeek: getManufactureWeek(reader),
+    manufactureWeek: getManufactureWeek(reader, edidRevision),
     manufactureYear: getManufactureYear(reader),
   };
   const basicDisplayParams = getBasicDisplayParams(reader);
@@ -1176,7 +1139,7 @@ function parseBaseBlock(
   baseBlock.headerValidity = baseBlock.isHeaderValid ? 'OK' : 'ERROR';
 
   baseBlock.edidVersion = getEdidVersion(reader);
-  baseBlock.edidRevision = getEdidRevision(reader);
+  baseBlock.edidRevision = edidRevision;
   baseBlock.edidVersionString = `${baseBlock.edidVersion}.${baseBlock.edidRevision}`;
 
   if (
@@ -1224,7 +1187,7 @@ function parseCta861Extension(
   reader: BlockReader,
   ctx: ReadContext,
   extIndex: number,
-  context: ExtensionParseContext,
+  context: CtaParseContext,
 ): ParsedExtensionBlock {
   const extTag = reader.u8OrZero(0);
   const revision = reader.u8OrZero(1);
@@ -1421,10 +1384,36 @@ function parseUnknownExtension(
 const CTA_EXTENSION_TAG = 0x02;
 const DISPLAYID_EXTENSION_TAG = 0x70;
 
+function getEffectiveExtensionCount(
+  bytes: Uint8Array,
+  baseCount: number,
+): number {
+  if (baseCount !== 1 || bytes.length < 2 * EDID_BLOCK_LENGTH) {
+    return baseCount;
+  }
+
+  const first = bytes.subarray(EDID_BLOCK_LENGTH, 2 * EDID_BLOCK_LENGTH);
+  const dataEnd = first[2]!;
+  const override = first[6]!;
+  // An HDMI Forum extension override must be the first data block in block 1.
+  if (
+    first[0] === CTA_EXTENSION_TAG &&
+    first[1]! >= 3 &&
+    dataEnd >= 7 &&
+    dataEnd < EDID_BLOCK_LENGTH &&
+    first[4] === 0xe2 &&
+    first[5] === 0x78 &&
+    override > 1
+  ) {
+    return override;
+  }
+  return baseCount;
+}
+
 function parseExtensions(
   ctx: ReadContext,
   count: number,
-  context: ExtensionParseContext,
+  context: CtaParseContext,
 ): ParsedExtensionBlock[] {
   const extensions: ParsedExtensionBlock[] = [];
 
@@ -2046,23 +2035,31 @@ export function parseEdid(
     Math.floor(bytes.length / EDID_BLOCK_LENGTH) - 1,
   );
 
-  if (expectedExtensionCount !== actualExtensionCount) {
+  const effectiveExtensionCount = getEffectiveExtensionCount(
+    bytes,
+    expectedExtensionCount,
+  );
+  if (effectiveExtensionCount !== actualExtensionCount) {
     warn(
       warnings,
       'extension_count_mismatch',
       'Extension count does not match available blocks.',
       undefined,
       undefined,
-      { expected: expectedExtensionCount, actual: actualExtensionCount },
+      { expected: effectiveExtensionCount, actual: actualExtensionCount },
     );
   }
 
-  const extensionContext: ExtensionParseContext = {};
+  const extensionContext: CtaParseContext = {
+    videoDescriptors: [],
+    capabilityMaps: new Map(),
+  };
   const extensions = parseExtensions(
     ctx,
     actualExtensionCount,
     extensionContext,
   );
+  resolveYCbCr420CapabilityMaps(extensionContext);
 
   for (const ext of extensions) {
     if (ext.isChecksumValid === false) {

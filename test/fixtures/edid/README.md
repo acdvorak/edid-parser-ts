@@ -1,0 +1,160 @@
+# EDID reference pilot
+
+`npm test -- --run` uses the committed corpus with Node and the project's
+installed dev dependencies. `capture.bin` holds literal EDID bytes and
+`expected.json` holds scoped values imported from two reports. The public parser
+is tested against these values and against structure and checksum facts read
+directly from the bytes.
+
+## Sources and attribution
+
+The captures and historical reference values come from Linux Hardware
+contributors under CC BY 4.0. The manifest gives the exact archive path and
+commit for each fixture, the original and tested byte SHA-256 values, and the
+edits made to create derivatives. The archive masks serial numbers in prose and
+its hex dump can still contain them. The corpus preserves known dummy values and
+empty slots. Identifiers in serial fields, two ambiguous generic text
+descriptors, and container IDs were replaced where recorded. The checksum edits
+preserve the original modular sum, including invalid checksums.
+[Pinned Linux Hardware archive](https://github.com/linuxhw/EDID/tree/9c0c1bffc9c0f1cb2044115149a5ecb1652803f8),
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+The decoder build of the historical reports is unknown. The current reports came
+from the macOS arm64 `edid-decode` 1.33.0-5459 executable at commit
+`2c78d725d660dfa4fe6437d33c4f77409f6d0382`. The manifest gives its SHA-256 and
+flags, and each expectation records the SHA-256 of the two input reports. Both
+reports use versions of the same decoder. The source of each reference claim
+stays visible in `expected.json`, which identifies its fixture and records the
+original and tested byte SHA-256 values. Historical values refer to the bytes in
+the archive's leading dump and carry forward where the edits preserve them.
+`historical.omissions` records when report values were dropped or masked.
+[Pinned current decoder source](https://github.com/acdvorak/linux-edid-decoder-macos/tree/2c78d725d660dfa4fe6437d33c4f77409f6d0382).
+
+## Selection
+
+The sampling date is 2026-12-16. The pinned `Digital/` inventory contained
+143,283 usable leading hex dumps, including 73,083 exact repeats of an EDID
+unit. The unit length was checked against the effective extension count,
+including a correctly placed HDMI Forum extension override. The pilot keeps
+three exact repeated captures for recovery tests and uses the first verified
+unit for 27 others. `baseDeclaredExtensions`, `effectiveExtensions`, and
+`physicallyPresentExtensions` describe the tested bytes separately.
+
+| Date evidence            | Captures |
+| ------------------------ | -------: |
+| 2022–2026                |       28 |
+| 2012–2021                |       13 |
+| 2011 and earlier         |        6 |
+| Implausible encoded date |        2 |
+| Date bytes unset         |        1 |
+
+The 47 dated captures use the encoded manufacture date or model year as labeled
+in the manifest. The pinned archive commit dates to 2026-01-08. Its eight
+2026-dated captures all encode weeks after the archive snapshot, so the pilot
+has no credible 2026 manufacture dates. The Roku capture retains one of those
+encoded dates as an implausible-date sample.
+
+The capture list was selected using raw bytes, the archived reports, and the
+paths required by existing tests. Exact SHA-256 duplicates were excluded. Model
+families with similar capabilities were sampled once unless a variant adds a
+port, timing, block layout, or recovery case. The Dell U2723QE HDMI and
+DisplayPort pair is one such comparison. Apple Studio Display (`APPAE3A`), Acer
+XV273K (`ACR06B1`), and Samsung Odyssey G80SD (`SAME035`) were reserved for a
+larger discovery sweep.
+
+The pilot includes EDID 1.0–1.4, CTA revisions 1 and 3, DisplayID 1.1–1.3 and
+2.0, tiled displays, embedded CTA, TVs, office monitors, internal panels, an
+adapter and an AV receiver. The manifest records why each capture earned a slot.
+The capture binaries total 15,616 bytes.
+
+Outside the pilot product IDs, exact EDID units include 19,427 plausible
+2022–2025 captures, 75 sets with multiple DisplayID sections, 65 with tiled
+topology, 12 with an HDMI Forum sink capability block, and 16 with an empty
+4:2:0 map. Those shapes and the reserved families give a larger sweep places to
+look for new coverage. The inventory found no DisplayID Type 8 timings or
+nonzero DisplayID continuation counts.
+
+A read-only sweep of the reserved families decoded 41 distinct units and found
+11 byte signatures after normalizing identifiers, dates, checksum bytes, and
+HDMI physical addresses. Acer XV273K adds a tile at location `(1, 0)` and a
+malformed 8-byte DisplayID 2.0 interface block inside a 1.2 section. The parser
+retains both Type 1 timing entries and reports `parse_error` at block 2
+offset 48.
+[Acer second-tile capture](https://github.com/linuxhw/EDID/blob/9c0c1bffc9c0f1cb2044115149a5ecb1652803f8/Digital/Acer/ACR06B1/A81EDE4A6F3E).
+
+The Odyssey G80SD candidate is the first 384-byte unit of two exact copies. Its
+serial fields contain known dummy values. The current report lists a 3840 × 2160
+Type 10 mode at 239.990737 Hz alongside 1440p and 1080p modes near 240 Hz. The
+parser reports an unknown block with tag `0x2a` and a 48–240 Hz VRR range.
+`displayIdInfo` omits those three timings.
+[Samsung Type 10 capture](https://github.com/linuxhw/EDID/blob/9c0c1bffc9c0f1cb2044115149a5ecb1652803f8/Digital/Samsung/SAME035/BA65699A0A35).
+
+## Public assertions
+
+| Scope                             | Covered facts                                                                                                                                               |
+| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| All 50 captures                   | Base identity, encoded chromaticity, dates, dimensions, descriptor text, ordered standard and detailed timings, three extension counts, and outer checksums |
+| 38 CTA extensions                 | Header flags, DTDs, ordered short video and audio descriptors, 4:2:0 maps and 4:2:0-only modes, colorimetry, HDR metadata, HDMI Forum flags and VRR bounds  |
+| 28 DisplayID sections             | Section version, continuation markers, checksums, Type 1, 7 and 9 timings, DisplayID 2.0 parameters, and Adaptive-Sync descriptors                          |
+| 8 CTA containers within DisplayID | Scoped HDR metadata, colorimetry tags and encoded colorimetry bits                                                                                          |
+| Selected public summaries         | Preferred resolution across competing timings, HDMI and DisplayPort differences, HDR and VRR presence and absence, and DisplayID timing order               |
+
+The recovery cases retain exact repeat payloads, a missing extension, an inner
+DisplayID checksum failure, and a valid outer checksum byte of zero. Synthetic
+cases cover malformed payload lengths and headers, unknown tags, CTA maps before
+and across video blocks, competing VRR claims, and mutations generated with a
+fixed seed. Warning locations use a zero-based block number and a zero-based
+byte offset within that block.
+
+The parser exposes raw data for tiled topology, legacy DisplayID 1.x display
+parameters, and DisplayID Type 10 timings. For example, the two Apple XDR tiles
+in `apple-ae22` are 3008 × 3384 each, and `samsung-796f` reports Type 10 5120 ×
+2160 at 59.984692 Hz and 3440 × 1440 at 119.990893 Hz. The test checks the
+corresponding raw blocks and the supported fields around them. `wacom-1076`
+advertises ST2113RGB in CTA block 1. Its asserted public colorimetry fields
+cover BT.2020 YCC, BT.2020 RGB, and metadata profile P0.
+
+## Decoder differences
+
+- DisplayID 2.0 Table 4-14 defines the native color depth code in the low three
+  bits at offset `0x1e` of the Display Parameters Data Block. `auo-a3b2`,
+  `samsung-4179`, and `sharp-15a6` encode `010` for 8 bpc. The archive reports
+  10 bpc. `edo-1420`, `lg-display-07c9`, `sharp-158f`, and `vxn-1421` encode
+  `011` for 10 bpc. The archive reports 12 bpc. The current decoder agrees with
+  the table for both codes.
+- `lg-display-07c9` has byte `0x80` between `PHCWT` and `140WQ2` in base
+  descriptor slot 3. `sharp-158f` has `0x81` between `C71M1` and `LQ134Z1` in
+  the same slot. The archive stops at the non-ASCII byte, the current report
+  prints a dot for it, and the parser retains both ASCII parts.
+- The archive calls DisplayID tag `0x2a` unknown in `samsung-796f`. The current
+  report recognizes Type 10 timings. The current decoder also prints a VRR
+  maximum of zero in `roku-0000`, `vizio-0109`, and `wacom-1076`, where the
+  archived reports omit that field.
+
+## Refreshing reference values
+
+Use the archive report at the manifest's `archivePath` and a saved current
+report on the exact tested `capture.bin`. A maintainer collecting fresh evidence
+can run the pinned executable with the recorded flags. Its conformance check can
+exit nonzero for a valid recovery fixture, and stdout still contains the
+complete report including the leading hex section.
+
+```sh
+"$DECODER" --check --hide-serial-numbers --skip-sha - \
+  < test/fixtures/edid/boe-0d09/capture.bin > /tmp/boe-0d09-current.txt
+
+node --import tsx src/scripts/import-edid-reference-fixture.ts boe-0d09 \
+  "$ARCHIVE/Digital/BOE/BOE0D09/5EC0EBD66EA2" /tmp/boe-0d09-current.txt \
+  > /tmp/boe-0d09-expected.json
+```
+
+Review the temporary expectation before updating the committed file. The
+importer verifies both leading dumps against their SHA-256 values, replays the
+manifest edits, and verifies the tested bytes before importing values. Each
+expectation binds to the fixture ID and both source-byte hashes. Edits list the
+replacement bytes and absolute offsets, applied in order after any repeat is
+trimmed. The importer preserves field and block order, explicit zero and false
+values, and null for masked text or undefined physical dimensions. Physical
+sizes use millimeters, base chromaticity uses encoded 10-bit values, and a
+decoder's calculated interlaced field frequency is converted to frame frequency.
+Keep calculated and nominal timing rates distinct during review.

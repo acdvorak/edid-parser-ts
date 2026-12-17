@@ -295,7 +295,7 @@ describe('EDID Error Handling and Edge Cases', () => {
       unknownBlockEdid[126] = 1;
       unknownBlockEdid[127] = calculateChecksum(unknownBlockEdid);
 
-      const ctaExtension = buildBlock([0x02, 0x03, 0x05, 0xf1, 0xc1, 0xff]);
+      const ctaExtension = buildBlock([0x02, 0x03, 0x06, 0xf1, 0xc1, 0xff]);
 
       const parsed = parseEdid(
         new Uint8Array(unknownBlockEdid.concat(ctaExtension)),

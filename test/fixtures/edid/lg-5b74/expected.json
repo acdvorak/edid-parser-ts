@@ -1,0 +1,244 @@
+{
+  "fixtureId": "lg-5b74",
+  "historical": {
+    "bytesSha256": "a454f2c79f252dc88eaadd11c824b36a320029b7fa6e0e13798bace1f0a48268",
+    "reportSha256": "98911081b9c38914def60afabe9b421efd3aea826f008d1643a62581bb157463",
+    "values": {
+      "base": {
+        "vendorId": "GSM",
+        "productCode": 23412,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 1 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "LG UltraFine" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999495,
+            "pixelClockKHz": 522610
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.999898,
+            "pixelClockKHz": 234590
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 595, "height": 335 },
+              "nativeResolution": { "width": 5120, "height": 2880 }
+            },
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.999495,
+                  "pixelClockKHz": 522610,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 3200,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 59.999407,
+                  "pixelClockKHz": 364470,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.996475,
+                  "pixelClockKHz": 483370,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "DisplayID block 1 inner checksum byte changed during identifier redaction.",
+      "DisplayID block 2 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "dab980f819d7d6631501127816a5421c3339e2a82a6d955693318e368187b98b",
+    "reportSha256": "913cb75e70892f7829f71ccf4652705290d2d0f8f195491442d636a480925199",
+    "values": {
+      "base": {
+        "vendorId": "GSM",
+        "productCode": 23412,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 1 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "LG UltraFine" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999495,
+            "pixelClockKHz": 522610
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.999898,
+            "pixelClockKHz": 234590
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 41
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 209,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 595, "height": 335 },
+              "nativeResolution": { "width": 5120, "height": 2880 }
+            },
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.999495,
+                  "pixelClockKHz": 522610,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 3200,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 59.999407,
+                  "pixelClockKHz": 364470,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 243,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 59.996475,
+                  "pixelClockKHz": 483370,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

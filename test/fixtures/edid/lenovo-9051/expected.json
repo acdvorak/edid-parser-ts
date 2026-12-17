@@ -1,0 +1,96 @@
+{
+  "fixtureId": "lenovo-9051",
+  "historical": {
+    "bytesSha256": "f34d84aa50b7db4045578dd07fdf336f45bba20e9ed7d2fb2c50e36c073739be",
+    "reportSha256": "f734c5d0fc1222b6abf1c2fd01c96fdd0c45388b22c8744426fb25a977b2055d",
+    "values": {
+      "base": {
+        "vendorId": "LEN",
+        "productCode": 36945,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019, "week": 12 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [604, 358],
+          "green": [338, 568],
+          "blue": [157, 122],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "0<56HGA-EA3" },
+          { "type": "text", "text": "CMN" },
+          { "type": "text", "text": "N156HGA-EA3" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.001038,
+            "pixelClockKHz": 138780
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 31
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 31,
+          "title": "Unknown EDID Extension Block 0x00"
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "f34d84aa50b7db4045578dd07fdf336f45bba20e9ed7d2fb2c50e36c073739be",
+    "reportSha256": "f734c5d0fc1222b6abf1c2fd01c96fdd0c45388b22c8744426fb25a977b2055d",
+    "values": {
+      "base": {
+        "vendorId": "LEN",
+        "productCode": 36945,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019, "week": 12 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [604, 358],
+          "green": [338, 568],
+          "blue": [157, 122],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "0<56HGA-EA3" },
+          { "type": "text", "text": "CMN" },
+          { "type": "text", "text": "N156HGA-EA3" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.001038,
+            "pixelClockKHz": 138780
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 31
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 31,
+          "title": "Unknown EDID Extension Block 0x00"
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 1
+  }
+}

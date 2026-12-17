@@ -1,0 +1,118 @@
+{
+  "fixtureId": "philips-4650",
+  "historical": {
+    "bytesSha256": "2ca50284fe815f2bc5f77518586a084981d9daf4ce41fbb7e115519e390a50b1",
+    "reportSha256": "64bc159c8c59c2d64e3fc9cbb73780d2ddc856788ef129161dc260bc5cc7e5db",
+    "values": {
+      "base": {
+        "vendorId": "PHL",
+        "productCode": 18000,
+        "version": 1,
+        "revision": 1,
+        "date": { "kind": "manufacture", "year": 2005, "week": 16 },
+        "imageSizeMm": { "width": 820, "height": 460 },
+        "chromaticity": {
+          "red": [655, 349],
+          "green": [294, 625],
+          "blue": [149, 71],
+          "white": [292, 300]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "HDMI TV" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.673715,
+            "pixelClockKHz": 69000
+          }
+        ],
+        "standardTimings": [
+          { "width": 640, "height": 360, "nominalRefreshRateHz": 85 },
+          { "width": 800, "height": 450, "nominalRefreshRateHz": 85 },
+          { "width": 1024, "height": 576, "nominalRefreshRateHz": 85 },
+          { "width": 1152, "height": 648, "nominalRefreshRateHz": 75 },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "checksum": 140
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "2ca50284fe815f2bc5f77518586a084981d9daf4ce41fbb7e115519e390a50b1",
+    "reportSha256": "46f7281fb59b2d335ae3df83ba164ad1ce78287babcc91d213e832c0bbe37fd3",
+    "values": {
+      "base": {
+        "vendorId": "PHL",
+        "productCode": 18000,
+        "version": 1,
+        "revision": 1,
+        "date": { "kind": "manufacture", "year": 2005, "week": 16 },
+        "imageSizeMm": { "width": 820, "height": 460 },
+        "chromaticity": {
+          "red": [655, 349],
+          "green": [294, 625],
+          "blue": [149, 71],
+          "white": [292, 300]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "HDMI TV" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.673715,
+            "pixelClockKHz": 69000
+          }
+        ],
+        "standardTimings": [
+          { "width": 640, "height": 360, "nominalRefreshRateHz": 85 },
+          { "width": 800, "height": 450, "nominalRefreshRateHz": 85 },
+          { "width": 1024, "height": 576, "nominalRefreshRateHz": 85 },
+          { "width": 1152, "height": 648, "nominalRefreshRateHz": 75 },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "checksum": 140
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

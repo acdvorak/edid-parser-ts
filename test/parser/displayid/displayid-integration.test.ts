@@ -20,7 +20,7 @@ import {
   BOE_CQ_NE173QHM_NZ1_BYTES, // DisplayID 1.3
   BOE_NJ_NE160QDM_NYC_BYTES, // DisplayID 1.2
   LG_31MU97_BYTES, // DisplayID 1.1
-  loadEdidDump,
+  loadEdidFixture,
   SAMSUNG_ODYSSEY_G75F_BYTES, // DisplayID 2.0
 } from '#test/edid-test-data';
 
@@ -224,9 +224,7 @@ describe('DisplayID integration', () => {
   );
 
   it('recovers the Adaptive-Sync range from a captured 12-byte BOE descriptor', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/BOE/BOE0D09/5EC0EBD66EA2',
-    );
+    const parsed = await loadEdidFixture('boe-0d09');
 
     expect(parsed.displayIdInfo.adaptiveSync).toEqual({
       minRefreshRatesHz: [30],
@@ -235,9 +233,7 @@ describe('DisplayID integration', () => {
   });
 
   it('reports HDR10 and luminance from a captured EDID with embedded CTA metadata', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/EDO/EDO1420/2601BEF2BAB6',
-    );
+    const parsed = await loadEdidFixture('edo-1420');
 
     expect(parsed.featureSupport.supportsHDR10).toBe(true);
     expect(

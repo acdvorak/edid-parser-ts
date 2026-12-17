@@ -7,13 +7,10 @@ import type {
   AggregateDisplayIdData,
 } from '#src/parser/displayid/aggregate-displayid-data';
 
-import {
-  type EdidDumpRelativeFilePath,
-  loadEdidDump,
-} from '#test/edid-test-data';
+import { loadEdidFixture } from '#test/edid-test-data';
 
 type DumpOne = [
-  EdidDumpRelativeFilePath,
+  string,
   PartialDeep<AggregateDisplayIdData, { recurseIntoArrays: true }>,
 ];
 
@@ -31,9 +28,7 @@ function anyChromaticity(): AggregateChromaticity {
 
 describe('DisplayID - Data Aggregation', () => {
   it('should aggregate adaptive_sync blocks', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/Sharp/SHP15A6/FEF29142E696',
-    );
+    const parsed = await loadEdidFixture('sharp-15a6');
 
     expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       adaptiveSync: {
@@ -124,9 +119,7 @@ describe('DisplayID - Data Aggregation', () => {
   });
 
   it('should aggregate display_interface blocks with HDMI', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/Goldstar/GSM9E9B/822285E249A9',
-    );
+    const parsed = await loadEdidFixture('lg-9e9b');
 
     expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       hardwareInterfaceFeatures: {
@@ -179,9 +172,7 @@ describe('DisplayID - Data Aggregation', () => {
   });
 
   it('should aggregate display_interface blocks with DisplayPort', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/ViewSonic/VSC2E3B/7A940FEC0AD7',
-    );
+    const parsed = await loadEdidFixture('viewsonic-2e3b');
 
     expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       hardwareInterfaceFeatures: {
@@ -220,9 +211,7 @@ describe('DisplayID - Data Aggregation', () => {
   });
 
   it('should aggregate display_interface_features blocks', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/VXN/VXN1421/9806D4987E3C',
-    );
+    const parsed = await loadEdidFixture('vxn-1421');
 
     expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
@@ -291,7 +280,7 @@ describe('DisplayID - Data Aggregation', () => {
         ouiString: '84-8A-59',
         manufactureWeek: 18,
         productIdCodeLe: 5153,
-        serialNumberLe: 428734684,
+        serialNumberLe: 123456,
       },
       softwareInterfaceFeatures: {
         colorChannelBitDepths: {
@@ -318,9 +307,7 @@ describe('DisplayID - Data Aggregation', () => {
   });
 
   it('should aggregate display_parameters blocks', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/LG Display/LGD07C9/3B200BDE82F1',
-    );
+    const parsed = await loadEdidFixture('lg-display-07c9');
 
     expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
@@ -355,9 +342,7 @@ describe('DisplayID - Data Aggregation', () => {
   });
 
   it('should aggregate display_parameters blocks', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/LG Display/LGD07C9/3B200BDE82F1',
-    );
+    const parsed = await loadEdidFixture('lg-display-07c9');
 
     expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
@@ -438,9 +423,7 @@ describe('DisplayID - Data Aggregation', () => {
   });
 
   it('should aggregate product_identification blocks', async () => {
-    const parsed = await loadEdidDump(
-      'submodules/linuxhw-edid/Digital/Sharp/SHP158F/684D1BE35A9B',
-    );
+    const parsed = await loadEdidFixture('sharp-158f');
 
     expect(parsed.displayIdInfo).toEqual<AggregateDisplayIdData>({
       displayParameters: {
@@ -490,7 +473,7 @@ describe('DisplayID - Data Aggregation', () => {
 
   const partials = [
     [
-      'submodules/linuxhw-edid/Digital/Samsung/SAM796F/EF3F6557F80C',
+      'samsung-796f',
       {
         productId: {
           primaryUseCase: 'desktop_gaming_display',
@@ -498,7 +481,7 @@ describe('DisplayID - Data Aggregation', () => {
       },
     ],
     [
-      'submodules/linuxhw-edid/Digital/Pixio/WAM2800/863F88C08BB9',
+      'pixio-2800',
       {
         productId: {
           productType: 'display_panel_or_other_transducer',
@@ -508,9 +491,9 @@ describe('DisplayID - Data Aggregation', () => {
   ] satisfies DumpEach;
 
   it.each(partials)(
-    'should aggregate DisplayID extension data blocks',
-    async (relativeFilePath, expectedObject) => {
-      const parsed = await loadEdidDump(relativeFilePath);
+    'should aggregate DisplayID extension data blocks from %s',
+    async (fixtureId, expectedObject) => {
+      const parsed = await loadEdidFixture(fixtureId);
 
       expect(parsed.displayIdInfo).toMatchObject<AggregateDisplayIdData>(
         expectedObject,

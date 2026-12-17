@@ -18,12 +18,7 @@ import deepmerge from 'deepmerge';
 import { parseEdid } from '#src/index';
 import type { ParsedEdid } from '#src/parser/edid';
 
-export type EdidDumpRelativeFilePath =
-  `submodules/linuxhw-edid/Digital/${string}/${string}/${string}`;
-
-export async function loadEdidDump(
-  edidDumpFilePath: EdidDumpRelativeFilePath | URL,
-): Promise<ParsedEdid> {
+export async function loadEdidDump(edidDumpFilePath: URL): Promise<ParsedEdid> {
   const textFileContent: string = await readFile(edidDumpFilePath, 'utf8');
 
   const startMarker = 'edid-decode (hex):';
@@ -88,6 +83,12 @@ export async function loadEdidDump(
 
 export async function loadBinaryEdid(binaryFilePath: URL): Promise<ParsedEdid> {
   return parseEdid(await readFile(binaryFilePath));
+}
+
+export function loadEdidFixture(id: string): Promise<ParsedEdid> {
+  return loadBinaryEdid(
+    new URL(`./fixtures/edid/${id}/capture.bin`, import.meta.url),
+  );
 }
 
 export interface EdidSampleImageSize {

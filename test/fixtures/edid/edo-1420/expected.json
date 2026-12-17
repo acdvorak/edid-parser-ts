@@ -1,0 +1,221 @@
+{
+  "fixtureId": "edo-1420",
+  "historical": {
+    "bytesSha256": "94c604231f7c71a0e0a77cdf45e7ac5d24fa091c871c28cba724f7a862838214",
+    "reportSha256": "7c68bec89600387073d25126ed83e36af6dbd2dc35c17adc6127df93036112fa",
+    "values": {
+      "base": {
+        "vendorId": "EDO",
+        "productCode": 5152,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2025, "week": 15 },
+        "imageSizeMm": { "width": 300, "height": 200 },
+        "chromaticity": {
+          "red": [701, 323],
+          "green": [241, 744],
+          "blue": [141, 46],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "EDO142" },
+          { "type": "text", "text": "DP400 SV3-2" }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 85,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 84-8A-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 300, "height": 200 },
+              "nativeResolution": { "width": 2880, "height": 1920 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1920,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 855360,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2880,
+                  "height": 1920,
+                  "interlaced": false,
+                  "frameRateHz": 144,
+                  "pixelClockKHz": 855360,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "colorimetry",
+                  "standards": [
+                    "xvYCC709",
+                    "opRGB",
+                    "BT2020cYCC",
+                    "BT2020YCC",
+                    "BT2020RGB"
+                  ]
+                },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 139,
+                  "maxFrameAverageLuminanceCode": 128,
+                  "minLuminanceCode": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "282a675d6604d2928263d6534c56929556c5c927cd97bdaa836f1c2d11c4c01e",
+    "reportSha256": "85d32c19b554a0163e4aaf75d69174ab54e3319f2b3b33805de079bc7cb25420",
+    "values": {
+      "base": {
+        "vendorId": "EDO",
+        "productCode": 5152,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2025, "week": 15 },
+        "imageSizeMm": { "width": 300, "height": 200 },
+        "chromaticity": {
+          "red": [701, 323],
+          "green": [241, 744],
+          "blue": [141, 46],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "EDO142" },
+          { "type": "text", "text": "DP400 SV3-2" }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 232
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 85,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 84-8A-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 300, "height": 200 },
+              "nativeResolution": { "width": 2880, "height": 1920 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1920,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 855360,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2880,
+                  "height": 1920,
+                  "interlaced": false,
+                  "frameRateHz": 144,
+                  "pixelClockKHz": 855360,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "colorimetry",
+                  "standards": [
+                    "xvYCC709",
+                    "opRGB",
+                    "BT2020cYCC",
+                    "BT2020YCC",
+                    "BT2020RGB"
+                  ]
+                },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 139,
+                  "maxFrameAverageLuminanceCode": 128,
+                  "minLuminanceCode": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

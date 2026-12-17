@@ -1,0 +1,45 @@
+edid-decode (hex):
+
+00 ff ff ff ff ff ff 00 41 0c 50 46 01 01 01 01
+10 0f 01 01 80 52 2e 78 88 d9 70 a3 57 49 9c 25
+11 49 4b bf ef 00 31 d9 45 d9 61 d9 71 cf 81 c0
+81 c0 01 c1 01 c1 f4 1a 00 90 50 00 2c 30 00 14
+16 00 40 44 21 00 00 18 00 00 00 ff 00 20 20 20
+20 20 20 20 20 20 20 20 20 20 00 00 00 fc 00 48
+44 4d 49 20 54 56 0a 20 20 20 20 20 00 00 00 fd
+00 2f 55 1f 50 0e 00 0a 20 20 20 20 20 20 00 8c
+
+----------------
+
+Block 0, Base EDID:
+  EDID Structure Version & Revision: 1.1
+  Vendor & Product Identification:
+    Manufacturer: PHL
+    Model: 18000
+    Serial Number: ...
+    Made in: week 16 of 2005
+  Basic Display Parameters & Features:
+    Digital display
+    Maximum image size: 82 cm x 46 cm
+    Gamma: 2.20
+    DPMS levels: Standby
+    RGB color display
+  Color Characteristics:
+    Red  : 0.6396, 0.3408
+    Green: 0.2871, 0.6103
+    Blue : 0.1455, 0.0693
+    White: 0.2851, 0.2929
+  Standard Timings:
+    Unknown :   640x360    85.000 Hz  16:9
+    Unknown :   800x450    85.000 Hz  16:9
+    Unknown :  1024x576    85.000 Hz  16:9
+    Unknown :  1152x648    75.000 Hz  16:9
+    DMT 0x55:  1280x720    60.000000 Hz  16:9     45.000 kHz     74.250000 MHz
+    DMT 0x55:  1280x720    60.000000 Hz  16:9     45.000 kHz     74.250000 MHz
+  Detailed Timing Descriptors:
+    DTD 1:  1280x768    59.673715 Hz   5:3     48.455 kHz     69.000000 MHz (576 mm x 324 mm)
+    Display Product Serial Number: ...
+    Display Product Name: 'HDMI TV'
+    Display Range Limits:
+      Monitor ranges (GTF): 47-85 Hz V, 31-80 kHz H, max dotclock 140 MHz
+Checksum: 0x8c
