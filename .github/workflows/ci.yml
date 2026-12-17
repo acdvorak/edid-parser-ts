@@ -54,3 +54,10 @@ jobs:
 
       - name: Verify the same package on Node 22
         run: node "$RUNNER_TEMP/edid-consumer/smoke.mjs"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '16.0.0'
+          package-manager-cache: false
+      - name: Verify the same package on Node 16
+        run: node "$RUNNER_TEMP/edid-consumer/smoke.mjs"

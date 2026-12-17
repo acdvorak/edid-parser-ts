@@ -61,7 +61,9 @@ import { getVendorInfo, parseEdid } from '@acdvorak/edid-parser-ts';
 const packageName = '@acdvorak/edid-parser-ts';
 const require = createRequire(import.meta.url);
 assert.match(require.resolve(packageName), /\.cjs$/, 'CommonJS must resolve to a .cjs file');
-assert.match(import.meta.resolve(packageName), /\.mjs$/, 'ESM must resolve to a .mjs file');
+if (typeof import.meta.resolve === 'function') {
+  assert.match(await import.meta.resolve(packageName), /\.mjs$/, 'ESM must resolve to a .mjs file');
+}
 
 const bytes = new Uint8Array(readFileSync(new URL('./fixture.bin', import.meta.url)));
 const entryPoints = {
@@ -125,7 +127,7 @@ for (const [fixture, mode, filename] of consumers) {
 }
 JS
 
-tsc=("$project_dir/node_modules/.bin/tsc" --noEmit --strict --skipLibCheck false --lib ES2023)
+tsc=(node "$project_dir/node_modules/typescript-native/bin/tsc" --noEmit --strict --skipLibCheck false --lib ES2023)
 "${tsc[@]}" --module NodeNext smoke.mts smoke.cts
 "${tsc[@]}" --module Preserve --moduleResolution Bundler smoke.mts
 

@@ -859,7 +859,7 @@ function getMonitorDescriptors(
   const UNSPECIFIED_TEXT = 0xfe;
   const MONITOR_NAME = 0xfc;
 
-  for (let descriptorOffset = startOffset; descriptorOffset < endOffset; ) {
+  for (let descriptorOffset = startOffset; descriptorOffset < endOffset;) {
     const byte0 = reader.u8(descriptorOffset);
     const byte1 = reader.u8(descriptorOffset + 1);
     const byte2 = reader.u8(descriptorOffset + 2);
@@ -1574,7 +1574,7 @@ function parseDisplayIdVersionFromRevision(
     return undefined;
   }
 
-  return (major + minor / 10) as DisplayIdVersion;
+  return major + minor / 10;
 }
 
 function maxDisplayIdVersion(
@@ -1942,7 +1942,7 @@ function buildFeatureSupport(
   const edidMinor: number | undefined = baseBlock.edidRevision;
   const edidVersion: EdidVersion | undefined =
     edidMajor !== undefined && edidMinor !== undefined
-      ? (Number.parseFloat(`${edidMajor}.${edidMinor}`) as EdidVersion)
+      ? Number.parseFloat(`${edidMajor}.${edidMinor}`)
       : undefined;
 
   return {
