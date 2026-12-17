@@ -48,4 +48,24 @@ describe('parseDisplayInterfaceFeaturesBlock', () => {
     expect(block.additionalCombinations[1]?.colorSpace.name).toBe('reserved');
     expect(block.additionalCombinations[1]?.eotf.name).toBe('hlg');
   });
+
+  it.each([
+    [8, 0],
+    [9, 1],
+  ])(
+    'rejects payload length %i with combination count %i even when more bytes follow',
+    (payloadLength, combinationCount) => {
+      const start = 1;
+      const bytes = new Uint8Array(start + 14);
+      bytes.set(
+        [DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG, 0, payloadLength],
+        start,
+      );
+      bytes[start + 11] = combinationCount;
+
+      expect(() => parseDisplayInterfaceFeaturesBlock(bytes, start)).toThrow(
+        RangeError,
+      );
+    },
+  );
 });

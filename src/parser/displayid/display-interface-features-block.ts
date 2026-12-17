@@ -451,7 +451,7 @@ function parseAdditionalCombinationByte(
  *
  * @param bytes Full DisplayID bytes (or a slice containing the block).
  * @param start Index where the block begins (defaults to 0).
- * @throws RangeError if the block is truncated.
+ * @throws RangeError if the block is truncated or has an invalid payload length.
  * @throws Error if the tag is not 0x26.
  */
 export function parseDisplayInterfaceFeaturesBlock(
@@ -470,13 +470,24 @@ export function parseDisplayInterfaceFeaturesBlock(
     0x07) as DisplayInterfaceFeaturesBlockRevisionEnum;
 
   const payloadLength = u8(bytes, start + 2);
-  const totalLengthBytes = 3 + payloadLength;
+  const fixedPayloadLength = 9;
+  if (payloadLength < fixedPayloadLength) {
+    throw new RangeError(
+      `Display Interface Features requires at least ${fixedPayloadLength} payload bytes, got ${payloadLength}.`,
+    );
+  }
 
   // Ensure we can read the full declared payload.
-  u8(bytes, start + totalLengthBytes - 1);
+  u8(bytes, start + 3 + payloadLength - 1);
 
-  // Minimum payload is 0x09 (bytes 0x03..0x0B inclusive).
-  // Spec says payloadLength = 0x09 + N, where N is additionalCombinationCount.
+  const additionalCombinationCount = u8(bytes, start + 11) & 0x07;
+  const expectedPayloadLength = fixedPayloadLength + additionalCombinationCount;
+  if (payloadLength !== expectedPayloadLength) {
+    throw new RangeError(
+      `Display Interface Features requires ${expectedPayloadLength} payload bytes for ${additionalCombinationCount} additional combinations, got ${payloadLength}.`,
+    );
+  }
+
   const rgbDepthRaw = u8(bytes, start + 3);
   const y444DepthRaw = u8(bytes, start + 4);
   const y422DepthRaw = u8(bytes, start + 5);
@@ -491,9 +502,6 @@ export function parseDisplayInterfaceFeaturesBlock(
   const audioFlagsRaw = u8(bytes, start + 8);
   const combo1Raw = u8(bytes, start + 9);
   const combo2ReservedRaw = u8(bytes, start + 10);
-
-  const additionalCountByteRaw = u8(bytes, start + 11);
-  const additionalCombinationCount = additionalCountByteRaw & 0x07;
 
   const additionalCombinations: AdditionalColorSpaceEotfCombination[] = [];
   for (let i = 0; i < additionalCombinationCount; i++) {

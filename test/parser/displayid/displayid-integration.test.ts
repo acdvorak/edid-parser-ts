@@ -5,6 +5,7 @@ import { parseEdid } from '#src/index';
 import {
   DISPLAYID_ADAPTIVE_SYNC_TAG,
   DISPLAYID_CTA_861_TAG,
+  DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG,
   DISPLAYID_DISPLAY_PARAMS_TAG,
   DISPLAYID_DYNAMIC_VIDEO_TIMINGS_TAG,
   DISPLAYID_TYPE_5_SHORT_TIMING_TAG,
@@ -655,6 +656,41 @@ describe('DisplayID integration', () => {
       expect(parsed.extensions[0]?.numDtds).toBe(1);
     },
   );
+
+  it('reports uncounted Display Interface Features payload bytes and keeps the following timing', () => {
+    const features = new Uint8Array(3 + 10);
+    features.set([DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG, 0, 10]);
+    features[12] = 0x68; // The count at byte 11 declares zero combinations.
+    const parsed = parseEdid(
+      makeDisplayIdEdid(0x20, [
+        ...features,
+        DISPLAYID_TYPE_7_DETAILED_TIMING_TAG,
+        0,
+        type7Timing.length,
+        ...type7Timing,
+      ]),
+    );
+
+    expect(parsed.warnings).toMatchObject([
+      {
+        code: 'parse_error',
+        blockIndex: 1,
+        offset: 5,
+        detail: {
+          tag: DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG,
+          blockLength: 10,
+        },
+      },
+    ]);
+    expect(parsed.extensions[0]?.displayId?.dataBlocks).toMatchObject([
+      {
+        kind: 'unknown_displayid_block',
+        tag: DISPLAYID_DISPLAY_INTERFACE_FEATURES_TAG,
+      },
+      { kind: 'type_7_detailed_timing' },
+    ]);
+    expect(parsed.extensions[0]?.numDtds).toBe(1);
+  });
 
   it('reports an oversized Display Parameters block and keeps the following timing', () => {
     const oversizedParams = new Uint8Array(3 + 30);
