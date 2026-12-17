@@ -1,10 +1,10 @@
-# EDID reference pilot
+# EDID reference corpus
 
 `npm test -- --run` uses the committed corpus with Node and the project's
-installed dev dependencies. `capture.bin` holds literal EDID bytes and
-`expected.json` holds scoped values imported from two reports. The public parser
-is tested against these values and against structure and checksum facts read
-directly from the bytes.
+installed dev dependencies. The suite covers 300 real captures. `capture.bin`
+holds literal EDID bytes and `expected.json` holds scoped values imported from
+two reports. The public parser is tested against these values and against
+structure and checksum facts read directly from the bytes.
 
 ## Sources and attribution
 
@@ -13,9 +13,9 @@ contributors under CC BY 4.0. The manifest gives the exact archive path and
 commit for each fixture, the original and tested byte SHA-256 values, and the
 edits made to create derivatives. The archive masks serial numbers in prose and
 its hex dump can still contain them. The corpus preserves known dummy values and
-empty slots. Identifiers in serial fields, two ambiguous generic text
-descriptors, and container IDs were replaced where recorded. The checksum edits
-preserve the original modular sum, including invalid checksums.
+empty slots. Serial fields, opaque text or product-name fields, and container
+IDs were replaced where recorded. The checksum edits preserve the original
+modular sum, including invalid checksums.
 [Pinned Linux Hardware archive](https://github.com/linuxhw/EDID/tree/9c0c1bffc9c0f1cb2044115149a5ecb1652803f8),
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
 
@@ -35,76 +35,77 @@ the archive's leading dump and carry forward where the edits preserve them.
 The sampling date is 2026-12-16. The pinned `Digital/` inventory contained
 143,283 usable leading hex dumps, including 73,083 exact repeats of an EDID
 unit. The unit length was checked against the effective extension count,
-including a correctly placed HDMI Forum extension override. The pilot keeps
-three exact repeated captures for recovery tests and uses the first verified
-unit for 27 others. `baseDeclaredExtensions`, `effectiveExtensions`, and
-`physicallyPresentExtensions` describe the tested bytes separately.
+including a correctly placed HDMI Forum extension override. The corpus keeps
+four exact repeated captures for recovery tests and uses the first verified unit
+where a single copy covers the desired behavior. `baseDeclaredExtensions`,
+`effectiveExtensions`, and `physicallyPresentExtensions` describe the tested
+bytes separately.
 
-| Date evidence            | Captures |
-| ------------------------ | -------: |
-| 2022–2026                |       28 |
-| 2012–2021                |       13 |
-| 2011 and earlier         |        6 |
-| Implausible encoded date |        2 |
-| Date bytes unset         |        1 |
+| Date evidence            | Pilot | Added | Total |
+| ------------------------ | ----: | ----: | ----: |
+| 2022–2026                |    28 |   146 |   174 |
+| 2012–2021                |    13 |    74 |    87 |
+| 2011 and earlier         |     6 |    23 |    29 |
+| Implausible encoded date |     2 |     7 |     9 |
+| Date bytes unset         |     1 |     0 |     1 |
 
-The 47 dated captures use the encoded manufacture date or model year as labeled
-in the manifest. The pinned archive commit dates to 2026-01-08. Its eight
-2026-dated captures all encode weeks after the archive snapshot, so the pilot
-has no credible 2026 manufacture dates. The Roku capture retains one of those
-encoded dates as an implausible-date sample.
+The 290 dated captures follow a 60/30/10 split and use the encoded manufacture
+date or model year recorded in the manifest. The pinned archive commit dates to
+2026-01-08. Its eight 2026-dated captures all encode weeks after the archive
+snapshot. The corpus keeps one such Roku capture as an implausible-date sample.
 
-The capture list was selected using raw bytes, the archived reports, and the
-paths required by existing tests. Exact SHA-256 duplicates were excluded. Model
-families with similar capabilities were sampled once unless a variant adds a
-port, timing, block layout, or recovery case. The Dell U2723QE HDMI and
-DisplayPort pair is one such comparison. Apple Studio Display (`APPAE3A`), Acer
-XV273K (`ACR06B1`), and Samsung Odyssey G80SD (`SAME035`) were reserved for a
-larger discovery sweep.
+The expansion locked 35 anchors and 215 ranked candidates from wire layouts and
+reference reports before comparing TypeScript results. The ranking favored new
+layouts, uncommon block combinations, and age among comparable choices. Exact
+tested hashes are unique. Captures from the same model are sampled once unless a
+variant adds a connection, timing, layout, or recovery path. The manifest
+records the reason for each capture. Three opaque product-name strings were
+replaced with synthetic text after checking which names resemble retail model
+numbers.
 
-The pilot includes EDID 1.0–1.4, CTA revisions 1 and 3, DisplayID 1.1–1.3 and
-2.0, tiled displays, embedded CTA, TVs, office monitors, internal panels, an
-adapter and an AV receiver. The manifest records why each capture earned a slot.
-The capture binaries total 15,616 bytes.
-
-Outside the pilot product IDs, exact EDID units include 19,427 plausible
-2022–2025 captures, 75 sets with multiple DisplayID sections, 65 with tiled
-topology, 12 with an HDMI Forum sink capability block, and 16 with an empty
-4:2:0 map. Those shapes and the reserved families give a larger sweep places to
-look for new coverage. The inventory found no DisplayID Type 8 timings or
-nonzero DisplayID continuation counts.
-
-A read-only sweep of the reserved families decoded 41 distinct units and found
-11 byte signatures after normalizing identifiers, dates, checksum bytes, and
-HDMI physical addresses. Acer XV273K adds a tile at location `(1, 0)` and a
-malformed 8-byte DisplayID 2.0 interface block inside a 1.2 section. The parser
-retains both Type 1 timing entries and reports `parse_error` at block 2
-offset 48.
+A read-only sweep of the Apple Studio Display, Acer XV273K, and Samsung Odyssey
+G80SD families decoded 41 distinct units and found 11 byte signatures after
+normalizing identifiers, dates, checksum bytes, and HDMI physical addresses. The
+expanded suite includes five of those units. Acer XV273K adds a tile at location
+`(1, 0)` and a malformed 8-byte DisplayID 2.0 interface block inside a 1.2
+section. The parser retains both Type 1 timing entries and reports `parse_error`
+at block 2 offset 48.
 [Acer second-tile capture](https://github.com/linuxhw/EDID/blob/9c0c1bffc9c0f1cb2044115149a5ecb1652803f8/Digital/Acer/ACR06B1/A81EDE4A6F3E).
 
-The Odyssey G80SD candidate is the first 384-byte unit of two exact copies. Its
+The Odyssey G80SD fixture is the first 384-byte unit of two exact copies. Its
 serial fields contain known dummy values. The current report lists a 3840 × 2160
 Type 10 mode at 239.990737 Hz alongside 1440p and 1080p modes near 240 Hz. The
-parser reports an unknown block with tag `0x2a` and a 48–240 Hz VRR range.
-`displayIdInfo` omits those three timings.
+suite checks their retained bytes and order, the public 48–240 Hz VRR range, and
+the absence of calculated Type 10 entries in `displayIdInfo.timings`.
 [Samsung Type 10 capture](https://github.com/linuxhw/EDID/blob/9c0c1bffc9c0f1cb2044115149a5ecb1652803f8/Digital/Samsung/SAME035/BA65699A0A35).
+
+The archive inventory found no DisplayID Type 8 timings or nonzero DisplayID
+continuation counts. Focused synthetic tests exercise those formats.
 
 ## Public assertions
 
-| Scope                             | Covered facts                                                                                                                                               |
-| --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| All 50 captures                   | Base identity, encoded chromaticity, dates, dimensions, descriptor text, ordered standard and detailed timings, three extension counts, and outer checksums |
-| 38 CTA extensions                 | Header flags, DTDs, ordered short video and audio descriptors, 4:2:0 maps and 4:2:0-only modes, colorimetry, HDR metadata, HDMI Forum flags and VRR bounds  |
-| 28 DisplayID sections             | Section version, continuation markers, checksums, Type 1, 7 and 9 timings, DisplayID 2.0 parameters, and Adaptive-Sync descriptors                          |
-| 8 CTA containers within DisplayID | Scoped HDR metadata, colorimetry tags and encoded colorimetry bits                                                                                          |
-| Selected public summaries         | Preferred resolution across competing timings, HDMI and DisplayPort differences, HDR and VRR presence and absence, and DisplayID timing order               |
+| Scope                              | Covered facts                                                                                                                                               |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| All 300 captures                   | Base identity, encoded chromaticity, dates, dimensions, descriptor text, ordered standard and detailed timings, three extension counts, and outer checksums |
+| 298 CTA extensions                 | Header flags, DTDs, ordered short video and audio descriptors, 4:2:0 maps and 4:2:0-only modes, colorimetry, HDR metadata, HDMI Forum flags and VRR bounds  |
+| 132 DisplayID sections             | Section version, continuation markers, checksums, Type 1, 7 and 9 timings, raw Type 10 timings, DisplayID 2.0 parameters, and Adaptive-Sync descriptors     |
+| 58 CTA containers within DisplayID | Scoped HDR metadata, colorimetry tags and encoded colorimetry bits                                                                                          |
+| 10 tiled captures                  | Tile grid, resolution, and zero-based coordinates, including three non-origin tile blocks                                                                   |
+| Selected public summaries          | Preferred resolution across competing timings, HDMI and DisplayPort differences, HDR and VRR presence and absence, and DisplayID timing order               |
 
-The recovery cases retain exact repeat payloads, a missing extension, an inner
-DisplayID checksum failure, and a valid outer checksum byte of zero. Synthetic
-cases cover malformed payload lengths and headers, unknown tags, CTA maps before
-and across video blocks, competing VRR claims, and mutations generated with a
-fixed seed. Warning locations use a zero-based block number and a zero-based
-byte offset within that block.
+The recovery cases include four exact repeated captures, two missing extents, 33
+extra extents, four bad inner DisplayID checksums, and seven bad outer
+checksums. The suite also exercises valid outer checksum bytes of zero and 29
+HDMI Forum extension-count overrides. Synthetic cases cover malformed payload
+lengths and headers, unknown tags, CTA maps before and across video blocks,
+competing VRR claims, and mutations generated with a fixed seed. Warning
+locations use a zero-based block number and byte offset within that block.
+
+Twenty captures carry multiple DisplayID sections. Four captures contain HDMI
+Forum Sink Capability blocks, and four contain all-SVD 4:2:0 maps. Reserved VIC
+bytes retain their wire positions in video lists so map indices address the same
+slots. L-PCM 3D audio coverage checks sample depth and the extended
+channel-count bits.
 
 The parser exposes raw data for tiled topology, legacy DisplayID 1.x display
 parameters, and DisplayID Type 10 timings. For example, the two Apple XDR tiles
@@ -113,6 +114,11 @@ in `apple-ae22` are 3008 × 3384 each, and `samsung-796f` reports Type 10 5120 �
 corresponding raw blocks and the supported fields around them. `wacom-1076`
 advertises ST2113RGB in CTA block 1. Its asserted public colorimetry fields
 cover BT.2020 YCC, BT.2020 RGB, and metadata profile P0.
+
+The checked-in EDID binaries total 103,040 bytes. The binaries, expectations,
+and manifest occupy about 3.51 MiB combined. On macOS arm64 with Node 26, the
+pilot completed in about 0.7 seconds and the expanded Vitest suite completed in
+about 0.7–0.9 seconds.
 
 ## Decoder differences
 
@@ -130,6 +136,16 @@ cover BT.2020 YCC, BT.2020 RGB, and metadata profile P0.
   report recognizes Type 10 timings. The current decoder also prints a VRR
   maximum of zero in `roku-0000`, `vizio-0109`, and `wacom-1076`, where the
   archived reports omit that field.
+- In `hkm-3200`, the archived 4:2:0 map resolves indices 14–16 into the second
+  copy of a repeated payload. The single tested unit resolves VIC 95 and leaves
+  those three indices out of range. The suite compares both results.
+- The archived report labels three reserved bits in `boe-083b` as metadata
+  profiles P1–P3. The current decoder prints their bit names F41–F43. Both
+  reports agree on the supported colorimetry bits.
+- `msi-4cd3` and `xxx-0970` have misplaced CTA timing slots with low pixel
+  clocks and invalid geometry. The parser warns at those slots and keeps any
+  later valid timings. A synthetic 6.29 MHz timing exercises valid low-frequency
+  input.
 
 ## Refreshing reference values
 

@@ -1,0 +1,258 @@
+{
+  "fixtureId": "del-a07b",
+  "historical": {
+    "bytesSha256": "c63fcf32bd61d3be8275c1979e7077a6946076c154d09e98698e361ba77c70ec",
+    "reportSha256": "b2eb5fc1f61eabd59e304aa8a17dba50468256deb2807fe881ff3e9c2ef1a7f1",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 41083,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2011, "week": 49 },
+        "imageSizeMm": { "width": 520, "height": 320 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL U2412M" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.950171,
+            "pixelClockKHz": 154000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ]
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 405
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (Microsoft), OUI CA-12-5C"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2880,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 90.00018,
+              "pixelClockKHz": 400400
+            },
+            {
+              "width": 2880,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60.004601,
+              "pixelClockKHz": 270200
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension block 1 checksum byte changed during identifier redaction.",
+      "Extension block 2 checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "9f8745e3aebfba13f3b100e7364d0eab4dd4a3c4e74d2196b777bd44712151bf",
+    "reportSha256": "b5b86065a242e5f457a7d675c35dfa25b70bd696f6b674b147a2dd83348cb195",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 41083,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2011, "week": 49 },
+        "imageSizeMm": { "width": 520, "height": 320 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL U2412M" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.950171,
+            "pixelClockKHz": 154000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "checksum": 10
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 246,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 246,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 405
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (Microsoft), OUI CA-12-5C"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2880,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 90.00018,
+              "pixelClockKHz": 400400
+            },
+            {
+              "width": 2880,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60.004601,
+              "pixelClockKHz": 270200
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 2
+  }
+}

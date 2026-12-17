@@ -1,0 +1,393 @@
+{
+  "fixtureId": "onn-0b01",
+  "historical": {
+    "bytesSha256": "904dd1a299f14781e7d337b83437f226555691601b8ed72dbd8e70f16b109a77",
+    "reportSha256": "fbdf4e97039d2342cde583c32101208ff229a085346c463091366717c8f407a1",
+    "values": {
+      "base": {
+        "vendorId": "ONN",
+        "productCode": 2817,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 1 },
+        "imageSizeMm": { "width": 710, "height": 400 },
+        "chromaticity": {
+          "red": [660, 340],
+          "green": [310, 630],
+          "blue": [154, 51],
+          "white": [287, 297]
+        },
+        "textDescriptors": [{ "type": "name", "text": "100012589" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 246
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 27,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 34, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 6, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": true,
+              "frameRateHz": 30,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "55e665505644c0ae13a585d11812c584c39e71a404b4d8499b55343f63137fef",
+    "reportSha256": "a4b2187958669e72c29643b77b649b13ebfbb1cffe9011fa1bbcbd411e3673f2",
+    "values": {
+      "base": {
+        "vendorId": "ONN",
+        "productCode": 2817,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 1 },
+        "imageSizeMm": { "width": 710, "height": 400 },
+        "chromaticity": {
+          "red": [660, 340],
+          "green": [310, 630],
+          "blue": [154, 51],
+          "white": [287, 297]
+        },
+        "textDescriptors": [{ "type": "name", "text": "100012589" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 246
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 27,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 34, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 6, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": true,
+              "frameRateHz": 30,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -1,0 +1,374 @@
+{
+  "fixtureId": "onk-0f43",
+  "historical": {
+    "bytesSha256": "581e1dcdd018d9648b08155a277a46cfea689aa0163e41ea88a8c024072093e8",
+    "reportSha256": "9db18c9edae0a97e3ec2c6bb2f1b5df7bc10a34a81271230f1e73abe9fd2eda6",
+    "values": {
+      "base": {
+        "vendorId": "ONK",
+        "productCode": 3907,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2015 },
+        "imageSizeMm": { "width": 1150, "height": 650 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "HT-R494" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 123
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 81,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": true },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "One Bit Audio",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [44.1]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [96, 97, 101, 102],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "581e1dcdd018d9648b08155a277a46cfea689aa0163e41ea88a8c024072093e8",
+    "reportSha256": "fb7483ffb8ee3a38afc3e8e73560047fea66faf2523a7b9549ce59014234c5ad",
+    "values": {
+      "base": {
+        "vendorId": "ONK",
+        "productCode": 3907,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2015 },
+        "imageSizeMm": { "width": 1150, "height": 650 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "HT-R494" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 123
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 81,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": true },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "One Bit Audio",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [44.1]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [96, 97, 101, 102],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

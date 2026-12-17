@@ -1,0 +1,209 @@
+{
+  "fixtureId": "auo-7db2",
+  "historical": {
+    "bytesSha256": "3fec55c74fabfecc4c5d9e6c6f87583dbbe4d47a3fa3fdc7a578d3ee0467b1b8",
+    "reportSha256": "60dd1d98f17daef4ed23de727130aa9a9a81083c6f93e26608714654bf8070df",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 32178,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 10 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [695, 324],
+          "green": [264, 710],
+          "blue": [151, 53],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "B160QAN02.3 " }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 245
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 106,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240.001021,
+                  "pixelClockKHz": 1175045,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 112,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 107,
+              "maxFrameAverageLuminanceCode": 107,
+              "minLuminanceCode": 80
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "1e6368a5a51afec8e1b40db2cff7ea043adc3014d809611310d8c000ba030c28",
+    "reportSha256": "e04574d3d44c3cd0f474b64705f51321e820b48ece7e92eabb7371974b044f93",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 32178,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 10 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [695, 324],
+          "green": [264, 710],
+          "blue": [151, 53],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "B160QAN02.3 " }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 245
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 106,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240.001021,
+                  "pixelClockKHz": 1175045,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 112,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 107,
+              "maxFrameAverageLuminanceCode": 107,
+              "minLuminanceCode": 80
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

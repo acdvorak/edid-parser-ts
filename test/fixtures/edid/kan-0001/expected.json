@@ -1,0 +1,389 @@
+{
+  "fixtureId": "kan-0001",
+  "historical": {
+    "bytesSha256": "eacdd56dd714e62ffb4cfb0f3ea9d17eb9bdaad7c86fa04b17eeef90ad75f7ef",
+    "reportSha256": "198b93bc3133750a561bb222695d552b99ab3abf1bc493bdbea37daade494645",
+    "values": {
+      "base": {
+        "vendorId": "KAN",
+        "productCode": 1,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 8 },
+        "imageSizeMm": { "width": 1600, "height": 900 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Google TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 119
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 85,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 103, "native": false },
+                { "vic": 104, "native": false },
+                { "vic": 105, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96, 101, 102],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "09af578d71943822fa8f48acf90c7bdf8ab4071547ee267471da87ee445ee741",
+    "reportSha256": "7ebc4e1733e76423741c0e2255434ff862c050199fe63a9d2d9c1bac6cbb947f",
+    "values": {
+      "base": {
+        "vendorId": "KAN",
+        "productCode": 1,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 8 },
+        "imageSizeMm": { "width": 1600, "height": 900 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Google TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 119
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 85,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 103, "native": false },
+                { "vic": 104, "native": false },
+                { "vic": 105, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96, 101, 102],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

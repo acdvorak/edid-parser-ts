@@ -1,0 +1,389 @@
+{
+  "fixtureId": "ele-e43c",
+  "historical": {
+    "bytesSha256": "b9ff09e177408f5ab045929470613028ff9840fb643b90936108a5ca2af79a72",
+    "reportSha256": "7b13d4f0f41415741f90ca93146f4ae18d84d838a9ce95072c9c36c3768f8784",
+    "values": {
+      "base": {
+        "vendorId": "ELE",
+        "productCode": 58428,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "model", "year": 2024 },
+        "imageSizeMm": { "width": 940, "height": 530 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "element TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 190
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 22,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 96, 48, 44.1, 32],
+                  "sampleSizesBits": [20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "allm": true,
+              "maxTmdsMHz": 600
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block (Dolby), OUI 00-D0-46"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Audio Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "e2a5d721d6f2b4c5eb455d754f8b5e2d116a7e46fdd4a9262ea3df2eccc16c51",
+    "reportSha256": "41d665be6f4becf3f45a34233efbe7d12c69bfd64afd59c89bb366ae96408ef9",
+    "values": {
+      "base": {
+        "vendorId": "ELE",
+        "productCode": 58428,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "model", "year": 2024 },
+        "imageSizeMm": { "width": 940, "height": 530 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "element TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 190
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 22,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 96, 48, 44.1, 32],
+                  "sampleSizesBits": [20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "allm": true,
+              "maxTmdsMHz": 600
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block (Dolby), OUI 00-D0-46"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Audio Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

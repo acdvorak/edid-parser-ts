@@ -1,0 +1,170 @@
+{
+  "fixtureId": "auo-c19e",
+  "historical": {
+    "bytesSha256": "aea09b3b01461f09c31fb4004819dc185d20e087f258cbf6126b56a2ace0d641",
+    "reportSha256": "0fbd57e4999e903f502889278533e71692b4b7dc2ae04b1073cf3c5b3ef3edb6",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 49566,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 49 },
+        "imageSizeMm": { "width": 310, "height": 170 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.049471,
+            "pixelClockKHz": 141000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 40.03298,
+            "pixelClockKHz": 94000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 200
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 99,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 60.049471,
+                  "pixelClockKHz": 141000,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "aea09b3b01461f09c31fb4004819dc185d20e087f258cbf6126b56a2ace0d641",
+    "reportSha256": "937e2209680b2beb5b722b63647cf37eb42dd4b96a2265ac4c8aeaa63c0716ab",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 49566,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 49 },
+        "imageSizeMm": { "width": 310, "height": 170 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.049471,
+            "pixelClockKHz": 141000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 40.03298,
+            "pixelClockKHz": 94000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 200
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 99,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 60.049471,
+                  "pixelClockKHz": 141000,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

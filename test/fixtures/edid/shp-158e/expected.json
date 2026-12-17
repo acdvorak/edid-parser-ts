@@ -1,0 +1,205 @@
+{
+  "fixtureId": "shp-158e",
+  "historical": {
+    "bytesSha256": "727b0f946b9a1fc243b120d7cdf26c05e80b72e4c6883c29d8aafdc07bfce693",
+    "reportSha256": "8d3f680d67c04de800b8a6f8d9b930cd62a15e931e1785d6dda613baa46e1df1",
+    "values": {
+      "base": {
+        "vendorId": "SHP",
+        "productCode": 5518,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 40 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LQ160R1JW02" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 91
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 18,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.7, "height": 215.4 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240.001021,
+                  "pixelClockKHz": 1175045,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "80b89cf2a7b209b103281bc6b795ec0a15ac8d93f4522db76dd0506fb6cb3d89",
+    "reportSha256": "f4a33d57d36fafbd016fa400aedad59619bd1b3606017d5a47222b469c2526c3",
+    "values": {
+      "base": {
+        "vendorId": "SHP",
+        "productCode": 5518,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 40 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LQ160R1JW02" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 91
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 18,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.7, "height": 215.4 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240.001021,
+                  "pixelClockKHz": 1175045,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -1,0 +1,589 @@
+{
+  "fixtureId": "rtk-8b8a",
+  "historical": {
+    "bytesSha256": "81ddaf2b4c606538979f17ed8e88605d84c0c0624439d70a17c3ecc98cc9f3ac",
+    "reportSha256": "8c9ca0ddf55d29bfccfd9be8a62ea139dcb64cb77d8350c936294acdee2508a7",
+    "values": {
+      "base": {
+        "vendorId": "RTK",
+        "productCode": 35722,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 20 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "USB C1" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 144.000264,
+            "pixelClockKHz": 653790
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 119.998981,
+            "pixelClockKHz": 565320
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 119.999988,
+            "pixelClockKHz": 412343
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 100.000118,
+            "pixelClockKHz": 337578
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 119.999987,
+            "pixelClockKHz": 368759
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 100,
+            "pixelClockKHz": 302016
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 119.999881,
+            "pixelClockKHz": 161564
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 99.999697,
+            "pixelClockKHz": 131846
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 95
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 58,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 4, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 28, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 105,
+              "maxFrameAverageLuminanceCode": 105,
+              "minLuminanceCode": 79
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1600,
+              "interlaced": false,
+              "frameRateHz": 99.999151,
+              "pixelClockKHz": 471100
+            },
+            {
+              "width": 2560,
+              "height": 1600,
+              "interlaced": false,
+              "frameRateHz": 59.999491,
+              "pixelClockKHz": 282660
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60.000199,
+              "pixelClockKHz": 241700
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 248880
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 144,
+              "pixelClockKHz": 356400
+            }
+          ]
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 255,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            { "kind": "other", "title": "Reserved for HDMI Video Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 120,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.999504,
+              "pixelClockKHz": 402830
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 120.000397,
+              "pixelClockKHz": 483400
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 144.000477,
+              "pixelClockKHz": 580080
+            },
+            {
+              "width": 1920,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 143.999971,
+              "pixelClockKHz": 392590
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "1dfe42f4f51ce1c67b3f859a6d19fda657058bf6224a9bb609929af45443f689",
+    "reportSha256": "66aa0f6ea3edad43091c79d126b1d940f558e4dc00b065e01673e24909ee6b8b",
+    "values": {
+      "base": {
+        "vendorId": "RTK",
+        "productCode": 35722,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 20 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "USB C1" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 144.000264,
+            "pixelClockKHz": 653790
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 119.998981,
+            "pixelClockKHz": 565320
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 119.999988,
+            "pixelClockKHz": 412343
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 100.000118,
+            "pixelClockKHz": 337578
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 119.999987,
+            "pixelClockKHz": 368759
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 100,
+            "pixelClockKHz": 302016
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 119.999881,
+            "pixelClockKHz": 161564
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 99.999697,
+            "pixelClockKHz": 131846
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 95
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 58,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 4, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 28, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 105,
+              "maxFrameAverageLuminanceCode": 105,
+              "minLuminanceCode": 79
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1600,
+              "interlaced": false,
+              "frameRateHz": 99.999151,
+              "pixelClockKHz": 471100
+            },
+            {
+              "width": 2560,
+              "height": 1600,
+              "interlaced": false,
+              "frameRateHz": 59.999491,
+              "pixelClockKHz": 282660
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60.000199,
+              "pixelClockKHz": 241700
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 248880
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 144,
+              "pixelClockKHz": 356400
+            }
+          ]
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 255,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            { "kind": "other", "title": "Reserved for HDMI Video Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 120,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.999504,
+              "pixelClockKHz": 402830
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 120.000397,
+              "pixelClockKHz": 483400
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 144.000477,
+              "pixelClockKHz": 580080
+            },
+            {
+              "width": 1920,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 143.999971,
+              "pixelClockKHz": 392590
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

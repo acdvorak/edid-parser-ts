@@ -1,0 +1,237 @@
+{
+  "fixtureId": "boe-0d44",
+  "historical": {
+    "bytesSha256": "395747b6b9cb8ca16d079852a4e4c4d1243e2e77baada4f43a0d9fac52e7c7c3",
+    "reportSha256": "8d0e79fca01302931cc9a1b67dc604a26c8ff41003d8f65ca7b598cd56c6414f",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3396,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 32 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "name", "text": "NE160QDM-NZK" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 285600
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 207
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 19,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 345, "height": 215 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 360,
+                  "pixelClockKHz": 1713600,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1142400,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 120,
+                  "maxRefreshHz": 360,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Unknown DisplayID Data Block (0x2e, length 6)"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "7c559b7f0eeb7d5bc050e72879650318cdec06be862a606ee745943001769bfb",
+    "reportSha256": "a6d08f1ac7c1d3b8dc0e10a543453e6bea4ddccbc217ee4669efb3c3ab63a0d6",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3396,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 32 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "name", "text": "NE160QDM-NZK" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 285600
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 207
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 19,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 345, "height": 215 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 8
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 360,
+                  "pixelClockKHz": 1713600,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1142400,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 120,
+                  "maxRefreshHz": 360,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Brightness Luminance Range Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

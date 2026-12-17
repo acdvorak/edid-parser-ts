@@ -4,6 +4,11 @@ Linux Hardware supplied the source captures under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). All source paths
 below are pinned to archive commit `9c0c1bffc9c0f1cb2044115149a5ecb1652803f8`.
 
+- `acer-xv273k-tile-1-current.txt` keeps the DisplayID section of the second
+  Acer tile. Its source EDID replaces the base serial with `123456`, removes the
+  standalone CTA extension, and updates the base extension count and checksum.
+  The excerpt omits established timing rows.
+  [Acer source capture](https://github.com/linuxhw/EDID/blob/9c0c1bffc9c0f1cb2044115149a5ecb1652803f8/Digital/Acer/ACR06B1/A81EDE4A6F3E)
 - `lenovo-len9051-archive.txt` keeps both copies of the repeated payload in the
   historical report. The excerpt omits the hex and ASCII rendering inside the
   unknown-extension prose. The archive does not give this report's decoder

@@ -117,7 +117,8 @@
             {
               "kind": "tiled",
               "tileCount": { "width": 2, "height": 1 },
-              "tileResolution": { "width": 3008, "height": 3384 }
+              "tileResolution": { "width": 3008, "height": 3384 },
+              "tileLocation": { "column": 0, "row": 0 }
             },
             {
               "kind": "other",
@@ -452,7 +453,8 @@
             {
               "kind": "tiled",
               "tileCount": { "width": 2, "height": 1 },
-              "tileResolution": { "width": 3008, "height": 3384 }
+              "tileResolution": { "width": 3008, "height": 3384 },
+              "tileLocation": { "column": 0, "row": 0 }
             },
             {
               "kind": "other",

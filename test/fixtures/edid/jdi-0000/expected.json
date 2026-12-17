@@ -1,0 +1,128 @@
+{
+  "fixtureId": "jdi-0000",
+  "historical": {
+    "bytesSha256": "cd1ecb025559fd46d56c35da7563ee51b2ed47f5ddc74a515b5f4c22fbe80db2",
+    "reportSha256": "ce297f0ed6b46a2cb69b35107f762780b97bf692dfc44d5afd9de42f836a0726",
+    "values": {
+      "base": {
+        "vendorId": "JDI",
+        "productCode": 0,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2020 },
+        "imageSizeMm": { "width": 140, "height": 190 },
+        "chromaticity": {
+          "red": [660, 335],
+          "green": [309, 615],
+          "blue": [157, 60],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "JDI          " },
+          { "type": "text", "text": "LPM135M467   " }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1128,
+            "height": 1504,
+            "interlaced": false,
+            "frameRateHz": 60.001841,
+            "pixelClockKHz": 112130
+          },
+          {
+            "width": 1128,
+            "height": 1504,
+            "interlaced": false,
+            "frameRateHz": 47.999332,
+            "pixelClockKHz": 89700
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 110
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 97,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "cd1ecb025559fd46d56c35da7563ee51b2ed47f5ddc74a515b5f4c22fbe80db2",
+    "reportSha256": "66d3c9b15044afdef3075e6ec27e835fdbd27016ce6fdba7f18178417abcf46b",
+    "values": {
+      "base": {
+        "vendorId": "JDI",
+        "productCode": 0,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2020 },
+        "imageSizeMm": { "width": 140, "height": 190 },
+        "chromaticity": {
+          "red": [660, 335],
+          "green": [309, 615],
+          "blue": [157, 60],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "JDI          " },
+          { "type": "text", "text": "LPM135M467   " }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1128,
+            "height": 1504,
+            "interlaced": false,
+            "frameRateHz": 60.001841,
+            "pixelClockKHz": 112130
+          },
+          {
+            "width": 1128,
+            "height": 1504,
+            "interlaced": false,
+            "frameRateHz": 47.999332,
+            "pixelClockKHz": 89700
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 110
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 97,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

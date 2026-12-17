@@ -1,0 +1,233 @@
+{
+  "fixtureId": "sny-c207",
+  "historical": {
+    "bytesSha256": "cad2329d8cf332ad477b4cd55959be18ebcecab49cf6d29267db5ed158a2e347",
+    "reportSha256": "118633d9d1cfb6d9b3eebb2e391e33b04cdcfe123ffda3033ba489357382eb71",
+    "values": {
+      "base": {
+        "vendorId": "SNY",
+        "productCode": 49671,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 25 },
+        "imageSizeMm": null,
+        "chromaticity": {
+          "red": [692, 331],
+          "green": [226, 745],
+          "blue": [140, 47],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "PS VR2" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 209
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 138,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 31, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (Microsoft), OUI CA-12-5C"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 248,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 4000,
+                  "height": 2040,
+                  "interlaced": false,
+                  "frameRateHz": 119.879798,
+                  "pixelClockKHz": 1186810,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 4000,
+                  "height": 2040,
+                  "interlaced": false,
+                  "frameRateHz": 89.910101,
+                  "pixelClockKHz": 890110,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "1c7c1a97b60732cba103d1ce76699627acffad7a4efb3fce8b15f317d08a567c",
+    "reportSha256": "8e905fa285e838bf6ded8857da4f515c3ec772a415e67d6f3fa79e2a30ec8e63",
+    "values": {
+      "base": {
+        "vendorId": "SNY",
+        "productCode": 49671,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 25 },
+        "imageSizeMm": null,
+        "chromaticity": {
+          "red": [692, 331],
+          "green": [226, 745],
+          "blue": [140, 47],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "PS VR2" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 209
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 138,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 31, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (Microsoft), OUI CA-12-5C"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 248,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 4000,
+                  "height": 2040,
+                  "interlaced": false,
+                  "frameRateHz": 119.879798,
+                  "pixelClockKHz": 1186810,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 4000,
+                  "height": 2040,
+                  "interlaced": false,
+                  "frameRateHz": 89.910101,
+                  "pixelClockKHz": 890110,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

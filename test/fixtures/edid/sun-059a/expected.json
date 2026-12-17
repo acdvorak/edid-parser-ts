@@ -1,0 +1,216 @@
+{
+  "fixtureId": "sun-059a",
+  "historical": {
+    "bytesSha256": "b90ec94170abe3509ab1f82fdc36a7067bdeb024c8105a103263c0efa3774b95",
+    "reportSha256": "c991546d1382209ec9789078c92253955c1186a1d083564332850686faf5234b",
+    "values": {
+      "base": {
+        "vendorId": "SUN",
+        "productCode": 1434,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2008, "week": 12 },
+        "imageSizeMm": { "width": 510, "height": 320 },
+        "chromaticity": {
+          "red": [655, 337],
+          "green": [307, 622],
+          "blue": [153, 61],
+          "white": [320, 336]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.595507,
+            "pixelClockKHz": 151200
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.229054,
+            "pixelClockKHz": 137700
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.123683,
+            "pixelClockKHz": 132300
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 75.999957,
+            "pixelClockKHz": 141822
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1152,
+            "height": 921,
+            "interlaced": false,
+            "frameRateHz": 66.000114,
+            "pixelClockKHz": 97017
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 75.028582,
+            "pixelClockKHz": 78750
+          }
+        ]
+      },
+      "extensions": []
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "a54d1933ca6922492d11c1e2dcbf6967274ab33419d74d1c96edc4d1cf56f0dd",
+    "reportSha256": "4af5de3f8a48a6ee9820dfcebea9a908b3780e809dcba91e8cf89a1b5388436d",
+    "values": {
+      "base": {
+        "vendorId": "SUN",
+        "productCode": 1434,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2008, "week": 12 },
+        "imageSizeMm": { "width": 510, "height": 320 },
+        "chromaticity": {
+          "red": [655, 337],
+          "green": [307, 622],
+          "blue": [153, 61],
+          "white": [320, 336]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.595507,
+            "pixelClockKHz": 151200
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.229054,
+            "pixelClockKHz": 137700
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.123683,
+            "pixelClockKHz": 132300
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 75.999957,
+            "pixelClockKHz": 141822
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1152,
+            "height": 921,
+            "interlaced": false,
+            "frameRateHz": 66.000114,
+            "pixelClockKHz": 97017
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 75.028582,
+            "pixelClockKHz": 78750
+          }
+        ],
+        "checksum": 13
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

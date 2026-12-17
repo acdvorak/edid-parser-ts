@@ -1,0 +1,143 @@
+{
+  "fixtureId": "infovision-8ce3",
+  "historical": {
+    "bytesSha256": "e6b1259ee823f5a6c9e831612998e7647172a2e0cfb1b8ac8252285c0c199c8d",
+    "reportSha256": "1a06e1b5be33dbb1709949cd06817e6a983f99173012f8057a2eeb1b015101f1",
+    "values": {
+      "base": {
+        "vendorId": "IVO",
+        "productCode": 36067,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022 },
+        "imageSizeMm": { "width": 310, "height": 170 },
+        "chromaticity": {
+          "red": [604, 348],
+          "green": [337, 573],
+          "blue": [163, 143],
+          "white": [320, 336]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.010302,
+            "pixelClockKHz": 139800
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 40.006868,
+            "pixelClockKHz": 93200
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 136
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 175,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 0,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "543295dc053084f14058e399be813b6dc3914127546634cfe273e113281d14c4",
+    "reportSha256": "28daa1baac06dd01d64f2b461630be74ecb71caeda19b96a85732e53723a80ef",
+    "values": {
+      "base": {
+        "vendorId": "IVO",
+        "productCode": 36067,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022 },
+        "imageSizeMm": { "width": 310, "height": 170 },
+        "chromaticity": {
+          "red": [604, 348],
+          "green": [337, 573],
+          "blue": [163, 143],
+          "white": [320, 336]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.010302,
+            "pixelClockKHz": 139800
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 40.006868,
+            "pixelClockKHz": 93200
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 136
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 175,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 0,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

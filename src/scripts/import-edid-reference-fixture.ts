@@ -146,16 +146,18 @@ function verifiedHistoricalEvidence(
       original.subarray(offset, offset + 3).every((byte) => byte === 0) &&
       [0xfc, 0xfe, 0xff].includes(original.readUInt8(offset + 3)),
   );
+  const redactedTextTypes: Record<string, 'name' | 'text'> = {
+    'synthetic-nonstandard-id-descriptor': 'text',
+    'synthetic-product-name-descriptor': 'name',
+  };
   for (const transform of transformations) {
-    if (
-      'offset' in transform &&
-      transform.kind === 'synthetic-nonstandard-id-descriptor'
-    ) {
+    const textType = redactedTextTypes[transform.kind];
+    if ('offset' in transform && textType) {
       const index = textOffsets.indexOf(transform.offset - 5);
       const descriptor = base.textDescriptors[index];
-      if (descriptor?.type !== 'text') {
+      if (descriptor?.type !== textType) {
         throw new Error(
-          'Redacted alphanumeric descriptor is missing from the archive report',
+          `Redacted base ${textType} descriptor at byte ${transform.offset} is missing from the archive report`,
         );
       }
       base.textDescriptors[index] = { ...descriptor, text: null };
@@ -173,6 +175,16 @@ function verifiedHistoricalEvidence(
     .slice(0, current.extensions.length)
     .map((block, index) => {
       const tested = current.extensions[index];
+      if (
+        block.kind === 'cta' &&
+        tested?.kind === 'cta' &&
+        block.flags === undefined &&
+        tested.flags !== undefined
+      ) {
+        omissions.push(
+          `Archived CTA block ${block.index} omitted the flags for its empty collection.`,
+        );
+      }
       const checksum =
         block.checksum === tested?.checksum ? block.checksum : undefined;
       if (checksum === undefined) {
@@ -224,7 +236,11 @@ if (sha256(testedBytes) !== fixture.testedSha256) {
 }
 const archiveReport = readFileSync(archivePath);
 const archiveText = archiveReport.toString('utf8');
-const historical = importEdidReport(archiveText, fixture.originalSha256);
+const historical = importEdidReport(
+  archiveText,
+  fixture.originalSha256,
+  'historical',
+);
 const originalBytes = extractEdidReportBytes(archiveText);
 if (
   !applyTransformations(originalBytes, fixture.transformations).equals(

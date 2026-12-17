@@ -1,0 +1,376 @@
+{
+  "fixtureId": "mtc-0001",
+  "historical": {
+    "bytesSha256": "79d6fbb57f9980bcf5d1ba4055fa6de61705f403baf26a3bd8554339586c1580",
+    "reportSha256": "2a854cfe6df40df088d1c01027b155392dd894191d50a282ab814bc6d7970618",
+    "values": {
+      "base": {
+        "vendorId": "MTC",
+        "productCode": 1,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 47 },
+        "imageSizeMm": { "width": 1220, "height": 690 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "KIVI TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 28
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 8,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "DTS",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96, 101, 102],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "79d6fbb57f9980bcf5d1ba4055fa6de61705f403baf26a3bd8554339586c1580",
+    "reportSha256": "d92b0067e94508e00f236a4382ab06a229dcbb69f6634fb84580ff9e6fccbcb2",
+    "values": {
+      "base": {
+        "vendorId": "MTC",
+        "productCode": 1,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 47 },
+        "imageSizeMm": { "width": 1220, "height": 690 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "KIVI TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 28
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 8,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "DTS",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96, 101, 102],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

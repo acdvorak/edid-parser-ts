@@ -1,0 +1,285 @@
+{
+  "fixtureId": "ugr-2130",
+  "historical": {
+    "bytesSha256": "07acec01ac3e58500bd3414f225955e5b1126abf89fe2ff4e82c8892ba910c98",
+    "reportSha256": "7d7b1fcc32f392cdb9f4b79a6e178df39bf8d3d566c456aa195dd23434fdf55c",
+    "values": {
+      "base": {
+        "vendorId": "UGR",
+        "productCode": 8496,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2023, "week": 5 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [668, 342],
+          "green": [314, 652],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "HDMI Capture" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 144,
+            "pixelClockKHz": 178200
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 88,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 61, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 103, "native": false },
+                { "vic": 98, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 101, "native": false }
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60.000199,
+              "pixelClockKHz": 241700
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 49.997581,
+              "pixelClockKHz": 256250
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 30.000099,
+              "pixelClockKHz": 120850
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "90d29e7534211a06e0467b54ca20ba5025728d667e2c3836a1ec23f8289c887d",
+    "reportSha256": "6e2e4f067b9fa2269df98a59de67d60228c2ade52daf1ecb2da7886311513b16",
+    "values": {
+      "base": {
+        "vendorId": "UGR",
+        "productCode": 8496,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2023, "week": 5 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [668, 342],
+          "green": [314, 652],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "HDMI Capture" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 144,
+            "pixelClockKHz": 178200
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 149
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 88,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 61, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 103, "native": false },
+                { "vic": 98, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 101, "native": false }
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60.000199,
+              "pixelClockKHz": 241700
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 49.997581,
+              "pixelClockKHz": 256250
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 30.000099,
+              "pixelClockKHz": 120850
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

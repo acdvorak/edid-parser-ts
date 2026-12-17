@@ -1,0 +1,267 @@
+{
+  "fixtureId": "boe-0c58",
+  "historical": {
+    "bytesSha256": "4f86a244a446b1607068fe0958b3e6d267625e53a56c8abdf0f50c6416020b61",
+    "reportSha256": "5b5e7e7973a6f7c1bddc327304b4a7cd32d939a9a04bb8be7fb4ae6bae2fdad2",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3160,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 1 },
+        "imageSizeMm": { "width": 390, "height": 240 },
+        "chromaticity": {
+          "red": [703, 319],
+          "green": [255, 737],
+          "blue": [148, 49],
+          "white": [325, 342]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "name", "text": "NE180QDM-NM1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 250,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB", "ST2113RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 149,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 16
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 188,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 388, "height": 242 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1175040,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "73c0673a007f4373cad7cefbd1196869e0135111e471d20777926a342d909429",
+    "reportSha256": "ee41be7b2148a14c4b5fefa75a4b54e2dacae8a32d5c25310711505a9e8aa5e2",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3160,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 1 },
+        "imageSizeMm": { "width": 390, "height": 240 },
+        "chromaticity": {
+          "red": [703, 319],
+          "green": [255, 737],
+          "blue": [148, 49],
+          "white": [325, 342]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "name", "text": "NE180QDM-NM1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 250,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB", "ST2113RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 149,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 16
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 188,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 388, "height": 242 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1175040,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

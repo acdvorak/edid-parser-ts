@@ -1,0 +1,88 @@
+{
+  "fixtureId": "lgd-4601",
+  "historical": {
+    "bytesSha256": "282195eee4d2fb30404840b2baecfb39c3701d88fc8ef7b6ddd1115e4dceaec0",
+    "reportSha256": "bd66c789caecffdb5990f384b5b8a26df7517ee660b7b26a1cd823014af731da",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 17921,
+        "version": 1,
+        "revision": 19,
+        "date": { "kind": "manufacture", "year": 2008 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [600, 361],
+          "green": [343, 562],
+          "blue": [154, 124],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.970797,
+            "pixelClockKHz": 69000
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 39.99595,
+            "pixelClockKHz": 47400
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 194
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "282195eee4d2fb30404840b2baecfb39c3701d88fc8ef7b6ddd1115e4dceaec0",
+    "reportSha256": "bd66c789caecffdb5990f384b5b8a26df7517ee660b7b26a1cd823014af731da",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 17921,
+        "version": 1,
+        "revision": 19,
+        "date": { "kind": "manufacture", "year": 2008 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [600, 361],
+          "green": [343, 562],
+          "blue": [154, 124],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.970797,
+            "pixelClockKHz": 69000
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 39.99595,
+            "pixelClockKHz": 47400
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 194
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

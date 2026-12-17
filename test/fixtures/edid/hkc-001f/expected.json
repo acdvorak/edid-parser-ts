@@ -1,0 +1,381 @@
+{
+  "fixtureId": "hkc-001f",
+  "historical": {
+    "bytesSha256": "7f6502fe4cba584ec762e316bb374d64d587f47138ea97e187e99d208cfd1db9",
+    "reportSha256": "c6b0abb4a8bbf74685f21e7bf00b7650e99ce3e01767643aa3c6f166e7761a77",
+    "values": {
+      "base": {
+        "vendorId": "HKC",
+        "productCode": 31,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 11 },
+        "imageSizeMm": { "width": 1150, "height": 650 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Google TV" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1360,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.015162,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 96
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 110,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": true },
+                { "vic": 32, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 21, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 74250
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "90fbe198df3cfa7a7b5cb00a819cdf4805679bd51f9ac06472380712b734f15d",
+    "reportSha256": "d9f2c5f8a24c04ad4272f67bddb6f76d1f4856f9293f32e965664423f5a0e429",
+    "values": {
+      "base": {
+        "vendorId": "HKC",
+        "productCode": 31,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 11 },
+        "imageSizeMm": { "width": 1150, "height": 650 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Google TV" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1360,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.015162,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 96
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 110,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": true },
+                { "vic": 32, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 21, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 74250
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

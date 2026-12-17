@@ -76,6 +76,8 @@ function parseAudioDataBlock(
   const SHORT_AUDIO_DESC_OFF = 3;
   const MAX_CHANNELS_MASK = 0x07;
   const SAMPLE_RATE_MASK = 0x7f;
+  const BIT_DEPTH_MASK = 0x07;
+  const LPCM_3D_EXTENDED_CODEC_ID = 13;
 
   while (shortAudDescIndex < numberShortAudioDescriptors) {
     const shortAudDesc: Cta861ShortAudioDescriptor = {};
@@ -96,7 +98,6 @@ function parseAudioDataBlock(
     const format = shortAudDesc.standardCodecId ?? 0;
 
     if (format <= audioFormat0) {
-      const BIT_DEPTH_MASK = 0x07;
       shortAudDesc.bitDepthBitmask = byte2 & BIT_DEPTH_MASK;
     } else if (format <= audioFormat1) {
       const MAX_BIT_RATE_MASK = 0xff;
@@ -112,6 +113,13 @@ function parseAudioDataBlock(
       const FORMAT_CODE_EXT_MASK = 0x1f;
       shortAudDesc.extendedCodecId =
         (byte2 >> FORMAT_CODE_EXT_OFF) & FORMAT_CODE_EXT_MASK;
+      if (shortAudDesc.extendedCodecId === LPCM_3D_EXTENDED_CODEC_ID) {
+        // L-PCM 3D stores the two high channel-count bits in SAD bytes 0 and 1.
+        const highChannelBits = ((byte0 & 0x80) >> 4) | ((byte1 & 0x80) >> 3);
+        shortAudDesc.maxChannelCount =
+          (highChannelBits | (byte0 & MAX_CHANNELS_MASK)) + 1;
+        shortAudDesc.bitDepthBitmask = byte2 & BIT_DEPTH_MASK;
+      }
     }
 
     audioBlock.shortAudioDescriptors[shortAudDescIndex] = shortAudDesc;

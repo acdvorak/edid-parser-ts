@@ -1,0 +1,210 @@
+{
+  "fixtureId": "nec-6946",
+  "historical": {
+    "bytesSha256": "ebdd48fda0b718a6347beef04e3d7f4aa0a8c261764fb5eb37d25fe2501209ee",
+    "reportSha256": "1dd8187897fbf4dae601cdb192b3a597d2a443f350d604b16f879fd05ddbeca0",
+    "values": {
+      "base": {
+        "vendorId": "NEC",
+        "productCode": 26950,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2017, "week": 42 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [215, 727],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "PA272W" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1360,
+            "height": 765,
+            "interlaced": false,
+            "frameRateHz": 60.000341,
+            "pixelClockKHz": 84396
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 106,
+          "title": "Video Timing Extension Block"
+        }
+      ]
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "039e347bdc1656c72eae9261d30cf8fadb548e26785313da72a5fa018fe23c5a",
+    "reportSha256": "d7a6a9d57557ecd9b197bf9d4ec9daac3f3972c377a9f0f61773c385b29671c2",
+    "values": {
+      "base": {
+        "vendorId": "NEC",
+        "productCode": 26950,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2017, "week": 42 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [215, 727],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "PA272W" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1360,
+            "height": 765,
+            "interlaced": false,
+            "frameRateHz": 60.000341,
+            "pixelClockKHz": 84396
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 54
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 106,
+          "title": "Video Timing Extension Block"
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

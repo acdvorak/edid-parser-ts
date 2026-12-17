@@ -1,0 +1,179 @@
+{
+  "fixtureId": "len-41af",
+  "historical": {
+    "bytesSha256": "4389bb31c8794b066cbe6b5c1ac5849ed53a299046000fe6a252f72619b70b18",
+    "reportSha256": "888ca05ff19431fedfb9a3553c0e8d7e47403bf70cb77052fa21addc2cbf11e0",
+    "values": {
+      "base": {
+        "vendorId": "LEN",
+        "productCode": 16815,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 6 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [670, 328],
+          "green": [300, 621],
+          "blue": [149, 65],
+          "white": [323, 350]
+        },
+        "textDescriptors": [{ "type": "name", "text": "NV133WUM-N6D" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.003102,
+            "pixelClockKHz": 154760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 117
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 235,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI E4-0E-00"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 286, "height": 179 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60.003489,
+                  "pixelClockKHz": 154761,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "030ff695f2a904a6d48f8d053e5ef9475a885f06a5d59fd8b35a7889f87007fa",
+    "reportSha256": "73e45708731d42bc8a6b0f2ee42333706f5842087680d67e355cd1a42cf899d2",
+    "values": {
+      "base": {
+        "vendorId": "LEN",
+        "productCode": 16815,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 6 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [670, 328],
+          "green": [300, 621],
+          "blue": [149, 65],
+          "white": [323, 350]
+        },
+        "textDescriptors": [{ "type": "name", "text": "NV133WUM-N6D" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.003102,
+            "pixelClockKHz": 154760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 117
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 235,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI E4-0E-00"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 286, "height": 179 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 8
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60.003489,
+                  "pixelClockKHz": 154761,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "fixtureId": "apple-9221",
+  "historical": {
+    "bytesSha256": "240ae723e77df9bfed5ef787cb5d9b2b15a689106ba34b4f2d90c9b76a98a7be",
+    "reportSha256": "42062a2e20eaf40f31be8afb25f73a817d37e839ef399bdc255568d646b909d2",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 37409,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2010, "week": 36 },
+        "imageSizeMm": { "width": 640, "height": 400 },
+        "chromaticity": {
+          "red": [655, 351],
+          "green": [299, 626],
+          "blue": [150, 76],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "Cinema HD" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.909545,
+            "pixelClockKHz": 71000
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 59.85991,
+            "pixelClockKHz": 268000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 65,
+          "title": "Display Information Extension Block"
+        }
+      ]
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "618b24c68c4ee9d32617bfd4f054f0c2a2ec9d1647ebb16a8477003dc08ffc77",
+    "reportSha256": "d75a2aece2de89f55e1cbc03debde9cc36ed3c12f54fffdfd407f46ac341291c",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 37409,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2010, "week": 36 },
+        "imageSizeMm": { "width": 640, "height": 400 },
+        "chromaticity": {
+          "red": [655, 351],
+          "green": [299, 626],
+          "blue": [150, 76],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "Cinema HD" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.909545,
+            "pixelClockKHz": 71000
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 59.85991,
+            "pixelClockKHz": 268000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 115
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 65,
+          "title": "Display Information Extension Block"
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

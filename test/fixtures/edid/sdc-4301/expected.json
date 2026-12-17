@@ -1,0 +1,291 @@
+{
+  "fixtureId": "sdc-4301",
+  "historical": {
+    "bytesSha256": "0d7a0b8b9439ba996d07bbc98d19c8278f0cb55ab9b5902ae50ac15d1370bff6",
+    "reportSha256": "33df82218304313864105049fddb20f9b2df3c7d3b1c95405f4b84cdf42441f5",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 17153,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 40 },
+        "imageSizeMm": { "width": 190, "height": 120 },
+        "chromaticity": {
+          "red": [700, 323],
+          "green": [246, 731],
+          "blue": [143, 45],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "SDC          " },
+          { "type": "name", "text": "AMS881KB01-0 " }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 144,
+            "pixelClockKHz": 380160
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 141
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 132,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 143,
+              "maxFrameAverageLuminanceCode": 104,
+              "minLuminanceCode": 2
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 9,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI BA-41-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 189.7, "height": 118.6 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 144,
+                  "pixelClockKHz": 380160,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 380160,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 144,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Unknown DisplayID Data Block (0x2e, length 6)"
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "983495d45504a7a35c21ad36b10d7f6766a9fa8d66973fb31cc3be5797ff026e",
+    "reportSha256": "c8af12647a56a54db6d9d93d01be584dcebb582a542c7dc7526d5b8fe239430e",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 17153,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 40 },
+        "imageSizeMm": { "width": 190, "height": 120 },
+        "chromaticity": {
+          "red": [700, 323],
+          "green": [246, 731],
+          "blue": [143, 45],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "SDC          " },
+          { "type": "name", "text": "AMS881KB01-0 " }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 144,
+            "pixelClockKHz": 380160
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 141
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 132,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 143,
+              "maxFrameAverageLuminanceCode": 104,
+              "minLuminanceCode": 2
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 9,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI BA-41-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 189.7, "height": 118.6 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 144,
+                  "pixelClockKHz": 380160,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 380160,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 144,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Brightness Luminance Range Data Block"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

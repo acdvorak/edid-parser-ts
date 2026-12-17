@@ -1,0 +1,442 @@
+{
+  "fixtureId": "len-61d5",
+  "historical": {
+    "bytesSha256": "e28bc0aa62baf2b67d35524fb243904179eb66cb2bbbf214de8a655ea75ea259",
+    "reportSha256": "a9c32fea5e440e30ac3e6e239d733d93b01ff66020533f1fc46db2eb76557e0b",
+    "values": {
+      "base": {
+        "vendorId": "LEN",
+        "productCode": 25045,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019, "week": 26 },
+        "imageSizeMm": { "width": 1050, "height": 330 },
+        "chromaticity": {
+          "red": [691, 319],
+          "green": [258, 689],
+          "blue": [151, 52],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LEN P44w-10" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 119.998397,
+            "pixelClockKHz": 598720
+          },
+          {
+            "width": 3840,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 99.997996,
+            "pixelClockKHz": 498930
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 106
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 41,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 20, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 63, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 97,
+              "maxFrameAverageLuminanceCode": 86,
+              "minLuminanceCode": 28
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 59.93689,
+              "pixelClockKHz": 201340
+            },
+            {
+              "width": 1280,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 59.935897,
+              "pixelClockKHz": 106590
+            },
+            {
+              "width": 3840,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 59.939071,
+              "pixelClockKHz": 299060
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 254,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 143.999278,
+                  "pixelClockKHz": 718470,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "e28bc0aa62baf2b67d35524fb243904179eb66cb2bbbf214de8a655ea75ea259",
+    "reportSha256": "b3e9c1f590ebee8c73e5213544505e63ea5f8195979e4848f88ceac946c0735b",
+    "values": {
+      "base": {
+        "vendorId": "LEN",
+        "productCode": 25045,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019, "week": 26 },
+        "imageSizeMm": { "width": 1050, "height": 330 },
+        "chromaticity": {
+          "red": [691, 319],
+          "green": [258, 689],
+          "blue": [151, 52],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LEN P44w-10" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 119.998397,
+            "pixelClockKHz": 598720
+          },
+          {
+            "width": 3840,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 99.997996,
+            "pixelClockKHz": 498930
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 106
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 41,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 20, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 63, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [97, 96],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 97,
+              "maxFrameAverageLuminanceCode": 86,
+              "minLuminanceCode": 28
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 59.93689,
+              "pixelClockKHz": 201340
+            },
+            {
+              "width": 1280,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 59.935897,
+              "pixelClockKHz": 106590
+            },
+            {
+              "width": 3840,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 59.939071,
+              "pixelClockKHz": 299060
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 254,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 143.999278,
+                  "pixelClockKHz": 718470,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

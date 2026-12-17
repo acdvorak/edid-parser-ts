@@ -1,0 +1,377 @@
+{
+  "fixtureId": "del-f168",
+  "historical": {
+    "bytesSha256": "98d2c4ceea5eb2f1589d81c8668ae6ad35a0d38b44e4807d796c079910642a9b",
+    "reportSha256": "c8051ab9435b3a383fa7ffa97588a21d20e27a9bf53df16aa8ec65b02776ab47",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 61800,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 23 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [691, 330],
+          "green": [308, 629],
+          "blue": [141, 63],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL P2725QE" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.996625,
+            "pixelClockKHz": 533250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 74.999686,
+            "pixelClockKHz": 95654
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 167,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            { "kind": "extensionOverride", "extensionCount": 2 },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 117, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [117, 97],
+              "unresolvedIndices": []
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 100,
+              "pixelClockKHz": 228800
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.980602,
+              "pixelClockKHz": 262750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 174,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 100,
+                  "pixelClockKHz": 906000,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "a4e061db731ca473dccee887b7794548de516e55f3f929b7a43f0448ea63504f",
+    "reportSha256": "d743fbe9a1d11b9e4ba9582c290c0e75eccd8b3e88e349d032d9cf8e5658c47e",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 61800,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 23 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [691, 330],
+          "green": [308, 629],
+          "blue": [141, 63],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL P2725QE" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.996625,
+            "pixelClockKHz": 533250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 74.999686,
+            "pixelClockKHz": 95654
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 105
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 167,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            { "kind": "extensionOverride", "extensionCount": 2 },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 117, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [117, 97],
+              "unresolvedIndices": []
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 100,
+              "pixelClockKHz": 228800
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.980602,
+              "pixelClockKHz": 262750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 174,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 100,
+                  "pixelClockKHz": 906000,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

@@ -1,0 +1,388 @@
+{
+  "fixtureId": "aci-28a8",
+  "historical": {
+    "bytesSha256": "a6ff5239328668744bcb636693e0fc20cf338c8aef52cab58fb4c38e8cc6cc8d",
+    "reportSha256": "eacbf4db3131d89f58be190b53160b8dbe776182ff6fd05a8c817310785b76d2",
+    "values": {
+      "base": {
+        "vendorId": "ACI",
+        "productCode": 10408,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 43 },
+        "imageSizeMm": { "width": 620, "height": 340 },
+        "chromaticity": {
+          "red": [648, 348],
+          "green": [318, 648],
+          "blue": [162, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "ASUS MG28U" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 200,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 14, "native": false },
+                { "vic": 15, "native": false },
+                { "vic": 29, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [95, 14],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            },
+            {
+              "width": 2560,
+              "height": 1600,
+              "interlaced": false,
+              "frameRateHz": 59.971589,
+              "pixelClockKHz": 268500
+            },
+            {
+              "width": 640,
+              "height": 350,
+              "interlaced": false,
+              "frameRateHz": 70.100223,
+              "pixelClockKHz": 25180
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "414cb368b5d5fa9b0ca4c731718bf9c3837b9953dd2018c43837eb25ce6c03d0",
+    "reportSha256": "69b8149f710809c5d6e9df6df5084f04ce55900217a8fddc16e1f8c9b5595a55",
+    "values": {
+      "base": {
+        "vendorId": "ACI",
+        "productCode": 10408,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 43 },
+        "imageSizeMm": { "width": 620, "height": 340 },
+        "chromaticity": {
+          "red": [648, 348],
+          "green": [318, 648],
+          "blue": [162, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "ASUS MG28U" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 138
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 200,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 14, "native": false },
+                { "vic": 15, "native": false },
+                { "vic": 29, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 30, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [95, 14],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            },
+            {
+              "width": 2560,
+              "height": 1600,
+              "interlaced": false,
+              "frameRateHz": 59.971589,
+              "pixelClockKHz": 268500
+            },
+            {
+              "width": 640,
+              "height": 350,
+              "interlaced": false,
+              "frameRateHz": 70.100223,
+              "pixelClockKHz": 25180
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

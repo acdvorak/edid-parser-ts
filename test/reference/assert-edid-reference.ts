@@ -12,7 +12,10 @@ import type {
   OtherReferenceExtension,
 } from '#src/scripts/edid-reference-report';
 
-import { assertCtaDataBlocks } from './assert-cta-reference';
+import {
+  assertCtaDataBlocks,
+  readCtaStandardVics,
+} from './assert-cta-reference';
 import { assertDisplayIdReference } from './assert-displayid-reference';
 
 export interface EdidFixture {
@@ -222,14 +225,18 @@ function assertTimingList(
       timing.horizontalActivePixels !== undefined &&
       timing.horizontalBlankLineCount !== undefined &&
       timing.verticalActivePixels !== undefined &&
-      timing.verticalBlankLineCount !== undefined
+      timing.verticalBlankLineCount !== undefined &&
+      timing.verticalBorderLines !== undefined
     ) {
       const horizontalTotal =
         timing.horizontalActivePixels + timing.horizontalBlankLineCount;
       const vertical =
         timing.verticalActivePixels + timing.verticalBlankLineCount;
-      // E-EDID stores whole lines per field and does not count the half-line.
-      const verticalTotal = expected.interlaced ? 2 * vertical + 1 : vertical;
+      // The decoder's field-rate calculation excludes two vertical borders
+      // per field and includes the half-line. Progressive totals keep the borders.
+      const verticalTotal = expected.interlaced
+        ? 2 * (vertical - 2 * timing.verticalBorderLines) + 1
+        : vertical;
       frequency = Math.round(
         (timing.pixelClockMhz * 1e12 * scanFactor) /
           (horizontalTotal * verticalTotal),
@@ -257,12 +264,8 @@ function assertExtensionReferences(
     archive.length,
     actual.length,
   );
-  const allVics = current.flatMap((block) =>
-    block.kind === 'cta'
-      ? block.dataBlocks.flatMap((data) =>
-          data.kind === 'video' ? data.descriptors.map(({ vic }) => vic) : [],
-        )
-      : [],
+  const allVics = actual.flatMap((block) =>
+    block.extensionType === 'cta-861' ? readCtaStandardVics(block.bytes) : [],
   );
   for (const [i, extension] of actual.entries()) {
     const ref = current[i];
@@ -314,7 +317,24 @@ function assertExtensionReferences(
         prior.revision,
         ref.revision,
       );
-      compare(`${field} · historical CTA flags`, prior.flags, ref.flags);
+      if (
+        expected.historical.omissions?.includes(
+          `Archived CTA block ${i + 1} omitted the flags for its empty collection.`,
+        )
+      ) {
+        compare(
+          `${field} · archived empty CTA collection offset`,
+          extension.bytes[2],
+          0,
+        );
+        compare(
+          `${field} · omitted historical CTA flags`,
+          prior.flags,
+          undefined,
+        );
+      } else {
+        compare(`${field} · historical CTA flags`, prior.flags, ref.flags);
+      }
       if (ref.revision >= 2) {
         compare(
           `${field} · CTA flags`,
@@ -339,17 +359,36 @@ function assertExtensionReferences(
         ref.detailedTimings,
         comparePublic,
       );
-      const stableCtaEvidence = (
-        block: (typeof ref.dataBlocks)[number],
-      ): boolean =>
+      const comparedCtaEvidence = (block: CtaDataBlockReference): boolean =>
         block.kind !== 'other' &&
         block.kind !== 'hdmiForumVendor' &&
         block.kind !== 'hdmiForumSink';
+      const ctaEvidence = ref.dataBlocks.filter(comparedCtaEvidence);
+      const historicalCtaEvidence =
+        prior.dataBlocks.filter(comparedCtaEvidence);
       compare(
-        `${field} · historical and current CTA capabilities`,
-        prior.dataBlocks.filter(stableCtaEvidence),
-        ref.dataBlocks.filter(stableCtaEvidence),
+        `${field} · historical CTA capability block order`,
+        historicalCtaEvidence.map(({ kind }) => kind),
+        ctaEvidence.map(({ kind }) => kind),
       );
+      for (const [j, data] of ctaEvidence.entries()) {
+        const before = historicalCtaEvidence[j];
+        const label = `${field} · CTA capability block ${j + 1}`;
+        if (data.kind === 'colorimetry' && before?.kind === 'colorimetry') {
+          comparePublic(
+            `${label} · historical colorimetry names`,
+            data.standards,
+            before.standards,
+          );
+        } else if (
+          data.kind === 'ycbcr420Map' &&
+          before?.kind === 'ycbcr420Map'
+        ) {
+          comparePublic(`${label} · historical 4:2:0 map`, data, before);
+        } else {
+          compare(`${label} · historical and current evidence`, before, data);
+        }
+      }
       const isForum = (
         block: CtaDataBlockReference,
       ): block is Extract<
@@ -396,6 +435,7 @@ function assertExtensionReferences(
         ref.dataBlocks,
         allVics,
         comparePublic,
+        extension.bytes,
       );
     } else if (ref.kind === 'displayid' && prior.kind === 'displayid') {
       compare(
@@ -596,6 +636,22 @@ function assertBaseReference(
     archive.textDescriptors.length,
     base.textDescriptors.length,
   );
+  const monitorTextTags: Record<number, string> = {
+    0xfc: 'name',
+    0xfe: 'text',
+    0xff: 'serial',
+  };
+  const textTypesOnWire = [54, 72, 90, 108].flatMap((offset) => {
+    const tag = monitorTextTags[bytes[offset + 3] ?? 0];
+    return tag && bytes.subarray(offset, offset + 3).every((byte) => byte === 0)
+      ? [tag]
+      : [];
+  });
+  comparePublic(
+    'block 0 · ordered text descriptor slots',
+    base.textDescriptors.map(({ type }) => type),
+    textTypesOnWire,
+  );
   for (const [i, descriptor] of base.textDescriptors.entries()) {
     const prefix = `block 0 · text descriptor ${i + 1}`;
     const prior = archive.textDescriptors[i];
@@ -619,18 +675,18 @@ function assertBaseReference(
   // ASCII space pads the EDID monitor descriptor. Preserve internal whitespace.
   const unpad = (value: string | null | undefined): string | undefined =>
     value?.replace(/ +$/, '');
-  const names = base.textDescriptors.filter(({ type }) => type === 'name');
-  comparePublic(
-    'block 0 · model name',
-    productInfo.modelName,
-    unpad(names.at(-1)?.text),
-  );
+  const preferredName = base.textDescriptors
+    .filter(({ type }) => type === 'name')
+    .map(({ text }) => unpad(text))
+    .findLast((name) => name !== undefined && name !== '');
+  comparePublic('block 0 · model name', productInfo.modelName, preferredName);
   comparePublic(
     'block 0 · alphanumeric descriptors',
     productInfo.unspecifiedStrings ?? [],
     base.textDescriptors
       .filter(({ type }) => type === 'text')
-      .map(({ text }) => unpad(text)),
+      .map(({ text }) => unpad(text))
+      .filter((text) => text !== undefined && text !== ''),
   );
   compare(
     'block 0 · historical and current detailed timings',

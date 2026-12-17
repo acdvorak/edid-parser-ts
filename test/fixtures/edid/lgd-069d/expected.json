@@ -1,0 +1,148 @@
+{
+  "fixtureId": "lgd-069d",
+  "historical": {
+    "bytesSha256": "ef2e85ea0c10e27b7eeba22e0826d06204be9b7b6c63cd98ff793d53647e93d9",
+    "reportSha256": "6f48d40d6f9460fd5a92eab13d6b2c28ae7aea268832cae22d2405915a7f7dc0",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 1693,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 40,
+            "pixelClockKHz": 355520
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 65
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 139,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 33
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "ef2e85ea0c10e27b7eeba22e0826d06204be9b7b6c63cd98ff793d53647e93d9",
+    "reportSha256": "ccb1e47349bb7d3d17cb8dae2ddc55cd840f224b75fce3b48dab9d8e679b5c96",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 1693,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2019 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 40,
+            "pixelClockKHz": 355520
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 65
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 139,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 33
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

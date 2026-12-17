@@ -153,7 +153,12 @@ export type DisplayIdDataBlockReference =
     }
   | { kind: 'adaptiveSync'; descriptors: AdaptiveSyncReference[] }
   | { kind: 'embeddedCta'; dataBlocks: CtaDataBlockReference[] }
-  | { kind: 'tiled'; tileCount?: Size; tileResolution?: Size }
+  | {
+      kind: 'tiled';
+      tileCount?: Size;
+      tileResolution?: Size;
+      tileLocation?: { column: number; row: number };
+    }
   | { kind: 'other'; title: string };
 
 export interface DisplayIdReferenceExtension {
@@ -828,6 +833,7 @@ function readCtaExtension(
   block: BlockProse,
   checksum: number,
   bytes: Buffer,
+  source: 'historical' | 'current',
 ): CtaReferenceExtension {
   const { header, sections } = splitSections(block.lines, DATA_BLOCK_HEADING);
   const revision = Number(
@@ -837,28 +843,39 @@ function readCtaExtension(
       `CTA block ${block.index} revision`,
     )[1],
   );
-  const nativeDetailedModes =
-    revision >= 2
-      ? Number(
-          requireField(
-            header,
-            /^ {2}Native detailed modes: (\d+)$/,
-            `CTA block ${block.index} native detailed mode count`,
-          )[1],
-        )
-      : undefined;
   const scope = `CTA block ${block.index}`;
   assertWireValue(`${scope} revision`, revision, bytes.readUInt8(1));
+  const dtdStart = bytes.readUInt8(2);
+  const support = {
+    underscan: header.includes('  Underscans IT Video Formats by default'),
+    basicAudio: header.includes('  Basic audio support'),
+    ycbcr444: header.includes('  Supports YCbCr 4:4:4'),
+    ycbcr422: header.includes('  Supports YCbCr 4:2:2'),
+  };
+  const nativeDetailedModes =
+    revision >= 2
+      ? readNumber(header, /^ {2}Native detailed modes: (\d+)$/)
+      : undefined;
+  // The archive sometimes omits all flags when the DTD offset is zero. In
+  // that case the flags lack historical report evidence, even if bits are set.
+  const legacyEmptyHeader =
+    source === 'historical' &&
+    dtdStart === 0 &&
+    Object.values(support).every((supported) => !supported);
+  if (
+    revision >= 2 &&
+    nativeDetailedModes === undefined &&
+    !legacyEmptyHeader
+  ) {
+    throw new Error(
+      `Missing required edid-decode reference field ${scope} native detailed mode count`,
+    );
+  }
   const flags =
     nativeDetailedModes === undefined
       ? undefined
       : {
-          underscan: header.includes(
-            '  Underscans IT Video Formats by default',
-          ),
-          basicAudio: header.includes('  Basic audio support'),
-          ycbcr444: header.includes('  Supports YCbCr 4:4:4'),
-          ycbcr422: header.includes('  Supports YCbCr 4:2:2'),
+          ...support,
           nativeDetailedModes,
         };
   if (flags) {
@@ -895,7 +912,6 @@ function readCtaExtension(
   const dataSections =
     detailedTimingIndex < 0 ? sections : sections.slice(0, detailedTimingIndex);
   const descriptors = sections[detailedTimingIndex]?.lines ?? [];
-  const dtdStart = bytes.readUInt8(2);
   const wire =
     revision >= 3 && dtdStart >= 4 && dtdStart <= 127
       ? ctaWireSections(bytes, 4, dtdStart)
@@ -1025,6 +1041,7 @@ function readDisplayIdDataBlock({
     const resolution = lines.find((line) =>
       line.startsWith('    Tile resolution:'),
     );
+    const location = findField(lines, /^ {4}Tile location: (\d+), (\d+)$/);
     return {
       kind: 'tiled',
       tileCount: readSize(
@@ -1033,6 +1050,9 @@ function readDisplayIdDataBlock({
       ),
       tileResolution: resolution
         ? readSize([resolution], /^ {4}Tile resolution: (\d+)x(\d+)$/)
+        : undefined,
+      tileLocation: location
+        ? { column: Number(location[1]), row: Number(location[2]) }
         : undefined,
     };
   }
@@ -1130,6 +1150,7 @@ export type ReferenceExtension =
 export function importEdidReport(
   report: string,
   expectedBytes: Uint8Array | string,
+  source: 'historical' | 'current' = 'current',
 ): EdidReferenceReport {
   const { bytes, body } = splitReport(report);
   const expectedHash =
@@ -1177,7 +1198,7 @@ export function importEdidReport(
             `CTA block ${block.index} does not match the hex dump's extension tag`,
           );
         }
-        return readCtaExtension(block, checksum, page);
+        return readCtaExtension(block, checksum, page, source);
       }
       if (block.title === 'DisplayID Extension Block') {
         if (page[0] !== 0x70) {

@@ -1,0 +1,374 @@
+{
+  "fixtureId": "vsc-5b34",
+  "historical": {
+    "bytesSha256": "8a306a0b5fe4f44cb09ea083aff3a94d608990069eeedd421194e38c451e5054",
+    "reportSha256": "27d1fe7666376f3752a3b5c6cf6a1c6ea0303b4c74003d078acbf4ee4dadf1bf",
+    "values": {
+      "base": {
+        "vendorId": "VSC",
+        "productCode": 23348,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 10 },
+        "imageSizeMm": { "width": 940, "height": 530 },
+        "chromaticity": {
+          "red": [664, 342],
+          "green": [315, 618],
+          "blue": [155, 57],
+          "white": [287, 297]
+        },
+        "textDescriptors": [{ "type": "name", "text": "VX4380 SERIES" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.996625,
+            "pixelClockKHz": 533250
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 81
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 26,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 10, "native": false },
+                { "vic": 11, "native": false },
+                { "vic": 14, "native": false },
+                { "vic": 15, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 93, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [96, 97, 101, 102],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 59.998788,
+              "pixelClockKHz": 277300
+            },
+            {
+              "width": 3840,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 59.968497,
+              "pixelClockKHz": 266500
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.980602,
+              "pixelClockKHz": 262750
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "8a306a0b5fe4f44cb09ea083aff3a94d608990069eeedd421194e38c451e5054",
+    "reportSha256": "88213ffc0bd4370b489d45eeb38f1d7ecc6009085bca9999469373fd3f3c459b",
+    "values": {
+      "base": {
+        "vendorId": "VSC",
+        "productCode": 23348,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 10 },
+        "imageSizeMm": { "width": 940, "height": 530 },
+        "chromaticity": {
+          "red": [664, 342],
+          "green": [315, 618],
+          "blue": [155, 57],
+          "white": [287, 297]
+        },
+        "textDescriptors": [{ "type": "name", "text": "VX4380 SERIES" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.996625,
+            "pixelClockKHz": 533250
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 81
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 26,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 10, "native": false },
+                { "vic": 11, "native": false },
+                { "vic": 14, "native": false },
+                { "vic": 15, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 93, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [96, 97, 101, 102],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 59.998788,
+              "pixelClockKHz": 277300
+            },
+            {
+              "width": 3840,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 59.968497,
+              "pixelClockKHz": 266500
+            },
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.980602,
+              "pixelClockKHz": 262750
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

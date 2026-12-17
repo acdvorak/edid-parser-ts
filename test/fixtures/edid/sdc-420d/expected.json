@@ -1,0 +1,203 @@
+{
+  "fixtureId": "sdc-420d",
+  "historical": {
+    "bytesSha256": "9740787c22f84db21c2152f966dcc1a9e81904fcdfc9cad0c2b58a75f723f102",
+    "reportSha256": "5b3543e1201ff92f833448cc1dd27d38dabf3b34e489db61a3f869f32c952555",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16909,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [243, 740],
+          "blue": [143, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "ATNA40CT06-0 " }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.002801,
+            "pixelClockKHz": 154260
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 125
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 176,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 4C-83-00"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 301.8, "height": 188.6 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60.000467,
+                  "pixelClockKHz": 154254,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 116,
+                  "maxFrameAverageLuminanceCode": 96,
+                  "minLuminanceCode": 2
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Unknown DisplayID Data Block (0x2e, length 6)"
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "39864b2f9bffeeeab810e4ecca8c72de97301b1107e626a3999baf06cd412968",
+    "reportSha256": "da679685efe87b38041ad8f1a9b517bd3b5fdc750bdedab44b039978c91f5301",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16909,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [243, 740],
+          "blue": [143, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "ATNA40CT06-0 " }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.002801,
+            "pixelClockKHz": 154260
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 125
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 176,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 4C-83-00"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 301.8, "height": 188.6 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 60.000467,
+                  "pixelClockKHz": 154254,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 116,
+                  "maxFrameAverageLuminanceCode": 96,
+                  "minLuminanceCode": 2
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Brightness Luminance Range Data Block"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

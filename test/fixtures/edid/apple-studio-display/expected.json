@@ -1,0 +1,297 @@
+{
+  "fixtureId": "apple-studio-display",
+  "historical": {
+    "bytesSha256": "0ba52709c1daf2191d7703487a19e498030611390c637f22f60876bf8878676b",
+    "reportSha256": "d4abbe7897153c4f354606c7c37154b32a8d2dd198958c1bb393b4a0a99c9181",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44602,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 7 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "StudioDisplay" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.998866,
+            "pixelClockKHz": 529190
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 237600
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 135000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 3
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "dataBlocks": [
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 595.2, "height": 334.8 },
+              "nativeResolution": { "width": 5120, "height": 2880 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7f) (Apple), OUI 00-10-FA"
+            },
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 },
+              "tileLocation": { "column": 0, "row": 0 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (Apple), OUI 00-10-FA"
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 3,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 149,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 936000,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped.",
+      "DisplayID block 2 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "3db75f2ccae41cea23101806e53e780f25e62bcd3747a7e2097857252fde7b77",
+    "reportSha256": "119acc56817c4a3c126ea2f0d298f196adcbf34f61889f6561c79ab176b5fe42",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44602,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 7 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "StudioDisplay" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.998866,
+            "pixelClockKHz": 529190
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 237600
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 135000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 3,
+        "checksum": 103
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 32,
+          "dataBlocks": [
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 595.2, "height": 334.8 },
+              "nativeResolution": { "width": 5120, "height": 2880 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7f) (Apple), OUI 00-10-FA"
+            },
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 },
+              "tileLocation": { "column": 0, "row": 0 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (Apple), OUI 00-10-FA"
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 3,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 149,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 5120,
+                  "height": 2880,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 936000,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 3,
+    "effectiveExtensions": 3,
+    "physicallyPresentExtensions": 3
+  }
+}

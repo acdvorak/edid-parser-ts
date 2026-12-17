@@ -1,0 +1,345 @@
+{
+  "fixtureId": "lhc-3400",
+  "historical": {
+    "bytesSha256": "1c6370b8a14fdf9c7e554f41bc280966f76c8aa65adfe7787b90c45bedb8eddd",
+    "reportSha256": "219c54d3560edbb3a7e76baf073b05fe484e60cdcdd6c876d68a9370408edb01",
+    "values": {
+      "base": {
+        "vendorId": "LHC",
+        "productCode": 13312,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2019, "week": 20 },
+        "imageSizeMm": { "width": 800, "height": 340 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [143, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "UWQHD-100-C" }],
+        "detailedTimings": [
+          {
+            "width": 3440,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 29.9985,
+            "pixelClockKHz": 159940
+          },
+          {
+            "width": 3440,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 49.998124,
+            "pixelClockKHz": 266570
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 7
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 112,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 91, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 90, "native": false },
+                { "vic": 91, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            { "kind": "colorimetry", "standards": [] }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3440,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 49.996249,
+              "pixelClockKHz": 266560
+            },
+            {
+              "width": 1720,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 97920
+            },
+            {
+              "width": 1720,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.999355,
+              "pixelClockKHz": 185950
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "c9a78154aff07494c263a9806a2558e757422f7456fdfce293c90eeca03883cc",
+    "reportSha256": "deee17437b30de86b57910d070bfc7269ef51c508268954c5984aa6ebbc67e04",
+    "values": {
+      "base": {
+        "vendorId": "LHC",
+        "productCode": 13312,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2019, "week": 20 },
+        "imageSizeMm": { "width": 800, "height": 340 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [143, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "UWQHD-100-C" }],
+        "detailedTimings": [
+          {
+            "width": 3440,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 29.9985,
+            "pixelClockKHz": 159940
+          },
+          {
+            "width": 3440,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 49.998124,
+            "pixelClockKHz": 266570
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 7
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 112,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 91, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 90, "native": false },
+                { "vic": 91, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            { "kind": "colorimetry", "standards": [] }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3440,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 49.996249,
+              "pixelClockKHz": 266560
+            },
+            {
+              "width": 1720,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 97920
+            },
+            {
+              "width": 1720,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.999355,
+              "pixelClockKHz": 185950
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

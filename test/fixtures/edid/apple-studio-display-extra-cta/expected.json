@@ -1,0 +1,253 @@
+{
+  "fixtureId": "apple-studio-display-extra-cta",
+  "historical": {
+    "bytesSha256": "03eb81fdae9e79cf3925808bc01fa1108c12d95d3ba2067344d0f262456d19c6",
+    "reportSha256": "8f925f8f63d94d2e785994cb36bae9c2024c2a81a7a41b8116d27be852d9e178",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44602,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 7 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "StudioDisplay" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.998866,
+            "pixelClockKHz": 529190
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 237600
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 135000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 3
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "other",
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 3,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped.",
+      "Extension block 2 checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "eb9713bd97fb99132704a167e11e6af72a6724f3570ed5844fcd497bec941dfb",
+    "reportSha256": "20e04a590c2cc3189f3338d7f3d91e9277e4742ae694fd44a71b0c9589aae3a0",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44602,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 7 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "StudioDisplay" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.998866,
+            "pixelClockKHz": 529190
+          },
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 237600
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 135000
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 3,
+        "checksum": 103
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "other",
+          "checksum": 103,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 3,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 3,
+    "effectiveExtensions": 3,
+    "physicallyPresentExtensions": 3
+  }
+}

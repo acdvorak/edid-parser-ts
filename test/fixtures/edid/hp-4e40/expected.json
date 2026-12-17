@@ -1,0 +1,151 @@
+{
+  "fixtureId": "hp-4e40",
+  "historical": {
+    "bytesSha256": "0154b3058b1da67bb7c149d7e8e93485c8f0fa94b747747d830aaa843c51e4c4",
+    "reportSha256": "db3820ff19ce6ed1824d6f4c98515a56a1a766f3e6a3410f923fb9f76737e4d5",
+    "values": {
+      "base": {
+        "vendorId": "HPN",
+        "productCode": 20032,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021 },
+        "imageSizeMm": { "width": 800, "height": 340 },
+        "chromaticity": {
+          "red": [693, 319],
+          "green": [276, 697],
+          "blue": [153, 54],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "LG Display" },
+          { "type": "name", "text": "HP ALL-in-One" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999934,
+            "pixelClockKHz": 362630
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 54
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 50,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2160 },
+              "tileLocation": { "column": 1, "row": 0 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.999934,
+                  "pixelClockKHz": 362630,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "e60f1f03132474fb5355e5029d1a735da81bd8e4cf581b9846e4c5a410dfa232",
+    "reportSha256": "05b2705719dee406ae1a841bcc500e260c267d841d385c27c605e4db8d36cb10",
+    "values": {
+      "base": {
+        "vendorId": "HPN",
+        "productCode": 20032,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021 },
+        "imageSizeMm": { "width": 800, "height": 340 },
+        "chromaticity": {
+          "red": [693, 319],
+          "green": [276, 697],
+          "blue": [153, 54],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "LG Display" },
+          { "type": "name", "text": "HP ALL-in-One" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999934,
+            "pixelClockKHz": 362630
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 54
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 50,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2160 },
+              "tileLocation": { "column": 1, "row": 0 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.999934,
+                  "pixelClockKHz": 362630,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -55,7 +55,7 @@ export interface Cta861ShortAudioDescriptor {
   /** Bitmask of supported sampling rates (CTA-861 encoding). */
   sampleRatesBitmask?: number;
 
-  /** For LPCM: bitmask of supported sample sizes (16/20/24-bit). */
+  /** Bitmask of supported LPCM sample sizes (16/20/24-bit), including L-PCM 3D. */
   bitDepthBitmask?: number;
 
   /** For compressed formats: maximum bit rate in kbps (8 kbps steps). */

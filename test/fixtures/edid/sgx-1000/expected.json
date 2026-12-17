@@ -1,0 +1,221 @@
+{
+  "fixtureId": "sgx-1000",
+  "historical": {
+    "bytesSha256": "47a7cde451b3e4528e41564751c7f90606a015d518457f5a8c460f84915a451c",
+    "reportSha256": "637711c3c3986264c25a4aaeffe6f8824d6efbbce06cd846387a623f357424ff",
+    "values": {
+      "base": {
+        "vendorId": "SGX",
+        "productCode": 4096,
+        "version": 1,
+        "revision": 0,
+        "date": { "kind": "manufacture", "year": 1997, "week": 12 },
+        "imageSizeMm": { "width": 330, "height": 240 },
+        "chromaticity": {
+          "red": [640, 348],
+          "green": [287, 609],
+          "blue": [159, 72],
+          "white": [290, 305]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 72.238989,
+            "pixelClockKHz": 129250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 75.923753,
+            "pixelClockKHz": 140250
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.944234,
+            "pixelClockKHz": 63550
+          },
+          {
+            "width": 1280,
+            "height": 492,
+            "interlaced": false,
+            "frameRateHz": 119.998657,
+            "pixelClockKHz": 107250
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 24,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "5ecaa7fbaab6f423cc5c9ea462aa2efd718ccdc29c80d84727f47bd43f526d8c",
+    "reportSha256": "7dee2e2e708b7a65a9257b275effe4bc3dabd0118cb17022cd0478738526d1ff",
+    "values": {
+      "base": {
+        "vendorId": "SGX",
+        "productCode": 4096,
+        "version": 1,
+        "revision": 0,
+        "date": { "kind": "manufacture", "year": 1997, "week": 12 },
+        "imageSizeMm": { "width": 330, "height": 240 },
+        "chromaticity": {
+          "red": [640, 348],
+          "green": [287, 609],
+          "blue": [159, 72],
+          "white": [290, 305]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 72.238989,
+            "pixelClockKHz": 129250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 75.923753,
+            "pixelClockKHz": 140250
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.944234,
+            "pixelClockKHz": 63550
+          },
+          {
+            "width": 1280,
+            "height": 492,
+            "interlaced": false,
+            "frameRateHz": 119.998657,
+            "pixelClockKHz": 107250
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 114
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 24,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

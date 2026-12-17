@@ -1,0 +1,213 @@
+{
+  "fixtureId": "boe-0c42",
+  "historical": {
+    "bytesSha256": "bc780ede64bc6e46dfb448dc948201b64557b8e9e2f5c9398295b6c6721538ac",
+    "reportSha256": "1b03b56cd1b838b06ebfee5f972fe7a1ab8ea119a83e529f7cab18beed51c91a",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3138,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 23 },
+        "imageSizeMm": { "width": 350, "height": 220 },
+        "chromaticity": {
+          "red": [668, 333],
+          "green": [309, 628],
+          "blue": [154, 58],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "NE160WUM-NX4" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.005379,
+            "pixelClockKHz": 446200
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 88
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 190,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 345, "height": 215 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 165.014793,
+                  "pixelClockKHz": 446200,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 165,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "0791f7d1118236f0dd70d697f5ee83e6463d2ca9571a2520dc7c83e818e4c047",
+    "reportSha256": "66f1a5e6292f246b1a38a306ac047a3ff87e588933977d04f46cae1107f2e13e",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3138,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 23 },
+        "imageSizeMm": { "width": 350, "height": 220 },
+        "chromaticity": {
+          "red": [668, 333],
+          "green": [309, 628],
+          "blue": [154, 58],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "NE160WUM-NX4" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.005379,
+            "pixelClockKHz": 446200
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 88
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 190,
+          "dataBlocks": [
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 345, "height": 215 },
+              "nativeResolution": { "width": 1920, "height": 1200 },
+              "nativeColorDepth": 8
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1200,
+                  "interlaced": false,
+                  "frameRateHz": 165.014793,
+                  "pixelClockKHz": 446200,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 165,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

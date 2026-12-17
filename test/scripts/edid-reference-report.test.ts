@@ -8,6 +8,10 @@ import {
 } from '#src/scripts/edid-reference-report';
 
 const excerpts = new URL('../fixtures/edid-report-excerpts/', import.meta.url);
+const acerTile = readFileSync(
+  new URL('acer-xv273k-tile-1-current.txt', excerpts),
+  'utf8',
+);
 const lenovo = readFileSync(
   new URL('lenovo-len9051-archive.txt', excerpts),
   'utf8',
@@ -22,6 +26,8 @@ const cta = readFileSync(
   'utf8',
 );
 
+const acerTileHash =
+  '9165a06fb8ae2b7421f9e1a81bd3baaed525a3566c6826041e5b768f1aa749c8';
 const lenovoHash =
   'f34d84aa50b7db4045578dd07fdf336f45bba20e9ed7d2fb2c50e36c073739be';
 const edoHash =
@@ -172,6 +178,43 @@ describe('edid-decode report importer', () => {
     );
   });
 
+  it('distinguishes omitted historical CTA flags from explicit current values', () => {
+    // Older reports such as Lenovo LEN9156/079F801041ED skip all flag prose
+    // when the DTD offset is zero, even when the flag byte is nonzero.
+    const bytes = extractEdidReportBytes(cta);
+    bytes.fill(0, 128);
+    bytes.set([0x02, 0x03, 0x00, 0x20], 128);
+    bytes[255] = 0xdb;
+    const base = cta.slice(0, cta.indexOf('Block 1, CTA-861 Extension Block:'));
+    const header = 'Block 1, CTA-861 Extension Block:\n  Revision: 3\n';
+    const checksum = 'Checksum: 0xdb\n';
+    const archived = replaceLeadingHex(base + header + checksum, bytes);
+    expect(
+      importEdidReport(archived, bytes, 'historical').extensions[0],
+    ).toMatchObject({
+      kind: 'cta',
+      flags: undefined,
+      dataBlocks: [],
+      detailedTimings: [],
+    });
+    expect(() => importEdidReport(archived, bytes)).toThrow(
+      /missing required .*native detailed mode count/i,
+    );
+    const currentFlags = '  Supports YCbCr 4:4:4\n  Native detailed modes: 0\n';
+    const current = replaceLeadingHex(
+      base + header + currentFlags + checksum,
+      bytes,
+    );
+    expect(importEdidReport(current, bytes).extensions[0]).toMatchObject({
+      kind: 'cta',
+      flags: { basicAudio: false, ycbcr444: true, nativeDetailedModes: 0 },
+    });
+    const missingCount = current.replace('  Native detailed modes: 0\n', '');
+    expect(() => importEdidReport(missingCount, bytes, 'historical')).toThrow(
+      /missing required .*native detailed mode count/i,
+    );
+  });
+
   it('keeps embedded CTA separate from DisplayID timing and parameters', () => {
     const { base, extensions } = importEdidReport(edo, edoHash);
     expect(base.productCode).toBe(5152);
@@ -229,6 +272,22 @@ describe('edid-decode report importer', () => {
           minLuminanceCode: 7,
         },
       ],
+    });
+  });
+
+  it('retains the zero-based location reported for the second Acer tile', () => {
+    const { extensions } = importEdidReport(acerTile, acerTileHash);
+    const section = extensions[0];
+    if (section?.kind !== 'displayid') {
+      throw new Error('Missing DisplayID reference block');
+    }
+    expect(
+      section.dataBlocks.find(({ kind }) => kind === 'tiled'),
+    ).toStrictEqual({
+      kind: 'tiled',
+      tileCount: { width: 2, height: 1 },
+      tileResolution: { width: 1920, height: 2160 },
+      tileLocation: { column: 1, row: 0 },
     });
   });
 

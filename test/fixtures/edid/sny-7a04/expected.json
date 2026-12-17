@@ -1,0 +1,364 @@
+{
+  "fixtureId": "sny-7a04",
+  "historical": {
+    "bytesSha256": "97652cf4e225b08d76639a6617e67ecde2cac230c60ab5543843cdc6e9a7196d",
+    "reportSha256": "10bdefe1deb94aca00c6d9d4d7212f1f01866abfcf02856acc0bc50450864b29",
+    "values": {
+      "base": {
+        "vendorId": "SNY",
+        "productCode": 31236,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 1 },
+        "imageSizeMm": { "width": 1220, "height": 680 },
+        "chromaticity": {
+          "red": [640, 348],
+          "green": [287, 609],
+          "blue": [159, 72],
+          "white": [290, 305]
+        },
+        "textDescriptors": [{ "type": "name", "text": "SONY TV  *00" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 93
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 71,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block, OUI 00-00-00"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [95, 95, 95, 95],
+              "unresolvedIndices": []
+            },
+            { "kind": "hdr", "eotfs": [], "staticMetadataTypes": [] }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "97652cf4e225b08d76639a6617e67ecde2cac230c60ab5543843cdc6e9a7196d",
+    "reportSha256": "a0b26862c5bc868e292d9f6f396e7fa751d69c2e88e74386e3cf7264d3807221",
+    "values": {
+      "base": {
+        "vendorId": "SNY",
+        "productCode": 31236,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2018, "week": 1 },
+        "imageSizeMm": { "width": 1220, "height": 680 },
+        "chromaticity": {
+          "red": [640, 348],
+          "green": [287, 609],
+          "blue": [159, 72],
+          "white": [290, 305]
+        },
+        "textDescriptors": [{ "type": "name", "text": "SONY TV  *00" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 93
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 71,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 62, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 95, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block, OUI 00-00-00"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [95, 95, 95, 95],
+              "unresolvedIndices": []
+            },
+            { "kind": "hdr", "eotfs": [], "staticMetadataTypes": [] }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

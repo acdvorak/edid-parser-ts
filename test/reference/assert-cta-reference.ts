@@ -8,6 +8,57 @@ type ExtendedBlock = Extract<
   { tag: { value: 7 }; dataLength: number }
 >;
 
+interface VideoReference {
+  vic: number;
+  native?: boolean;
+}
+
+interface CtaWireBlock {
+  offset: number;
+  tag: number;
+  payload: Uint8Array;
+  truncated: boolean;
+}
+
+function readCtaWireBlocks(extension: Uint8Array): CtaWireBlock[] {
+  if (extension[0] !== 0x02 || (extension[1] ?? 0) < 3) {
+    return [];
+  }
+  // CTA data blocks end at the advertised DTD offset or the checksum byte.
+  const end = Math.min(extension[2] ?? 0, 127, extension.length - 1);
+  const blocks: CtaWireBlock[] = [];
+  for (let offset = 4; offset < end;) {
+    const header = extension[offset] ?? 0;
+    const declaredEnd = offset + 1 + (header & 31);
+    const boundedEnd = Math.min(declaredEnd, end);
+    const baseTag = header >> 5;
+    const hasExtendedTag = baseTag === 7 && offset + 1 < boundedEnd;
+    const tag = hasExtendedTag ? 0x700 + (extension[offset + 1] ?? 0) : baseTag;
+    const start = offset + (hasExtendedTag ? 2 : 1);
+    blocks.push({
+      offset,
+      tag,
+      payload: extension.subarray(start, boundedEnd),
+      truncated: declaredEnd > end,
+    });
+    offset = declaredEnd;
+  }
+  return blocks;
+}
+
+function videoFromWire(svd: number): VideoReference {
+  const native = svd >= 129 && svd <= 192;
+  return { vic: native ? svd - 128 : svd, native };
+}
+
+export function readCtaStandardVics(extension: Uint8Array): number[] {
+  return readCtaWireBlocks(extension)
+    .filter(({ tag }) => tag === 2)
+    .flatMap(({ payload }) =>
+      Array.from(payload, (svd) => videoFromWire(svd).vic),
+    );
+}
+
 function extendedBlocks(
   blocks: readonly CtaBlock[],
   tag: number,
@@ -42,6 +93,23 @@ const audioCodecs = [
   'WMA Pro',
 ];
 
+const extendedAudioCodecs = new Map([
+  [1, 'HE AAC (Obsolete)'],
+  [2, 'HE AAC v2 (Obsolete)'],
+  [3, 'MPEG Surround (Obsolete)'],
+  [4, 'MPEG-4 HE AAC'],
+  [5, 'MPEG-4 HE AAC v2'],
+  [6, 'MPEG-4 AAC LC'],
+  [7, 'DRA'],
+  [8, 'MPEG-4 HE AAC + MPEG Surround'],
+  [10, 'MPEG-4 AAC LC + MPEG Surround'],
+  [11, 'MPEG-H 3D Audio'],
+  [12, 'AC-4'],
+  [13, 'L-PCM 3D Audio'],
+  [14, 'Auro-Cx'],
+  [15, 'MPEG-D USAC'],
+]);
+
 function capabilities(
   mask: number | undefined,
   choices: number[],
@@ -75,8 +143,8 @@ function assertAudio(
       const value = audio[i]?.[j];
       const slot = `${label} · descriptor ${j + 1}`;
       const codec =
-        value?.standardCodecId === 15 && value.extendedCodecId === 12
-          ? 'AC-4'
+        value?.standardCodecId === 15
+          ? extendedAudioCodecs.get(value.extendedCodecId ?? -1)
           : audioCodecs[value?.standardCodecId ?? 0];
       compare(`${slot} · codec`, codec, descriptor.codec);
       if (descriptor.maxChannels !== undefined) {
@@ -108,10 +176,49 @@ function assertAudio(
   }
 }
 
+function videoReferenceSlots(
+  field: string,
+  wire: CtaWireBlock[],
+  reported: VideoReference[][],
+  compare: Compare,
+): VideoReference[] {
+  compare(
+    `${field} · reference data block count`,
+    reported.length,
+    wire.filter(({ truncated }) => !truncated).length,
+  );
+  return wire.flatMap(({ payload, truncated, offset }, i) => {
+    if (truncated) {
+      // The importer omits the malformed block's decoded rows. Use only the
+      // complete one-byte descriptors before the collection boundary.
+      return Array.from(payload, videoFromWire);
+    }
+    const descriptors = reported[i] ?? [];
+    const present = payload.filter((svd) => (svd & 0x7f) !== 0);
+    compare(
+      `${field} · reference SVD count at byte ${offset}`,
+      descriptors.length,
+      present.length,
+    );
+    let nextReported = 0;
+    return Array.from(payload, (svd) => {
+      // Decoder prose omits reserved 0/128 rows. They still occupy slots.
+      if ((svd & 0x7f) === 0) {
+        return videoFromWire(svd);
+      }
+      const descriptor = descriptors[nextReported++];
+      if (!descriptor) {
+        throw new Error(`${field} · missing reference SVD at byte ${offset}`);
+      }
+      return descriptor;
+    });
+  });
+}
+
 function assertVideo(
   field: string,
   actual: Array<EDID.Cta861ShortVideoDescriptor | undefined>,
-  expected: Array<{ vic: number; native?: boolean }>,
+  expected: VideoReference[],
   compare: Compare,
 ): void {
   compare(
@@ -297,16 +404,23 @@ export function assertCtaDataBlocks(
   reference: CtaDataBlockReference[],
   allStandardVics: number[],
   compare: Compare,
+  rawExtension: Uint8Array,
 ): void {
   const blocks = actual.filter((block) => block !== undefined);
+  const wire = readCtaWireBlocks(rawExtension);
   const svds = blocks.flatMap((block) =>
     'shortVideoDescriptors' in block ? block.shortVideoDescriptors : [],
   );
   assertVideo(
     `${field} · video`,
     svds,
-    reference.flatMap((block) =>
-      block.kind === 'video' ? block.descriptors : [],
+    videoReferenceSlots(
+      `${field} · video`,
+      wire.filter(({ tag }) => tag === 2),
+      reference.flatMap((block) =>
+        block.kind === 'video' ? [block.descriptors] : [],
+      ),
+      compare,
     ),
     compare,
   );
@@ -316,8 +430,13 @@ export function assertCtaDataBlocks(
   assertVideo(
     `${field} · 4:2:0-only video`,
     only420,
-    reference.flatMap((block) =>
-      block.kind === 'video420' ? block.descriptors : [],
+    videoReferenceSlots(
+      `${field} · 4:2:0-only video`,
+      wire.filter(({ tag }) => tag === 0x70e),
+      reference.flatMap((block) =>
+        block.kind === 'video420' ? [block.descriptors] : [],
+      ),
+      compare,
     ),
     compare,
   );
@@ -326,20 +445,49 @@ export function assertCtaDataBlocks(
   const expectedMaps = reference.filter(
     (block) => block.kind === 'ycbcr420Map',
   );
+  const wireMaps = wire.filter(({ tag }) => tag === 0x70f);
   compare(`${field} · 4:2:0 map count`, maps.length, expectedMaps.length);
+  compare(
+    `${field} · wire 4:2:0 map count`,
+    wireMaps.length,
+    expectedMaps.length,
+  );
   for (const [i, map] of expectedMaps.entries()) {
     const actualMap = maps[i]?.YCbCr420CapableShortVideoDescriptors;
+    const label = `${field} · 4:2:0 map ${i + 1}`;
+    const bitmap = wireMaps[i]?.payload;
+    if (!bitmap) {
+      throw new Error(`${label} · missing wire bitmap`);
+    }
+    const all = bitmap.length === 0;
+    compare(`${label} · all VDB SVDs`, all, map.all);
+    const selectedIndices: number[] = [];
+    for (const [byteIndex, byte] of bitmap.entries()) {
+      for (let bit = 0; bit < 8; bit++) {
+        if (byte & (1 << bit)) {
+          selectedIndices.push(byteIndex * 8 + bit);
+        }
+      }
+    }
+    const selectedVics = selectedIndices.map((index) => allStandardVics[index]);
     compare(
-      `${field} · 4:2:0 map ${i + 1} · ordered VICs`,
-      actualMap
-        ?.filter((descriptor) => descriptor !== undefined)
-        .map(({ vic }) => vic),
-      map.all ? allStandardVics : map.vics,
+      `${label} · ordered VIC slots`,
+      actualMap?.map((descriptor) => descriptor?.vic),
+      all ? allStandardVics : selectedVics,
     );
     compare(
-      `${field} · 4:2:0 map ${i + 1} · unmapped descriptors`,
-      actualMap?.filter((descriptor) => descriptor === undefined).length,
-      map.unresolvedIndices.length,
+      `${label} · decoder VICs`,
+      selectedVics.flatMap((vic) =>
+        vic === undefined ? [] : [vic === 128 ? 0 : vic],
+      ),
+      map.vics,
+    );
+    compare(
+      `${label} · decoder unresolved indices`,
+      selectedIndices
+        .filter((index) => index >= allStandardVics.length)
+        .map((index) => index + 1),
+      map.unresolvedIndices,
     );
   }
 

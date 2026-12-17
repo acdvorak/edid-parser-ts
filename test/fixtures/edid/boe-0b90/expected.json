@@ -1,0 +1,231 @@
+{
+  "fixtureId": "boe-0b90",
+  "historical": {
+    "bytesSha256": "85cd0b1dd4a44eea94a9d311409fe6b3953425a8f4abc92cb8fc2239c50e825f",
+    "reportSha256": "584ede5390c9c880d5c26d3d7a5e5a332adfb83b248a6711c1a537301d8a7098",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2960,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 30 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [707, 313],
+          "green": [211, 769],
+          "blue": [159, 48],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "NE160QAM-NM1" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2400,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 614400
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 236
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 188,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 149,
+              "maxFrameAverageLuminanceCode": 149,
+              "minLuminanceCode": 16
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 206,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2400,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 1228800,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 50,
+                  "maxRefreshHz": 121,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "f9ebda8ec2c2a2c88f998d8e34029805955a538b5e290dd400eb3bd56c436e28",
+    "reportSha256": "40ecf8d57a9ad9e76633871075a511a2b5ac8a341ced994c3771d45e9fadab76",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2960,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 30 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [707, 313],
+          "green": [211, 769],
+          "blue": [159, 48],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "NE160QAM-NM1" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2400,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 614400
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 236
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 188,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 149,
+              "maxFrameAverageLuminanceCode": 149,
+              "minLuminanceCode": 16
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 206,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2400,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 1228800,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 50,
+                  "maxRefreshHz": 121,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

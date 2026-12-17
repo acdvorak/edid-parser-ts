@@ -1,0 +1,82 @@
+{
+  "fixtureId": "tar-0c50",
+  "historical": {
+    "bytesSha256": "f670cfc89b751b7eea60ac5a7fb56b790658971e6201e5950c514f087b06b8b8",
+    "reportSha256": "69a6c2cfa1f9d2f64a5c71d30dc4f723ef647f3bf58478452370254d1f16041e",
+    "values": {
+      "base": {
+        "vendorId": "TAR",
+        "productCode": 3152,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2006, "week": 1 },
+        "imageSizeMm": { "width": 380, "height": 300 },
+        "chromaticity": {
+          "red": [663, 335],
+          "green": [299, 629],
+          "blue": [145, 81],
+          "white": [317, 338]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "Targa Visiona" },
+          { "type": "name", "text": "ry LCD 19-3" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ]
+      },
+      "extensions": []
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "f8b46d0b42e25e468bf00a16edeb4dbd2f762e0287e39d345dc28119648f9332",
+    "reportSha256": "de315ba1a6aa31d78b8571093938024c30846974198dfd10d1ba14ebc3e792ca",
+    "values": {
+      "base": {
+        "vendorId": "TAR",
+        "productCode": 3152,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2006, "week": 1 },
+        "imageSizeMm": { "width": 380, "height": 300 },
+        "chromaticity": {
+          "red": [663, 335],
+          "green": [299, 629],
+          "blue": [145, 81],
+          "white": [317, 338]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "Targa Visiona" },
+          { "type": "name", "text": "ry LCD 19-3" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "checksum": 79
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

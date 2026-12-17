@@ -1015,29 +1015,73 @@ function parseDtd(reader: BlockReader, dtdOffset: number): Dtd | undefined {
 }
 
 const DTD_LENGTH = 18;
+const LOW_DTD_PIXEL_CLOCK_KHZ = 10_000;
+const BASE_DESCRIPTOR_START = 54;
+const BASE_DESCRIPTOR_END = 126;
+
+function hasInvalidDtdGeometry(dtd: Dtd): boolean {
+  const horizontalSyncEnd =
+    (dtd.horizontalSyncOffsetPixels ?? 0) +
+    (dtd.horizontalSyncPulsePixels ?? 0);
+  const verticalSyncEnd =
+    (dtd.verticalSyncOffset ?? 0) + (dtd.verticalSyncPulseLineCount ?? 0);
+  return (
+    dtd.horizontalActivePixels === 0 ||
+    dtd.verticalActivePixels === 0 ||
+    horizontalSyncEnd > (dtd.horizontalBlankLineCount ?? 0) ||
+    verticalSyncEnd > (dtd.verticalBlankLineCount ?? 0)
+  );
+}
 
 function getDtds(
   reader: BlockReader,
   startOffset: number,
   endOffset: number,
+  region: 'base' | 'cta-861',
+  warnings: ParsedEdidWarning[],
 ): Dtd[] {
   const dtdArray: Dtd[] = [];
-  let dtdIndex = startOffset;
-
-  while (dtdIndex + DTD_LENGTH <= endOffset) {
+  for (
+    let dtdIndex = startOffset;
+    dtdIndex + DTD_LENGTH <= endOffset;
+    dtdIndex += DTD_LENGTH
+  ) {
     const lo = reader.u8(dtdIndex);
     const hi = reader.u8(dtdIndex + 1);
     if (lo === undefined || hi === undefined) {
       break;
     }
     if (lo === 0 && hi === 0) {
-      break;
+      if (region === 'cta-861') {
+        break;
+      }
+      // The base block has four fixed slots. Recover later timings in
+      // captures that place monitor descriptors before them.
+      continue;
     }
     const dtd = parseDtd(reader, dtdIndex);
-    if (dtd) {
-      dtdArray.push(dtd);
+    if (!dtd) {
+      continue;
     }
-    dtdIndex += DTD_LENGTH;
+    const pixelClockKHz = ((hi << 8) | lo) * 10;
+    // Sub-10 MHz clocks are legal. Impossible geometry is evidence that
+    // corruption placed unrelated CTA bytes in this timing slot.
+    if (
+      region === 'cta-861' &&
+      pixelClockKHz < LOW_DTD_PIXEL_CLOCK_KHZ &&
+      hasInvalidDtdGeometry(dtd)
+    ) {
+      warn(
+        warnings,
+        'parse_error',
+        'CTA detailed timing below 10 MHz has a zero active dimension or sync beyond blanking.',
+        reader.blockIndex,
+        dtdIndex,
+        { pixelClockKHz },
+      );
+      continue;
+    }
+    dtdArray.push(dtd);
   }
   return dtdArray;
 }
@@ -1048,12 +1092,8 @@ function getNumberExtensions(reader: BlockReader): number {
 }
 
 function getNativeResolution(
-  dtds: Dtd[] | undefined,
-  basicDisplayParams: BasicDisplayParams | undefined,
+  preferredDtd: Dtd | undefined,
 ): NativeResolution | undefined {
-  const preferredDtd =
-    basicDisplayParams?.isPreferredTiming === true ? dtds?.[0] : undefined;
-
   if (!preferredDtd) {
     return undefined;
   }
@@ -1109,7 +1149,11 @@ function parseBaseBlock(
   ctx: ReadContext,
 ): ParsedBaseBlockResult {
   const vid = getVendorId(reader);
-  const monitorDescriptors = getMonitorDescriptors(reader, 54, 126);
+  const monitorDescriptors = getMonitorDescriptors(
+    reader,
+    BASE_DESCRIPTOR_START,
+    BASE_DESCRIPTOR_END,
+  );
   const vendorInfo = getVendorInfo(vid);
   const edidRevision = getEdidRevision(reader);
   const productInfo: ProductInfo = {
@@ -1164,10 +1208,21 @@ function parseBaseBlock(
   baseBlock.timingBitmap = getTimingBitmap(reader);
   baseBlock.standardDisplayModes = getStandardDisplayModes(reader);
 
-  baseBlock.dtds = getDtds(reader, 54, 126);
+  baseBlock.dtds = getDtds(
+    reader,
+    BASE_DESCRIPTOR_START,
+    BASE_DESCRIPTOR_END,
+    'base',
+    ctx.warnings,
+  );
+  const firstSlotHasTiming = Boolean(
+    baseBlock.bytes[BASE_DESCRIPTOR_START] ||
+    baseBlock.bytes[BASE_DESCRIPTOR_START + 1],
+  );
   const nativeResolution = getNativeResolution(
-    baseBlock.dtds,
-    basicDisplayParams,
+    basicDisplayParams.isPreferredTiming && firstSlotHasTiming
+      ? baseBlock.dtds[0]
+      : undefined,
   );
 
   baseBlock.numberOfExtensions = getNumberExtensions(reader);
@@ -1227,7 +1282,13 @@ function parseCta861Extension(
   }
 
   if (dtdStart >= 4) {
-    extBlock.dtds = getDtds(reader, dtdStart, EDID_BLOCK_LENGTH - 1);
+    extBlock.dtds = getDtds(
+      reader,
+      dtdStart,
+      EDID_BLOCK_LENGTH - 1,
+      'cta-861',
+      ctx.warnings,
+    );
   }
 
   const extChecksum = reader.u8(127);

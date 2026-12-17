@@ -20,21 +20,83 @@ const manifest = JSON.parse(
 function historicalColorDepth(
   reference: number,
   accepted: number,
+  block = 1,
 ): EdidDeviation {
   return {
-    field: 'block 1 · DisplayID params 1 · historical color depth',
+    field: `block ${block} · DisplayID params 1 · historical color depth`,
     rule: 'decode the three-bit color depth according to DisplayID 2.0 Table 4-14',
     reference,
     accepted,
   };
 }
 
+function invalidYearByte(): EdidDeviation {
+  return {
+    field: 'block 0 · manufacture year and week',
+    rule: 'omit 2245 from an encoded year of 0xff',
+    reference: [2245, undefined],
+    accepted: [undefined, undefined],
+  };
+}
+
+function historicalZeroVrrBounds(
+  block: number,
+  allm?: boolean,
+  minHz?: number,
+): EdidDeviation {
+  return {
+    field: `block ${block} · HDMI Forum block 1 · historical feature evidence`,
+    rule: 'the current report prints the encoded zero VRR bounds',
+    reference: [allm, minHz, undefined],
+    accepted: [allm ?? false, minHz ?? 0, 0],
+  };
+}
+
 const deviations: Record<string, readonly EdidDeviation[]> = {
   'auo-a3b2': [historicalColorDepth(10, 8)],
+  'auo-5ab1': [historicalColorDepth(10, 8)],
+  'auo-8fae': [historicalColorDepth(10, 8)],
+  'boe-0bc9': [historicalColorDepth(10, 8)],
+  'boe-0c42': [historicalColorDepth(10, 8)],
+  'boe-0c58': [historicalColorDepth(12, 10, 2)],
+  'boe-0d20': [historicalColorDepth(12, 10, 2)],
+  'boe-0d44': [historicalColorDepth(10, 8)],
+  'boe-0d5a': [historicalColorDepth(12, 10, 2)],
+  'boe-0d79': [historicalColorDepth(10, 8)],
   'edo-1420': [historicalColorDepth(12, 10)],
+  'len-41af': [historicalColorDepth(10, 8)],
   'samsung-4179': [historicalColorDepth(10, 8)],
+  'samsung-420a': [historicalColorDepth(12, 10)],
+  'sdc-420c': [historicalColorDepth(12, 10)],
+  'sdc-420d': [historicalColorDepth(12, 10)],
+  'sdc-4214': [historicalColorDepth(10, 8)],
+  'sdc-4218': [historicalColorDepth(12, 10)],
+  'sdc-4219': [historicalColorDepth(12, 10)],
+  'sdc-421b': [historicalColorDepth(12, 10)],
+  'sdc-421f': [historicalColorDepth(12, 10)],
+  'sdc-4301': [historicalColorDepth(12, 10, 2)],
   'sharp-15a6': [historicalColorDepth(10, 8)],
+  'shp-158e': [historicalColorDepth(12, 10)],
+  'shp-15b3': [historicalColorDepth(12, 10)],
+  'tma-2039': [historicalColorDepth(12, 10, 2)],
+  'tma-2045': [historicalColorDepth(12, 10)],
   'vxn-1421': [historicalColorDepth(12, 10)],
+  'loewe-0810': [invalidYearByte()],
+  'sam-72c1': [invalidYearByte()],
+  'sam-777f': [invalidYearByte()],
+  'viotek-0027': [invalidYearByte()],
+  'amz-0000': [historicalZeroVrrBounds(1, true, 48)],
+  'aoc-0ccd-lpcm-3d': [historicalZeroVrrBounds(1)],
+  'aus-3207': [historicalZeroVrrBounds(1), historicalZeroVrrBounds(3)],
+  'aus-32f2': [
+    historicalZeroVrrBounds(1, true),
+    historicalZeroVrrBounds(3, true),
+  ],
+  'bnq-7fe4': [historicalZeroVrrBounds(1), historicalZeroVrrBounds(3)],
+  'msi-4fa8': [historicalZeroVrrBounds(1), historicalZeroVrrBounds(3)],
+  'samsung-7203': [historicalZeroVrrBounds(1, true)],
+  'viz-0004': [historicalZeroVrrBounds(1, true, 40)],
+  'vizio-0007': [historicalZeroVrrBounds(1, true)],
   'asus-27bc': [
     {
       field: 'block 0 · manufacture year and week',
@@ -89,43 +151,86 @@ const deviations: Record<string, readonly EdidDeviation[]> = {
       accepted: [2025, undefined],
     },
   ],
-  'lg-76e7': [
+  'lgd-4601': [
     {
-      field: 'block 1 · video · ordered VICs',
-      rule: 'preserve the reserved wire slot as VIC 0 in the public list',
-      reference: [16, 4, 3, 1],
-      accepted: [16, 4, 3, 1, 0],
+      field: 'block 0 · ordered text descriptor slots',
+      rule: 'classify the two 0xfe descriptors as structured SPWG data',
+      reference: ['text', 'text'],
+      accepted: [],
     },
   ],
-  'roku-0000': [
+  'sny-4303': [
     {
-      field: 'block 1 · HDMI Forum block 1 · historical feature evidence',
-      rule: 'the current report prints the encoded zero maximum',
-      reference: [true, 48, undefined],
-      accepted: [true, 48, 0],
+      field: 'block 0 · model name',
+      rule: 'collapse repeated ASCII spaces in the model name',
+      reference: 'SONY TV  *07',
+      accepted: 'SONY TV *07',
     },
   ],
-  'vizio-0109': [
+  'sny-7a04': [
     {
-      field: 'block 1 · HDMI Forum block 1 · historical feature evidence',
-      rule: 'the current report prints the encoded zero maximum',
-      reference: [true, 40, undefined],
-      accepted: [true, 40, 0],
+      field: 'block 0 · model name',
+      rule: 'collapse repeated ASCII spaces in the model name',
+      reference: 'SONY TV  *00',
+      accepted: 'SONY TV *00',
     },
   ],
-  'wacom-1076': [
+  'boe-083b': [
     {
-      field: 'block 1 · HDMI Forum block 1 · historical feature evidence',
-      rule: 'the current report prints both encoded zero bounds',
-      reference: [undefined, undefined, undefined],
-      accepted: [false, 0, 0],
+      field: 'block 1 · CTA capability block 1 · historical colorimetry names',
+      rule: 'the current decoder labels the same reserved colorimetry bits by position',
+      reference: [
+        'xvYCC709',
+        'opRGB',
+        'BT2020cYCC',
+        'BT2020YCC',
+        'BT2020RGB',
+        'Gamut Boundary Description Metadata Profile P0',
+        'Reserved Gamut Boundary Description Metadata Profile P1',
+        'Reserved Gamut Boundary Description Metadata Profile P2',
+        'Reserved Gamut Boundary Description Metadata Profile P3',
+        'ST2113RGB',
+      ],
+      accepted: [
+        'xvYCC709',
+        'opRGB',
+        'BT2020cYCC',
+        'BT2020YCC',
+        'BT2020RGB',
+        'Gamut Boundary Description Metadata Profile P0',
+        'Reserved F41',
+        'Reserved F42',
+        'Reserved F43',
+        'ST2113RGB',
+      ],
     },
   ],
+  'hkm-3200': [
+    {
+      field: 'block 1 · CTA capability block 5 · historical 4:2:0 map',
+      rule: 'after retaining one exact EDID unit, map indices 14–16 have no second-copy SVDs to resolve to',
+      reference: {
+        kind: 'ycbcr420Map',
+        all: false,
+        vics: [95, 16, 31, 4],
+        unresolvedIndices: [],
+      },
+      accepted: {
+        kind: 'ycbcr420Map',
+        all: false,
+        vics: [95],
+        unresolvedIndices: [14, 15, 16],
+      },
+    },
+  ],
+  'roku-0000': [historicalZeroVrrBounds(1, true, 48)],
+  'vizio-0109': [historicalZeroVrrBounds(1, true, 40)],
+  'wacom-1076': [historicalZeroVrrBounds(1)],
 };
 
 interface PublicSummary {
   nativeResolution?: number[] | null;
-  featureSupport: {
+  featureSupport?: {
     supportsHDR10: boolean;
     supportsVRR: boolean;
     supportsALLM?: boolean;
@@ -134,10 +239,78 @@ interface PublicSummary {
     maxVrrHz?: number | null;
   };
   displayIdTimings?: number[][] | null;
+  spwg?: EDID.SpwgData;
+  warnings?: Array<
+    Pick<EDID.ParsedEdidWarning, 'code' | 'blockIndex' | 'offset'>
+  >;
 }
 
 // Reviewed against the base preferred flag and the scoped extension evidence.
 const summaries: Record<string, PublicSummary> = {
+  'auo-45a8': {
+    warnings: [{ code: 'parse_error', blockIndex: 2, offset: 54 }],
+  },
+  'auo-c19e': {
+    warnings: [{ code: 'parse_error', blockIndex: 1, offset: 40 }],
+  },
+  'lgd-4601': {
+    spwg: {
+      moduleRevision: 24,
+      descriptor3: {
+        pcMakerPartNumber: 'WU973',
+        lcdSupplierEedidRevision: 128,
+        manufacturerPartNumber: '133WX2',
+      },
+      descriptor4: {
+        smbusValues: [0x08, 0x0e, 0x14, 0x19, 0x33, 0x5d, 0x7f, 0xff],
+        lvdsChannels: 1,
+        isPanelSelfTestPresent: true,
+      },
+    },
+  },
+  'msi-4cd3': {
+    warnings: [
+      { code: 'parse_error', blockIndex: 1, offset: 49 },
+      { code: 'parse_error', blockIndex: 1, offset: 67 },
+    ],
+  },
+  'xxx-0970': {
+    warnings: [{ code: 'parse_error', blockIndex: 1, offset: 40 }],
+  },
+  'acer-xv273k-second-tile': {
+    nativeResolution: [3840, 2160, 60],
+    featureSupport: {
+      supportsHDR10: true,
+      supportsVRR: true,
+      minVrrHz: 48,
+      maxVrrHz: 120,
+    },
+    displayIdTimings: [
+      [1920, 2160, 143.839358],
+      [3840, 2160, 119.910418],
+    ],
+    warnings: [{ code: 'parse_error', blockIndex: 2, offset: 48 }],
+  },
+  'apple-studio-display': {
+    nativeResolution: null,
+    featureSupport: {
+      supportsHDR10: false,
+      supportsVRR: false,
+      hdmiVersion: null,
+    },
+    displayIdTimings: [[5120, 2880, 60]],
+  },
+  'samsung-g80sd': {
+    nativeResolution: [3840, 2160, 60],
+    featureSupport: {
+      supportsHDR10: true,
+      supportsVRR: true,
+      supportsALLM: false,
+      minVrrHz: 48,
+      maxVrrHz: 240,
+    },
+    displayIdTimings: null,
+  },
   'aoc-2402': {
     nativeResolution: [1920, 1080, 60],
     featureSupport: {
@@ -226,21 +399,36 @@ function assertSummary(
       `${id} · nativeResolution (base preferred timing)`,
     ).toStrictEqual(summary.nativeResolution ?? undefined);
   }
-  for (const [field, value] of Object.entries(summary.featureSupport)) {
+  for (const [field, value] of Object.entries(summary.featureSupport ?? {})) {
     expect(
-      parsed.featureSupport[field as keyof PublicSummary['featureSupport']],
+      parsed.featureSupport[
+        field as keyof NonNullable<PublicSummary['featureSupport']>
+      ],
       `${id} · featureSupport.${field}`,
     ).toStrictEqual(value ?? undefined);
+  }
+  if (summary.spwg !== undefined) {
+    expect(
+      parsed.baseBlock.spwg,
+      `${id} · structured SPWG descriptors`,
+    ).toStrictEqual(summary.spwg);
   }
   if (summary.displayIdTimings !== undefined) {
     expect(
       parsed.displayIdInfo.timings?.map((timing) => [
         timing.horizontalActivePixels,
         timing.verticalActiveLines,
-        timing.refreshRateHz,
+        timing.refreshRateHz === undefined
+          ? undefined
+          : Math.round(timing.refreshRateHz * 1e6) / 1e6,
       ]),
       `${id} · displayIdInfo.timings (in aggregation order)`,
     ).toStrictEqual(summary.displayIdTimings ?? undefined);
+  }
+  for (const warning of summary.warnings ?? []) {
+    expect(parsed.warnings, `${id} · required recovery warning`).toContainEqual(
+      expect.objectContaining(warning),
+    );
   }
 }
 
@@ -371,6 +559,49 @@ describe('EDID reference harness guards', () => {
     expect(() => assertEdidReference(fixture, bytes, expected)).toThrow(
       /aoc-2402 · block 0 · detailed timings · descriptor count/,
     );
+  });
+
+  it('rejects a missing tile coordinate in both sources', () => {
+    const fixture = getFixture('acer-xv273k-second-tile');
+    const { bytes, expected } = readFixture(fixture);
+    for (const { values } of [expected.current, expected.historical]) {
+      const tile = values.extensions
+        .flatMap((block) =>
+          block.kind === 'displayid' ? block.dataBlocks : [],
+        )
+        .find((block) => block.kind === 'tiled');
+      if (!tile?.tileLocation) {
+        throw new Error(
+          'The guard needs a fixture with a reported tile location',
+        );
+      }
+      Reflect.deleteProperty(tile, 'tileLocation');
+    }
+    expect(() => assertEdidReference(fixture, bytes, expected)).toThrow(
+      /acer-xv273k-second-tile · .*tile location retained in raw bytes/,
+    );
+  });
+
+  it.each([
+    ['imageSizeMm', 'required reference image size'],
+    ['nativeResolution', 'native pixel format'],
+  ])('rejects a missing DisplayID 2.0 %s in both sources', (key, assertion) => {
+    const fixture = getFixture('auo-5ab1');
+    const { bytes, expected } = readFixture(fixture);
+    for (const { values } of [expected.current, expected.historical]) {
+      const params = values.extensions
+        .flatMap((block) =>
+          block.kind === 'displayid' ? block.dataBlocks : [],
+        )
+        .find((block) => block.kind === 'params');
+      if (!params || !(key in params)) {
+        throw new Error(`The guard needs a fixture with reported ${key}`);
+      }
+      Reflect.deleteProperty(params, key);
+    }
+    expect(() =>
+      assertEdidReference(fixture, bytes, expected, deviations[fixture.id]),
+    ).toThrow(`auo-5ab1 · block 1 · DisplayID data block 2 · ${assertion}`);
   });
 
   it('rejects a descriptor deviation whose reference changed', () => {

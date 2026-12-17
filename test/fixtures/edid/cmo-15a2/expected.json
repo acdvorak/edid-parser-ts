@@ -1,0 +1,88 @@
+{
+  "fixtureId": "cmo-15a2",
+  "historical": {
+    "bytesSha256": "ebe7e76b54c4dc6ca34a997ac9a6dcfb4c99d5b2c5221b5b3de04ecf7e75c922",
+    "reportSha256": "cbc3a72c0f3d2472f2067db28428d1decc2ce3003dec6b45b009c94df58506dc",
+    "values": {
+      "base": {
+        "vendorId": "CMO",
+        "productCode": 5538,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2011, "week": 44 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [632, 348],
+          "green": [328, 612],
+          "blue": [164, 86],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.02566,
+            "pixelClockKHz": 76400
+          },
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 40.006631,
+            "pixelClockKHz": 50920
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 177
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "ebe7e76b54c4dc6ca34a997ac9a6dcfb4c99d5b2c5221b5b3de04ecf7e75c922",
+    "reportSha256": "cbc3a72c0f3d2472f2067db28428d1decc2ce3003dec6b45b009c94df58506dc",
+    "values": {
+      "base": {
+        "vendorId": "CMO",
+        "productCode": 5538,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2011, "week": 44 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [632, 348],
+          "green": [328, 612],
+          "blue": [164, 86],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.02566,
+            "pixelClockKHz": 76400
+          },
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 40.006631,
+            "pixelClockKHz": 50920
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 177
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "fixtureId": "sdc-41ae",
+  "historical": {
+    "bytesSha256": "42baff4e1b41b541339eb1e71b65e468dc665b7c1457c4f98972d83b622d5f78",
+    "reportSha256": "16432bb0d56038c280e9513046f6376f63715c2fab93986692319d8fbf882cc5",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16814,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [243, 740],
+          "blue": [143, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "             " },
+          { "type": "text", "text": "SDC" },
+          { "type": "name", "text": "ATNA60DL04-0 " }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 92
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 30,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240.000299,
+                  "pixelClockKHz": 1125275,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 60.000075,
+                  "pixelClockKHz": 1125275,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                },
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 116,
+                  "maxFrameAverageLuminanceCode": 96,
+                  "minLuminanceCode": 2
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Unknown DisplayID Data Block (0x2e, length 6)"
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "a1e2708823800b3fc08e492cfd772f6aab14b6458a38a0b36298650f7270a36d",
+    "reportSha256": "8860ad1b460ad65d1e9ebc7f39f2a11c63257a832e7ef2025c847ec8ce645fb6",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16814,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [243, 740],
+          "blue": [143, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "             " },
+          { "type": "text", "text": "SDC" },
+          { "type": "name", "text": "ATNA60DL04-0 " }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 92
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 30,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240.000299,
+                  "pixelClockKHz": 1125275,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 60.000075,
+                  "pixelClockKHz": 1125275,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                },
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 116,
+                  "maxFrameAverageLuminanceCode": 96,
+                  "minLuminanceCode": 2
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Brightness Luminance Range Data Block"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}
