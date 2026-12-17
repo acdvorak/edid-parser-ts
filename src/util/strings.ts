@@ -34,15 +34,19 @@ export function compareStrings(
   });
 }
 
-export function toLowerCase<T extends string>(str: T): T {
-  return str.toLocaleLowerCase() as T;
+export function toLower<T extends string>(str: T): Lowercase<T> {
+  return str.toLocaleLowerCase() as Lowercase<T>;
+}
+
+export function toUpper<T extends string>(str: T): Uppercase<T> {
+  return str.toLocaleUpperCase() as Uppercase<T>;
 }
 
 /**
  * Shorthand function to perform a case-INsensitive, locale-aware comparison
- * of two strings, or two objects that both have a `.name` property.
+ * of two strings.
  */
-export function caseInsensitive<T extends string>(
+export function insensitive<T extends string>(
   a: T | null | undefined,
   b: T | null | undefined,
 ): number {

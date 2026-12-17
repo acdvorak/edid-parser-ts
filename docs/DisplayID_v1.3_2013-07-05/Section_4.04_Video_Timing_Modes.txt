@@ -1,0 +1,620 @@
+## 4.4 Video Timing Modes
+
+The Video Timing Mode Data Block can declare support for multiple timings using four different
+descriptor formats. These six sub categories of video timings use descriptors of 20, 11, 3, 1, 7 and 17 or
+14 byte in length respectively. The general format of the Video Timing Mode Data Block is given in
+Table 4-16. Details of each type of Timing Data Block are provided in the following sections of this
+document.
+
+Table 4-16: Video Timing Modes Data Block
+<TABLE START>
+Offset | Value                           | Description / Format / Priority     |
+-------+---------------------------------+-------------------------------------+-------------
+ 00h   | 03h, 04h, 05h, 06h, 11h, 13h    | VIDEO TIMING MODES DATA BLOCK       | TAG
+       | 03h                             | TYPE I TIMING - DETAILED            |
+       | 04h                             | TYPE II TIMING - DETAILED           |
+       | 05h                             | TYPE III TIMING - SHORT             |
+       | 06h                             | TYPE IV TIMING - SHORT              |
+       | 11h                             | TYPE V TIMING - SHORT               |
+       | 13h                             | TYPE VI TIMING - DETAILED           |
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data       |
+       |  _   _   _   _   _   0   0   0  | REVISION '0'                        | VALUES 0 → 7
+       |  0   0   0   0   0   _   _   _  | RESERVED                            |
+ 02h   | 00h → F8h                       | Number of Payload Bytes in BLOCK    | 0 → 248
+ 03h   | DESCRIPTOR                      | 1st VIDEO TIMING MODE               | PRIORITY 1
+ 0Nh   | DESCRIPTOR                      | 2nd VIDEO TIMING MODE… (if present) | PRIORITY 2
+  .    | .                               | .                                   |
+  .    | .                               | .                                   |
+<TABLE END>
+
+Notes on Preferred Timings and Prioritization of Timings:
+As noted in Section 2, most DisplayID structures are required to identify at least one timing as the
+preferred timing for that product; in addition, other timings may also be identified as preferred or
+supported elsewhere within the DisplayID structure.
+
+A preferred timing is defined as one that will, in the opinion of the manufacturer; result in the optimum
+performance of the product in its intended use or application. If two or more timings are identified as
+preferred or supported within the DisplayID structure, the source shall use the following prioritization
+in selecting a timing to use:
+
+1. The first timing identified in the base section, either as the first timing block (of any type),
+   within a Video Data Block, or as a timing code within the appropriate data block.
+2. Any other timing (if any) provided in DisplayID structure which is identified as preferred.
+3. Any other timing (if any) indicated as supported via one of the methods listed in 1.
+4. Any timing identified as supported through the use of a Supported Timing Flag Block.
+5. The standard 640 x 480, 60Hz progressive-scan timing (to be used as a base video mode for any
+   display which does not otherwise identify a supported timing, or whose DisplayID information
+   cannot be read).
+
+## 4.4.1 Type I Timing – Detailed
+
+<TABLE START>
+Tag Code           03h                 Revision     0, 1
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    R    R    R    O    R
+Optional (O)
+Restrictions       There are no restrictions on how many Type I Timing Data Blocks may be provided in a
+                   DisplayID structure. Type I Timing data blocks may be used in base section and any
+                   extension.
+<TABLE END>
+
+The Type I Detailed Timing Data Block is intended to duplicate the earlier EDID definition as closely
+as possible and may contain several of the 18-byte Detailed Timings used in those standards adapted for
+use under the DisplayID data block structure.
+
+One significant change has been made from the original EDID definition. In order to be compatible
+with the CEA usage of Detailed Timings, interlaced timing modes are now supported.
+
+In addition, this DisplayID definition of the Type I Detailed Timing Block makes some changes to the
+definition of the flags byte. Specifically, this version of the Detailed Timing Block does not allow for
+distinctions of "analog" or "digital" sync types, etc. It shall be assumed that the display is provided
+with sync information in a manner appropriate for the interface in use. The flags byte also now
+contains a one-bit flag that can be set to identify this timing as "Preferred" (see Section 2.7 for further
+information on "Preferred" timings).
+
+Full definition of the format of Type I Detailed Timing Data Block Structure and Descriptors are given
+in Table 4-17 and Table 4-18:
+
+Table 4-17: Type I 'Detailed' Timing Data Block
+<TABLE START>
+Offset | Value                           | Description/Format/Priority                  |
+-------+---------------------------------+----------------------------------------------+-------------
+ 00h   | 03h                             | TYPE I TIMING - DETAILED                     | TAG
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data                |
+       |  _   _   _   _   _   0   0   1  | REVISION '1'                                 | VALUES 0 → 1
+       |  0   0   0   0   0   _   _   _  | RESERVED                                     |
+ 02h   | 14h 28h 3Ch …                   | Number of Payload Bytes in BLOCK = (N × 20)  | 20 → 240
+       |                                 | All Other Values RESERVED                    | 1 ≤ N ≤ 12
+ 03h   | 20 BYTE DESCRIPTOR              | 1st Type I 'DETAILED' TIMING                 | PRIORITY 1
+ 17h   | 20 BYTE DESCRIPTOR              | 2nd Type I 'DETAILED' TIMING … ( if present) | 2
+  .    | .                               | .                                            |
+<TABLE END>
+
+Table 4-18: Type I Detailed Timing Descriptor
+<TABLE START>
+ Bytes  | Value                           | Description/format                                                  |
+--------+---------------------------------+---------------------------------------------------------------------+------------------
+0, 1, 2 | 00 00 00h → FF FF FFh           | Pixel clock ÷ 10,000          0.01 → 167,772.16 Mega Pixels per Sec |
+   0    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   1    | 00h → FFh                       | Middle bits 15 → 8                                                  |
+   2    | 00h → FFh                       | High bits 23 → 16                                                   |
+   3    |  7   6   5   4   3   2   1   0  | Timing Options                                                      | FLAGS
+        |  1   _   _   _   _   _   _   _  | PREFERRED 'Detailed' Timing                                         |
+        |  _   6   5   _   _   _   _   _  | 3D Stereo Support                                                   | FLAG
+        |  _   0   0   _   _   _   _   _  | This timing is always displayed monoscopic (no stereo)              |
+        |  _   0   1   _   _   _   _   _  | This timing is always displayed in stereo                           |
+        |  _   1   0   _   _   _   _   _  | This timing is displayed in mono or stereo depending on a user      |
+        |                                 | action (wearing the stereo glasses, etc.)                           |
+        |  _   1   1   _   _   _   _   _  | RESERVED                                                            |
+        |  _   _   _   4   _   _   _   _  | Interface Frame Scanning Type                                       | FLAG
+        |  _   _   _   0   _   _   _   _  | Progressive Scan Frame                                              |
+        |  _   _   _   1   _   _   _   _  | Interlaced Scan Frame                                               |
+        |  _   _   _   _   3   2   1   0  | Aspect Ratio                                                        |
+        |  _   _   _   _   0   0   0   0  | 1: 1                                                                |
+        |  _   _   _   _   0   0   0   1  | 5: 4                                                                |
+        |  _   _   _   _   0   0   1   0  | 4: 3                                                                |
+        |  _   _   _   _   0   0   1   1  | 15: 9                                                               |
+        |  _   _   _   _   0   1   0   0  | 16: 9                                                               |
+        |  _   _   _   _   0   1   0   1  | 16: 10                                                              |
+        |  _   _   _   _   0   1   1   0  | 64: 27                                                              |
+        |  _   _   _   _   0   1   1   1  | 256: 135                                                            |
+        |  _   _   _   _   1   0   0   0  | Not Defined                                                         |
+        |  _   _   _   _   _   _   _   _  | All Other Values RESERVED                                           |
+ 4, 5   | 00 00h → FF FFh                 | Horizontal Active Image Pixels                                      | 1 → 65,536 Pixels
+   4    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   5    | 00h → FFh                       | High bits 15 → 8                                                    |
+ 6, 7   | 00 00h → FF FFh                 | Horizontal Blank Pixels                                             | 1 → 65,536 Pixels
+   6    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   7    | 00h → FFh                       | High bits 15 → 8                                                    |
+ 8, 9   | 00 00h → 7F FFh                 | Horizontal Offset (Front Porch)                                     | 1 → 32,768 Pixels
+   8    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   9    | 00h → 7Fh                       | High bits 14 → 8                                                    |
+        |                                 | Horizontal Sync Polarity                                            |
+        | 0                               | Bit 15: Negative                                                    |
+        | 1                               | Bit 15: Positive                                                    |
+10, 11  | 00 00h → FF FFh                 | Horizontal Sync Width:                                              | 1 → 65,536 Pixels
+  10    | 00h → FFh                       | Low bits                                                            | 7 → 0
+  11    | 00h → FFh                       | High bits 15→ 8                                                     |
+12, 13  | 00 00h → FF FFh                 | Vertical Active Image Lines                                         | 1 → 65,536 Lines
+  12    | 00h → FFh                       | Low bits                                                            | 7 → 0
+  13    | 00h → FFh                       | High bits 15 → 8                                                    |
+14, 15  | 00 00h → FF FFh                 | Vertical Blank Lines                                                | 1→ 65,536 Lines
+  14    | 00h → FFh                       | Low bits                                                            | 7 → 0
+  15    | 00h → FFh                       | High bits 15 → 8                                                    |
+16, 17  | 00 00h → 7F FFh                 | Vertical Sync Offset (Front Porch)                                  | 1 → 32,768 Lines
+  16    | 00h → FFh                       | Low bits                                                            | 7 → 0
+  17    | 00h → 7Fh                       | High bits 14 → 8                                                    |
+        |                                 | Vertical Sync Polarity                                              |
+        | 0                               | Bit 15: Negative                                                    |
+        | 1                               | Bit 15: Positive                                                    |
+18, 19  | 00 00h → FF FFh                 | Vertical Sync Width                                                 | 1 → 65,536 Lines
+  18    | 00h → FFh                       | Low bits                                                            | 7 → 0
+  19    | 00h → FFh                       | High bits 14 → 8                                                    |
+<TABLE END>
+
+### 4.4.1.1 Support for Interlaced Video Timing Modes
+
+Past EDID Standards did not provide for specifying vertical blanking and sync offsets between two
+fields in interlaced timing. This was addressed by the CEA by using frame based timing in their use of
+the EDID Detailed Timing blocks as defined in CEA-861 specification (Rev. B and later). In the
+DisplayID Standard, VESA is harmonizing its definition for use of these detailed timing in the case of
+interlaced formats with the CEA norms. Specifically, in the case when a timing is identified as
+"interlaced", the following requirements shall apply:
+
+> Interlaced timing is used primarily by the CE industry to transmit a video image over an
+> interface of limited bandwidth, thus reducing the highest video rate by a factor of two.
+> The use of Type I or Type II Descriptors to define interlaced video timing modes, requires the
+> number of horizontal lines in a frame (not a field) be used to declare the Vertical Active Image
+> Lines, the Vertical Blank Lines, the Vertical Sync Offset (Front Porch) and the Vertical Sync
+> Width.
+>
+> A 2-to-1 Interlaced Frame shall always contain an ODD number of lines in the Total Vertical
+> Interval (Vertical Active Image Lines + Vertical Blank Lines) declared in the Detailed Timing
+> Descriptor. This produces a "numerical" offset of one half line in each field.
+> Each Image Field contains exactly ½ of the Vertical Active Image Lines declared in the
+> Detailed Timing Descriptor; each Image Field usually contains a whole number of lines (480/2,
+> 1080/2 lines) but may contain an odd number of half lines if the number of Vertical Active
+> Image Lines is odd.
+>
+> The Odd Field Image always starts on a whole line boundary with the 1st half of the 1st line of
+> the Active Image (odd numbered lines 1, 3…). This Image Field may end with a half line
+> containing the 1st half of the last Active Image line or may be blank in computer generated
+> images.
+>
+> The Even Field Image may start on an even line boundary (Line 2) or half way into a line with
+> the last half of the 1st Active Image line (may be blank in computer generated images), followed
+> by the even numbered lines (2, 4…). This Image Field always ends with a whole line and with
+> the last half of the Last Active Image line.
+>
+> Each field's Vertical Blanking Interval contains one half the number of Vertical Blank Lines
+> declared in the Detailed Timing Descriptor. This may be an odd number of half lines ((525 -
+> 480)/2 = 55/2 = 27 ½ lines).
+>
+> Each field's Vertical Sync starts the number of lines, declared as the Vertical Sync Front
+> Porch/Offset in the Detailed Timing Descriptor, from the end of the last half line in that field's
+> image. This may be an odd number of half lines ((525 - 480)/2 = 55/2 = 27 ½ lines).
+
+### 4.4.1.2 Additional Requirements & Information Regarding Borders
+
+This section is included to provide additional information and requirements regarding the use of borders
+in this type of Detailed Timings Block.
+
+The concept of border areas dates to the early days of CRT-based computer monitors, and refers to a
+portion of the displayed image which is outside the addressable area (i.e., that area used by the host
+system's graphics controller for the display of information) and yet which may be set to white or some
+other solid color by the video source, in order to provide a visible frame around the active video area.
+The usage of borders is rare in current PC industry practice, and is of questionable value for non-CRT
+display types.
+
+For these reasons "borders" have been removed from the detailed timing structure and shall be
+implicitly considered to be zero.
+
+Figure provides additional information on the relationship between border times and other defined
+horizontal and vertical timing parameters.
+
+Figure 4-1: Video Timing Parameter Definitions
+
+    H or V Video, in time order (the pattern repeats)
+
+    "Active" Video
+      Top/Left Border → "Addressable" Video (Addr Time) → Bottom/Right Border
+
+    Blanking
+      Front Porch → Sync Pulse Width → Back Porch
+
+    H or V Sync          Before pulse   During Sync Pulse Width   After pulse
+    + Sync (positive)    Low            High                      Low
+    - Sync (negative)    High           Low                       High
+
+## 4.4.2 Type II Timing – Detailed
+
+<TABLE START>
+Tag Code           04h                 Revision     0
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       There are no restrictions on how many Type II Timing Data Blocks may be provided in a
+                   DisplayID structure. Type II Timing Data Blocks may be used in base section and any
+                   extensions.
+<TABLE END>
+
+The Type II Detailed Timing Data Block provides a more compact form for conveying detailed timing
+information than is the case with the original 18-byte Detailed Timing (now Type I) used in EDID. The
+Type II block is also capable of providing multiple timings, up to a maximum of 27, in a single data
+block. However, to be declared in a Type II Timing Data Block, the display timing must meet certain
+requirements:
+
+> All horizontal parameters (total H. pixels, active H. pixels, and H. sync offset) must be capable
+> of being expressed as a multiple of 8 pixels. The horizontal active pixel count also may not
+> exceed 4,096 pixels. Most common PC and television pixel formats, esp. those based on the
+> concept of square pixels, will meet this requirement.
+>
+> The maximum horizontal blanking value is 128 (1024 pixels); while this restriction will not be
+> difficult for most timings, please note that this implies a maximum blanking percentage of 20%
+> for a 4,096 x N timing, which may be difficult for a "CRT-like" timing at such high pixel
+> counts.
+>
+> The maximum width of the horizontal sync pulse value is 16 (128 pixels); the maximum width
+> for the vertical is 16 lines. Type II Detailed Timings do not include border information.
+
+The full definition of the format of the Type II Detailed Timing Data Block Structure and Descriptors
+are given in Table 4-20 and Table 4-21:
+
+Table 4-19: Type II Detailed Timing Data Block
+<TABLE START>
+Offset | Value                           | Description/Format/Priority                 |
+-------+---------------------------------+---------------------------------------------+-------------
+ 00h   | 04h                             | TYPE II TIMING - DETAILED                   | TAG
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data               |
+       |  _   _   _   _   _   0   0   0  | REVISION '0'                                | VALUES 0 → 7
+       |  0   0   0   0   0   _   _   _  | RESERVED                                    |
+ 02h   | Bh 16h 21h …                    | Number of Payload Bytes in BLOCK = (N × 11) | 11 → 242
+       |                                 | All Other Values RESERVED                   | 1 ≤ N ≤ 22
+ 03h   | 11 BYTE DESCRIPTOR              | 1st Type II 'DETAILED' TIMING               | PRIORITY 1
+ 0Ch   | 11 BYTE DESCRIPTOR              | 2nd Type II 'DETAILED' TIMING …(if present) | " 2
+  .    | .                               | .                                           |
+<TABLE END>
+
+Table 4-20: Type II Detailed Timing Descriptor
+<TABLE START>
+ Byte   | Value                           | Description / Format                                                |
+--------+---------------------------------+---------------------------------------------------------------------+---------------
+0, 1, 2 | 00 00 00h → FF FF FFh           | Pixel Clock ÷ 10,000          0.01 → 167,772.16 Mega Pixels per Sec |
+   0    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   1    | 00h → FFh                       | Middle bits 15 → 8                                                  |
+   2    | 00h → FFh                       | High bits 23 → 16                                                   |
+   3    |  7   6   5   4   3   2   1   0  | Timing Options                                                      | FLAGS
+        |  1   _   _   _   _   _   _   _  | PREFERRED 'Detailed' Timing                                         |
+        |      6   5                      | 3D Stereo Support                                                   | FLAG
+        |  _   0   0   _   _   _   _   _  | This timing is always displayed monoscopic (no stereo)              |
+        |  _   0   1   _   _   _   _   _  | This timing is always displayed in stereo                           |
+        |  _   1   0   _   _   _   _   _  | This timing is displayed in mono or stereo depending on a user      |
+        |                                 | action (wearing the stereo glasses, etc.)                           |
+        |  _   1   1   _   _   _   _   _  | RESERVED - do not use                                               |
+        |              4                  | Interface Frame Scanning Type                                       | FLAG
+        |  _   _   _   0   _   _   _   _  | Progressive Scan Frame                                              |
+        |  _   _   _   1   _   _   _   _  | Interlaced Scan Frame                                               |
+        |                  3              | Horizontal Sync Polarity                                            | FLAG
+        |  _   _   _   _   0   _   _   _  | Negative Sync Polarity                                              |
+        |  _   _   _   _   1   _   _   _  | Positive Sync Polarity                                              |
+        |                      2          | Vertical Sync Polarity                                              | FLAG
+        |  _   _   _   _   _   0   _   _  | Negative Sync Polarity                                              |
+        |  _   _   _   _   _   1   _   _  | Positive Sync Polarity                                              |
+        |                          1   0  | Reserved Bit                                                        |
+        |  _   _   _   _   _   _   0   0  | Set to 0                                                            |
+ 4, 5   | 0 00h → 1 FFh                   | Horizontal Active Image, (Pixels/8) - 1                             | 1 → 512 Char
+   4    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   5    |  7   6   5   4   3   2   1   0  | Horizontal Active Image (High bit) / Horizontal Blank               | FLAGS
+        |  _   _   _   _   _   _   _   P  | High bit 8 :                                                        |
+        |          00h → 7Fh              | Horizontal Blank , (Pixels/8) - 1                                   | 1 → 128 Char
+   6    | MNh                             | Horizontal Sync Front Porch/Offset & Width, (Pixels/8) - 1          |
+        |        Mh                       | Horizontal Sync Offset: bits 7 → 4                                  | 1 →16 Char
+        |                        Nh       | Horizontal Sync Width: bits 3 → 0                                   | 1 → 16 Char
+ 7, 8   | 000h → FFFh                     | Vertical Active Image Lines                                         | 1 → 4096 Lines
+   7    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   8    |  7   6   5   4   3   2   1   0  | Vertical Active Image (High Bits) / Reserved                        |
+        |                     0h → Fh     | High bits 11 → 8                                                    |
+        |        0h                       | RESERVED Set to 0h                                                  |
+   9    | 00h → FFh                       | Vertical Blank Lines                                                | 1 → 256 Lines
+  10    | UVh                             | Vertical Sync Front Porch/Offset and Width                          |
+        |        Uh                       | Vertical Sync Offset: bits 7 → 4                                    | 1 → 16 Lines
+        |                        Vh       | Vertical Sync Width: bits 3 → 0                                     | 1 → 16 Lines
+<TABLE END>
+
+## 4.4.3 Type III Timing – Short
+
+<TABLE START>
+Tag Code           05h                 Revision     0, 1
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       There are no restrictions on how many TYPE III TIMING DATA BLOCKS may be provided in
+                   a DISPLAYID structure. TYPE III TIMING DATA BLOCKS may be used in the BASE SECTION
+                   and any EXTENSIONS.
+<TABLE END>
+
+The Type III Short Timing Data Block provides a means for supporting non-standard timings not
+documented in a specific VESA, CEA, or other discrete timing standards which are produced via one of
+the standard timing-generation algorithms such as the VESA CVT Standard. Priority of timings is in the
+order listed.
+
+The Type III Short Timing Descriptor defined in
+Table 4-22 is not compliant with the 3 Byte CVT Codes defined in VESA's CVT and E-EDID
+Standards. The 3 byte CVT codes listed in the VESA DMT Standard shall not be used in Table 4-23.
+
+The full definition of the format of the Type III Short Timing Data Block Structure and Descriptors are
+given in Table 4-21 and Table 4-22:
+
+Table 4-21: Type III Short Timing Data Block
+<TABLE START>
+Offset | Value                           | Description/Format/Priority                |
+-------+---------------------------------+--------------------------------------------+-------------
+ 00h   | 05h                             | TYPE III 'SHORT' TIMING                    | TAG
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data              |
+       |  _   _   _   _   _   0   0   1  | REVISION '1'                               | VALUES 0 → 1
+       |  0   0   0   0   0   _   _   _  | RESERVED                                   |
+ 02h   | 3h 6h 9h …                      | Number of Payload Bytes in BLOCK = (N × 3) | 3 → 246
+       |                                 | All Other Values RESERVED                  | 1 ≤ N ≤ 82
+ 03h   | 3 BYTE DESCRIPTOR               | 1st Type III 'SHORT' TIMING                | PRIORITY 1
+ 06h   | 3 BYTE DESCRIPTOR               | 2nd Type III 'SHORT' TIMING … (if present) | " 2
+  .    | .                               | .                                          |
+<TABLE END>
+
+Table 4-22: Type III Short Timing Descriptor
+<TABLE START>
+Byte | Value                           | Description/Format                       |
+-----+---------------------------------+------------------------------------------+-------------
+ 0   |  7   6   5   4   3   2   1   0  | Timing Options                           |
+     |  1   _   _   _   _   _   _   _  | PREFERRED TIMING                         | FLAG
+     |      6   5   4                  | Timing Formula/algorithm                 | TAG
+     |  _   0   0   0   _   _   _   _  | VESA CVT, standard blanking              |
+     |  _   0   0   1   _   _   _   _  | VESA CVT, reduced blanking               |
+     |  _   _   _   _   _   _   _   _  | All Other Values RESERVED                |
+     |  _   _   _   _   3   2   1   0  | Aspect Ratio                             | TAG
+     |  _   _   _   _   0   0   0   0  | 1: 1                                     |
+     |  _   _   _   _   0   0   0   1  | 5: 4                                     |
+     |  _   _   _   _   0   0   1   0  | 4: 3                                     |
+     |  _   _   _   _   0   0   1   1  | 15: 9                                    |
+     |  _   _   _   _   0   1   0   0  | 16: 9                                    |
+     |  _   _   _   _   0   1   0   1  | 16: 10                                   |
+     |  _   _   _   _   0   1   1   0  | 64: 27                                   |
+     |  _   _   _   _   0   1   1   1  | 256: 135                                 |
+     |  _   _   _   _   1   0   0   0  | Not Defined                              |
+     |  _   _   _   _   _   _   _   _  | All Other Values RESERVED                |
+ 1   | 00h → FFh                       | Horizontal Active Image, (Pixels/8) - 1: | 1 → 256 Char
+     |  _   _   _   _   _   _   _   _  | Horizontal Active Image                  |
+ 2   |  7   6   5   4   3   2   1   0  | Frame Transfer Type and Rate             |
+     |  0                              | Progressive Timing                       |
+     |  1                              | Field Interlaced Timing                  | FLAG
+     |      6   5   4   3   2   1   0  | Transfer Rate                            |
+     |              00h → 7Fh          | Frame/Field Refresh Rate 1 → 128HZ       |
+<TABLE END>
+
+## 4.4.4 Type IV Timing – DMT ID Code
+
+<TABLE START>
+Tag Code           06h                 Revision     0
+Block Size         Variable
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       Timings cannot be declared as PREFERRED.
+<TABLE END>
+
+Version 1 of the Type IV Short Timing Data Block provides a means for indicating support for DMT
+timings (VESA DMT Rev.13), CEA VIC Timings and HDMI VIC Timings. Priority of the timings is in
+the order listed. A DisplayID section can have multiple Type IV Timing data blocks. Priority is based
+on order they are listed in the section.
+
+Appendix D shows an example of how the data block can be used to expose different type of timings.
+
+Full definition of the format of the Type IV Short Timing Data Block Structure is given in Table 4-23.
+
+Table 4-23: Type IV Short Timing Data Block
+<TABLE START>
+Offset | Value                           | Description/Format/Priority      |
+-------+---------------------------------+----------------------------------+-------------
+ 00h   | 06h                             | TYPE IV 'SHORT' TIMING           | TAG
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data    |
+       |  _   _   _   _   _   2   1   0  | REVISION                         | VALUES 0 → 7
+       |  _   _   _   _   _   0   0   1  | REVISION '1'                     |
+       |  7   6   _   _   _   _   _   _  | Timing Code Type VALUES 0 → 3    |
+       |  0   0   _   _   _   _   _   _  | DMT Timing Code                  |
+       |  0   1   _   _   _   _   _   _  | CEA VIC Timing Code              |
+       |  1   0   _   _   _   _   _   _  | HDMI VIC Timing Code             |
+       |  1   1   _   _   _   _   _   _  | Reserved Timing Code Type        |
+       |  _   _   5   4   3   _   _   _  | RESERVED                         |
+       |  _   _   0   0   0   _   _   _  | RESERVED                         |
+ 02h   | 01h → F8h                       | Number of Payload Bytes in BLOCK | 1 → 248
+       |                                 | All Other Values RESERVED        |
+ 03h   | 1 Byte Descriptor               | 1-byte Timing Code Priority 1    | TAG
+ 04h   | 1 Byte Descriptor               | 1-byte Timing Code Priority 2    | TAG
+  .    | .                               | .                                |
+<TABLE END>
+
+## 4.4.5 Type V Timing – Short Descriptor
+
+<TABLE START>
+Tag Code           11h                 Revision     0
+Block Size         Variable
+Type Identifier     1    2    3    4    5
+Required (R)        O    O    O    O    O
+Optional (O)
+Restrictions       There are no restrictions on how many TYPE V TIMING DATA BLOCKS may be provided in a
+                   DISPLAYID structure. TYPE V TIMING DATA BLOCKS may be used in the BASE SECTION and
+                   any EXTENSIONS.
+<TABLE END>
+
+The Type V Short Timing Data Block provides a means for supporting non-standard timings not
+documented in a specific VESA, CEA, or other discrete timing standards which are produced via one of
+the standard timing-generation algorithms such as VESA CVT Standard. Priority of the timings is in the
+order listed.
+
+The full definition of the format of the Type V Short Timing Data Block Structure and Descriptors are
+given in Tables 4-25 and 4-26.
+
+Table 4-245: Type V Short Timing Data Block
+<TABLE START>
+Offset | Value                           | Description / Format / Priority                     |
+-------+---------------------------------+-----------------------------------------------------+-------------
+ 00h   | 11h                             | TYPE V 'SHORT' TIMING                               | TAG
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data                       |
+       |  _   _   _   _   _   0   0   0  | REVISION '0'                                        | VALUES 0 → 7
+       |  0   0   0   0   0   _   _   _  | RESERVED                                            |
+ 02h   | 7h Eh 15h …                     | Number of Payload Bytes in BLOCK = (N × 7)          | 7 → 245
+       |                                 | All Other Values Reserved                           | 1 ≤ N ≤ 53
+ 03h   | 7 BYTE DESCRIPTOR               | 1st Type V 'SHORT' TIMING DESCRIPTOR                | PRIORITY 1
+ 0Ah   | 7 BYTE DESCRIPTOR               | 2nd Type V 'SHORT' TIMING DESCRIPTOR … (if present) | " 2
+  .    | .                               | .                                                   |
+  .    | .                               | .                                                   |
+<TABLE END>
+
+Table 4-256: Type V Short Timing Descriptor
+<TABLE START>
+Byte | Value                           | Description / Format                                                |
+-----+---------------------------------+---------------------------------------------------------------------+------------------
+ 0   |  7   6   5   4   3   2   1   0  | Timing Options                                                      |
+     |  1   _   _   _   _   _   _   _  | PREFERRED TIMING                                                    | FLAG
+     |  0   _   _   _   _   _   _   _  | NON-PREFERRED TIMING                                                | FLAG
+     |  _   6   5   _   _   _   _   _  | 3D Stereo Support                                                   | FLAG
+     |  _   0   0   _   _   _   _   _  | This timing is always displayed monoscopic (no stereo)              |
+     |  _   0   1   _   _   _   _   _  | This timing is always displayed in stereo                           |
+     |  _   1   0   _   _   _   _   _  | This timing is displayed in mono or stereo depending on a user      |
+     |                                 | action (wearing the stereo glasses, etc.)                           |
+     |  _   1   1   _   _   _   _   _  | RESERVED                                                            |
+     |  _   _   _   4   _   _   _   _  |                                                                     |
+     |  _   _   _   1   _   _   _   _  | REFRESH RATE*(1000/1001) supported                                  | FLAG
+     |  _   _   _   0   _   _   _   _  | REFRESH RATE*(1000/1001) not supported                              | FLAG
+     |                          1   0  | Timing Formula/algorithm                                            | TAG
+     |  _   _   _   _   _   _     0    | VESA CVT, reduced blanking v2                                       |
+     |  _   _   _   _   _   _     1    | VESA CVT, custom reduced blanking                                   |
+     |  _   _   _   _   _   _  2h → 3h | All Other Values Reserved                                           |
+     |  _   _   _   _   0   0   _   _  | RESERVED                                                            |
+2, 3 | 00 00h → FF FFh                 | Horizontal Active Image Pixels                                      | 1 → 65,536 Pixels
+ 2   | 00h → FFh                       | Low bits                                                            | 7 → 0
+ 3   | 00h → FFh                       | High bits 15 → 8                                                    |
+4, 5 | 00 00h → FF FFh                 | Vertical Active Image Lines                                         | 1 → 65,536 Lines
+ 4   | 00h → FFh                       | Low bits                                                            | 7 → 0
+ 5   | 00h → FFh                       | High bits 15 → 8                                                    |
+ 6   |  7   6   5   4   3   2   1   0  | Refresh Rate                                                        |
+     | 00h → FFh                       | REFRESH RATE                                                        | 1 → 256 Hz
+<TABLE END>
+
+## 4.4.6 Type VI Timing – Detailed Descriptor
+
+
+<TABLE START>
+Tag Code           13h                 Revision     0
+Block Size         Variable
+Type Identifier     1    2    3    4    5
+Required (R)        O    O    O    O    O
+Optional (O)
+Restrictions       There are no restrictions on how many TYPE VI TIMING DATA BLOCKS may be provided in a
+                   DISPLAYID structure. TYPE VI TIMING DATA BLOCKS may be used in the BASE SECTION and
+                   any EXTENSIONS.
+<TABLE END>
+
+The Type VI Detailed Timing Data Block provides a method to expose higher precision pixel clock and
+high resolution detailed timings along with aspect ratio and vertical image size. It uses either 14 bytes
+or 17 bytes depending whether aspect ratio and image size information is exposed.
+
+The full definition of the format of the Type VI Short Timing Data Block Structure and Descriptors are
+given in Tables 4-27 and 4-28.
+
+Table 4-27: Type VI 'Detailed' Timing Data Block
+<TABLE START>
+     Offset      | Value                           | Description/Format/Priority                                         |
+-----------------+---------------------------------+---------------------------------------------------------------------+-----------
+      00h        | 13h                             | TYPE VI TIMING - DETAILED                                           | TAG
+      01h        |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data                                       |
+                 |  _   _   _   _   _   0   0   0  | REVISION '0'                                                        | VALUES 0
+                 |  0   0   0   0   0   _   _   _  | RESERVED                                                            |
+      02h        | …                               | Number of Payload Bytes in BLOCK = (N × 17 + M x 14) Where N        |
+                 |                                 | represents timing with Aspect and Size information and M represents |
+                 |                                 | timing with no Aspect and Size information.                         |
+      03h        | (17h or 14h) BYTE DESCRIPTOR    | 1st Type VI 'DETAILED' TIMING                                       | PRIORITY 1
+3 + (17h or 14h) | (17h or 14h) BYTE DESCRIPTOR    | 2nd Type VI 'DETAILED' TIMING … ( if present)                       | 2
+       .         | .                               | .                                                                   |
+<TABLE END>
+
+Table 4-28: Type VI Detailed Timing Descriptor
+<TABLE START>
+ Bytes  | Value                           | Description/format                                                  |
+--------+---------------------------------+---------------------------------------------------------------------+------------------
+0, 1, 2 | 00 00 00h → 1F FF FFh           | Pixel clock ÷ 1,000           0.001 → 4,194.303 Mega Pixels per Sec |
+   0    | 00h → FFh                       | Low bits                                                            | 7 → 0
+   1    | 00h → FFh                       | Middle bits 15 → 8                                                  |
+   2    |  7   6   5   4   3   2   1   0  | Pixel Clocks (High Bits) & Timing Flags                             |
+        |                 0h → 3Fh        | High bits 21 → 16                                                   |
+        |  7                              | Timing Options                                                      | FLAGS
+        |  1   _   _   _   _   _   _   _  | PREFERRED 'Detailed' Timing                                         |
+        |  0   _   _   _   _   _   _   _  | NON-PREFERRED 'Detailed' Timing                                     |
+        |  _   6   _   _   _   _   _   _  | Aspect & Size Information                                           |
+        |  _   0   _   _   _   _   _   _  | Aspect & Size Information not included as part of the block, block  |
+        |                                 | ends at byte 13.                                                    |
+        |  _   1   _   _   _   _   _   _  | Aspect & Size Information included as part of the block bytes 14 to |
+        |                                 | 16 shall be populated as part of the block. It is recommended that  |
+        |                                 | Aspect & Size information be populated for preferred timing and     |
+        |                                 | stereo display timings.                                             |
+ 3, 4   | 00 00h → 3F FFh                 | Horizontal Active Image Pixels                                      | 1 → 16,384 Pixels
+   3    | 00h → FFh                       | Low bits 7 → 0                                                      |
+   4    |  7   6   5   4   3   2   1   0  | Horizontal Active Image Pixels (High Bits) & Timing Flags           |
+        |  _   _          0h → 3Fh        | High bits 13 → 8                                                    |
+        |  7   _   _   _   _   _   _   _  | Horizontal Sync Polarity                                            |
+        |  0   _   _   _   _   _   _   _  | Negative                                                            |
+        |  1   _   _   _   _   _   _   _  | Positive                                                            |
+        |  _   6   _   _   _   _   _   _  | Reserved Bit                                                        |
+        |  _   0   _   _   _   _   _   _  | Set to 0                                                            |
+ 5, 6   | 00 00h → 3F FFh                 | Vertical Active Image Lines                                         | 1 → 16,384 Lines
+   5    | 00h → FFh                       | Vertical Active Image Lines [Low bits 7 → 0]                        |
+   6    |  7   6   5   4   3   2   1   0  | Vertical Active Image Lines (High Bits) & Timing Flags              |
+        |  _   _          0h → 3Fh        | Vertical Active Image Lines [High bits 13 → 8]                      |
+        |  7   _   _   _   _   _   _   _  | Vertical Sync Polarity                                              |
+        |  0   _   _   _   _   _   _   _  | Negative                                                            |
+        |  1   _   _   _   _   _   _   _  | Positive                                                            |
+        |  _   6   _   _   _   _   _   _  | Reserved Bit                                                        |
+        |  _   0   _   _   _   _   _   _  | Set to 0                                                            |
+ 7, 9   | 00 00h → F FFh                  | Horizontal Blank Pixels                                             | 1 → 4,096 Pixels
+   7    | 00h → FFh                       | Horizontal Blank Pixels [Low bits 7 → 0]                            |
+ 8, 9   | 00 00h → F FFh                  | Horizontal Offset (Horizontal Front Porch) 1 → 4,096 Pixels         |
+   8    | 00h → FFh                       | Horizontal Offset [Low bits 7 → 0]                                  |
+   9    |  7   6   5   4   3   2   1   0  | Horizontal Blank Pixels (High Bits) & Horizontal Offset (High Bits) |
+        |                     0h → Fh     | Horizontal Blank Pixels [High bits 11 → 8]                          |
+        |     0h → Fh                     | Horizontal Offset [High bits 11 → 8]                                |
+  10    | 00h → FFh                       | Horizontal Sync Width 1 → 256 Pixels                                |
+        | 00h → FFh                       | Horizontal Sync Width                                               |
+  11    | 00h → FFh                       | Vertical Blank Lines 1 → 256 Lines                                  |
+        | 00h → FFh                       | Vertical Blank Lines                                                |
+  12    | 00h → FFh                       | Vertical Offset (Vertical Front Porch) 1 → 256 Lines                |
+        | 00h → FFh                       | Vertical Offset (Vertical Front Porch)                              |
+  13    |  7   6   5   4   3   2   1   0  | Vertical Sync Width & Timing Flags                                  |
+        |                     0h → Fh     | Vertical Sync Width 1 → 16                                          |
+        |  7                              | Interface Frame Scanning Type                                       |
+        |  0   _   _   _   _   _   _   _  | Progressive Scan Frame                                              |
+        |  1   _   _   _   _   _   _   _  | Interlaced Scan Frame                                               |
+        |  _   6   5   _   _   _   _   _  | 3D Stereo Support                                                   | FLAG
+        |  _   0   0   _   _   _   _   _  | This timing is always displayed monoscopic (no stereo)              |
+        |  _   0   1   _   _   _   _   _  | This timing is always displayed in stereo                           |
+        |  _   1   0   _   _   _   _   _  | This timing is displayed in mono or stereo depending on a user      |
+        |                                 | action (wearing the stereo glasses, etc.)                           |
+        |  _   1   1   _   _   _   _   _  | RESERVED                                                            |
+        |  _   _   _   0   _   _   _   _  | Reserved Bit                                                        |
+        |  _   _   _   0   _   _   _   _  | Set to 0                                                            |
+  14    | 00h → FFh                       | Aspect Multiplier                                                   | 0 → 255
+        | 00h → FFh                       | Aspect Multiplier                                                   |
+        |                                 | Aspect Ratio = Aspect Multiplier x 3 / 256                          | 0 → 2.99
+  15    | 00 00h → F FFh                  | Vertical Image Base Size                                            | 1 -> 4,096 mm
+        |                                 | Vertical Image Size = Vertical Image Base Size x Size Multiplier    |
+        | 00h → FFh                       | Vertical Image Base Size [Low bits 7 → 0]                           |
+  16    |  7   6   5   4   3   2   1   0  | Vertical Image Base Size (High Bits) & Size Multiplier              |
+        |                     0h → Fh     | Vertical Image Base Size [High bits 11 → 8]                         |
+        |     0h → Fh                     | Size Multiplier                                                     | 1 → 16
+        |                                 |                                                                     |
+        |                                 | If Vertical Image Base Size = 2,550 mm & Size Multiplier = 1        |
+        |                                 | => Vertical Image Size = 2,550 mm                                   |
+        |                                 | If Vertical Image Base Size = 2,550 mm & Size Multiplier = 16       |
+        |                                 | => Vertical Image Size = 40,800 mm                                  |
+<TABLE END>

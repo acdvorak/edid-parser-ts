@@ -38,16 +38,17 @@
     "format:eslint": "eslint --cache --fix .",
     "lint": "eslint --cache .",
     "dev": "tsdown --watch",
-    "test": "vitest run",
-    "test:dev": "vitest",
+    "test": "vitest",
+    "test:dev": "vitest --watch",
     "typecheck": "tsc --build --noEmit tsconfig.json",
-    "update": "tsx src/scripts/update-vid-dbs.ts",
+    "update": "tsx --tsconfig tsconfig.src.json src/scripts/update-vid-dbs.ts",
     "prepublishOnly": "npm run build"
   },
   "devDependencies": {
     "@eslint/core": "^1.1.0",
     "@eslint/js": "^9.39.2",
     "@fast-csv/parse": "^5.0.5",
+    "@types/lodash": "^4.17.23",
     "@types/node": "^22.19.7",
     "@types/titlecase": "^1.1.2",
     "@typescript-eslint/typescript-estree": "^8.55.0",
@@ -62,6 +63,7 @@
     "eslint-plugin-import": "^2.32.0",
     "eslint-plugin-simple-import-sort": "^12.1.1",
     "jiti": "^2.6.1",
+    "lodash": "^4.17.23",
     "npm-run-all": "^4.1.5",
     "outdent": "^0.8.0",
     "prettier": "^3.8.1",
@@ -74,6 +76,7 @@
     "type-fest": "^5.4.4",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.55.0",
+    "vite-tsconfig-paths": "^6.1.1",
     "vitest": "^4.0.16"
   }
 }

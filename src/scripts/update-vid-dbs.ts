@@ -8,10 +8,10 @@ import * as cheerio from 'cheerio';
 import { sortJsonc } from 'sort-jsonc';
 import toTitleCase from 'titlecase';
 
-import { sanitizeName } from '../util/names';
-import { caseInsensitive } from '../util/strings';
-import { isTruthy } from '../util/truthy';
-import { NOTABLE_VENDORS } from '../vids/notable-const';
+import { sanitizeName } from '#src/util/names';
+import { insensitive } from '#src/util/strings';
+import { isTruthy } from '#src/util/truthy';
+import { NOTABLE_VENDORS } from '#src/vendor/notable-vendors-internal';
 
 const __filename = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(__filename, '../../');
@@ -70,14 +70,15 @@ function makeMapsAndTypes(
   typesTs: string;
 } {
   const vids: string[] = [...new Set<string>(entries.map(([vid]) => vid))].sort(
-    caseInsensitive,
+    insensitive,
   );
   const names: string[] = [
     ...new Set<string>(entries.map(([, name]) => name)),
-  ].sort(caseInsensitive);
+  ].sort(insensitive);
 
   const upper = dataset.toUpperCase();
-  const pascal = toTitleCase(dataset);
+  // The public merged types use the Edid prefix.
+  const pascal = dataset === 'merged' ? 'Edid' : toTitleCase(dataset);
 
   const constJson = toJSON(Object.fromEntries(entries)).trim();
   const constTs = `
@@ -86,13 +87,13 @@ export const ${upper}_VENDOR_MAP = ${constJson} as const;
 
   const vidLines = [...vids]
     .filter(isTruthy)
-    .sort(caseInsensitive)
+    .sort(insensitive)
     .map((vid) => `  | ${escape(vid)}`)
     .join('\n');
 
   const nameLines = [...names]
     .filter(isTruthy)
-    .sort(caseInsensitive)
+    .sort(insensitive)
     .map((name) => `  | ${escape(name)}`)
     .join('\n');
 
@@ -347,7 +348,7 @@ async function updateLinuxhwDb(): Promise<void> {
   for await (const filePath of glob('data/*_brands.json', { cwd: ROOT_DIR })) {
     allBrandFilePaths.push(filePath);
   }
-  allBrandFilePaths.sort(caseInsensitive);
+  allBrandFilePaths.sort(insensitive);
 
   const dataSets: Array<Record<string, string[]>> = await Promise.all(
     allBrandFilePaths.map(async (filePath) => {
@@ -483,6 +484,12 @@ async function updateLansweeperDb(): Promise<void> {
   console.log(typesPath);
 }
 
+// Match the known typos by VID and spelling so upstream name updates flow through.
+const HWDATA_NAME_CORRECTIONS = new Map([
+  ['ADC', { typo: 'Acnhor Datacomm', name: 'Anchor Datacomm' }],
+  ['BEO', { typo: 'Baug & Olufsen', name: 'Bang & Olufsen' }],
+]);
+
 async function updateHwdataDb(): Promise<void> {
   const pnpIdsPath = resolve(ROOT_DIR, 'submodules/hwdata-edid/pnp.ids');
 
@@ -508,11 +515,14 @@ async function updateHwdataDb(): Promise<void> {
     const vid = line.substring(0, 3);
     const name = sanitizeName(line.substring(4));
 
-    if (!/^[A-Z]{3}$/.test(vid) || !name) {
+    // UEFI lists VQ@ for Vision Quest. Keep the A-Z requirement for registry
+    // entries while the code actually used by the manufacturer is unverified.
+    if (!is3LetterVid(vid) || !name) {
       continue;
     }
 
-    entries.push([vid, name]);
+    const correction = HWDATA_NAME_CORRECTIONS.get(vid);
+    entries.push([vid, correction?.typo === name ? correction.name : name]);
   }
 
   const { constTs, typesTs } = makeMapsAndTypes('hwdata', entries);
@@ -547,11 +557,10 @@ async function updateCustomDb(): Promise<void> {
 }
 
 async function mergeVidTypes(): Promise<void> {
-  const { ACD_VENDOR_MAP } = await import('../../gen/vids/acd-const');
-  const { HWDATA_VENDOR_MAP } = await import('../../gen/vids/hwdata-const');
-  const { LANSWEEPER_VENDOR_MAP } =
-    await import('../../gen/vids/lansweeper-const');
-  const { LINUXHW_VENDOR_MAP } = await import('../../gen/vids/linuxhw-const');
+  const { ACD_VENDOR_MAP } = await import('#gen/vids/acd-const');
+  const { HWDATA_VENDOR_MAP } = await import('#gen/vids/hwdata-const');
+  const { LANSWEEPER_VENDOR_MAP } = await import('#gen/vids/lansweeper-const');
+  const { LINUXHW_VENDOR_MAP } = await import('#gen/vids/linuxhw-const');
 
   const allEntries: Array<[string, string]> = [
     ...Object.entries(HWDATA_VENDOR_MAP),

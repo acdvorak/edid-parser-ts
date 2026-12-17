@@ -1,0 +1,295 @@
+## 4.5 Supported Standard Timing Modes
+
+The Supported Video Timing Modes Data Block consists of a single field of one-bit flags used to
+indicate support for VESA and other common timing standards in a very compact form. Any timing
+not covered by these flags may be described using one of the Video Timing Mode Data Blocks or other
+timing-related blocks. If the bit is not set, it does not mean that timing is not supported; timing may be
+supported using other data blocks.
+
+Table 4-29: Supported Video Timing Modes Data Block
+<TABLE START>
+Offset | Value/Bit                       | Description                                  |
+-------+---------------------------------+----------------------------------------------+--------------
+ 00h   | 07h → 08h                       | SUPPORTED STANDARD TIMING MODES              | TAG
+       | 07h                             | VESA TIMING STANDARD                         | Section 4.5.1
+       | 08h                             | CEA TIMING STANDARD                          | Section 4.5.2
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data                |
+       |  _   _   _   _   _   0   0   0  | REVISION '0'                                 | VALUES 0 → 7
+       |  0   0   0   0   0   _   _   _  | RESERVED                                     |
+ 02h   | 0Nh                             | Number of Payload Bytes in Block based on    |
+       |                                 | Tag                                          |
+ 03h   | FLAG BITS                       | 1st VIDEO TIMING MODE GROUP                  |
+ 04h   | FLAG BITS                       | 2nd VIDEO TIMING MODE GROUP                  |
+  ·    | ·                               | ·                                            |
+ 09h   | FLAG BITS                       | 9th VIDEO TIMING MODE GROUP                  |
+ 0Ah   | FLAG BITS                       | 10th VIDEO TIMING MODE GROUP                 |
+<TABLE END>
+
+## 4.5.1 VESA Timing Standard
+
+<TABLE START>
+Tag Code           07h                 Revision     0
+Block Size         Fixed
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       No more than one Supported Video Timing Modes Data Block of the same TAG code may be
+                   provided in any given DisplayID structure. Timings cannot be declared as preferred.
+<TABLE END>
+
+The VESA Timings Standard Data Block cannot be used for defining the priority order of the listed
+timing modes. It can only be used to define support for the listed timing mode.
+
+Bits set to "1" within Table 4-30 indicate support for that listed VESA timing as a Factory Supported
+Mode which are defined as those timing modes that result in an video image on the display's screen,
+properly sized and centered, as the product is delivered from the supplier. This does not cover timings
+which might be later created and/or stored as "user-defined" modes, etc.
+
+Refer to VESA DMT, Rev. 13 for timing parameter definitions of DMTs listed in Table 4-30.
+
+Table 4-30: Supported VESA Timings Standard Data Block
+<TABLE START>
+Offset | Value/Bit                       | Description                          | Notes or Source of
+       |                                 |                                      | Controlling Authority
+-------+---------------------------------+--------------------------------------+----------------------
+ 00h   | 07h                             | TYPE I VESA DMT TIMINGS              | TAG
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and Other Data        |
+       |                      0   0   0  | REVISION '0'                         | VALUES 0 → 7
+       |  0   0   0   0   0              | RESERVED                             | FLAGS / TAG
+ 02h   | 0Ah                             | Number of Payload Bytes in BLOCK     |
+
+       |  7   6   5   4   3   2   1   0  |                                      |
+ 03h   |  _   _   _   _   _   _   _   1  | 640 x 350 @ 85Hz                     | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 640 x 400 @ 85Hz                     | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 720 x 400 @ 85Hz                     | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 640 x 480 @ 60Hz                     | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 640 x 480 @ 72Hz                     | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 640 x 480 @ 75Hz                     | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 640 x 480 @ 85Hz                     | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 800 x 600 @ 56Hz                     | VESA DMT
+
+ 04h   |  _   _   _   _   _   _   _   1  | 800 x 600 @ 60Hz                     | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 800 x 600 @ 72Hz                     | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 800 x 600 @ 75Hz                     | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 800 x 600 @ 85Hz                     | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 800 x 600 @ 120Hz (RB)               | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 848 x 480 @ 60Hz                     | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1024 x 768 @ 43Hz (INT)              | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1024 x 768 @ 60Hz                    | VESA DMT
+
+ 05h   |  _   _   _   _   _   _   _   1  | 1024 x 768 @ 70Hz                    | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1024 x 768 @ 75Hz                    | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1024 x 768 @ 85Hz                    | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 1024 x 768 @ 120Hz (RB)              | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 1152 x 864 @ 75Hz                    | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 1280 x 768 @ 60Hz (RB)               | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1280 x 768 @ 60Hz                    | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1280 x 768 @ 75Hz                    | VESA DMT
+
+ 06h   |  _   _   _   _   _   _   _   1  | 1280 x 768 @ 85Hz                    | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1280 x 768 @ 120Hz (RB)              | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1280 x 800 @ 60Hz (RB)               | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 1280 x 800 @ 60Hz                    | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 1280 x 800 @ 75Hz                    | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 1280 x 800 @ 85Hz                    | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1280 x 800 @ 120Hz (RB)              | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1280 x 960 @ 60Hz                    | VESA DMT
+
+ 07h   |  _   _   _   _   _   _   _   1  | 1280 x 960 @ 85Hz                    | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1280 x 960 @ 120Hz (RB)              | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1280 x 1024 @ 60Hz                   | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 1280 x 1024 @ 75Hz                   | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 1280 x 1024 @ 85Hz                   | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 1280 x 1024 @ 120Hz (RB)             | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1360 x 768 @ 60Hz                    | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1360 x 768 @ 120Hz (RB)              | VESA DMT
+
+ 08h   |  _   _   _   _   _   _   _   1  | 1400 x 1050 @ 60Hz (RB)              | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1400 x 1050 @ 60Hz                   | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1400 x 1050 @ 75Hz                   | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 1400 x 1050 @ 85Hz                   | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 1400 x 1050 @ 120Hz (RB)             | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 1440 x 900 @ 60Hz (RB)               | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1440 x 900 @ 60Hz                    | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1440 x 900 @ 75Hz                    | VESA DMT
+
+ 09h   |  _   _   _   _   _   _   _   1  | 1440 x 900 @ 85Hz                    | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1440 x 900 @ 120Hz (RB)              | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1600 x 1200 @ 60Hz                   | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 1600 x 1200 @ 65Hz                   | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 1600 x 1200 @ 70Hz                   | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 1600 x 1200 @ 75Hz                   | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1600 x 1200 @ 85Hz                   | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1600 x 1200 @ 120Hz (RB)             | VESA DMT
+
+ 0Ah   |  _   _   _   _   _   _   _   1  | 1680 x 1050 @ 60Hz (RB)              | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1680 x 1050 @ 60Hz                   | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1680 x 1050 @ 75Hz                   | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 1680 x 1050 @ 85Hz                   | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 1680 x 1050 @ 120Hz (RB)             | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 1792 x 1344 @ 60Hz                   | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1792 x 1344 @ 75Hz                   | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1792 x 1344 @ 120Hz (RB)             | VESA DMT
+
+ 0Bh   |  _   _   _   _   _   _   _   1  | 1856 x 1392 @ 60Hz                   | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1856 x 1392 @ 75Hz                   | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1856 x 1392 @ 120Hz (RB)             | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 1920 x 1200 @ 60Hz (RB)              | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 1920 x 1200 @ 60Hz                   | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 1920 x 1200 @ 75Hz                   | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 1920 x 1200 @ 85Hz                   | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 1920 x 1200 @ 120Hz (RB)             | VESA DMT
+
+ 0Ch   |  _   _   _   _   _   _   _   1  | 1920 x 1440 @ 60Hz                   | VESA DMT
+       |  _   _   _   _   _   _   1   _  | 1920 x 1440 @ 75Hz                   | VESA DMT
+       |  _   _   _   _   _   1   _   _  | 1920 x 1440 @ 120Hz (RB)             | VESA DMT
+       |  _   _   _   _   1   _   _   _  | 2560 x 1600 @ 60Hz (RB)              | VESA DMT
+       |  _   _   _   1   _   _   _   _  | 2560 x 1600 @ 60Hz                   | VESA DMT
+       |  _   _   1   _   _   _   _   _  | 2560 x 1600 @ 75Hz                   | VESA DMT
+       |  _   1   _   _   _   _   _   _  | 2560 x 1600 @ 85Hz                   | VESA DMT
+       |  1   _   _   _   _   _   _   _  | 2560 x 1600 @ 120Hz (RB)             | VESA DMT
+<TABLE END>
+
+Notes:
+
+1. It is not possible to identify any timing as preferred within this block. Identifying a preferred timing
+   requires the use of one of the Video Timing Mode Data Blocks.
+
+2. The 1-bit flags of this section shall not be used to determine the range of format or refresh rate
+   support, or any other timing range limits of the display. Any 1-bit flag not set in this section does not
+   preclude that timing from being supported via the timing range limits of the display, but only that it is
+   not a factory supported mode.
+
+3. All timings listed in Table 4-30 are "Progressive" scan, unless labeled with "INT". "INT" is an
+   "Interlaced" scan. Interlaced refers to conventional 2:1 interlaced formats.
+
+4. Timings labeled "RB" are "Reduced Blanking". For more information on Reduced Blanking
+   Timings, refer to the VESA CVT Standard.
+
+5. Bits set to "1" within this section indicate support for that listed timing as a Factory Supported Mode
+   which is defined as those timings modes that result in a video image on the display's screen, properly
+   sized and centered, as the product is delivered from the supplier. This does not cover timings which
+   might be later created and/or stored as "user-defined" modes, etc.).
+
+## 4.5.2 CEA Timing Standard
+
+<TABLE START>
+Tag Code           08h                 Revision     0
+Block Size         Fixed
+Type Identifier     1    2    3    4    5    6
+Required (R)        O    O    O    O    O    O
+Optional (O)
+Restrictions       No more than one Supported Video Timing Modes Data Block of the same tag code may be
+                   provided in any given DisplayID structure. Timings cannot be declared as preferred.
+<TABLE END>
+
+Supported CEA Timing Standard Data Blocks cannot be used for defining the priority order of listed
+timing modes. It can only be used to define support for the listed timing mode.
+
+Bits set to "1" within Table 4-27 indicate support for that listed CEA timing as a Factory Supported
+Mode. Factory Supported Modes are defined as timing modes that result in a video image on the
+display's screen, properly sized and centered, as the product is delivered from the supplier.
+
+Refer to the CEA-861- (most recent version), - A DTV Profile for Uncompressed High Speed Digital
+Interfaces Standard for the timing parameter definitions of the CEA DTV Timings listed in Table 4-31.
+
+Note: The term 60Hz support as used in this section also includes support for 59.94Hz (or 60Hz *
+1000/1001) timings where appropriate.
+
+Table 4-31: Supported CEA Timing Standard Data Block
+<TABLE START>
+Offset | Value                           | Description                          |                       |
+-------+---------------------------------+--------------------------------------+-----------------------+---------------
+ 00h   | 08h                             | Type II CEA DTV                      |                       | Tag
+ 01h   |  7   6   5   4   3   2   1   0  | BLOCK Revision and other Notes       |                       |
+       |                      0   0   0  | REVISION '0'                         |                       | VALUES 0 → 7
+       |  0   0   0   0   0              | RESERVED                             |                       | FLAGS / TAG
+ 02h   | 08h                             | Number of Payload Bytes in BLOCK     |                       |
+
+Offset | Value                           | H x V Pixel Formats                  | Vertical Refresh Rate | Picture Aspect
+       |                                 |                                      |                       | Ratio (H:V)
+-------+---------------------------------+--------------------------------------+-----------------------+---------------
+       |  7   6   5   4   3   2   1   0  |                                      |                       |
+ 03h   |  _   _   _   _   _   _   _   1  | 640 x 480p                           | 59.94/60Hz            | 4:3
+       |  _   _   _   _   _   _   1   _  | 720 x 480p                           | 59.94/60Hz            | 4:3
+       |  _   _   _   _   _   1   _   _  | 720 x 480p                           | 59.94/60Hz            | 16:9
+       |  _   _   _   _   1   _   _   _  | 1280 x 720p                          | 59.94/60Hz            | 16:9
+       |  _   _   _   1   _   _   _   _  | 1920 x 1080i                         | 59.94/60Hz            | 16:9
+       |  _   _   1   _   _   _   _   _  | 720(1440) x 480i                     | 59.94/60Hz            | 4:3
+       |  _   1   _   _   _   _   _   _  | 720(1440) x 480i                     | 59.94/60Hz            | 16:9
+       |  1   _   _   _   _   _   _   _  | 720(1440) x 240p                     | 59.94/60Hz            | 4:3
+
+ 04h   |  _   _   _   _   _   _   _   1  | 720(1440) x 240p                     | 59.94/60Hz            | 16:9
+       |  _   _   _   _   _   _   1   _  | 2880 x 480i                          | 59.94/60Hz            | 4:3
+       |  _   _   _   _   _   1   _   _  | 2880 x 480i                          | 59.94/60Hz            | 16:9
+       |  _   _   _   _   1   _   _   _  | 2880 x 240p                          | 59.94/60Hz            | 4:3
+       |  _   _   _   1   _   _   _   _  | 2880 x 240p                          | 59.94/60Hz            | 16:9
+       |  _   _   1   _   _   _   _   _  | 1440 x 480p                          | 59.94/60Hz            | 4:3
+       |  _   1   _   _   _   _   _   _  | 1440 x 480p                          | 59.94/60Hz            | 16:9
+       |  1   _   _   _   _   _   _   _  | 1920 x 1080p                         | 59.94/60Hz            | 16:9
+
+ 05h   |  _   _   _   _   _   _   _   1  | 720 x 576p                           | 50Hz                  | 4:3
+       |  _   _   _   _   _   _   1   _  | 720 x 576p                           | 50Hz                  | 16:9
+       |  _   _   _   _   _   1   _   _  | 1280 x 720p                          | 50Hz                  | 16:9
+       |  _   _   _   _   1   _   _   _  | 1920 x 1080i                         | 50Hz                  | 16:9
+       |  _   _   _   1   _   _   _   _  | 720(1440) x 576i                     | 50Hz                  | 4:3
+       |  _   _   1   _   _   _   _   _  | 720(1440) x 576i                     | 50Hz                  | 16:9
+       |  _   1   _   _   _   _   _   _  | 720(1440) x 288p                     | 50Hz                  | 4:3
+       |  1   _   _   _   _   _   _   _  | 720(1440) x 288p                     | 50Hz                  | 16:9
+
+ 06h   |  _   _   _   _   _   _   _   1  | 2880 x 576i                          | 50Hz                  | 4:3
+       |  _   _   _   _   _   _   1   _  | 2880 x 576i                          | 50Hz                  | 16:9
+       |  _   _   _   _   _   1   _   _  | 2880 x 288p                          | 50Hz                  | 4:3
+       |  _   _   _   _   1   _   _   _  | 2880 x 288p                          | 50Hz                  | 16:9
+       |  _   _   _   1   _   _   _   _  | 1440 x 576p                          | 50Hz                  | 4:3
+       |  _   _   1   _   _   _   _   _  | 1440 x 576p                          | 50Hz                  | 16:9
+       |  _   1   _   _   _   _   _   _  | 1920 x 1080p                         | 50Hz                  | 16:9
+       |  1   _   _   _   _   _   _   _  | 1920 x 1080p                         | 23.97/24Hz            | 16:9
+
+ 07h   |  _   _   _   _   _   _   _   1  | 1920 x 1080p                         | 25Hz                  | 16:9
+       |  _   _   _   _   _   _   1   _  | 1920 x 1080p                         | 29.97/30Hz            | 16:9
+       |  _   _   _   _   _   1   _   _  | 2880 x 480p                          | 59.94/60Hz            | 4:3
+       |  _   _   _   _   1   _   _   _  | 2880 x 480p                          | 59.94/60Hz            | 16:9
+       |  _   _   _   1   _   _   _   _  | 2880 x 576p                          | 50Hz                  | 4:3
+       |  _   _   1   _   _   _   _   _  | 2880 x 576p                          | 50Hz                  | 16:9
+       |  _   1   _   _   _   _   _   _  | 1920 x 1080i                         | 50Hz                  | 16:9
+       |  1   _   _   _   _   _   _   _  | 1920 x 1080i                         | 100Hz                 | 16:9
+
+ 08h   |  _   _   _   _   _   _   _   1  | 1280 x 720p                          | 100Hz                 | 16:9
+       |  _   _   _   _   _   _   1   _  | 720 x 576p                           | 100Hz                 | 4:3
+       |  _   _   _   _   _   1   _   _  | 720 x 576p                           | 100Hz                 | 16:9
+       |  _   _   _   _   1   _   _   _  | 720(1440) x 576i                     | 100Hz                 | 4:3
+       |  _   _   _   1   _   _   _   _  | 720(1440) x 576i                     | 100Hz                 | 16:9
+       |  _   _   1   _   _   _   _   _  | 1920 x 1080i                         | 119.88/120Hz          | 16:9
+       |  _   1   _   _   _   _   _   _  | 1280 x 720p                          | 119.88/120Hz          | 16:9
+       |  1   _   _   _   _   _   _   _  | 720 x 480p                           | 119.88/120Hz          | 4:3
+
+ 09h   |  _   _   _   _   _   _   _   1  | 720 x 480p                           | 119.88/120Hz          | 16:9
+       |  _   _   _   _   _   _   1   _  | 720(1440) x 480i                     | 119.88/120Hz          | 4:3
+       |  _   _   _   _   _   1   _   _  | 720(1440) x 480i                     | 119.88/120Hz          | 16:9
+       |  _   _   _   _   1   _   _   _  | 720 x 576p                           | 200Hz                 | 4:3
+       |  _   _   _   1   _   _   _   _  | 720 x 576p                           | 200Hz                 | 16:9
+       |  _   _   1   _   _   _   _   _  | 720(1440) x 576i                     | 200Hz                 | 4:3
+       |  _   1   _   _   _   _   _   _  | 720(1440) x 576i                     | 200Hz                 | 16:9
+       |  1   _   _   _   _   _   _   _  | 720 x 480p                           | 239.76/240Hz          | 4:3
+
+ 0Ah   |  _   _   _   _   _   _   _   1  | 720 x 480p                           | 239.76/240Hz          | 16:9
+       |  _   _   _   _   _   _   1   _  | 720(1440) x 480i                     | 239.76/240Hz          | 4:3
+       |  _   _   _   _   _   1   _   _  | 720(1440) x 480i                     | 239.76/240Hz          | 16:9
+       |  _   _   _   _   1   _   _   _  | 1280 x 720p                          | 23.97/24Hz            | 16:9
+       |  _   _   _   1   _   _   _   _  | 1280 x 720p                          | 25Hz                  | 16:9
+       |  _   _   1   _   _   _   _   _  | 1280 x 720p                          | 29.97/30Hz            | 16:9
+       |      1                          | 1920x1080p                           | 120Hz                 | 16:9
+       |  1                              | 1920x1080p                           | 100Hz                 | 16:9
+<TABLE END>
+
+Notes:
+
+1. All H x V Pixel Formats listed in Table 4-31 that include the suffix "p" are "Progressive" scan and
+   all H x V Pixel Formats that include the suffix "i" are "Interlaced" scan. Interlaced refers to
+   conventional 2:1 interlaced formats.
+
+2. The one-bit flags of this section shall not be used to determine the range of format or refresh rate
+   support, or any other timing range limits of the display. Any one-bit flag not set in this section does not
+   preclude that timing from being supported via the timing range limits of the display but only that it is
+   not a factory supported mode.

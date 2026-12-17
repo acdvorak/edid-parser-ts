@@ -1,0 +1,1028 @@
+----------------------------------------------------------------------------------- PDF page 1 of 21
+
+       VESA Coordinated Video Timings (CVT)
+                    Standard
+
+                                                       Version 2.1
+                                                20 December, 2023
+                                                           vesa.org
+
+Purpose
+The VESA Coordinated Video Timings (CVT) Standard is a method for generating a consistent and coordinated
+set of timing specifications for computer display products. The intention of this Standard is to provide Source
+and display device manufacturers a common set of tools to enable new timings to be developed in a consistent
+manner that ensures greater compatibility.
+
+Summary
+CVT v2.1 defines mandates and methods for new timings. CVT restricts some aspects of the generated timings,
+including pixel clock precision and blanking parameters. This Standard specifies an equation-based method for
+developing timings designed for use with non-CRT display devices that can accommodate reduced horizontal
+blanking times.
+
+Companion Documents
+The companion spreadsheet for CVT Standard may be downloaded from vesa.org/vesa-standards/.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 1 of 21
+
+----------------------------------------------------------------------------------- PDF page 2 of 21
+
+                                                                                            Contents
+
+Contents
+
+Purpose .......................................................................................... 1
+
+Summary .......................................................................................... 1
+
+Companion Documents .............................................................................. 1
+Preface .......................................................................................... 4
+Intellectual Property ............................................................................ 4
+Trademarks ....................................................................................... 4
+Support for this Standard ........................................................................ 4
+Patents .......................................................................................... 4
+Acknowledgments .................................................................................. 5
+Revision History ................................................................................. 6
+
+Section 1 Introduction (Informative) ............................................................. 7
+  1.1 Background ................................................................................. 7
+  1.2 Objectives ................................................................................. 7
+  1.3 Document Organization ...................................................................... 7
+  1.4 Document Conventions ....................................................................... 8
+    1.4.1 Precedence ............................................................................. 8
+    1.4.2 Keywords ............................................................................... 8
+    1.4.3 Unit of Measure Symbols ................................................................ 8
+    1.4.4 Acronyms and Abbreviations ............................................................. 9
+  1.5 Reference Documents ........................................................................ 9
+
+Section 2 Timing Generation Mandates ............................................................ 10
+  2.1 Standard CRT-based Timing ................................................................. 10
+  2.2 Reduced Blanking Timing Version 1 (RB Timing v1) .......................................... 10
+  2.3 Reduced Blanking Timing Version 2 (RB Timing v2) .......................................... 10
+  2.4 Reduced Blanking Timing Version 3 (RB Timing v3) .......................................... 12
+
+Section 3 Inputs, Constants, Variables, and Outputs ............................................. 14
+
+Section 4 Calculation of Timing Parameters ...................................................... 17
+  4.1 Explanation of Terms ...................................................................... 17
+  4.2 Computation of Parameters ................................................................. 18
+    4.2.1 Assign Constants Based on Formula Version ............................................. 18
+    4.2.2 Evaluate Variables and Determine Calculated Timing Parameters ......................... 18
+
+Appendix A Main Contributor History (Previous Versions) ......................................... 20
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 2 of 21
+
+----------------------------------------------------------------------------------- PDF page 3 of 21
+
+                                                                                              Tables
+
+Tables
+
+Table 1-1: Main Contributors to CVT v2.1 ......................................................... 5
+Table 1-2: Revision History ...................................................................... 6
+
+Table 1-1: Keywords .............................................................................. 8
+Table 1-2: Unit of Measure Symbols ............................................................... 8
+Table 1-3: Acronyms and Abbreviations ............................................................ 9
+Table 1-4: Reference Documents ................................................................... 9
+
+Table 3-1: Input Parameters ..................................................................... 14
+Table 3-2: Constants ............................................................................ 15
+Table 3-3: Variables ............................................................................ 16
+Table 3-4: Output Timing Parameters ............................................................. 16
+
+Table 4-1: Equation Terms and Operations ........................................................ 17
+
+Table A-1: Main Contributor History (Previous Versions) ......................................... 20
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 3 of 21
+
+----------------------------------------------------------------------------------- PDF page 4 of 21
+
+                                                                                             Preface
+                                                                               Intellectual Property
+
+Preface
+Intellectual Property
+                  Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.
+                  While every precaution has been taken in the preparation of this Standard, the Video Electronics
+                  Standards Association and its contributors assume no responsibility for errors or omissions,
+                  and make no warranties, expressed or implied, of functionality or suitability for any purpose.
+
+Trademarks
+                  VESA is a registered trademark of the Video Electronics Standards Association in the
+                  United States.
+                  AdaptiveSync Compliance Logo, DisplayPort, and DisplayPort Compliance Logo are trademarks
+                  owned by the Video Electronics Standards Association in the United States and other countries.
+                  Microsoft and Excel are either registered trademarks or trademarks of Microsoft Corporation
+                  in the United States and/or other countries.
+                  All other trademarks, registered trademarks, or servicemarks used within this Standard are the
+                  property of their respective owners.
+
+Support for this Standard
+                  Clarifications and application notes to support this Standard may have been written. To obtain the
+                  latest Standard and any supporting documentation, contact VESA®.
+                  If you have a product that incorporates Coordinated Video Timings (CVT), ask the company that
+                  manufactured your product for assistance. If you are a manufacturer, VESA may assist you with
+                  any clarification you might need.
+                  Submit all comments or reported errors to support@vesa.org.
+
+Patents
+                  VESA draws attention to the fact that it is claimed that compliance with this Standard might involve
+                  the use of a patent or other intellectual property right (collectively, “IPR”) concerning CVT.
+                  VESA takes no position concerning the evidence, validity, and scope of this IPR.
+                  Attention is drawn to the possibility that some of the elements of this VESA Standard might
+                  be the subject of IPR other than those identified above. VESA shall not be held responsible
+                  for identifying any or all such IPR, and has made no inquiry into the possible existence of any
+                  such IPR.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 4 of 21
+
+----------------------------------------------------------------------------------- PDF page 5 of 21
+
+                                                                                             Preface
+                                                                                     Acknowledgments
+
+          THIS STANDARD IS BEING OFFERED WITHOUT ANY WARRANTY WHATSOEVER,
+          AND IN PARTICULAR, ANY WARRANTY OF NON-INFRINGEMENT IS EXPRESSLY
+          DISCLAIMED. ANY IMPLEMENTATION OF THIS STANDARD SHALL BE MADE
+          ENTIRELY AT THE IMPLEMENTER’S OWN RISK, AND NEITHER VESA, NOR ANY
+          OF ITS MEMBERS OR SUBMITTERS, SHALL HAVE ANY LIABILITY WHATSOEVER
+          TO ANY IMPLEMENTER OR THIRD PARTY FOR ANY DAMAGES OF ANY NATURE
+          WHATSOEVER DIRECTLY OR INDIRECTLY ARISING FROM THE IMPLEMENTATION
+          OF THIS STANDARD.
+
+Acknowledgments
+          This Standard would not have been possible without the efforts of the VESA DisplayID Task
+          Group. In particular, the following individuals and their companies contributed significant time
+          and knowledge to this version of the Standard.
+
+                             Table 1-1: Main Contributors to CVT v2.1
+
++-------------------------------+------------------+------------------------------------------+
+| Company                       | Name             | Contribution                             |
++===============================+==================+==========================================+
+| Advanced Micro Devices, Inc.  | Quinn Carter     | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+|                               | David Glen       | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+|                               | Syed A. Hussain  | Task Group Vice-Chair, Technical Content |
++-------------------------------+------------------+------------------------------------------+
+|                               | Shaylesh Mehta   | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Analog Devices, Inc.          | Gyudong Kim      | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Analogix Semiconductor, Inc.  | Greg Stewart     | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Apple, Inc.                   | Alan Kobayashi   | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+|                               | Bob Ridenour     | Task Group Chair, Technical Content      |
++-------------------------------+------------------+------------------------------------------+
+| Avatar Tech Pubs              | Trish McDermott  | Technical Editor                         |
++-------------------------------+------------------+------------------------------------------+
+| Broadcom, Inc.                | Chris Pasqualino | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Dell, Inc.                    | Pavel Olchovik   | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Innolux Corp.                 | Jeff Chen        | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Intel Corp.                   | Chandra Konduru  | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| LG Electronics, Inc.          | DK (Do-Kyun) Kim | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+|                               | Seung-Hyun Yoo   | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Microsoft Corp.               | Roger Coote      | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| MediaTek, Inc.                | Tung-Sheng Lin   | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| NVIDIA Corp.                  | Kai Chen         | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Realtek Semiconductor Corp.   | Jay Lin          | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Samsung Electronics Co., Ltd. | Frank Seto       | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+| Teledyne LeCroy               | Jeff Stenhouse   | Technical Content                        |
++-------------------------------+------------------+------------------------------------------+
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 5 of 21
+
+----------------------------------------------------------------------------------- PDF page 6 of 21
+
+                                                                                             Preface
+                                                                                    Revision History
+
+Revision History
+
+                   Table 1-2: Revision History
+
++--------------------+---------+----------------------------------------------------------------------------------------+
+| Date               | Version | Description                                                                            |
++====================+=========+========================================================================================+
+| December 20, 2023  | 2.1     | • Added changes made to v2.0 of this Standard through ratification of the              |
+|                    |         | following SCRs:                                                                        |
+|                    |         | • CVT Parameter Calculation Correction – V_BACK_PORCH                                  |
+|                    |         | • CVT Sync Polarity Clarification                                                      |
+|                    |         | • SCR to CVT RBv3 for Early VSync with Short VBlank                                    |
+|                    |         | • Added changes made to v2.0 of this Standard by the following SCR:                    |
+|                    |         | • CVT2.0 SCR on Alternate Minimum VBlank Period                                        |
+|                    |         | • Applied current VESA template style changes                                          |
++--------------------+---------+----------------------------------------------------------------------------------------+
+| September 27, 2021 | 2.0     | • Added mandate that Source devices support 80 to 200 pixels of horizontal             |
+|                    |         | blanking, and 460 to 705 us of vertical blanking                                       |
+|                    |         | • Removed information related to Standard CRT-based and Reduced Blanking               |
+|                    |         | Timing version 1 generation (see CVT v1.2 for these timings)                           |
+|                    |         | • Simplified and reorganized Specification around requirements for Reduced             |
+|                    |         | Blanking Timing versions 2 and 3                                                       |
+|                    |         | • Added changes from the following CVT v1.2 SCR: Reduced blank v3 timing               |
+|                    |         | support to facilitate Adaptive-Sync operation and guarantee attainment of target       |
+|                    |         | refresh rate                                                                           |
+|                    |         | • Applied current VESA template style changes                                          |
++--------------------+---------+----------------------------------------------------------------------------------------+
+| February 8, 2013   | 1.2     | • Added section defining the timing generation rules for Reduced Blanking              |
+|                    |         | Timing v2 rules                                                                        |
+|                    |         | • Updated Sections 3.3.1, 3.4.3, and 5.4 to clarify the refresh rate error calculation |
+|                    |         | and timing generation for video optimized vs. non-video-optimized refresh rate         |
++--------------------+---------+----------------------------------------------------------------------------------------+
+| September 10, 2003 | 1.1     | • Section 3.4.1, points 6 and 7 revised to correct mistake (minimum Vertical Sync      |
+|                    |         | and Vertical Back Porch time is 550 us not 500 us)                                     |
+|                    |         | • Rounding errors in VESA Standard Names corrected in Table 3 and 7                    |
+|                    |         | • Missing Constants and Variables added to Table 9 and 10                              |
++--------------------+---------+----------------------------------------------------------------------------------------+
+| March 26, 2003     | 1.0     | • Initial release                                                                      |
++--------------------+---------+----------------------------------------------------------------------------------------+
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 6 of 21
+
+----------------------------------------------------------------------------------- PDF page 7 of 21
+
+                                                               Section 1: Introduction (Informative)
+                                                                                          Background
+
+1 Introduction (Informative)
+1.1               Background
+                  This Standard defines an equation-based method for creating reduced blanking timings for display
+                  devices, such as LCDs, that do not require as much horizontal blanking as traditional CRTs.
+                  Timing generation mandates are also specified to control the number of possible CVT-compliant
+                  formats in existence.
+
+1.2               Objectives
+                  The purpose of CVT is to define a method of generating timings so that new timings can be created
+                  simply and easily that meet the requirements of display devices with different resolutions and
+                  refresh rates, and that support new variable refresh rate technologies such as VESA Adaptive-Sync.
+                  CVT provides a coordinated approach so that timing source generators and display devices know
+                  what the requirements for producing new timings will be and can take advantage of opportunities
+                  for forward compatibility with new devices and video formats.
+                  In addition, because CVT uses common formulas to generate timings, it allows timing descriptors
+                  in capability structures such as DisplayID to be much smaller than comparable detailed timing
+                  descriptors that are designed to be completely flexible and independently describe every
+                  timing parameter.
+
+1.3               Document Organization
+                  This Standard is organized as follows:
+                  •   Section 1 – Introduction (Informative)
+                      This section provides a definition of this Standard. This section also includes a list
+                      of acronyms and glossary of terms that are used within this Standard and references
+                      to related Specifications/Standards.
+                  •   Section 2 – Timing Generation Mandates
+                      This section defines the mandates for generating timing.
+                  •   Section 3 – Inputs, Constants, Variables, and Outputs
+                      This section defines the input and output timing parameters, constants, and variables that are
+                      used in the Section 4 equations, and in the VESA CVT companion spreadsheet (available in
+                      Microsoft Excel format from vesa.org/vesa-standards/).
+                  •   Section 4 – Calculation of Timing Parameters
+                      This section details how to calculate the timing parameters.
+                  •   Appendix A – Main Contributor History (Previous Versions)
+                      This appendix lists the contributors to past releases of this Standard.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 7 of 21
+
+----------------------------------------------------------------------------------- PDF page 8 of 21
+
+                                                               Section 1: Introduction (Informative)
+                                                                                Document Conventions
+
+1.4     Document Conventions
+1.4.1   Precedence
+        If there is a conflict between text, figures, and tables, the precedence shall be tables, figures, and
+        then text.
+
+1.4.2   Keywords
+        Table 1-1 lists keywords that differentiate between the levels of mandates and options within
+        this Standard.
+
+                                                Table 1-1: Keywords
+
++-------------+-----------------------------------------------------------------------------------+
+| Keyword     | Definition                                                                        |
++=============+===================================================================================+
+| informative | Information that discusses and clarifies mandates and features.                   |
++-------------+-----------------------------------------------------------------------------------+
+| may         | Indicates a choice that does not have an implied preference.                      |
++-------------+-----------------------------------------------------------------------------------+
+| N/A         | Indicates that a field or value is not applicable, does not have a defined value, |
+|             | and shall not be checked or used by the recipient.                                |
++-------------+-----------------------------------------------------------------------------------+
+| normative   | Features that are mandated by this Standard.                                      |
++-------------+-----------------------------------------------------------------------------------+
+| optional    | Features that are not mandated by this Standard. However, if an optional          |
+|             | feature is implemented, the feature shall be implemented as defined by this       |
+|             | Standard (optional normative).                                                    |
++-------------+-----------------------------------------------------------------------------------+
+| shall       | Indicates a mandate. Designers shall implement all such mandates to ensure        |
+|             | interoperability with other compliant devices.                                    |
++-------------+-----------------------------------------------------------------------------------+
+| should      | Indicates flexibility of choice with a preferred alternative. Equivalent to the   |
+|             | phrases “is recommended” and “it is recommended that.”                            |
++-------------+-----------------------------------------------------------------------------------+
+
+1.4.3   Unit of Measure Symbols
+        Table 1-2 lists unit of measure symbols that are used throughout this Standard.
+
+                                      Table 1-2: Unit of Measure Symbols
+
++--------+-------------------+
+| Symbol | Unit of Measure   |
++========+===================+
+| Hz     | hertz             |
++--------+-------------------+
+| kHz    | kilohertz         |
++--------+-------------------+
+| us     | microsecond       |
++--------+-------------------+
+| MHz    | megahertz         |
++--------+-------------------+
+| ppm    | parts per million |
++--------+-------------------+
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 8 of 21
+
+----------------------------------------------------------------------------------- PDF page 9 of 21
+
+                                                               Section 1: Introduction (Informative)
+                                                                                 Reference Documents
+
+1.4.4   Acronyms and Abbreviations
+        Table 1-3 lists acronyms and abbreviations that are used throughout this Standard. Capitalization
+        is applied in the definition to indicate the letters used in acronyms and abbreviations.
+
+                                   Table 1-3: Acronyms and Abbreviations
+
++-----------+---------------------------------------------+
+| Term      | Definition                                  |
++===========+=============================================+
+| CVT       | Coordinated Video Timings (this Standard)   |
++-----------+---------------------------------------------+
+| DisplayID | Display IDentification (DisplayID Standard) |
++-----------+---------------------------------------------+
+| DP        | DisplayPort (DP Standard)                   |
++-----------+---------------------------------------------+
+| HActive   | Horizontal Active                           |
++-----------+---------------------------------------------+
+| HBlank    | Horizontal Blank                            |
++-----------+---------------------------------------------+
+| HSync     | Horizontal Sync                             |
++-----------+---------------------------------------------+
+| RB        | Reduced Blanking                            |
++-----------+---------------------------------------------+
+| VBlank    | Vertical Blank                              |
++-----------+---------------------------------------------+
+| VSync     | Vertical Sync                               |
++-----------+---------------------------------------------+
+
+1.5   Reference Documents
+      Table 1-4 lists the various reference documents that are used and/or referenced by this Standard.
+      Users of this Standard are advised to ensure that they have the latest versions/revisions
+      of reference documents.
+
+                             Table 1-4: Reference Documents
+
++--------------------------------------+------------------+-------------------+----------------------+
+| Document                             | Version/Revision | Date              | Referenced As        |
++======================================+==================+===================+======================+
+| VESA Coordinated Video Timings (CVT) | Version 1.2 +    | April 14, 2021    | CVT v1.2             |
+| Standard (legacy version)[a]         | Errata E1        |                   |                      |
++--------------------------------------+------------------+-------------------+----------------------+
+| VESA DisplayID Standard[a]           | Version 2.1a[a]  | To be published   | DisplayID Standard   |
+|                                      |                  |                   | DisplayID            |
++--------------------------------------+------------------+-------------------+----------------------+
+| VESA DisplayPort (DP) Standard[b]    | Version 2.1a[c]  | December 18, 2023 | DP Standard          |
+|                                      |                  |                   | DisplayPort          |
++--------------------------------------+------------------+-------------------+----------------------+
+| VESA Enhanced Extended Display       | Release A.2      | December 31, 2020 | E-EDID Standard      |
+| Identification Standard (E-EDID)[a]  |                  |                   | E-EDID               |
+|                                      |                  |                   | EDID                 |
++--------------------------------------+------------------+-------------------+----------------------+
+| VESA E-EDID Implementation Guide[a]  | Version 1.0      | June 2, 2001      | E-EDID               |
+|                                      |                  |                   | Implementation Guide |
++--------------------------------------+------------------+-------------------+----------------------+
+| VESA Enhanced Display Data Channel   | Version 1.3      | January 11, 2023  | E-DDC Standard       |
+| (E-DDC) Standard[a]                  |                  |                   | E-DDC                |
++--------------------------------------+------------------+-------------------+----------------------+
+
+a. See vesa.org/vesa-standards/.
+b. See vesa.org/join-vesamemberships/member-downloads/.
+c. This version of the referenced Standard is correct at the time of publication of this Standard. In the event that
+   a later version of the referenced Standard is published, reference should be made to the latest published version.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.   Page 9 of 21
+
+---------------------------------------------------------------------------------- PDF page 10 of 21
+
+                                                               Section 2: Timing Generation Mandates
+                                                                           Standard CRT-based Timing
+
+2 Timing Generation Mandates
+                  This section defines the mandates for generating a timing.
+                  Note:       See Section 4 for details regarding the computational steps that are involved in using
+                              these mandates to generate a timing for a given format.
+
+2.1               Standard CRT-based Timing
+                  The standard CRT-based timing formula has been removed from CVT v2.0. Implementers that need
+                  to use this formula can refer to the definition in CVT v1.2.
+
+2.2               Reduced Blanking Timing Version 1 (RB Timing v1)
+                  The RB Timing v1 formula has been removed from CVT v2.0. Implementers that need to use this
+                  formula can refer to the definition in CVT v1.2.
+
+2.3               Reduced Blanking Timing Version 2 (RB Timing v2)
+                  The following items define the mandates for the RB Timing v2 formula. The RB Timing v2
+                  formula supports only progressive (i.e., non-interlaced) video timings.
+                  1   Pixel Clock Selection
+                      RB Timing v2 shall support a pixel clock precision of 0.001 MHz.
+                      The following lists the steps taken to calculate the pixel clock for a given target refresh rate and
+                      active horizontal and vertical resolution:
+                      a    The nominal refresh rate is used to calculate the horizontal and vertical blank (HBlank and
+                           VBlank) parameters.
+                      b    The required pixel clock is then calculated based on the HBlank and VBlank parameters,
+                           along with the target refresh rate (which is adjusted from the nominal rate by including
+                           an optional 1,000/1,001 factor if a video-optimized rate is requested).
+                      c    The resulting pixel clock value is then rounded down to the nearest 0.001 pixel clock.
+
+                      Using the nominal value in step a guarantees that the only difference in timing between
+                      a video-optimized timing vs. a non-video-optimized timing for a given refresh rate is the
+                      pixel clock frequency (i.e., all other horizontal and vertical parameters are the same). The result
+                      from step c will often cause the actual refresh rate to be lower than the target refresh rate by
+                      a small amount.
+                  2   Vertical Refresh Rate
+                      The default nominal refresh rate for RB Timing v2 is 60 Hz. However, other progressive
+                      refresh rates may be specified depending on the application. A pixel clock precision
+                      of 0.001 MHz allows video-optimized refresh rates (e.g., 60 * 1,000/1,001 ≈ 59.94 Hz,
+                      30 * 1,000/1,001 ≈ 29.97 Hz) to be supported with the RB Timing v2 formula. A factor
+                      of 1,000/1,001 is applied to the nominal refresh rate if a video-optimized target refresh rate
+                      is requested.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 10 of 21
+
+---------------------------------------------------------------------------------- PDF page 11 of 21
+
+                                                               Section 2: Timing Generation Mandates
+                                                    Reduced Blanking Timing Version 2 (RB Timing v2)
+
+                  3   Horizontal Counts
+                      The number of horizontal active (HActive) pixels has a precision of 1 pixel.
+                      The (HActive) width of generated timings may be any positive integer value.
+                  4   HBlank Period
+                      The HBlank period shall be fixed at 80 pixels.
+                  5   Horizontal Sync Pulse Duration, Position, and Polarity
+                      The horizontal sync (HSync) pulse duration shall be fixed at 32 pixels.
+                      The horizontal front porch shall be fixed at 8 pixels.
+                      The horizontal back porch shall be fixed at 40 pixels.
+                      The horizontal sync polarity shall be positive (required for all CVT reduced blanking timings).
+                  6   VBlank Period
+                      By default, the minimum VBlank duration is 460 us to ensure that Source and Sink devices
+                      have sufficient time to perform implementation-specific setup for the next frame. A subset
+                      of such setup operations is required to occur every frame, while others may occur relatively
+                      infrequently. As such, an alternate minimum VBlank duration of 300 us may be used
+                      under conditions defined by the interface specification on which the timing is used.
+                      (For DisplayPort interfaces, see the mandates that govern the usage of alternate minimum
+                      VBlank in DP Standard.) The VBlank period shall be the first integer multiple of horizontal
+                      lines that results in a VBlank duration that exceeds the minimum duration.
+                  7   Vertical Sync Pulse Duration, Position, and Polarity
+                      The vertical sync (VSync) pulse duration shall be 8 lines.
+                      The vertical back porch shall be 6 lines.
+                      The vertical front porch shall be the remainder of the VBlank period.
+                      The vertical sync polarity shall be negative (required for all CVT reduced blanking timings).
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 11 of 21
+
+---------------------------------------------------------------------------------- PDF page 12 of 21
+
+                                                               Section 2: Timing Generation Mandates
+                                                    Reduced Blanking Timing Version 3 (RB Timing v3)
+
+2.4               Reduced Blanking Timing Version 3 (RB Timing v3)
+                  The following items define the mandates for the RB Timing v3 formula. The RB Timing v3
+                  formula supports only progressive (i.e., non-interlaced) video timings. RB Timing v3 is intended
+                  to work in conjunction with VESA Adaptive-Sync operation (or other similar variable refresh
+                  rate methodology).
+                  1   Pixel Clock Selection
+                      RB Timing v3 shall support a pixel clock precision of 0.001 MHz.
+                      The following lists the steps taken to calculate the pixel clock for a given target refresh rate
+                      and active horizontal and vertical resolution:
+                      a    The target refresh rate is determined by adding +350 ppm to the nominal refresh rate,
+                           and is used to calculate the HBlank and VBlank parameters.
+                      b    The required pixel clock is then calculated based on the HBlank and VBlank blanking
+                           parameters along with the target refresh rate.
+                      c    The resulting pixel clock value is then rounded up to the nearest 0.001 pixel clock.
+                      The result from step c will often cause the actual refresh rate to be higher than the target refresh
+                      rate by a small amount.
+                  2   Vertical Refresh Rate
+                      The default nominal refresh rate for RB Timing v3 is 60 Hz. However, other progressive
+                      refresh rates may be specified depending on the application. An offset of +350 ppm is applied
+                      to the nominal refresh rate to ensure that variable refresh rate systems, such as VESA
+                      Adaptive-Sync, are able to provide an average frame rate that matches the nominal rate.
+                      Because RB Timing v3 is optimized for variable refresh rate systems that continually adjust
+                      the frame rate to match the expected nominal rate, a video-optimized target refresh rate
+                      option is not necessary. For applications that need a fixed, video-optimized target refresh rate,
+                      RB Timing v2 should be used instead.
+                  3   Horizontal Counts
+                      The number of HActive pixels has a precision of 8 pixels.
+                      The HActive width of generated timings may be any positive integer value that is a multiple
+                      of 8.
+                  4   HBlank Period
+                      The default HBlank period is 80 pixels. Additional horizontal blanking may be optionally
+                      specified to accommodate different device characteristics. The additional blanking shall be
+                      between 0 and 120 pixels, and must be a multiple of 8 pixels. Hence, allowable HBlank periods
+                      are 80, 88, 96, …, 192, 200 pixels. Source devices that claim compatibility with RB Timing v3
+                      at a given resolution and refresh rate shall support all timing versions with any of the allowable
+                      HBlank periods between 80 and 200 pixels, inclusive.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 12 of 21
+
+---------------------------------------------------------------------------------- PDF page 13 of 21
+
+                                                               Section 2: Timing Generation Mandates
+                                                    Reduced Blanking Timing Version 3 (RB Timing v3)
+
+                  5   HSync Pulse Duration, Position, and Polarity
+                      The HSync pulse duration shall be fixed at 32 pixels.
+                      The horizontal front porch shall be fixed at 8 pixels.
+                      The horizontal back porch shall be the HBlank period reduced by 40 pixels. Hence, allowable
+                      horizontal back porch durations are 40, 48, …, 152, 160 pixels.
+                      The horizontal sync polarity shall be positive (required for all CVT reduced blanking timings).
+                  6   VBlank Period
+                      By default, the minimum VBlank duration is 460 us to ensure that Source and Sink devices
+                      have sufficient time to perform implementation-specific setup for the next frame. A subset
+                      of such setup operations is required to occur every frame, while others may occur relatively
+                      infrequently. As such, an alternate minimum VBlank duration of 300 us may be used
+                      under conditions defined by the interface specification on which the timing is used.
+                      (For DisplayPort interfaces, see the mandates that govern the usage of alternate minimum
+                      VBlank in DP Standard.) The default VBlank period shall be the first integer multiple of
+                      horizontal lines that results in a VBlank duration that exceeds the minimum duration. The
+                      VBlank time may optionally be extended beyond the minimum duration. The maximum
+                      additional VBlank time allowed is based on the minimum VBlank duration for the display
+                      timing. The default minimum VBlank duration of 460 us may be extended by up to 245 us, the
+                      alternate minimum VBlank time of 300 us may be extended by up to 140 us. Source devices
+                      that claim compatibility with RB Timing v3 at a given resolution and refresh rate shall support
+                      all timing versions with vertical blanking durations that are greater than the minimum duration,
+                      and less than or equal to the minimum duration plus the additional vertical blanking time plus
+                      the duration of one horizontal line.
+                  7   VSync Pulse Duration, Position, and Polarity
+                      The VSync pulse duration shall be 8 lines.
+                      The default vertical back porch shall be 6 lines. If an early VSync pulse position is
+                      requested, the vertical back porch is calculated by dividing the total VBlank duration by 2
+                      and rounding down to the nearest integer.
+                      The vertical front porch shall be the remainder of the VBlank period.
+                      The vertical sync polarity shall be negative (required for all CVT reduced blanking timings).
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 13 of 21
+
+---------------------------------------------------------------------------------- PDF page 14 of 21
+
+                                                Section 3: Inputs, Constants, Variables, and Outputs
+
+3 Inputs, Constants, Variables, and Outputs
+      This section defines the input and output timing parameters, constants, and variables that are used
+      in the Section 4 equations, and in the VESA CVT companion spreadsheet (available in Microsoft
+      Excel format from vesa.org/vesa-standards/).
+
+                                Table 3-1: Input Parameters
+
++------------------------+------------------------------------------------+---------------+------------------+
+| Input Parameter        | Definition                                     | RB Timing Valid Values           |
++========================+================================================+===============+==================+
+|                        |                                                | v2            | v3               |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_RED_BLANK_VER        | Version of the reduced blanking timing         | 2             | 3                |
+|                        | formula to be used.                            |               |                  |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_H_PIXELS             | Desired active (visible) horizontal pixels per | Any positive integer             |
+|                        | line (will be rounded to the nearest integer   |                                  |
+|                        | number of character cells).                    |                                  |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_V_LINES              | Desired active (visible) vertical lines per    | Any positive integer             |
+|                        | frame.                                         |                                  |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_IP_FREQ_RQD          | Target vertical refresh rate.                  | Any positive real number         |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_VIDEO_OPT            | Indicates whether to apply a 1,000/1,001       | “Y” or “N”    | “N”              |
+|                        | factor to the target vertical refresh rate to  |               |                  |
+|                        | generate a “video-optimized” timing            |               |                  |
+|                        | variant.                                       |               |                  |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_ADDITIONAL_HBLANK    | Desired additional number of pixels to add     | 0             | 0 or any integer |
+|                        | to the base HBlank duration.                   |               | multiple of 8    |
+|                        |                                                |               | between 8 and    |
+|                        |                                                |               | 120, inclusive   |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_VBLANK               | Desired VBlank time (in us).                   | 460 or 300[a] | 460 or 300[a]    |
+|                        |                                                |               | or greater[b]    |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_EARLY_VSYNC_RQD      | Indicates whether the VSync location is        | “N”           | “Y” or “N”       |
+|                        | early (near the middle of the VBlank period)   |               |                  |
+|                        | –or– late (near the end of the VBlank          |               |                  |
+|                        | period).                                       |               |                  |
++------------------------+------------------------------------------------+---------------+------------------+
+| I_ALTERNATE_VBLANK_MIN | Indicates whether the default minimum          | “Y” or “N”    | “Y” or “N”       |
+|                        | VBlank of 460 us (N) or alternate              |               |                  |
+|                        | minimum VBlank of 300 us[a] (Y) is used.       |               |                  |
++------------------------+------------------------------------------------+---------------+------------------+
+
+a. By default, the minimum VBlank duration is 460 us. The alternate minimum VBlank duration of 300 us may be used
+   under conditions defined by the interface specification on which the timing is used. (For DisplayPort interfaces,
+   see the mandates that govern the usage of alternate minimum VBlank in DP Standard.)
+b. VBlank times greater than 705 us might not be supported by all RB Timing v3-compliant Source devices.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 14 of 21
+
+---------------------------------------------------------------------------------- PDF page 15 of 21
+
+                                                Section 3: Inputs, Constants, Variables, and Outputs
+
+Table 3-2: Constantsa
+
++------------------------+---------------------------------------------------------+-----------+-----------+
+| Constant               | Definition                                              | RB Timing | RB Timing |
+|                        |                                                         | v2        | v3        |
++========================+=========================================================+===========+===========+
+| C_CLOCK_STEP           | Pixel clock precision.                                  | 0.001     | 0.001     |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_CELL_GRAN_RND        | Character cell width.                                   | 1         | 8         |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_H_FRONT_PORCH        | Number of pixels in the horizontal front                | 8         | 8         |
+|                        | porch period.                                           |           |           |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_RB_MIN_H_BLANK       | Minimum HBlank duration (in pixels) for                 | 80        | 80        |
+|                        | RB timings. Measured as the number of pixels            |           |           |
+|                        | between the last active (visible) pixel of one line     |           |           |
+|                        | and the first active (visible) pixel of the next line.  |           |           |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_RB_H_SYNC            | HSync duration (in pixels) for RB timings.              | 32        | 32        |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_RB_MIN_V_BLANK       | Minimum VBlank period (in us) for RB timings.           | 460       | 460       |
+|                        | Measured as the number of lines between the last        |           |           |
+|                        | line of active (visible) video of one frame and the     |           |           |
+|                        | first line of active (visible) video of the next frame. |           |           |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_RB_ALT_MIN_V_BLANK   | Alternate minimum VBlank period (in us) for             | 300       | 300       |
+|                        | RB timings. Measured as the number of lines             |           |           |
+|                        | between the last line of active (visible) video         |           |           |
+|                        | of one frame and the first line of active (visible)     |           |           |
+|                        | video of the next frame.                                |           |           |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_RB_MIN_V_FPORCH      | Minimum vertical front porch duration (in lines).       | 1         | 1         |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_V_SYNC_RND           | VSync duration (in lines).                              | 8         | 8         |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_MIN_V_BPORCH         | Minimum vertical back porch.                            | 6         | 6         |
++------------------------+---------------------------------------------------------+-----------+-----------+
+| C_V_FIELD_RATE_PPM_ADJ | Additional ppm offset adjustment to be added to the     | 0         | +350 ppm  |
+|                        | requested refresh rate.                                 |           |           |
++------------------------+---------------------------------------------------------+-----------+-----------+
+
+a. The values listed are required for CVT compliance. If other values are used for these constants, the resulting timing will not
+   be CVT-compliant.
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 15 of 21
+
+---------------------------------------------------------------------------------- PDF page 16 of 21
+
+                                                Section 3: Inputs, Constants, Variables, and Outputs
+
+Table 3-3: Variables
+
++--------------------+-----------------------------------------------------------------------------------------------+
+| Variable           | Definition                                                                                    |
++====================+===============================================================================================+
+| ACT_H_FREQ         | Actual horizontal frequency.                                                                  |
++--------------------+-----------------------------------------------------------------------------------------------+
+| ACT_V_BLANK_TIME   | Actual total VBlank time (in us).                                                             |
++--------------------+-----------------------------------------------------------------------------------------------+
+| VBI_LINES          | Number of VBlank lines required to meet the minimum VBlank period.                            |
++--------------------+-----------------------------------------------------------------------------------------------+
+| V_BLANK            | Actual number of VBlank lines in the VBlank period (VBI_LINES is adjusted to ensure           |
+|                    | that it is more than the minimum number of lines required).                                   |
++--------------------+-----------------------------------------------------------------------------------------------+
+| H_PERIOD_EST       | Used as an intermediary variable to estimate the horizontal period so that critical           |
+|                    | parameters such as the required pixel clock frequency, VBlank interval, etc., can             |
+|                    | be determined.                                                                                |
++--------------------+-----------------------------------------------------------------------------------------------+
+| RB_MIN_VBI         | Minimum allowable VBlank Interval (in lines).                                                 |
++--------------------+-----------------------------------------------------------------------------------------------+
+| REFRESH_MULTIPLIER | Refresh rate multiplier factor. For RB Timing v2, the factor is set to 1,000/1,001            |
+|                    | if a video-optimized refresh rate is requested. In all other cases, the factor is set to 1.   |
++--------------------+-----------------------------------------------------------------------------------------------+
+| TOTAL_PIXELS       | Total number of pixel clock cycles per horizontal line.                                       |
++--------------------+-----------------------------------------------------------------------------------------------+
+| TOTAL_V_LINES      | Total number of vertical lines per field. For interlaced timing, this value has a half line   |
+|                    | added. For progressive scan timing, the value is always an integer.                           |
++--------------------+-----------------------------------------------------------------------------------------------+
+| V_FIELD_RATE_RQD   | Specifies the required vertical field rate. This value represents the target vertical refresh |
+|                    | rate adjusted by the required ppm offset.                                                     |
++--------------------+-----------------------------------------------------------------------------------------------+
+| V_BACK_PORCH_EST   | Used as an intermediary variable to estimate the vertical back porch period so that           |
+|                    | checks may be performed to ensure that the vertical back porch, vertical sync,                |
+|                    | and vertical front port fit within the VBlank interval.                                       |
++--------------------+-----------------------------------------------------------------------------------------------+
+| MIN_V_BLANK        | Used as an intermediary variable to hold the minimum allowed VBlank interval.                 |
++--------------------+-----------------------------------------------------------------------------------------------+
+
+Table 3-4: Output Timing Parameters
+
++---------------------+------------------------------------------------------------+
+| Parameter           | Definition                                                 |
++=====================+============================================================+
+| ACT_PIXEL_FREQ      | Pixel clock frequency.                                     |
++---------------------+------------------------------------------------------------+
+| TOTAL_ACTIVE_PIXELS | Total number of active (visible) pixels per line.          |
++---------------------+------------------------------------------------------------+
+| V_LINES_RND         | Total number of active (visible) vertical lines per frame. |
++---------------------+------------------------------------------------------------+
+| C_H_FRONT_PORCH     | Number of pixels in the horizontal front porch period.     |
++---------------------+------------------------------------------------------------+
+| C_RB_H_SYNC         | Number of pixels in the HSync period.                      |
++---------------------+------------------------------------------------------------+
+| H_BACK_PORCH        | Number of pixels in the horizontal back porch period.      |
++---------------------+------------------------------------------------------------+
+| V_FRONT_PORCH       | Number of lines in the vertical front porch period.        |
++---------------------+------------------------------------------------------------+
+| C_V_SYNC_RND        | Number of lines in the VSync period.                       |
++---------------------+------------------------------------------------------------+
+| V_BACK_PORCH        | Number of lines in the vertical back porch period.         |
++---------------------+------------------------------------------------------------+
+| ACT_FRAME_RATE      | Frame rate.                                                |
++---------------------+------------------------------------------------------------+
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 16 of 21
+
+---------------------------------------------------------------------------------- PDF page 17 of 21
+
+                                                         Section 4: Calculation of Timing Parameters
+                                                                                Explanation of Terms
+
+4 Calculation of Timing Parameters
+      This section details how to calculate the timing parameters. These calculations are used in
+      the VESA CVT companion spreadsheet, which is available in Microsoft Excel format from
+      vesa.org/vesa-standards/.
+
+4.1   Explanation of Terms
+      Table 4-1 defines the terms and operators used in the following equations:
+
+                        Table 4-1: Equation Terms and Operations
+
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| Term / Operator                               | Description                                                                 |
++===============================================+=============================================================================+
+| +                                             | Addition                                                                    |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| –                                             | Subtraction                                                                 |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| *                                             | Multiplication                                                              |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| /                                             | Division                                                                    |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| ROUNDDOWN(value, decimal_places)              | Returns value rounded down to the number of decimal places specified by     |
+|                                               | decimal_places. If decimal_places is 0, the value is rounded down to the    |
+|                                               | nearest integer.                                                            |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| ROUNDUP(value, decimal_places)                | Returns value rounded up to the number of decimal places specified by       |
+|                                               | decimal_places. If decimal_places is 0, the value is rounded up to the      |
+|                                               | nearest integer.                                                            |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| AND(logic_test_1, logic_test_2)               | Returns true if both logic_test_1 and logic_test_2 evaluate to true,        |
+|                                               | and returns false if logic_test_1 and/or logic_test_2 evaluate to false.    |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+| IF(logic_test, value_if_true, value_if_false) | If-then statement that returns value_if_true when the logic_test expression |
+|                                               | evaluates to true, and returns value_if_false when the logic_test           |
+|                                               | expression evaluates to false.                                              |
++-----------------------------------------------+-----------------------------------------------------------------------------+
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 17 of 21
+
+---------------------------------------------------------------------------------- PDF page 18 of 21
+
+                                                         Section 4: Calculation of Timing Parameters
+                                                                           Computation of Parameters
+
+4.2               Computation of Parameters
+                  Formula Inputs, Constants and Variables are defined in Section 3.
+
+4.2.1             Assign Constants Based on Formula Version
+                  1   Character Cell Boundary
+                      C_CELL_GRAN_RND = IF((I_RED_BLANK_VER=3), 8, 1)
+                  2   Field Rate Adjustment
+                      C_V_FIELD_RATE_PPM_ADJ = IF((I_RED_BLANK_VER=3), 350, 0)
+
+4.2.2             Evaluate Variables and Determine Calculated Timing Parameters
+                  1   Calculate the required field refresh rate (Hz):
+                      V_FIELD_RATE_RQD = I_IP_FREQ_RQD * (1 + C_V_FIELD_RATE_PPM_ADJ /
+                      1,000,000)
+                  2   Round the desired number of horizontal pixels down to the nearest character cell boundary:
+                      TOTAL_ACTIVE_PIXELS = ROUNDDOWN(I_H_PIXELS / C_CELL_GRAN_RND, 0) *
+                      C_CELL_GRAN_RND
+                  3   Round the number of vertical lines down to the nearest integer:
+                      V_LINES_RND = ROUNDDOWN(I_V_LINES, 0)
+                  4   Calculate the minimum allowed VBlank duration:
+                      MIN_V_BLANK = IF(I_ALTERNATE_VBLANK_MIN?="N", C_RB_MIN_V_BLANK,
+                      C_RB_ALT_MIN_V_BLANK)
+                  5   Calculate the estimated Horizontal Period (kHz):
+                      H_PERIOD_EST = ((1,000,000 / (V_FIELD_RATE_RQD)) – MIN_V_BLANK) /
+                      V_LINES_RND
+                  6   Calculate the total VBlank time:
+                      ACT_V_BLANK_TIME = IF(I_VBLANK < MIN_V_BLANK, MIN_V_BLANK,
+                      I_VBLANK)
+                  7   Calculate the number of idealized lines in the VBlank interval:
+                      VBI_LINES = ROUNDUP(ACT_V_BLANK_TIME / H_PERIOD_EST, 0)
+                  8   Determine whether idealized VBlank is sufficient and calculate the actual number of lines
+                      in the VBlank period:
+                      RB_MIN_VBI = C_RB_MIN_V_FPORCH + C_V_SYNC_RND + C_MIN_V_BPORCH
+                      V_BLANK = IF(VBI_LINES < RB_MIN_VBI, RB_MIN_VBI, VBI_LINES)
+                  9   Calculate the total number of vertical lines:
+                      TOTAL_V_LINES = V_BLANK + V_LINES_RND
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 18 of 21
+
+---------------------------------------------------------------------------------- PDF page 19 of 21
+
+                                                         Section 4: Calculation of Timing Parameters
+                                                                           Computation of Parameters
+
+                  10 Calculate the estimated vertical back porch, determine whether the remaining vertical front
+                     porch is greater than the minimum vertical front porch (C_RB_MIN_V_FPORCH), and if not,
+                     reduce the estimated vertical back porch to reserve VBlank lines for the vertical front porch:
+                      V_BACK_PORCH_EST = IF(AND(I_RED_BLANK_VER=3,
+                      I_EARLY_VSYNC_RQD?="Y"), ROUNDDOWN(VBI_LINES / 2, 0),
+                      C_MIN_V_BPORCH)
+                      V_BACK_PORCH = IF(AND(I_RED_BLANK_VER=3, I_EARLY_VSYNC_RQD?="Y"),
+                      IF(VBLANK – V_BACK_PORCH_EST – C_V_SYNC_RND < C_RB_MIN_V_FPORCH,
+                      V_BLANK – C_V_SYNC_RND – C_RB_MIN_V_FPORCH, V_BACK_PORCH_EST),
+                      V_BACK_PORCH_EST)
+                  11 Calculate the vertical front porch:
+                      V_FRONT_PORCH = V_BLANK – V_BACK_PORCH – C_V_SYNC_RND
+                  12 Calculate the total number of pixels per line:
+                      TOTAL_PIXELS = TOTAL_ACTIVE_PIXELS + C_RB_MIN_H_BLANK +
+                      IF(I_RED_BLANK_VER=3, I_ADDITIONAL_HBLANK, 0)
+                  13 Calculate the horizontal back porch:
+                      H_BACK_PORCH = C_RB_MIN_H_BLANK + IF(I_RED_BLANK_VER=3,
+                      I_ADDITIONAL_HBLANK, 0) – C_H_FRONT_PORCH – C_RB_H_SYNC
+                  14 Calculate the pixel clock frequency to the nearest C_CLOCK_STEP (MHz):
+                      REFRESH_MULTIPLIER = IF(AND(I_RED_BLANK_VER=2, I_VIDEO_OPT?="Y"),
+                      1,000/1,001, 1)
+                      ACT_PIXEL_FREQ = C_CLOCK_STEP * IF(I_RED_BLANK_VER=2,
+                      ROUNDDOWN((V_FIELD_RATE_RQD * TOTAL_V_LINES * TOTAL_PIXELS /
+                      1,000,000 * REFRESH_MULTIPLIER) / C_CLOCK_STEP, 0),
+                      ROUNDUP((V_FIELD_RATE_RQD * TOTAL_V_LINES * TOTAL_PIXELS /
+                      1,000,000 * REFRESH_MULTIPLIER) / C_CLOCK_STEP, 0))
+                  15 Find actual Horizontal Frequency (kHz):
+                      ACT_H_FREQ = 1,000 * ACT_PIXEL_FREQ / TOTAL_PIXELS
+                  16 Find actual Vertical Refresh Rate (Hz):
+                      ACT_FRAME_RATE = 1,000 * ACT_H_FREQ / TOTAL_V_LINES
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 19 of 21
+
+---------------------------------------------------------------------------------- PDF page 20 of 21
+
+                                            Appendix A: Main Contributor History (Previous Versions)
+
+A Main Contributor History
+  (Previous Versions)
+
+         Table A-1: Main Contributor History (Previous Versions)
+
++------------------------------+-----------------------+--------------------+---------------+
+| Company                      | Name                  | Contribution       | Version       |
++==============================+=======================+====================+===============+
+| Advanced Micro Devices, Inc. | David Glen            | Technical Content  | 1.1, 1.2, 2.0 |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Syed A. Hussain       | Document Editor,   | 1.2, 2.0      |
+|                              |                       | Technical Content  |               |
++------------------------------+-----------------------+--------------------+---------------+
+| Advanced Micro Devices, Inc. | Quinn Carter          | Technical Content  | 1.2, 2.0      |
+| (formerly known as           |                       |                    |               |
+| ATI Technologies, Inc.)      |                       |                    |               |
++------------------------------+-----------------------+--------------------+---------------+
+| Analog Devices, Inc.         | Gyudong Kim           | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| Analogix Semiconductor, Inc. | Greg Stewart          | Technical Content  | 1.2, 2.0      |
++------------------------------+-----------------------+--------------------+---------------+
+| Apple, Inc.                  | Alan Kobayashi        | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Bob Ridenour          | Task Group Chair,  | 2.0           |
+|                              |                       | Technical Content  |               |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Colin Whitby-Strevens | Technical Content  | 1.2           |
++------------------------------+-----------------------+--------------------+---------------+
+| Avatar Tech Pubs             | Trish McDermott       | Technical Editor   | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| Broadcom, Inc.               | Chris Pasqualino      | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| Dell, Inc.                   | Joe Goodart           | Technical Content  | 1.1           |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Pavel Olchovik        | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| EIZO NANAO Corp.             | Shiro Makino          | Technical Content  | 1.1           |
++------------------------------+-----------------------+--------------------+---------------+
+| Genesis Microchip            | Graham Loveridge      | Work Group Leader, | 1.1           |
+|                              |                       | Technical Content  |               |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Jim Webb              | Technical Content  | 1.1           |
++------------------------------+-----------------------+--------------------+---------------+
+| Hitachi Ltd.                 | Youichi Igarashi      | Technical Content  | 1.1           |
++------------------------------+-----------------------+--------------------+---------------+
+| InFocus                      | Jory Olson            | Technical Content  | 1.1           |
++------------------------------+-----------------------+--------------------+---------------+
+| Innolux Corp.                | Jeff Chen             | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| Intel Corp.                  | Mrinalini Attaluri    | Technical Content  | 1.2           |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Jamie Johnston        | Technical Content  | 1.2           |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Chandra Konduru       | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| International Display Tech.  | Hiroshi Yamashita     | Technical Content  | 1.1           |
++------------------------------+-----------------------+--------------------+---------------+
+| LG Electronics, Inc.         | DK (Do-Kyun) Kim      | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+|                              | Seung-Hyun Yoo        | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| Matrox Graphics, Inc.        | Jean-Jacques Ostiguy  | Technical Content  | 1.2           |
++------------------------------+-----------------------+--------------------+---------------+
+| Microsoft Corp.              | Roger Coote           | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+| MediaTek, Inc.               | Tung-Sheng Lin        | Technical Content  | 2.0           |
++------------------------------+-----------------------+--------------------+---------------+
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 20 of 21
+
+---------------------------------------------------------------------------------- PDF page 21 of 21
+
+                                            Appendix A: Main Contributor History (Previous Versions)
+
+Table A-1: Main Contributor History (Previous Versions) (Continued)
+
++-------------------------------+-------------------+-------------------+----------+
+| Company                       | Name              | Contribution      | Version  |
++===============================+===================+===================+==========+
+| NVIDIA Corp.                  | Kai Chen          | Technical Content | 2.0      |
++-------------------------------+-------------------+-------------------+----------+
+|                               | Keita Kitahama    | Technical Content | 1.1      |
++-------------------------------+-------------------+-------------------+----------+
+|                               | David Stears      | Technical Content | 1.2      |
++-------------------------------+-------------------+-------------------+----------+
+| Parade Technologies, Ltd.     | Craig Wiley       | Technical Content | 1.2, 2.0 |
++-------------------------------+-------------------+-------------------+----------+
+| Pioneer Corp.                 | Nozomu Kikuchi    | Technical Content | 1.1      |
++-------------------------------+-------------------+-------------------+----------+
+| Quantum Data, Inc.            | Mark Stockfisch   | Technical Content | 1.2      |
++-------------------------------+-------------------+-------------------+----------+
+| Realtek Semiconductor Corp.   | Jay Lin           | Technical Content | 2.0      |
++-------------------------------+-------------------+-------------------+----------+
+| Samsung Electronics Co., Ltd. | Frank Seto        | Technical Content | 2.0      |
++-------------------------------+-------------------+-------------------+----------+
+| Sony Corp.                    | Steve Hasegawa    | Technical Content | 1.1      |
++-------------------------------+-------------------+-------------------+----------+
+| STMicroelectronics, Inc.      | Alan Kobayashi    | Task Group Chair, | 1.2      |
+|                               |                   | Technical Content |          |
++-------------------------------+-------------------+-------------------+----------+
+| Sun Microsystems              | Joe Miseli        | Technical Content | 1.1      |
++-------------------------------+-------------------+-------------------+----------+
+| Synaptics, Inc.               | Prashant Shamarao | Technical Content | 1.2      |
++-------------------------------+-------------------+-------------------+----------+
+| Teledyne LeCroy               | Jeff Stenhouse    | Technical Content | 2.0      |
++-------------------------------+-------------------+-------------------+----------+
+| Total Technologies Ltd.       | Don Chambers      | Technical Content | 1.1      |
++-------------------------------+-------------------+-------------------+----------+
+
+VESA CVT Standard                                                                        Version 2.1
+Copyright © 2003 – 2023 Video Electronics Standards Association. All rights reserved.  Page 21 of 21

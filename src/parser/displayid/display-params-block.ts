@@ -1,0 +1,356 @@
+/**
+ * @fileoverview DisplayID 2.0 spec, section 4.2: Display Parameters Data Block
+ */
+
+import { type Enum, enumOf } from '#src/util/enums';
+
+import type { DisplayIdBlockBase } from './common';
+
+export const DISPLAYID_DISPLAY_PARAMS_TAG = 0x21 as const;
+
+export interface DisplayParamsBlock extends DisplayIdBlockBase {
+  kind: 'display_parameters';
+
+  tag: typeof DISPLAYID_DISPLAY_PARAMS_TAG;
+
+  /** bits 2:0 of offset 0x01 (0..7) */
+  revision: number;
+
+  /** offset 0x02 (expected 0x1D for this block) */
+  payloadLength: 0x1d;
+
+  /** bit 7 of offset 0x01 */
+  imageSizeMultiplier: 0 | 1;
+
+  /*
+    If raw is 0 -> unknown.
+    Units depend on imageSizeMultiplier:
+    - 0: 0.1 mm units => mm = raw / 10
+    - 1: 1.0 mm units => mm = raw
+  */
+  horizontalImageSizeMm: number | null;
+  verticalImageSizeMm: number | null;
+
+  /* native pixel format */
+  /** null if 0 */
+  nativeHorizontalPixelCount: number | null;
+  /** null if 0 */
+  nativeVerticalPixelCount: number | null;
+
+  /* feature support flags (offset 0x0B) */
+  featureSupportFlagsRaw: number;
+  scanOrientation: Enum<typeof ScanOrientationEnum>;
+  luminanceInformation: Enum<typeof LuminanceInfoEnum>;
+  /** bit 6: 1 => CIE 1976 (u', v'), 0 => CIE 1931 (x, y) */
+  colorInformationUsesCie1976UvPrime: boolean;
+
+  /**
+   * ❌ Real-world data appears to be unreliable.
+   *
+   * bit 7: 0 => integrated, 1 => not integrated.
+   */
+  audioSpeakersIntegrated: boolean;
+
+  /* native color chromaticity */
+  /** offsets 0x0C..0x0E */
+  primary1: Chromaticity;
+  /** offsets 0x0F..0x11 */
+  primary2: Chromaticity;
+  /** offsets 0x12..0x14 */
+  primary3: Chromaticity;
+  /** offsets 0x15..0x17 */
+  whitePoint: Chromaticity;
+
+  /* native luminance fields (binary16) */
+  /** offsets 0x18..0x19 */
+  nativeMaxLuminanceFullCoverage: LuminanceField;
+  /** offsets 0x1A..0x1B */
+  nativeMaxLuminance10PercentRect: LuminanceField;
+  /** offsets 0x1C..0x1D */
+  nativeMinLuminance: LuminanceField;
+
+  /* native color depth + display tech (offset 0x1E) */
+  nativeColorDepth: Enum<typeof NativeColorDepthEnum>;
+
+  displayDeviceTechnology: Enum<typeof DeviceTechnologyEnum>;
+
+  /* gamma EOTF (offset 0x1F) */
+  nativeGammaEotf: NativeGammaEotf;
+}
+
+export enum ScanOrientationEnum {
+  left_to_right_top_to_bottom = 0,
+  right_to_left_top_to_bottom = 1,
+  top_to_bottom_right_to_left = 2,
+  bottom_to_top_right_to_left = 3,
+  right_to_left_bottom_to_top = 4,
+  left_to_right_bottom_to_top = 5,
+  bottom_to_top_left_to_right = 6,
+  top_to_bottom_left_to_right = 7,
+}
+
+export enum LuminanceInfoEnum {
+  minimum_guaranteed_value = 0,
+  guidance_for_source_device = 1,
+  reserved_2 = 2,
+  reserved_3 = 3,
+}
+
+/** Native color-depth codes from DisplayID 2.0 Table 4-14. */
+export enum NativeColorDepthEnum {
+  not_defined = 0,
+  bpc_6 = 1,
+  bpc_8 = 2,
+  bpc_10 = 3,
+  bpc_12 = 4,
+  bpc_16 = 5,
+  reserved_6 = 6,
+  reserved_7 = 7,
+}
+
+export enum DeviceTechnologyEnum {
+  not_specified = 0,
+  active_matrix_lcd = 1,
+  organic_led = 2,
+  reserved_3 = 3,
+  reserved_4 = 4,
+  reserved_5 = 5,
+  reserved_6 = 6,
+  reserved_7 = 7,
+}
+
+export interface Chromaticity {
+  /* raw packed bytes as stored */
+  raw: { b0: number; b1: number; b2: number };
+
+  /* unpacked 12-bit fraction integers (0..4095) */
+  x12: number;
+  y12: number;
+
+  /* decoded fractions: x12/4096 and y12/4096 */
+  x: number;
+  y: number;
+}
+
+export interface LuminanceField {
+  /* raw u16 as stored (little-endian) */
+  rawU16: number;
+
+  /*
+    If rawU16 is 0x8000, spec indicates "-0" (negative zero) meaning "no valid data".
+    Otherwise value is IEEE 754 binary16 (half float). If negative but not -0, it's reserved.
+  */
+  isNegativeZeroNoData: boolean;
+  isReservedNegative: boolean;
+
+  /* decoded cd/m^2 (null when absent or invalid) */
+  cdM2: number | null;
+}
+
+export interface NativeGammaEotf {
+  raw: number; // 0x00..0xFF
+  /*
+    If raw is 0xFF: no gamma information provided.
+    Else gamma = (raw + 100) / 100, representing 1.00..3.54 (nominally).
+  */
+  gamma: number | null;
+  isNoGammaInfo: boolean;
+}
+
+function u16le(bytes: Uint8Array, off: number): number {
+  return (bytes[off]! | (bytes[off + 1]! << 8)) >>> 0;
+}
+
+function decodeChromaticity3(bytes: Uint8Array, off: number): Chromaticity {
+  const b0 = bytes[off + 0]! >>> 0;
+  const b1 = bytes[off + 1]! >>> 0;
+  const b2 = bytes[off + 2]! >>> 0;
+
+  // Per spec packing:
+  // - x low 8 bits in b0
+  // - x high 4 bits in b1[3:0]
+  // - y low 4 bits in b1[7:4]
+  // - y high 8 bits in b2
+  const x12 = ((b1 & 0x0f) << 8) | b0;
+  const y12 = (b2 << 4) | ((b1 >>> 4) & 0x0f);
+
+  return {
+    raw: { b0, b1, b2 },
+    x12,
+    y12,
+    x: x12 / 4096,
+    y: y12 / 4096,
+  };
+}
+
+/*
+  IEEE 754 binary16 (half float) decoder.
+  Returns:
+  - a JS number for finite values
+  - +Infinity / -Infinity for infinities
+  - NaN for NaNs
+*/
+function halfToNumber(u16: number): number {
+  const sign = (u16 >>> 15) & 0x1;
+  const exp = (u16 >>> 10) & 0x1f;
+  const frac = u16 & 0x03ff;
+
+  if (exp === 0) {
+    if (frac === 0) {
+      return sign ? -0 : 0;
+    }
+    // subnormal: value = (-1)^sign * 2^-14 * (frac / 2^10)
+    const v = Math.pow(2, -14) * (frac / 1024);
+    return sign ? -v : v;
+  }
+
+  if (exp === 0x1f) {
+    if (frac === 0) {
+      return sign ? -Infinity : Infinity;
+    }
+    return NaN;
+  }
+
+  // normal: value = (-1)^sign * 2^(exp-15) * (1 + frac/2^10)
+  const v = Math.pow(2, exp - 15) * (1 + frac / 1024);
+  return sign ? -v : v;
+}
+
+function parseLuminanceField(bytes: Uint8Array, off: number): LuminanceField {
+  const rawU16 = u16le(bytes, off);
+  const isNegativeZeroNoData = rawU16 === 0x8000;
+
+  // Any other negative value is reserved (sign bit set).
+  const isNegative = (rawU16 & 0x8000) !== 0;
+  const isReservedNegative = isNegative && !isNegativeZeroNoData;
+
+  const decoded = halfToNumber(rawU16);
+  const cdM2 = !isNegative && Number.isFinite(decoded) ? decoded : null;
+
+  return { rawU16, isNegativeZeroNoData, isReservedNegative, cdM2 };
+}
+
+function decodeGammaEotf(raw: number): NativeGammaEotf {
+  const isNoGammaInfo = raw === 0xff;
+  return {
+    raw,
+    isNoGammaInfo,
+    gamma: isNoGammaInfo ? null : (raw + 100) / 100,
+  };
+}
+
+export function parseDisplayParamsBlock(bytes: Uint8Array): DisplayParamsBlock {
+  if (bytes.length < 0x20) {
+    throw new Error(
+      `DisplayID 0x21 block too short: need at least 0x20 bytes, got ${bytes.length}`,
+    );
+  }
+
+  const tag = bytes[0x00]! >>> 0;
+  if (tag !== DISPLAYID_DISPLAY_PARAMS_TAG) {
+    throw new Error(
+      `Not a Display Parameters Data Block: expected tag 0x21, got 0x${tag.toString(16)}`,
+    );
+  }
+
+  const revAndOther = bytes[0x01]! >>> 0;
+  const revision = revAndOther & 0x07;
+  const imageSizeMultiplier = ((revAndOther >>> 7) & 0x01) as 0 | 1;
+
+  const payloadLength = bytes[0x02]! >>> 0;
+  if (payloadLength !== 0x1d) {
+    throw new Error(
+      `DisplayID 0x21 block requires 29 payload bytes, got ${payloadLength}`,
+    );
+  }
+
+  const horizontalImageSizeRaw = u16le(bytes, 0x03);
+  const verticalImageSizeRaw = u16le(bytes, 0x05);
+
+  const sizeUnitMm = imageSizeMultiplier === 0 ? 0.1 : 1.0;
+  const horizontalImageSizeMm =
+    horizontalImageSizeRaw === 0 ? null : horizontalImageSizeRaw * sizeUnitMm;
+  const verticalImageSizeMm =
+    verticalImageSizeRaw === 0 ? null : verticalImageSizeRaw * sizeUnitMm;
+
+  const horizontalPixelCountRaw = u16le(bytes, 0x07);
+  const verticalPixelCountRaw = u16le(bytes, 0x09);
+
+  const nativeHorizontalPixelCount =
+    horizontalPixelCountRaw === 0 ? null : horizontalPixelCountRaw;
+  const nativeVerticalPixelCount =
+    verticalPixelCountRaw === 0 ? null : verticalPixelCountRaw;
+
+  const featureSupportFlagsRaw = bytes[0x0b]! >>> 0;
+  const scanOrientation = (featureSupportFlagsRaw &
+    0x07) as ScanOrientationEnum;
+  const luminanceInformation = ((featureSupportFlagsRaw >>> 3) &
+    0x03) as LuminanceInfoEnum;
+  const colorInformationUsesCie1976UvPrime =
+    ((featureSupportFlagsRaw >>> 6) & 0x01) === 1;
+
+  /** bit 7: 0 => integrated, 1 => not integrated */
+  const audioSpeakersIntegrated = ((featureSupportFlagsRaw >>> 7) & 0x01) !== 1;
+
+  const primary1 = decodeChromaticity3(bytes, 0x0c);
+  const primary2 = decodeChromaticity3(bytes, 0x0f);
+  const primary3 = decodeChromaticity3(bytes, 0x12);
+  const whitePoint = decodeChromaticity3(bytes, 0x15);
+
+  const nativeMaxLuminanceFullCoverage = parseLuminanceField(bytes, 0x18);
+  const nativeMaxLuminance10PercentRect = parseLuminanceField(bytes, 0x1a);
+  const nativeMinLuminance = parseLuminanceField(bytes, 0x1c);
+
+  const depthAndTech = bytes[0x1e]! >>> 0;
+  const nativeColorDepth = (depthAndTech & 0x07) as NativeColorDepthEnum;
+  const displayDeviceTechnology = ((depthAndTech >>> 4) &
+    0x07) as DeviceTechnologyEnum;
+
+  const nativeGammaEotf = decodeGammaEotf(bytes[0x1f]! >>> 0);
+
+  return {
+    kind: 'display_parameters',
+    tag: DISPLAYID_DISPLAY_PARAMS_TAG,
+    revision,
+    bytes,
+
+    imageSizeMultiplier,
+    payloadLength,
+
+    horizontalImageSizeMm,
+    verticalImageSizeMm,
+
+    nativeHorizontalPixelCount,
+    nativeVerticalPixelCount,
+
+    featureSupportFlagsRaw,
+    scanOrientation: enumOf(ScanOrientationEnum, scanOrientation),
+    luminanceInformation: enumOf(LuminanceInfoEnum, luminanceInformation),
+    colorInformationUsesCie1976UvPrime,
+    audioSpeakersIntegrated,
+
+    primary1,
+    primary2,
+    primary3,
+    whitePoint,
+
+    nativeMaxLuminanceFullCoverage,
+    nativeMaxLuminance10PercentRect,
+    nativeMinLuminance,
+
+    nativeColorDepth: enumOf(NativeColorDepthEnum, nativeColorDepth),
+
+    displayDeviceTechnology: enumOf(
+      DeviceTechnologyEnum,
+      displayDeviceTechnology,
+    ),
+
+    nativeGammaEotf,
+  };
+}
+
+export function isDisplayParamsBlock(
+  tag: number,
+): tag is typeof DISPLAYID_DISPLAY_PARAMS_TAG {
+  return tag === DISPLAYID_DISPLAY_PARAMS_TAG;
+}

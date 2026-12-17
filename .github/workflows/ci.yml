@@ -1,0 +1,56 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          cache: npm
+
+      - run: npm ci
+      - name: Lint
+        run: npm run lint
+      - name: Type check
+        run: npm run typecheck
+
+      - name: Fetch EDID test fixtures
+        run: git submodule update --init --depth 1 -- submodules/linuxhw-edid
+      - name: Run tests
+        run: npm test -- --run
+
+      - name: Build and check generated package metadata
+        run: |
+          npm run build
+          git diff --exit-code -- package.json
+
+      - name: Verify the npm package on Node 26
+        run: bash scripts/check-package.sh "$RUNNER_TEMP/edid-consumer"
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      - name: Verify the same package on Node 22
+        run: node "$RUNNER_TEMP/edid-consumer/smoke.mjs"

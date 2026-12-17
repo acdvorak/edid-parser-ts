@@ -1,0 +1,1227 @@
+----------------------------------------------------------------------------------- PDF page 1 of 26
+
+39899 Balentine Drive, Suite 125                                                 Phone: 510 651 5122
+Newark, CA 94560                                                                   Fax: 510 651 5127
+
+                    VESA Coordinated Video Timings (CVT) Standard
+
+                                               Version 1.2
+                                             February 8, 2013
+
+Purpose
+The VESA Coordinated Video Timings (CVT) Standard is a method for generating a consistent and
+coordinated set of standard formats, display refresh rates and timing specifications for computer display
+products, both those employing CRT and those using other display technologies. The intention of this
+standard is to give source and display manufacturers a common set of tools to enable new timings to be
+developed in a consistent manner that ensures greater compatibility.
+
+Summary
+CVT defines rules and methods by which new and existing formats can be defined. Based primarily on the
+VESA GTF Standard, CVT defines restrictions to pixel clock modularity, refresh rate and aspect ratio. The
+standard also specifies a new equation-based method for developing Reduced Blanking timings designed for
+use with non-CRT displays that can accept Reduced Horizontal Blanking times.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 1 of 26
+
+----------------------------------------------------------------------------------- PDF page 2 of 26
+
+Preface
+
+Intellectual Property
+Copyright © 2003-2013 Video Electronics Standards Association. All rights reserved.
+
+While every precaution has been taken in the preparation of this standard, the Video Electronics Standards
+Association and its contributors assume no responsibility for errors or omissions, and make no warranties,
+expressed or implied, of functionality or suitability for any purpose.
+
+Trademarks
+All trademarks used within this document are the property of their respective owners. EDID, E-EDID, DDC,
+and VESA are trademarks of the Video Electronics Standards Association.
+
+I2C is a trademark owned by Philips.
+
+Patents
+VESA draws attention to the fact that it is claimed that compliance with this standard may involve the use of a
+patent or other intellectual property right (collectively, “IPR”) concerning CVT. VESA takes no position
+concerning the evidence, validity, and scope of this IPR.
+Attention is drawn to the possibility that some of the elements of this VESA Standard may be the subject of
+IPR other than any identified above. VESA must not be held responsible for identifying any or all such IPR,
+and has made no inquiry into the possible existence of any such IPR.
+THIS STANDARD IS BEING OFFERED WITHOUT ANY WARRANTY WHATSOEVER, AND IN
+PARTICULAR, ANY WARRANTY OF NON-INFRINGEMENT IS EXPRESSLY DISCLAIMED. ANY
+IMPLEMENTATION OF THIS STANDARD MUST BE MADE ENTIRELY AT THE IMPLEMENTER’S
+OWN RISK, AND NEITHER VESA, NOR ANY OF ITS MEMBERS OR SUBMITTERS, MUST HAVE
+ANY LIABILITY WHATSOEVER TO ANY IMPLEMENTER OR THIRD PARTY FOR ANY DAMAGES
+OF ANY NATURE WHATSOEVER DIRECTLY OR INDIRECTLY ARISING FROM THE
+IMPLEMENTATION OF THIS STANDARD.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 2 of 26
+
+----------------------------------------------------------------------------------- PDF page 3 of 26
+
+Support for this Standard
+Clarifications and application notes to support this standard may be written. To obtain the latest standard and
+any support documentation, contact VESA.
+
+If you have a product, which incorporates CVT, you should ask the company that manufactured your product
+for assistance. If you are a manufacturer, VESA can assist you with any clarification you may require. All
+comments or reported errors should be submitted in writing to VESA using one of the following methods.
+
+•   Fax :       510 651 5127, direct this note to Technical Support at VESA
+
+•   e-mail:     support@vesa.org
+
+•   mail:       Technical Support
+                Video Electronics Standards Association
+                39899 Balentine Drive, Suite 125
+                Newark, CA 94560
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 3 of 26
+
+----------------------------------------------------------------------------------- PDF page 4 of 26
+
+Revision History
+
+Version 1.1              September 10, 2003
+Section 3.4.1, points 6 & 7 revised to correct mistake (minimum Vertical Sync and Vertical Back Porch time
+is 550us not 500us). Rounding errors in VESA Standard Names corrected in Table 3 and 7. Missing
+Constants and Variables added to Table 9 and 10.
+
+Version 1                  March 26, 2003
+Initial release of the standard
+
+Version 1.2,            February 8, 2013
+Added section defining the timing generation rules for reduced blanking v2 rules.
+
+Updated sections 3.3.1, 3.4.3 and 5.4 to clarify the refresh rate error calculation and timing generation for
+video optimized vs. non-video optimized refresh rate
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 4 of 26
+
+----------------------------------------------------------------------------------- PDF page 5 of 26
+
+Acknowledgements
+This document would not have been possible without the efforts of the VESA DisplayPort Task Group. In
+particular, the following individuals and their companies contributed significant time and knowledge to this
+version of the CVT Standard.
+
+                                 Table 1-0: Contributors to Version 1.2
+
++-----------------------+------------------------+------------------+
+| Name                  | Company                | Contribution     |
++=======================+========================+==================+
+| Syed Athar Hussain    | AMD                    | Document Editor  |
++-----------------------+------------------------+------------------+
+| David Glen            | AMD                    |                  |
++-----------------------+------------------------+------------------+
+| Quinn Carter          | AMD                    |                  |
++-----------------------+------------------------+------------------+
+| Greg Stewart          | Analogix Semiconductor |                  |
++-----------------------+------------------------+------------------+
+| Colin Whitby-Strevens | Apple                  |                  |
++-----------------------+------------------------+------------------+
+| Jamie Johnston        | Intel                  |                  |
++-----------------------+------------------------+------------------+
+| Mrinalini Attaluri    | Intel                  |                  |
++-----------------------+------------------------+------------------+
+| Jean-Jacques Ostiguy  | Matrox Graphics, Inc.  |                  |
++-----------------------+------------------------+------------------+
+| David Stears          | Nvidia                 |                  |
++-----------------------+------------------------+------------------+
+| Craig Wiley           | Parade Technologies    |                  |
++-----------------------+------------------------+------------------+
+| Mark Stockfisch       | Quantum Data, Inc.     |                  |
++-----------------------+------------------------+------------------+
+| Alan Kobayashi        | STMicroelectronics     | Task Group Chair |
++-----------------------+------------------------+------------------+
+| Prashant Shamarao     | Synaptics              |                  |
++-----------------------+------------------------+------------------+
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 5 of 26
+
+----------------------------------------------------------------------------------- PDF page 6 of 26
+
+Table of Contents
+Revision History ................................................................................. 4
+1. Overview ...................................................................................... 8
+  1.1 Summary .................................................................................... 8
+  1.2 Background ................................................................................. 8
+  1.3 Standard Objectives ........................................................................ 8
+  1.4 Reference Documents ........................................................................ 9
+2. Format & Timing Selection .................................................................... 10
+  2.1 Format Selection .......................................................................... 10
+3. Timing Generation ............................................................................ 11
+  3.1 Aspect Ratio .............................................................................. 11
+  3.2 Pixel Clock Selection ..................................................................... 11
+    3.2.1 Minimum Clock Rate for Transmission ................................................... 11
+  3.3 The Standard Vertical Refresh Rate Set .................................................... 11
+    3.3.1 Determination of Vertical Refresh Rate Error .......................................... 12
+  3.4 Rules for Timing Generation ............................................................... 12
+    3.4.1 Standard CRT-based Timing ............................................................. 12
+    3.4.2 Reduced Blanking Timing Version 1 ..................................................... 13
+    3.4.3 Reduced Blanking Timing Version 2 ..................................................... 14
+  3.5 Locking to External Timing Sources ........................................................ 15
+  3.6 Sync Polarities ........................................................................... 15
+4. VESA Standard Display Formats ................................................................ 17
+  4.1 Overview .................................................................................. 17
+  4.2 VESA Format Naming Convention ............................................................. 17
+  4.3 VESA Standard 4:3 Formats ................................................................. 18
+  4.4 VESA Standard 5:4 Formats ................................................................. 18
+  4.5 VESA Standard 15:9 Formats ................................................................ 18
+  4.6 VESA Standard 16:9 Formats ................................................................ 19
+  4.7 VESA Standard 16:10 Formats ............................................................... 19
+5. Computation of Timing Parameters ............................................................. 20
+  5.1 Explanation of Terms ...................................................................... 20
+  5.2 Computation of Common Parameters .......................................................... 20
+  5.3 Computation of "CRT" Timing Parameters .................................................... 21
+  5.4 Computation of Reduced Blanking Timing Parameters ......................................... 21
+  5.5 Definition of Constants & Variables ....................................................... 22
+6 Appendix A: Contributors to Previous Versions ................................................. 26
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 6 of 26
+
+----------------------------------------------------------------------------------- PDF page 7 of 26
+
+Tables
+Table 3-1: Sync Polarities ...................................................................... 15
+
+Table 3-2: Vertical Sync Duration ............................................................... 16
+
+Table 4-1: Examples of 4:3 Formats .............................................................. 18
+
+Table 4-2: Standard 5:4 Formats ................................................................. 18
+
+Table 4-3: Standard 15:9 Formats ................................................................ 18
+
+Table4-4: Examples of 16:9 Formats .............................................................. 19
+
+Table 4-5: Examples of 16:10 Formats ............................................................ 19
+
+Table 5-1: Expression Terms & Operator .......................................................... 20
+
+Table 5-2: Definition of Constants .............................................................. 22
+
+Table 5-3: Definition of Variables .............................................................. 23
+
+Table 5-4: Delta between Reduced Blank Timing and Reduced Blank Timing V2 ....................... 24
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 7 of 26
+
+----------------------------------------------------------------------------------- PDF page 8 of 26
+
+1. Overview
+1.1 Summary
+This document details an equation-based method of creating timings. Rules for timing generation are also
+specified so as to control the number of possible formats in existence. Additionally, this document also
+specifies a way of creating Reduced Blanking timings for new display devices such as LCDs that don’t
+require as much Horizontal Blanking timing as traditional CRTs.
+
+1.2 Background
+The computer industry has, primarily due to the high degree of flexibility provided by continuous frequency
+CRT displays, traditionally employed a very wide range of display formats and timings even within a given
+individual system. This permits the system to adapt the display “on the fly” to the requirements of various
+applications, and also permits the user to adapt the system to a wide range of display-device formats, sizes,
+and technologies. However, to date, the development of timing standards for these various combinations of
+formats and rates has not been done in any sort of coordinated manner – and so we have a number of various
+standard formats which do not interoperate well, and timings which cannot all be precisely produced by any
+given graphics system.
+
+VESA first attempted to address this problem through the release of the Generalized Timing Formula (GTF)
+Standard in 1996. GTF defined a process whereby a given display device and host system could
+algorithmically determine a timing which would permit both to work together, reducing the need for explicit
+timing specifications to cover all possible cases. The GTF method works well on paper since it relies on
+being able to create a pixel frequency of infinite resolution. This, however, is not practical for real world
+applications where clock generators have a finite resolution. It also does not cater for an increasing market
+segment, such as “video in a window”, which requires the video timing to be precisely locked to an external
+image source.
+
+Also, due to the increasing number of non-CRT, fixed-format display types in the market, there is a need for
+timing standards that specifically address the requirements of these technologies. CRT-compatible timings
+require higher pixel rates than would be required by these other display technologies due to large amount of
+blanking which is required for retrace. This, in most cases, represents wasted bandwidth and results in
+higher-than-needed clock rates.
+
+In addressing these needs, though, it is important to keep in mind the fact that the computer graphics systems,
+which must produce video outputs to these specifications, are not infinitely flexible. In general, they cannot
+produce any arbitrary number of pixels per line, synthesize any given pixel clock exactly, and so forth. In
+addition, the problem of scaling information between different formats and rates says that we should not
+simply generate timings and formats as independent entities. Some thought should be given to the
+interoperability and compatibility within the chosen set, as well as to the ability of the graphics hardware to
+produce the specified timing.
+
+This standard represents an attempt to address these needs in a single, coordinated effort by developing a set
+of rules for generating timing. The goal was to create a method by which display manufacturers and graphic
+hardware vendors can develop new products with enhanced compatibility and interoperability.
+
+1.3 Standard Objectives
+Previously the generation of new timing and formats has been done by hand and lagged the industry’s needs.
+This has caused confusion as new display devices or formats are introduced into the market with several
+different timings. The purpose of CVT is to define a method of creating timings so that new timings can be
+created simply and easily. CVT provides a coordinated approach so that timing source generators and display
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 8 of 26
+
+----------------------------------------------------------------------------------- PDF page 9 of 26
+
+devices know what the requirements for producing new timings will be and can provide forward compatibility
+to formats not yet conceived.
+In addition, this standard also provides a way to generate timing with Reduced Blanking. This enables newer
+display devices, such as LCDs, which don’t require as much blanking as CRTs, to reduce the pixel rate and
+use the transmission bandwidth from the source to the display more efficiently.
+The long-term goal of CVT is to replace existing DMT (Display Monitor Timings) and become the standard
+method for generating new timings. It will also enable increased automation of creating published lists of
+DMT that are generated using the CVT method.
+
+1.4 Reference Documents
+
++---------------------------------------------------------+--------------------+----------------+
+| Document                                                | Version/revision   | Date           |
++=========================================================+====================+================+
+| VESA Enhanced Extended Display Identification Standard  | Release A, Rev. 2  | Sept. 26, 2006 |
+| (E-EDID)                                                |                    |                |
++---------------------------------------------------------+--------------------+----------------+
+| VESA E-EDID Implementation Guide                        | Version 1.0        | June 2, 2001   |
++---------------------------------------------------------+--------------------+----------------+
+| VESA Enhanced Display Data Channel (E-DDC)              | Version 1.2        | Dec. 26, 2007  |
++---------------------------------------------------------+--------------------+----------------+
+| VESA Generalized Timing Formula Standard (GTF)          | Version 1.1        | Sept. 2, 1999  |
++---------------------------------------------------------+--------------------+----------------+
+| VESA and Industry Standards and Guidelines for Computer | Version 1, Rev. 13 | Feb. 8, 2013   |
+| Display Monitor Timings (DMT)                           |                    |                |
++---------------------------------------------------------+--------------------+----------------+
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                            Page 9 of 26
+
+---------------------------------------------------------------------------------- PDF page 10 of 26
+
+2. Format & Timing Selection
+2.1 Format Selection
+It is not the intention of this document to impose a fixed set of standard formats. This document lists a
+compilation of timings, which are considered to be "industry standard" formats that the PC and display
+industry may adopt. In choosing these formats, the following basic guidelines were considered:
+
+    1. Whether or not the format is already an established industry standard. It is not VESA’s intention to
+       completely rewrite the set of formats already in use within the industry, even if in many cases this set
+       is not optimized for interoperability (scaling, etc.). However, alternatives that do offer certain
+       advantages over their older counterparts may also be provided, where appropriate, in the VESA
+       standard set.
+    2. Standard formats should conform to the standard aspect ratios being used by the industry in the design
+       of new display devices. At present, display devices are almost without exception being produced
+       with physical screen dimensions providing a 4:3, 16:9, or 16:10 aspect ratio (or the portrait-format
+       version of these). Image formats should, therefore, be selected to match these. Exceptions will be
+       made only in the case of a long-established industry standard (e.g., the 1280 x 1024 format, which is a
+       5:4 aspect ratio), or in the case of a clear need.
+    3. Standard formats should be produced assuming “square” pixel aspect ratios, i.e., the number of pixels
+       per unit distance, as the image is to be displayed, is the same in both the vertical and horizontal
+       directions. Exceptions again will be made only in the case of existing, established standards (e.g., the
+       720x480 format used in the DVD, which is displayed as either a 4:3 or 16:9 image), but even in these
+       cases “square” alternatives may also be provided.
+    4. The number of pixels per line in any format should be chosen to fall on reasonable boundaries, as the
+       majority of graphics hardware does not permit programmability down to the pixel level. In other
+       words, arbitrary horizontal pixel counts are to be avoided, in favor of values that are multiples of an
+       acceptable base “character” size. In the past, this has been assumed to mean that horizontal active
+       counts should at a minimum be multiples of 8 pixels; for larger formats, it may even be desirable to
+       use larger increments. Further, these counts should be chosen so as to permit good
+       interoperability/scaling between the members of the standard set. For instance, the 640 x 480 and
+       1280 x 960 formats provide very good interoperability, due to the simple 2:1 relationship between
+       their pixel and line counts.
+
+These guidelines should be considered when developing new formats as a way to limit the number of infinite
+possibilities and increase compatibility and interoperability.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 10 of 26
+
+---------------------------------------------------------------------------------- PDF page 11 of 26
+
+3. Timing Generation
+3.1 Aspect Ratio
+As described in Section 2.1, item 0, the number of aspect ratios for new formats shall be limited to 4:3, 16:9
+and 16:10. Sections 4.3 through 4.7 list these aspect ratios and also detail other existing aspect ratios that are
+considered “industry standards” due to their wide spread use. These “industry standard” aspect ratios should
+not be propagated within the industry to new timings. Only the standard set listed above should be used when
+generating new timings.
+
+3.2 Pixel Clock Selection
+Due to the finite precision of modern clock synthesis circuitry, the pixel clocks used will all be members of a
+specified set, in this case integer multiples of CLOCK_STEP variable defined later in MHz. The only
+exception to this is when there is a need to lock to an external source, for example, “video in a window”
+applications. In these instances, the pixel clock rate shall be derived from the external source. See section 3.5
+for more details.
+
+3.2.1 Minimum Clock Rate for Transmission
+For some transmission links, the calculated CVT pixel clock may go below a minimum required value. For
+example certain digital links require a clock rate greater than 25MHz. In these instances the host can double
+the clock frequency and the calculated horizontal parameters to compensate. If received as digital data, the
+display will be able to determine clock doubling has taken place by the change in aspect ratio. For analog
+transmission systems, the increased clock rate will not have any effect since all horizontal timings will still
+occupy exactly the same time as if they would have if no clock doubling were employed.
+
+3.3 The Standard Vertical Refresh Rate Set
+With the release of the GTF standard, there is less reason to produce explicit timing specifications for any and
+all vertical frame, or “refresh”, rates. The real driving force behind standard rates at this time is compatibility
+with other established image sources and displays – such as television – and to permit the precise
+synchronization of multiple systems and/or displays while still operating at an ergonomically-acceptable rate.
+For this reason, the set of standard rates for which timing specifications should be developed will be
+somewhat restricted. It should be understood that requirements outside of these specific rates could still be
+addressed by the timing generation rules outlined in this document.
+
+For the first release of this standard, the following vertical refresh rates were used to define the standard set of
+timings:
+    •   50Hz – This is a long-established standard rate in European television production and other areas
+        using the PAL or SECAM television systems.
+    •   60Hz – This rate is a long-established standard; it is reasonably compatible with the standard
+        television field rate used in North America and Japan, and is expected to be one of the standard
+        field/frame rates used under the U.S. digital television broadcasting standard. It is also compatible
+        with 24 FPS film-sourced material, via the “3:2 pull-down” technique.
+    •   75Hz – This rate maintains good compatibility/interoperability with systems at both the 60 Hz and 50
+        Hz standard video rates, while providing more ergonomically acceptable performance in many
+        display types. A 75Hz operation is also compatible with film-sourced material produced under the
+        European 25 FPS standard.
+    •   85Hz – While not a “video-friendly” rate, 85Hz has become a defacto standard for PC displays
+        wishing to meet the strictest ergonomic requirements for a “flicker-free” image. At this rate, the
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 11 of 26
+
+---------------------------------------------------------------------------------- PDF page 12 of 26
+
+        typical CRT-based computer display, under standard viewing conditions, will appear “flicker-free” to
+        greater than 95% of the population.
+
+3.3.1 Determination of Vertical Refresh Rate Error
+Due to the finite clock precision detailed in Section 3.2, the vertical refresh rate will not exactly equal to the
+target refresh rates specified.
+
+The Refresh Rate is calculated by:
+    RefreshRate = PixelClock / (HorzTotal * VertTotal)
+Maximum Refresh Rate Error is given by:
+    ΔRefreshRate = ΔPixelClock / (MinHorzTotal * MinVertTotal)
+Horizontal and Vertical Totals are the smallest for 640x480 Reduced Blanking, thus with CLOCK_STEP of
+0.25 MHz the error is calculated as followed:
+    ΔRefreshRate = 0.25 MHz / (800 * 494) = 0.63 Hz
+Assuming a 0.5% tolerance on the pixel clock, the maximum deviation in the refresh rate contributed due to
+the CLOCK_STEP of 0.25 MHz will be:
+
+    (1.005 * 0.25 MHz) / (800 * 494) = 0.64 Hz
+Therefore the maximum refresh rate deviation will be +/-0.64Hz, reducing as the format resolution increases.
+The actual variation for 640x480 Reduced Blanking is 0.536Hz.
+
+For CLOCK_STEP of 0.001 MHz as required by reduced blanking v2 rules errors as defined as followed:
+
+    ΔRefreshRate = 0.001 MHz / (720 * 494) = 0.002812 Hz
+
+Again assuming a 0.5% tolerance on the pixel clock, the maximum deviation in the refresh rate contributed
+due to the CLOCK_STEP of 0.001 MHz factor will be 0.002826Hz.
+
+3.4 Rules for Timing Generation
+Presented here are the rules for generating timing. Section 5 details the computational steps involved to use
+these rules to generate timing for a given format.
+
+3.4.1 Standard CRT-based Timing
+    1. Pixel Clock Selection
+       Section 3.2 details the criteria for Pixel Clock selection.
+    2. Vertical Refresh Rate
+       The standard vertical refresh set is listed in Section 3.3. Although other refresh rates are not
+       prohibited, for CVT compliance one must be chosen from the standard set. Due to pixel clock
+       rounding, the actual refresh rate will have a deviation as described in Section 3.3.1. For applications
+       that are locked to an external video source, such as video in a window, the actual refresh rate should
+       be derived from the external source, see Section 3.5 for more details.
+    3. Horizontal Counts
+       All definitions referring to the horizontal timing, including the horizontal active pixels, horizontal
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 12 of 26
+
+---------------------------------------------------------------------------------- PDF page 13 of 26
+
+        total pixels, sync pulse duration and “Front porch” and “Back Porch” times, must be divisible by
+        eight, and preferably by higher powers of two.
+    4. Horizontal Blanking
+       The Horizontal Blanking shall be calculated using GTF. Default parameters of M = 600, C = 40,
+       K = 128 and J = 20 shall be used. To ensure that the calculated value of the Horizontal Front Porch
+       does not go negative, the calculated blanking percentage shall be limited such that it is always greater
+       than or equal to 20%. Horizontal Blanking intervals less than 20% of Horizontal Total shall be forced
+       to a value of 20%. The calculated Horizontal Blanking shall be rounded down to 2 times the nearest
+       cell width. This ensures that the Horizontal Sync can be positioned as described in item 5.
+    5. Horizontal Sync Pulse Duration and Position
+       The Horizontal Sync Pulse duration will in all cases be set as closely as possible to 8% of the Total
+       Horizontal time, rounded down to the nearest cell width. The position shall be set so that the trailing
+       edge of the Horizontal Sync pulse falls in the center of the Horizontal Blanking period. This implies
+       that the Horizontal Back Porch shall be equal to the Horizontal Blanking divided by two.
+        Note: Horizontal Blanking is calculated so that the Horizontal Back Porch will always be an integer
+        number of cell widths.
+    6. Vertical Sync and Vertical Back Porch
+       The combined period of the Vertical Sync and Vertical Back Porch shall be the first multiple of
+       integer horizontal lines that exceeds the minimum requirement of 550 microseconds. The Vertical
+       Sync Pulse is used to convey timing information. As such, the duration varies depending on the
+       aspect ratio - refer to Section 3.6. The Vertical Back Porch shall be the remainder of the above time.
+       However, if the Vertical Back Porch is less than seven lines, then it is increased until it equals seven
+       lines. This ensures that the Vertical Back Porch is seven lines or greater.
+    7. Vertical Front Porch
+       The Vertical Front Porch shall in all cases be fixed to three lines.
+
+3.4.2 Reduced Blanking Timing Version 1
+    1. Pixel Clock Selection
+       Section 3 details the criteria for Pixel Clock selection.
+    2. Vertical Refresh Rate
+       The standard Refresh Rate for Reduced Blanking timing is 60Hz. This Refresh Rate is considered
+       fast enough to eliminate motion artifacts without increasing the signal bandwidth (pixel clock)
+       unnecessarily. In addition, a substantial amount of the non-CRT market has spent considerable effort
+       optimizing display devices for 60Hz. Although the standard Refresh Rate is 60Hz, it does not
+       exclude other refresh rates from existing. For applications that are locked to an external video source,
+       such as video in a window, the actual refresh rate should be derived from the external source, see
+       Section 3.4.3 for more details.
+    3. Horizontal Counts
+       All definitions referring to the Horizontal Timing, including the Horizontal Active pixels, Horizontal
+       Total pixels, Sync Pulse duration and “Front Porch” and “Back Porch” times, must be divisible by
+       eight, and preferably by higher powers of two.
+    4. Horizontal Blanking Time
+       The Horizontal Blanking time is reduced to provide a significant pixel clock reduction over the
+       corresponding “CRT” timing, while still providing sufficient time to meet the expected needs of non-
+       CRT displays. For Reduced Blanking timings, the Horizontal Blanking time will in all cases be fixed
+       to 160 clock cycles.
+    5. Horizontal Sync Pulse Duration and Position
+       The Horizontal Sync Pulse duration will in all cases be 32 pixel clocks in duration, with the position
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 13 of 26
+
+---------------------------------------------------------------------------------- PDF page 14 of 26
+
+        set so that the trailing edge of the Horizontal Sync Pulse is located in the center of the Horizontal
+        Blanking period. This implies that the Horizontal Back Porch is fixed to 80 pixel clocks
+    6. Vertical Blanking Time
+       The Vertical Blanking shall be the first multiple of integer Horizontal Lines that exceeds the
+       minimum requirement of 460 microseconds. Additional adjustment of the Vertical Blanking Time
+       may be required as described in item 7.
+    7. Vertical Sync Pulse Duration and Position
+       Vertical Sync Pulse is used to convey timing information. As such, the duration varies depending on
+       the aspect ratio - refer to Section 3.6. The Vertical Front Porch shall in all cases be fixed to three
+       lines. The Vertical Back Porch shall be the remainder of the Vertical Blanking Time. If the Vertical
+       Back Porch is less than seven lines, then the Vertical Blanking Time is increased until the Vertical
+       Back Porch equals seven lines. This ensures that the Vertical Back Porch is seven lines or greater.
+
+3.4.3 Reduced Blanking Timing Version 2
+The following sections describe new rules mandated by the reduced blanking timing v2. New reduced blank
+DMT timings shall use the reduced blanking timing v2 rules.
+    1. Pixel Clock Selection
+       The new version shall support a resolution of 0.001MHz to produce more accurate refresh rate result
+       required in some application.
+       The target refresh rate is comprised of a nominal refresh rate and optionally a 1000/1001 multiplier
+       factor for video optimized rates (i.e. for 59.94Hz, it has 60Hz nominal refresh rate and a 1000/1001
+       factor).
+        The following lists the steps taken to calculate the pixel clock for a given target refresh rate and
+        active H/V resolution; further details are in Section 5.4.
+
+        a) First the nominal refresh rate is used to calculate the horizontal and vertical blank parameters,
+        b) then calculate horizontal and vertical blank parameter along with required H/V active with the
+           target refresh rate (including 1000/1001 factor if required) is used to calculate the pixel clock.
+        c) The result value is then rounded to nearest 0.001 pixel clock
+
+        Using the nominal value in step (a) guarantees that the only difference in timing between a video
+        optimized timing vs. a non-video optimized timing for a given refresh rate is in pixel clock (i.e. all
+        other vertical and horizontal parameters are same).
+    2. Vertical Refresh Rate
+       The standard refresh rate for Reduced Blanking v2 timing is 60Hz however other progressive refresh
+       may be used depending on the application. Higher precision of the pixel clock step allows video
+       optimized refresh rates (i.e. 60*1000/1001Hz, 30*1000/1001Hz) to be supported with the new
+       version. A factor of 1000/1001 is applied to the nominal refresh rate if the video optimized target
+       refresh rate is required.
+    3. Horizontal Counts
+       As per rules of the Reduced Blanking v2 timings, Horizontal Timings may have a precision of 1
+       pixel. This allows timing for resolutions like 1366x768 to be defined with the new standard. No
+       longer is the Horizontal Timing, including the Horizontal Active pixels, Horizontal Total pixels, Sync
+       Pulse duration and “Front Porch” and “Back Porch” times required to be divisible by eight.
+    4. Horizontal Blanking Time
+       For Reduced Blanking v2 timings, the Horizontal Blanking time will in all cases are fixed to 80 clock
+       cycles instead of 160 clock cycles required by earlier Reduced Blanking Timing.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 14 of 26
+
+---------------------------------------------------------------------------------- PDF page 15 of 26
+
+    5. Horizontal Sync Pulse Duration and Position
+       The Horizontal Sync Pulse duration will in all cases be 32 pixel clocks in duration, with the position
+       set so that the trailing edge of the Horizontal Sync Pulse is located in the center of the Horizontal
+       Blanking period. This implies that for a fixed blank of 80 pixel clocks, the Horizontal Back Porch is
+       fixed to (80/2) 40 pixel clocks and the Horizontal Front Porch is fixed to (80-40-32) = 8 clock cycles.
+    6. Vertical Blanking Time
+       The Vertical Blanking shall be the first multiple of integer Horizontal Lines that exceeds the
+       minimum requirement of 460 microseconds.
+    7. Vertical Sync Pulse Duration and Position
+       Vertical Sync Pulse is fixed at 8 lines indicating timing generated based on Reduced Blanking v2
+       timing rules and aspect ratio information is to be derived based on Vertical and Horizontal Active
+       Timing. This will allow any new timing with non-standard aspect ratio to be supported without any
+       update to the specification. The Vertical Back Porch shall in all cases be fixed to 6 lines. The Vertical
+       Front Porch shall be the remainder of the Vertical Blanking Time.
+
+3.5 Locking to External Timing Sources
+Some specific applications may require a refresh rate that is locked to an external video source, e.g. “video in
+a window”. For these instances it is necessary to derive the pixel clock from the external source by using a
+multiplication of either the external refresh rate, line rate or pixel clock. Consequently, this process cannot
+guarantee a pixel clock that is an exact multiple as required in Section 3.2. Also, the vertical refresh rate may
+deviate from the standard set list in Section 3.3. Although the pixel clock and refresh rate may vary from the
+published standard, all other timing parameters, such as horizontal and vertical starts, ends, totals, etc. should
+be as specified within this document. Doing this simplifies the display's task of image positioning and (for
+the case of digital displays being driven with an analog signal) clock recovery.
+
+Note: Systems using frame rate conversion techniques to lock to external sources should use calculated CVT
+parameters and the calculated CVT clock rate.
+
+3.6 Sync Polarities
+The horizontal and vertical sync polarities combined with the vertical sync width shall be used to convey
+information about the type of timing. This enables the display to determine the correct procedure and
+equations for decoding the timing.
+Sync polarities are used to signal whether the format timing is standard-CRT or Reduced Blanking, whereas
+the vertical sync width is used to specify the aspect ratio. The previously published VESA DMT typically had
+positive/positive or negative/negative, horizontal/vertical sync polarities, with vertical sync widths varying
+from three to six lines. All timings which used a positive/negative or negative/positive horizontal/vertical
+sync combination had vertical sync widths of three lines or less. To enable CVT- generated timings to be
+easily distinguishable from existing timings, the following sync polarities will be used.
+
+                                           Table 3-1: Sync Polarities
+
++-----------------+---------------+----------------------+
+| Horizontal Sync | Vertical Sync | Timing               |
++=================+===============+======================+
+| Negative        | Positive      | CVT Standard CRT     |
++-----------------+---------------+----------------------+
+| Positive        | Negative      | CVT Reduced Blanking |
++-----------------+---------------+----------------------+
+| Positive        | Positive      | Non-CVT Timing       |
++-----------------+---------------+----------------------+
+| Negative        | Negative      |                      |
++-----------------+---------------+----------------------+
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 15 of 26
+
+---------------------------------------------------------------------------------- PDF page 16 of 26
+
+Table3-2: Vertical Sync Duration
+
++---------------------+-----------------------------------------------+
+| Vertical Sync Width | Aspect Ratio                                  |
++=====================+===============================================+
+| 3 or less           | Not used by CVT, reserved for existing DMT    |
+|                     | and GTF                                       |
++---------------------+-----------------------------------------------+
+| 4                   | 4:3                                           |
++---------------------+-----------------------------------------------+
+| 5                   | 16:9                                          |
++---------------------+-----------------------------------------------+
+| 6                   | 16:10                                         |
++---------------------+-----------------------------------------------+
+| 7                   | Special Case:                                 |
+|                     | 5:4 (1280x1024)                               |
+|                     | 15:9 (1280x768)                               |
++---------------------+-----------------------------------------------+
+| 8                   | Reduced Blank Timing v2                       |
+|                     | Aspect Ratio based on Horizontal and Vertical |
+|                     | Active Timing                                 |
++---------------------+-----------------------------------------------+
+| 9                   | Reserved                                      |
++---------------------+-----------------------------------------------+
+| 10                  | Non-standard                                  |
++---------------------+-----------------------------------------------+
+
+Note: Non-standard refers to an aspect ratio not defined within this document as being standard and can be
+used for manufacturer-specific timings.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 16 of 26
+
+---------------------------------------------------------------------------------- PDF page 17 of 26
+
+4. VESA Standard Display Formats
+4.1 Overview
+Using the rules and guidelines established in the previous section, VESA has selected standard display
+formats in several aspect ratios. Use of formats not included under this standard is strongly discouraged, due
+to the likelihood of incompatibility with standard compliant fixed-format displays.
+
+4.2 VESA Format Naming Convention
+In the past, the computer industry has used a de-facto standard system of naming for various spatial formats,
+which traces its roots to the very early days of the personal computer. In the 1980s, IBM produced a series of
+graphics systems and associated display products, which were referred to as “graphics adapters”, such as the
+Monochrome Graphics Adapter (MGA), Color Graphics Adapter (CGA), Enhanced Graphics Adapter (EGA),
+and finally the Video Graphics Array (VGA), Super-Video Graphics Array (SVGA), and Extended Graphics
+Array (XGA) systems.
+These names were certainly useful distinctions in their day, but unfortunately the nomenclature survived long
+after the original hardware became obsolete – in the form of names informally applied to the spatial formats
+used by those systems. Thus, in current usage, VGA most often refers to the 640 x 480 format, XGA to 1024
+x 768, and so forth. This system has become increasingly cumbersome, and the names do not provide much
+information about the specific format they are intended to represent. QVGA, for instance, is most often
+intended to mean “quarter-VGA”, or 320 x 240 pixels, while QXGA has been used to refer to “quad-XGA”,
+or 2048 x 1536 pixels.
+It is our intention at this time to replace this outdated system with a simpler, more informative standard
+convention for referring to industry-standard display formats. Taking a cue from other electronic-imaging
+markets and systems, we are introducing with this standard the convention of naming image formats using the
+number of pixels contained in each. In this document, the standard naming for each format is the pixel count
+rounded to the nearest 10,000 and expressed in mega-pixels, or with the suffix “M”. As there remains the
+possibility of confusion between formats of similar pixel counts, but different aspect ratios, the vertical
+component of the aspect ratio shall be appended to the mega-pixel number, in hexadecimal format. As
+examples of the new naming systems:
+
+       The 4:3 800 x 600 (formerly SVGA) format, at 480,000 pixels, is to be referred to as the “0.48M3”.
+       The 5:4 1280 x 1024 (formerly SXGA) format, at 1,310,720 pixels, is to be referred to as “1.31M4”.
+       The 15:9 1280 x 768 format, at 983,040 pixels, is to be referred to as “0.98M9”.
+       The 16:9 1920 x 1080 format, at 2,073,600 pixels, is to be referred to as “2.07M9”.
+       The 16:10 1920 x 1200 format, at 2,304,000 pixels, is to be referred to as “2.30MA”.
+
+To avoid confusion, a way of identifying Reduced Blanking timing from standard CRT timing is also
+required. This is achieved by adding an additional suffix "-R". For example:
+
+       0.48M3 (800 x 600) Reduced Blanking timing is referred to as “0.48M3-R”.
+       1.31M4 (1280 x 1024) Reduced Blanking timing is referred to as “1.31M4-R”.
+       0.98M9 (1280 x 768) Reduced Blanking timing is referred to as “0.98M9-R”.
+       2.07M9 (1920 x 1080) Reduced Blanking timing is referred to as “2.07M9-R”.
+       2.30MA (1920 x 1200) Reduced Blanking timing is referred to as “2.30MA-R”.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 17 of 26
+
+---------------------------------------------------------------------------------- PDF page 18 of 26
+
+4.3 VESA Standard 4:3 Formats
+CVT allows the generation of any 4:3 format. The following list is an example of VESA standard formats at
+the 4:3 aspect ratio and their names under the new convention.
+
+                                   Table4-1: Examples of 4:3 Formats
+
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| Format           | Old Name        | Pixel count | VESA          | Comments                                |
+| (Pixels x Lines) | (if applicable) | (Exact)     | Standard Name |                                         |
++==================+=================+=============+===============+=========================================+
+| 640 x 480        | VGA             | 307,200     | 0.31M3        | Established standard; “square-pixel” US |
+|                  |                 |             |               | TV                                      |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 800 x 600        | SVGA            | 480,000     | 0.48M3        | Established standard                    |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 1024 x 768       | XGA             | 786,432     | 0.79M3        | Established standard                    |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 1280 x 960       |                 | 1,228,800   | 1.23M3        | 4:3 alternative to 1280 x 1024          |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 1400 x 1050      |                 | 1,470,000   | 1.47M3        | 4:3 1080-line format                    |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 1600 x 1200      | UXGA            | 1,920,000   | 1.92M3        | Established standard; 4x 800 x 600      |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 1920 x 1440      |                 | 2,764,800   | 2.76M3        | Established standard                    |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 2048 x 1536      |                 | 3,145,728   | 3.15M3        | 4x 1024 x 768                           |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 2560 x 1920      |                 | 4,915,200   | 4.92M3        | 4x 1280 x 960                           |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 3200 x 2400      |                 | 7,680,000   | 7.68M3        | 4x 1600 x 1200                          |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+| 3840 x 2880      |                 | 11,059,200  | 11.06M3       | 4x 1920x1440                            |
++------------------+-----------------+-------------+---------------+-----------------------------------------+
+
+4.4 VESA Standard 5:4 Formats
+Only one format with a 5:4 aspect ratio has achieved widespread use; this is the 1.3 Mpixel (formerly SXGA)
+1280x1024 format. There are some 1280x1024 flat panel displays in the marketplace. However, VESA
+discourages further expansion of the 5:4 video timing formats, but will support 1280x1024 because this 5:4
+format is an established industry standard.
+
+                                    Table 1-2: Standard 5:4 Formats
+
++------------------+-----------------+-------------+---------------+----------------------+
+| Format           | Old Name        | Pixel count | VESA          | Comments             |
+| (Pixels x Lines) | (if applicable) | (Exact)     | Standard Name |                      |
++==================+=================+=============+===============+======================+
+| 1280 x 1024      | SXGA            | 1,310,720   | 1.31M4        | Established standard |
++------------------+-----------------+-------------+---------------+----------------------+
+
+4.5 VESA Standard 15:9 Formats
+There has been only one format with a 15:9 aspect ratio to achieve widespread use; this is the 0.98 Mpixel
+1280x768 format. There are some 1280x768 flat panel displays in the marketplace. However, VESA
+discourages further expansion of the 15:9 video timing formats, but will support 1280x768 because this 15:9
+format is an established industry standard.
+
+                                    Table 4-3: Standard 15:9 Formats
+
++------------------+-----------------+-------------+---------------+-------------------+
+| Format           | Old Name        | Pixel count | VESA          | Comments          |
+| (Pixels x Lines) | (if applicable) | (Exact)     | Standard Name |                   |
++==================+=================+=============+===============+===================+
+| 1280 x 768       |                 | 983,040     | 0.98M9        | Industry standard |
++------------------+-----------------+-------------+---------------+-------------------+
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 18 of 26
+
+---------------------------------------------------------------------------------- PDF page 19 of 26
+
+4.6 VESA Standard 16:9 Formats
+CVT allows the generation of any 16:9 format. The following list is an example of VESA standard formats at
+the 16:9 aspect ratio and their names under the new convention.
+
+                                  Table4-4: Examples of 16:9 Formats
+
++------------------+-----------------+-------------+---------------+------------------------------------+
+| Format           | Old Name        | Pixel count | VESA          | Comments                           |
+| (Pixels x Lines) | (if applicable) | (Exact)     | Standard Name |                                    |
++==================+=================+=============+===============+====================================+
+| 848 x 480        |                 | 407,040     | 0.41M9        | 16:9 480-line format; PDP standard |
+|                  |                 |             |               | Note: Approximated 16:9 standard   |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 1064 x 600       |                 | 638,400     | 0.64M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 1280 x 720       |                 | 921,600     | 0.92M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 1360 x 768       |                 | 1,044,480   | 1.04M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 1704 x 960       |                 | 1,635,840   | 1.64M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 1864 x 1050      |                 | 1,957,200   | 1.96M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 1920 x 1080      |                 | 2,073,600   | 2.07M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 2128 x 1200      |                 | 2,553,600   | 2.55M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 2560 x 1440      |                 | 3,686,400   | 3.69M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 2728 x 1536      |                 | 4,190,208   | 4.19M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 3408 x 1920      |                 | 6,543,360   | 6.54M9        |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 4264 x 2400      |                 | 10,233,600  | 10.23M9       |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+| 5120 x 2880      |                 | 14,745,600  | 14.75M9       |                                    |
++------------------+-----------------+-------------+---------------+------------------------------------+
+
+4.7 VESA Standard 16:10 Formats
+CVT allows the generation of any 16:10 format. The following list is an example of VESA standard formats
+at the 16:10 aspect ratio and their names under the new convention.
+
+                                 Table 4-5: Examples of 16:10 Formats
+
++------------------+-----------------+-------------+---------------+----------+
+| Format           | Old Name        | Pixel count | VESA          | Comments |
+| (Pixels x Lines) | (if applicable) | (Exact)     | Standard Name |          |
++==================+=================+=============+===============+==========+
+| 768 x 480        |                 | 368,640     | 0.37MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 960 x 600        |                 | 576,000     | 0.58MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 1152 x 720       |                 | 829,440     | 0.83MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 1224 x 768       |                 | 940,032     | 0.94MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 1536 x 960       |                 | 1,474,560   | 1.47MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 1680 x 1050      |                 | 1,764,000   | 1.76MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 1728 x 1080      |                 | 1,866,240   | 1.87MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 1920 x 1200      |                 | 2,304,000   | 2.30MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 2304 x 1440      |                 | 3,317,760   | 3.32MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 2456 x 1536      |                 | 3,772,416   | 3.77MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 3072 x 1920      |                 | 5,898,240   | 5.90MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 3840 x 2400      |                 | 9,216,000   | 9.22MA        |          |
++------------------+-----------------+-------------+---------------+----------+
+| 4608 x 2880      |                 | 13,271,040  | 13.27MA       |          |
++------------------+-----------------+-------------+---------------+----------+
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 19 of 26
+
+---------------------------------------------------------------------------------- PDF page 20 of 26
+
+5. Computation of Timing Parameters
+This section details how to calculate timing parameters. These calculations are used in the VESA CVT Excel
+spreadsheet. The CVT spreadsheet is available from the public ftp site.
+
+5.1 Explanation of Terms
+The following details the Expressions and Terms used in the following equations:
+
+                                Table 5-1: Expression Terms & Operator
+
++-----------------------------------------------+-------------------------------------------------------+
+| TERM / OPERATOR                               | DESCRIPTION                                           |
++===============================================+=======================================================+
+| +                                             | Addition                                              |
++-----------------------------------------------+-------------------------------------------------------+
+| -                                             | Subtraction                                           |
++-----------------------------------------------+-------------------------------------------------------+
+| *                                             | Multiplication                                        |
++-----------------------------------------------+-------------------------------------------------------+
+| /                                             | Division                                              |
++-----------------------------------------------+-------------------------------------------------------+
+| ROUNDDOWN(value, 0)                           | Returns value rounded down to the nearest integer     |
++-----------------------------------------------+-------------------------------------------------------+
+| IF(logic_test, value_if_true, value_if_false) | If then statement that returns if_true_value when the |
+|                                               | logic_test expression is true                         |
++-----------------------------------------------+-------------------------------------------------------+
+
+Constants and variables are listed in Section 5.5.
+
+5.2 Computation of Common Parameters
+Initially both Standard “CRT” style and Reduced Blanking CVT timings have common computational steps
+that must be done first. This section details those steps.
+    1.   Find the refresh rate required (Hz):
+         V_FIELD_RATE_RQD = IF(INT_RQD?="y", IP_FREQ_RQD * 2, IP_FREQ_RQD)
+    2.   In order to give the correct results, the number of horizontal pixels requested is first processed to
+         ensure that it is divisible by the character size, by rounding it to the nearest character cell boundary:
+         H_PIXELS_RND = ROUNDDOWN(H_PIXELS / CELL_GRAN_RND,0) * CELL_GRAN_RND
+    3.   Determine the width of the left and right borders:
+         LEFT_MARGIN = IF(MARGINS_RQD?="Y", (ROUNDDOWN(((H_PIXELS_RND * MARGIN_PER /
+         100) /CELL_GRAN_RND), 0)) * CELL_GRAN_RND, 0)
+         RIGHT_MARGIN = IF(MARGINS_RQD?="Y", (ROUNDDOWN(((H_PIXELS_RND * MARGIN_PER /
+         100) /CELL_GRAN_RND), 0)) * CELL_GRAN_RND, 0)
+    4.   The total number of active pixels is equal to the rounded horizontal pixels and the margins:
+         TOTAL_ACTIVE_PIXELS = H_PIXELS_RND + LEFT_MARGIN + RIGHT_MARGIN
+    5.   If interlace is requested, the number of vertical lines assumed by the calculation must be halved, as
+         the computation calculates the number of vertical lines per field. In either case, the number of lines is
+         rounded down to the nearest integer.
+         V_LINES_RND = IF(INT_RQD?="y", ROUNDDOWN(V_LINES / 2, 0), ROUNDDOWN(V_LINES, 0))
+    6.   Determine the top and bottom margins:
+         TOP_MARGIN = IF(MARGINS_RQD?="Y", ROUNDDOWN(((MARGIN_PER / 100) * V_LINES_RND),
+         0), 0)
+         BOT_MARGIN = IF(MARGINS_RQD?="Y", ROUNDDOWN(((MARGIN_PER / 100) * V_LINES_RND),
+         0), 0)
+    7.   If interlaced is required, then set variable INTERLACE = 0.5:
+         INTERLACE = IF(INT_RQD?="Y", 0.5, 0)
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 20 of 26
+
+---------------------------------------------------------------------------------- PDF page 21 of 26
+
+Once the above calculations have been done, the next steps change depending upon whether Standard “CRT”
+style or Reduced Blanking style timing is required. For Standard “CRT” style timing, the steps detailed in
+Section 5.3 are performed next. If Reduced Blanking timing is required, then the steps detailed in Section 5.4
+are performed.
+
+Once the relevant set of calculations have been completed, then it is possible to derive all timing parameters.
+
+5.3 Computation of "CRT" Timing Parameters
+First perform the Common Parameter Calculations as described in Section 5.2 and then:
+    8.   Estimate the Horizontal Period (kHz):
+         H_PERIOD_EST = ((1 / V_FIELD_RATE_RQD) - MIN_VSYNC_BP / 1000000) / (V_LINES_RND + (2 *
+                        TOP_MARGIN) + MIN_V_PORCH_RND + INTERLACE) * 1000000
+    9.   Find the number of lines in V sync + back porch:
+         V_SYNC_BP = ROUNDDOWN((MIN_VSYNC_BP / H_PERIOD_EST), 0) + 1
+         IF (V_SYNC_BP < V_SYNC_RND + MIN_V_BPORCH)
+                V_SYNC_BP = V_SYNC_RND + MIN_V_BPORCH
+    10. Find the number of lines in V back porch:
+        V_BACK_PORCH = V_SYNC_BP - V_SYNC_RND
+    11. Find total number of lines in Vertical Field Period:
+        TOTAL_V_LINES = V_LINES_RND + TOP_MARGIN + BOT_MARGIN + V_SYNC_BP + INTERLACE
+                             + MIN_V_PORCH_RND
+    12. Find the ideal blanking duty cycle from the blanking duty cycle equation (%):
+        IDEAL_DUTY_CYCLE = C_PRIME - (M_PRIME * H_PERIOD_EST / 1000)
+    13. Find the number of pixels in the horizontal blanking time to the nearest double character cell (limit
+         horizontal blanking so that it is >= 20% of horizontal total):
+         IF (IDEAL_DUTY_CYCLE < 20%)
+             H_BLANK = ROUNDDOWN((TOTAL_ACTIVE_PIXELS * 20 / (100 - 20) /
+                       (2 * CELL_GRAN_RND)),0) * (2 * CELL_GRAN_RND)
+         ELSE
+             H_BLANK = ROUNDDOWN((TOTAL_ACTIVE_PIXELS * IDEAL_DUTY_CYCLE / (100 -
+                       DEAL_DUTY_CYCLE) / (2 * CELL_GRAN_RND)), 0) * (2 * CELL_GRAN_RND)
+    14. Find the total number of pixels in a line:
+        TOTAL_PIXELS = TOTAL_ACTIVE_PIXELS + H_BLANK
+    15. Find Pixel Clock Frequency (MHz):
+         ACT_PIXEL_FREQ = CLOCK_STEP * ROUNDDOWN((TOTAL_PIXELS / H_PERIOD_EST) /
+                          CLOCK_STEP,0)
+    16. Find actual Horizontal Frequency (kHz):
+        ACT_H_FREQ = 1000 * ACT_PIXEL_FREQ / TOTAL_PIXELS
+    17. Find actual Field Rate (Hz):
+        ACT_FIELD_RATE = 1000 * ACT_H_FREQ / TOTAL_V_LINES
+    18. Find actual Refresh Rate (Hz):
+        ACT_FRAME_RATE = IF(INT_RQD?="Y", ACT_FIELD_RATE / 2, ACT_FIELD_RATE)
+
+5.4 Computation of Reduced Blanking Timing Parameters
+First perform the Common Parameter Calculations as described in Section 5.2 and then the following steps.
+Table 5-4 lists the parameters for reduced blank v2 vs. reduced blank v1 that is to be used in the formula:
+    8.   Estimate the Horizontal Period (kHz):
+       H_PERIOD_EST = ((1000000 / (V_FIELD_RATE_RQD)) - RB_MIN_V_BLANK) / (V_LINES_RND +
+       TOP_MARGIN + BOT_MARGIN)
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 21 of 26
+
+---------------------------------------------------------------------------------- PDF page 22 of 26
+
+   9.   Determine the number of lines in the vertical blanking interval:
+        VBI_LINES = ROUNDDOWN(RB_MIN_V_BLANK / H_PERIOD_EST, 0) + 1
+   10. Check Vertical Blanking is Sufficient:
+       RB_MIN_VBI = RB_V_FPORCH+V_SYNC_RND+MIN_V_BPORCH
+       ACT_VBI_LINES = IF(VBI_LINES < RB_MIN_VBI, RB_MIN_VBI, VBI_LINES)
+   11. Find total number of vertical lines:
+        TOTAL_V_LINES = ACT_VBI_LINES + V_LINES_RND + TOP_MARGIN + BOT_MARGIN
+                        + INTERLACE
+   12. Find total number of pixel clocks per line:
+       TOTAL_PIXELS = RB_H_BLANK + TOTAL_ACTIVE_PIXELS
+   13. Calculate Pixel Clock Frequency to nearest CLOCK_STEP MHz:
+       ACT_PIXEL_FREQ = CLOCK_STEP * ROUNDDOWN((V_FIELD_RATE_RQD * TOTAL_V_LINES *
+                              TOTAL_PIXELS / 1000000* REFRESH_MULTIPLIER) / CLOCK_STEP,0)
+   14. Find actual Horizontal Frequency (kHz):
+       ACT_H_FREQ = 1000 * ACT_PIXEL_FREQ / TOTAL_PIXELS
+   15. Find Actual Field Rate (Hz):
+       ACT_FIELD_RATE = 1000*ACT_H_FREQ / TOTAL_V_LINES
+   16. Find actual Vertical Refresh Rate (Hz):
+       ACT_FRAME_RATE = IF(INT_RQD? = "y", ACT_FIELD_RATE / 2, ACT_FIELD_RATE)
+
+5.5 Definition of Constants & Variables
+
+                                     Table 5-2: Definition of Constants
+
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| Constant        | Description                                            | Value | CRT    | Reduced  |
+|                 |                                                        |       | Timing | Blanking |
++=================+========================================================+=======+========+==========+
+| C_PRIME         | C_PRIME = ((C – J) * K / 256) + J                      | 30    | ✓      |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| CLOCK_STEP      | Pixel clock resolution, see section 3.2.               | 0.25  | ✓      | ✓        |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| H_SYNC_PER      | Percentage of the horizontal total period that defines | 8%    | ✓      |          |
+|                 | horizontal sync width.                                 |       |        |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| M_PRIME         | M_PRIME = K / 256 * M                                  | 300   | ✓      |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| MIN_V_PORCH_RND | Standard “CRT” Timing vertical front porch             | 3     | ✓      |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| MIN_VBPORCH     | Minimum vertical back porch.                           | 6     | ✓      | ✓        |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| MIN_VSYNC_BP    | Minimum time for Vertical Blanking period for          | 550   | ✓      |          |
+|                 | "CRT" Timings. Set to 550us                            |       |        |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| RB_H_BLANK      | Specifies the fixed number of pixel clock cycles in    | 160   |        | ✓        |
+|                 | the Horizontal Blanking period for Reduced             |       |        |          |
+|                 | Blanking timings. Measured as the number of            |       |        |          |
+|                 | pixels from the last active pixel of one line to the   |       |        |          |
+|                 | first active pixel of the next line.                   |       |        |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| RB_H_SYNC       | Horizontal sync period for Reduced Blanking            | 32    |        | ✓        |
+|                 | timings, expressed as the number of pixel clock        |       |        |          |
+|                 | cycles.                                                |       |        |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| RB_MIN_V_BLANK  | Specifies the minimum vertical blanking period for     | 460   |        | ✓        |
+|                 | Reduced Blanking timings. Measured as the              |       |        |          |
+|                 | number of lines from the last line of active video to  |       |        |          |
+|                 | the first line of active video.                        |       |        |          |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+| RB_V_FPORCH     | Reduced Blanking vertical front porch.                 | 3     |        | ✓        |
++-----------------+--------------------------------------------------------+-------+--------+----------+
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 22 of 26
+
+---------------------------------------------------------------------------------- PDF page 23 of 26
+
+Note: The values listed in above table are required for CVT compliance. If other values are used for these
+constants, the resulting parameter calculations will not be CVT-compliant.
+
+                                    Table 5-3: Definition of Variables
+
++---------------------+--------------------------------------------------------------+--------+----------+
+| Variable            | Description                                                  | CRT    | Reduced  |
+|                     |                                                              | Timing | Blanking |
++=====================+==============================================================+========+==========+
+| ACT_FIELD_RATE      | Actual field rate. Equals the frame rate if progressive      | ✓      | ✓        |
+|                     | scan timing is selected.                                     |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| ACT_FRAME_RATE      | Actual frame rate.                                           | ✓      | ✓        |
++---------------------+--------------------------------------------------------------+--------+----------+
+| ACT_H_FREQ          | Actual horizontal frequency.                                 | ✓      | ✓        |
++---------------------+--------------------------------------------------------------+--------+----------+
+| ACT_PIXEL_FREQ      | Actual pixel frequency, rounded down to the nearest          | ✓      | ✓        |
+|                     | 0.1MHz.                                                      |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| ACT_VBI_LINES       | Actual number of Vertical Blanking lines for reduced         |        | ✓        |
+|                     | blanking (VBI_LINES adjusted to ensure it is more than       |        |          |
+|                     | the minimum number required)                                 |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| BOT_MARGIN          | Number of lines in the bottom margin, rounded down to        | ✓      | ✓        |
+|                     | the nearest line. If no margins are required, this value is  |        |          |
+|                     | set to zero.                                                 |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| CELL_GRAN           | Input number of pixel clock cycles in each character cell.   | ✓      | ✓        |
+|                     | Typically set to 8.                                          |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| CELL_GRAN_RND       | Character cell width in pixel clock cycles, rounded down     | ✓      | ✓        |
+|                     | to the nearest integer.                                      |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| H_BLANK             | Number of pixel clocks in the horizontal blanking period     | ✓      | ✓        |
+|                     | (rounded down to the nearest character cell width)           |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| H_PERIOD_EST        | Used as an intermediary variable to estimate the             | ✓      | ✓        |
+|                     | horizontal period so that critical parameters such as the    |        |          |
+|                     | required pixel clock frequency, vertical blanking interval,  |        |          |
+|                     | etc. can be determined.                                      |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| H_PIXELS            | Number of desired visible horizontal pixels per line.        | ✓      | ✓        |
++---------------------+--------------------------------------------------------------+--------+----------+
+| H_PIXELS_RND        | Number of desired visible horizontal pixels rounded          | ✓      | ✓        |
+|                     | down to the nearest character cell.                          |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| IDEAL_DUTY_CYCLE    | Ideal Horizontal Blanking duty cycle.                        | ✓      |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| INTERLACE           | This variable is set to 0.5 when interlaced timing is        | ✓      | ✓        |
+|                     | desired. This enables the vertical lines per field to have   |        |          |
+|                     | the half line required to offset the odd and even field with |        |          |
+|                     | respect to vertical sync.                                    |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| LEFT_MARGIN         | Number of pixels in the left hand margin, rounded down       | ✓      | ✓        |
+|                     | to the nearest character cell. If no margins are required,   |        |          |
+|                     | this value is set to zero.                                   |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| MARGIN_PER          | Margin width, expressed as a percentage of the horizontal    | ✓      | ✓        |
+|                     | number of pixels (H_PIXELS_RND).                             |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| RB_MIN_VBI          | Minimum allowable Vertical Blanking Interval lines for       |        | ✓        |
+|                     | Reduced Blanking.                                            |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| RIGHT_MARGIN        | Number of pixels in the right hand margin, rounded down      | ✓      | ✓        |
+|                     | to the nearest character cell. If no margins are required,   |        |          |
+|                     | this value is set to zero.                                   |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| TOP_MARGIN          | Number of lines in the top margin, rounded down to the       | ✓      | ✓        |
+|                     | nearest line. If no margins are required, this value is set  |        |          |
+|                     | to zero.                                                     |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+| TOTAL_ACTIVE_PIXELS | Total number of active pixels per line. This is determined   | ✓      | ✓        |
+|                     | as the number of horizontal pixels rounded down to the       |        |          |
+|                     | nearest character cell (H_PIXELS_RND) plus the number        |        |          |
+|                     | of pixels in the left hand and right hand margins.           |        |          |
++---------------------+--------------------------------------------------------------+--------+----------+
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 23 of 26
+
+---------------------------------------------------------------------------------- PDF page 24 of 26
+
++------------------+----------------------------------------------------------+--------+----------+
+| Variable         | Description                                              | CRT    | Reduced  |
+|                  |                                                          | Timing | Blanking |
++==================+==========================================================+========+==========+
+| TOTAL_PIXELS     | Total number of pixel clock cycles per horizontal line.  | ✓      | ✓        |
++------------------+----------------------------------------------------------+--------+----------+
+| TOTAL_V_LINES    | Total number of vertical lines per field. For interlaced | ✓      | ✓        |
+|                  | timing this value has a half line added. For progressive |        |          |
+|                  | scan timing, the value is always an integer.             |        |          |
++------------------+----------------------------------------------------------+--------+----------+
+| V_BACK_PORCH     | Number of lines in the vertical back porch period.       | ✓      | ✓        |
++------------------+----------------------------------------------------------+--------+----------+
+| V_FIELD_RATE_EST | Used to estimate the vertical field frequency so that    | ✓      | ✓        |
+|                  | additional calculations can continue which finally       |        |          |
+|                  | determine the actual value.                              |        |          |
++------------------+----------------------------------------------------------+--------+----------+
+| V_FIELD_RATE_RQD | Specifies the desired vertical frame rate. The actual    | ✓      | ✓        |
+|                  | frame rate will be within +/- 0.5Hz of this value.       |        |          |
++------------------+----------------------------------------------------------+--------+----------+
+| V_LINES          | Number of desired visible vertical lines per frame.      | ✓      | ✓        |
++------------------+----------------------------------------------------------+--------+----------+
+| V_LINES_RND      | Number of desired visible vertical lines rounded down to | ✓      | ✓        |
+|                  | the nearest character cell.                              |        |          |
++------------------+----------------------------------------------------------+--------+----------+
+| V_SYNC_BP        | Number of lines in the vertical sync period and the      | ✓      | ✓        |
+|                  | vertical back porch.                                     |        |          |
++------------------+----------------------------------------------------------+--------+----------+
+| V_SYNC_RND       | Vertical sync width, see Table. Need to update           | ✓      | ✓        |
++------------------+----------------------------------------------------------+--------+----------+
+| VBI_LINES        | Number of Vertical Blanking Lines                        |        | ✓        |
++------------------+----------------------------------------------------------+--------+----------+
+
+Table 5-4: Delta between Original Reduced Blank Timing and Reduced Blank Timing V2
+
++--------------------+----------------------------------------------------------+---------------+---------------+
+| Constant           | Description                                              | Reduced       | Reduced       |
+|                    |                                                          | Blanking      | Blanking v2   |
++====================+==========================================================+===============+===============+
+| CLOCK_STEP         | Pixel clock resolution                                   | 0.25          | 0.001         |
++--------------------+----------------------------------------------------------+---------------+---------------+
+| MIN_VBPORCH        | Minimum vertical back porch.                             | Min           | Fixed         |
+|                    |                                                          | 6             | 6             |
++--------------------+----------------------------------------------------------+---------------+---------------+
+| RB_H_BLANK         | Specifies the fixed number of pixel clock cycles in      | Fixed         | Fixed         |
+|                    | the Horizontal Blanking period for Reduced               | 160           | 80            |
+|                    | Blanking timings. Measured as the number of pixels       |               |               |
+|                    | from the last active pixel of one line to the first      |               |               |
+|                    | active pixel of the next line.                           |               |               |
++--------------------+----------------------------------------------------------+---------------+---------------+
+| RB_H_SYNC          | Horizontal sync period for Reduced Blanking              | Fixed         | Fixed         |
+|                    | timings, expressed as the number of pixel clock          | 32            | 32            |
+|                    | cycles.                                                  |               |               |
++--------------------+----------------------------------------------------------+---------------+---------------+
+| RB_MIN_V_BLANK     | Specifies the minimum vertical blanking period for       | Min           | Min           |
+|                    | Reduced Blanking timings. Measured as the number         | 460           | 460           |
+|                    | of lines from the last line of active video to the first |               |               |
+|                    | line of active video.                                    |               |               |
++--------------------+----------------------------------------------------------+---------------+---------------+
+| RB_V_FPORCH        | Reduced Blanking vertical front porch.                   | Fixed         | Min           |
+|                    |                                                          | 3             | 1             |
++--------------------+----------------------------------------------------------+---------------+---------------+
+| V_SYNC_RND         | Vertical sync width                                      | Variable      | Fixed         |
+|                    |                                                          | See Table 3-2 | See Table 3-2 |
++--------------------+----------------------------------------------------------+---------------+---------------+
+| REFRESH_MULTIPLIER | Refresh rate multiplier factor, for reduced blanking     | 1             | 1 or          |
+|                    | v2 timing the factor is set to 1000/1001 if video        |               | 1000/1001     |
+|                    | optimized refresh rate is required, in all other cases   |               |               |
+|                    | the factor is set to 1.                                  |               |               |
++--------------------+----------------------------------------------------------+---------------+---------------+
+
+Note: The values listed above table are required for default reduced blank timing V2 compliance. Other
+values may be used for these constants in custom implementation.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 24 of 26
+
+---------------------------------------------------------------------------------- PDF page 25 of 26
+
+The companion spreadsheet for the CVT Standard can be downloaded from the VESA website.
+
+                        Go to http://www.vesa.org/vesa-standards/free-standards/
+
+             Click on Other VESA Standards and Documents and follow the instructions.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 25 of 26
+
+---------------------------------------------------------------------------------- PDF page 26 of 26
+
+6 Appendix A: Contributors to Previous Versions
+
+                                Table 6-1: Contributors to CVT Version 1.1
+
+                            David Glen               ATI Technologies, Inc.
+
+                            Joe Goodart              Dell Computer Corp.
+
+                            Shiro Makino             Eizo Nanao Corporation
+
+                            Graham Loveridge,        Genesis Microchip
+                            Workgroup Leader
+
+                            Jim Webb                 Genesis Microchip
+
+                            Youichi Igarashi         Hitachi Ltd.
+
+                            Jory Olson               InFocus
+
+                            Hiroshi Yamashita        International Display Tech.
+
+                            Keita Kitahama           NVIDIA Corp.
+
+                            Nozomu Kikuchi           Pioneer Corporation
+
+                            Steve Hasegawa           Sony
+
+                            Joe Miseli               Sun Microsystems
+
+                            Don Chambers             Total Technologies Ltd.
+
+VESA Coordinated Video Timings Standard Version 1.2                                      Version 1.2
+©Copyright 2003-2013 Video Electronics Standards Association                           Page 26 of 26

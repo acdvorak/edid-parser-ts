@@ -25,6 +25,11 @@
     "declarationMap": true,
     "sourceMap": true,
     "types": ["node"],
+    "paths": {
+      "#gen/*": ["./gen/*"],
+      "#src/*": ["./src/*"],
+      "#test/*": ["./test/*"],
+    },
   },
   "exclude": ["node_modules", "dist", "out"],
 }

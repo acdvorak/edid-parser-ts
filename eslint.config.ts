@@ -11,6 +11,8 @@ import type { CustomESLintConfigObjects, TSLintRuleMap } from './eslint-types';
 
 const ext = `{ts,cts,mts,tsx,js,cjs,mjs}`;
 const allFiles = [`**/*.${ext}`];
+const parserSrcFiles = [`src/parser/**/*.${ext}`];
+const parserTestFiles = [`test/parser/**/*.${ext}`];
 const rootFiles = [`*.${ext}`];
 
 export default defineConfig([
@@ -157,6 +159,10 @@ export default defineConfig([
             ['^node:', '^\\u0000'],
             // External packages
             ['^@?[\\w-]'],
+            // Internal import path aliases
+            ['^#gen'],
+            ['^#src'],
+            ['^#test'],
             // Parent imports (../)
             ['^\\.\\.(?!/?$)', '^\\.\\./?$'],
             // Sibling imports (./)
@@ -166,6 +172,13 @@ export default defineConfig([
           ],
         },
       ],
+    },
+  },
+
+  {
+    files: [...parserSrcFiles, ...parserTestFiles],
+    rules: {
+      '@typescript-eslint/no-non-null-assertion': 'off',
     },
   },
 
@@ -220,12 +233,12 @@ export default defineConfig([
         },
         // default export of anything
         {
-          selector: 'ExportDefaultDeclaration',
+          selector: "ExportDefaultDeclaration[exportKind!='type']",
           message: 'types files may only export types',
         },
-        // export * from './foo'
+        // export * from './foo' (but allow type-only export-all)
         {
-          selector: 'ExportAllDeclaration',
+          selector: "ExportAllDeclaration[exportKind!='type']",
           message: 'types files may only export types',
         },
         // export const/let/var/class/function or non-type declarations

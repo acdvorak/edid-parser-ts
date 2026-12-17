@@ -1,0 +1,679 @@
+----------------------------------------------------------------------------------- PDF page 1 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+Enhanced DDC and EDID
+
+          Jack Hosek
+NEC-Mitsubishi Electronics Display
+
+VESA PlugTest April 2003                                                                www.vesa.org
+
+                            Agenda
+
+• History of DDC
+• Overview of E-DDC
+• History of EDID
+• Overview of E-EDID
+• E-EDID Compliance
+• Other DDC/EDID related documents
+      - E-EDID EEPROM
+      - E-EDID Extensions
+      - MCCS
+
+VESA PlugTest April 2003  www.vesa.org                                                             2
+
+VESA PlugTest April 03                                                                             1
+
+----------------------------------------------------------------------------------- PDF page 2 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+              VESA Display Data Channel
+                      History
+
+• DDC Version 1 - August 1994
+• DDC Version 2 - April 1996
+• DDC Version 2.1 - July 1996
+• DDC Version 3 - December 1997
+• DDC/CI - August 1998
+• Enhanced DDC Version 1 - Sept. 1999
+
+VESA PlugTest April 2003  www.vesa.org                                                             3
+
+                          DDC Version 1
+• Defined DDC Physical Connection
+      - SDA, SCL, VCLCK , 5Vand GND signals
+           • SDA & SCL based on I2C, VCLK is Vertical Sync signal
+      - Modified VGA connector definition
+           • ID pins used for SDA and SCL
+• Defined Original DDC Protocols
+      - DDC1 - data continuously clocked by VCLK
+      - DDC2B - data sent via I2C protocols
+      - DDC2Ab - monitor control based on ACCESS.bus
+• Included data structure definition (EDID)
+
+VESA PlugTest April 2003  www.vesa.org                                                             4
+
+VESA PlugTest April 03                                                                             2
+
+----------------------------------------------------------------------------------- PDF page 3 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                        DDC Version 2
+
+• EDID definitions moved to separate
+  standard
+• 5V signal support changed from optional to
+  required
+• Added new protocol DDC2B+
+      - System can support monitor control without full
+        ACCESS.bus support
+      - For monitor protocol is the same as DDC2Ab
+
+VESA PlugTest April 2003  www.vesa.org                                                             5
+
+                        DDC Version 2.1
+
+• Emphasized I2C compliance as necessary
+  part of DDC compliance
+• Corrected errors in document
+• Added commonly asked questions and
+  answers
+
+VESA PlugTest April 2003  www.vesa.org                                                             6
+
+VESA PlugTest April 03                                                                             3
+
+----------------------------------------------------------------------------------- PDF page 4 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                               DDC Version 3
+
+• Added support for DDC on P&D and FPDI
+  interfaces
+      - Used different I2C addresses
+           • VGA at A0h
+           • P&D at A2h
+           • FPDI at A6h
+      - Used different EDID structure
+           • EDID v1 rX used at A0h
+           • EDID v2 r0 used at A2h & A6h
+
+VESA PlugTest April 2003  www.vesa.org                                                             7
+
+                           DDC/CI Version 1
+• Display Data Channel Command Interface
+• DDC monitor control protocols in one standard
+      - DDC2Ab
+           • Based on ACCESS.bus
+                 - I2C master/slave support on both display & system
+                 - All ACCESS.bus devices possible
+      - DDC2B+
+           • Same as DDC2Ab except that:
+                 - Monitor is only device supported
+      - DDC2Bi
+           • Display is I2C slave device
+           • System is I2C master device
+           • Still uses ACCESS.bus command structure
+• Co-exists with DDC standard
+
+VESA PlugTest April 2003  www.vesa.org                                                             8
+
+VESA PlugTest April 03                                                                             4
+
+----------------------------------------------------------------------------------- PDF page 5 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                  Enhanced DDC Version 1
+
+• Support for Enhanced EDID data access
+      - All data accessed at A0 address
+      - Extensions accessed using segment pointer
+           • addressing limit raised from 256 Bytes to 32kBytes
+           • segment pointer addressing fully compatible with existing
+             addressing
+
+VESA PlugTest April 2003  www.vesa.org                                                             9
+
+                  E-DDC Version 1 (cont.)
+
+• Removed support for A2 and A6
+  addressing
+      - If necessary, EDID 2.0 data can be supported as an
+        extension
+• DDC1 support eliminated
+• ACCESS.bus support removed
+
+VESA PlugTest April 2003  www.vesa.org                                                            10
+
+VESA PlugTest April 03                                                                             5
+
+----------------------------------------------------------------------------------- PDF page 6 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                        Current DDC standards
+
+• E-DDC
+      - Used to read EDID & E-EDID data structures
+      - DDC2B protocol is supported at A0h device address
+• DDC/CI
+      - Used for monitor control
+      - DDC2Bi protocol supported
+
+VESA PlugTest April 2003  www.vesa.org                                                            11
+
+                           EDID Overview
+
+• 128-byte data structure used to supply
+  monitor ID and configuration information
+      - Basis of Monitor PnP in Windows
+• Evolved from original DDC standard
+  through current E-EDID
+• Extension support added with E-EDID
+      - Up to 32KBytes of data can be supported
+
+VESA PlugTest April 2003  www.vesa.org                                                            12
+
+VESA PlugTest April 03                                                                             6
+
+----------------------------------------------------------------------------------- PDF page 7 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                             EDID History
+• EDID ver 1 rev 0 structure
+      - defined in DDC standard (1994)
+• EDID ver 1 rev 1 structure
+      - defined in EDID Standard Version 2 (1996)
+• EDID ver 1 rev 2 structure
+      - defined in EDID Standard Version 3 (1997)
+• EDID ver 2 structure
+      - defined in EDID Standard Version 3 (1997)
+      - discouraged for future designs in E-EDID Standard Release A (1999)
+• EDID ver 1 rev 3 structure
+      - defined in E-EDID Standard Release A (1999)
+
+VESA PlugTest April 2003  www.vesa.org                                                            13
+
+              Version vs. Revision Change
+
+• Version change
+      - Major feature functionality change
+      - No assurance of backward compatibility
+• Revision change
+      - Minor functionality changes
+      - Maintain compatibility with previous revisions
+           • In general new revisions do not remove existing fields
+
+VESA PlugTest April 2003  www.vesa.org                                                            14
+
+VESA PlugTest April 03                                                                             7
+
+----------------------------------------------------------------------------------- PDF page 8 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                Enhanced EDID Release A
+
+• EDID extensions defined
+      - Allowed under original EDID but not clearly defined
+        until now
+      - Extension addressing according to E-DDC
+      - Extension definitions appear as separate documents
+
+VESA PlugTest April 2003  www.vesa.org                                                            15
+
+                  E-EDID Release A (cont.)
+
+• EDID 2.0 support redefined
+      - data can be provided as an extension
+• Previous optional fields now required
+      - Preferred timing
+      - Range limits
+      - Monitor Name
+
+VESA PlugTest April 2003  www.vesa.org                                                            16
+
+VESA PlugTest April 03                                                                             8
+
+----------------------------------------------------------------------------------- PDF page 9 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                 E-EDID Release A (cont.)
+
+• Timing information priority defined
+• Dual GTF support added
+• Standard timings aspect ratio change
+      - 1:1 discarded - 16:10 added in its place
+
+VESA PlugTest April 2003  www.vesa.org                                                            17
+
+E-DDC & E-EDID Documents
+
+DDC Version 3  --> Enhanced DDC Version 1
+EDID Version 3 --> Enhanced EDID Release A
+
+E-EDID Extensions:
+  • DI-Ext standard
+  • LS-Ext proposal
+  • DTB-Ext proposal
+
+VESA PlugTest April 2003  www.vesa.org                                                            18
+
+VESA PlugTest April 03                                                                             9
+
+---------------------------------------------------------------------------------- PDF page 10 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                    Is My EDID Compliant?
+
+• E-EDID standard provides complete
+  definitions for all fields
+• Still, there is confusion whether data is
+  compliant
+• Confusion over interpretation of different
+  revisions exists
+
+VESA PlugTest April 2003  www.vesa.org                                                            19
+
+             EDID Compliance Document
+
+• Goals
+      - Provide a mechanism to measure compliance to the
+        E-EDID standard
+      - Where appropriate define possible methodology used
+        to test for compliance
+      - Where possible, provide a guideline for creating
+        quality EDID data
+
+VESA PlugTest April 2003  www.vesa.org                                                            20
+
+VESA PlugTest April 03                                                                            10
+
+---------------------------------------------------------------------------------- PDF page 11 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                                Targets
+
+• Help display manufacturers create quality
+  EDID
+• Help graphics controllers and drivers to
+  have uniform EDID interpretation
+• Help isolate problem areas when they exist
+• Potential EDID certification by VESA
+
+VESA PlugTest April 2003  www.vesa.org                                                            21
+
+                        Areas of Concentration
+• Promote movement to and support of
+  current E-EDID standard
+      - New displays should use EDID ver 1 rev 3 data
+      - Graphics drivers should add support for this but not
+        remove support for previous versions
+• Primary focus on EDID ver 1 rev 3 data
+      - Recognize that ver 1 rev 1 and ver 1 rev 2 are still
+        common
+      - No focus on EDID ver 2 structure
+
+VESA PlugTest April 2003  www.vesa.org                                                            22
+
+VESA PlugTest April 03                                                                            11
+
+---------------------------------------------------------------------------------- PDF page 12 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+Review of EDID Fields and
+   Compliance Criteria
+
+VESA PlugTest April 2003                                                                www.vesa.org
+
+                                 Header
+                        8 bytes - offset 00h-07h
+
+• Header originally defined to allow easy
+  framing of EDID data
+• Exact match of defined header data
+      - Header data must match the pattern defined in the E-
+        EDID standard (00h, FFh, FFh, FFh, FFh, FFh, FFh,
+        00h)
+
+VESA PlugTest April 2003  www.vesa.org                                                            24
+
+VESA PlugTest April 03                                                                            12
+
+---------------------------------------------------------------------------------- PDF page 13 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                      Vendor/Product ID
+                   10 bytes - offset 08h-11h
+• Manufacturer ID is 2-byte field containing a 3
+  character compressed ASCII code
+• Manufacturer ID is valid
+      - IDs are assigned by Microsoft
+      - Information about obtaining IDs in E-EDID standard
+
+• Product ID is valid
+      - The 2-byte Product ID is assigned by the manufacturer
+
+VESA PlugTest April 2003  www.vesa.org                                                            25
+
+                      Vendor/Product ID
+                   10 bytes - offset 08h-11h
+• Serial Number is a 4-byte field
+• Serial Number
+      - Serial number must be non-zero if an ASCII serial
+        number descriptor is provided
+                 - Criteria applies to EDID structure version 1 revision 1 and
+                   version 1 revision 2 only
+
+VESA PlugTest April 2003  www.vesa.org                                                            26
+
+VESA PlugTest April 03                                                                            13
+
+---------------------------------------------------------------------------------- PDF page 14 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                          Vendor/Product ID
+                             (continued)
+• Week of manufacture in valid range
+      - Value in the range of 1 to 54
+      - A value of 0 or any value greater than 54 is invalid
+
+• Year of Manufacture in valid range
+      - The value must be greater than 3 and less than or equal
+        to the current year minus 1990
+                 - A value of 3 or less would indicate that the display was
+                   manufactured before the EDID standard was defined
+                 - A value greater than (current year - 1990) would indicate that
+                   the display has not yet been manufactured.
+
+VESA PlugTest April 2003  www.vesa.org                                                            27
+
+                  EDID Structure Ver / Rev
+                   2 bytes - offset 12h-13h
+• EDID version number value is 1
+• Current EDID revision number is 3
+• Revision number in valid range
+      - The value must be greater than zero and less than or
+        equal to the latest revision defined in the E-EDID
+        standard
+      - EDID structure version 1 revision 0 is not considered
+        compliant.
+
+VESA PlugTest April 2003  www.vesa.org                                                            28
+
+VESA PlugTest April 03                                                                            14
+
+---------------------------------------------------------------------------------- PDF page 15 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                   Basic Display Parameters
+                   5 bytes - offset 14h-18h
+• Video Input definition describes the type of
+  video that the display can accept
+• Digital displays must follow video input
+  definition
+      - video input definition bit 7 set to one
+      - Bits 6-1 must be set to 0
+
+VESA PlugTest April 2003  www.vesa.org                                                            29
+
+                   Basic Display Parameters
+                   5 bytes - offset 14h-18h
+• Size specified in cm (0 to 255)
+• Max H and V Image Size in valid range
+      - Must be non zero for all displays types other than
+        projectors
+      - Projectors shall use the 0 for both H and V maximum
+        image size to indicate this value is variable.
+
+VESA PlugTest April 2003  www.vesa.org                                                            30
+
+VESA PlugTest April 03                                                                            15
+
+---------------------------------------------------------------------------------- PDF page 16 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                   Basic Display Parameters
+                         (continued)
+• Feature support byte indicates display type as well as support
+  for DPMS, sRGB, GTF and preferred timing
+• DPMS
+      - If any of bits 7-5 of the feature support byte are set, then the
+        display must comply with the VESA Display Power Management
+        Signaling Standard.
+
+• Preferred Timing mode support
+      - In EDID Structure version 1 revision 3
+           • bit 1 of the feature support byte must be set to one.
+      - In all versions
+           • If the preferred timing mode bit is set the display must provide a
+              valid timing in the 1st detailed timing position
+
+VESA PlugTest April 2003  www.vesa.org                                                            31
+
+                   Basic Display Parameters
+                         (continued)
+• Default GTF support
+      - If bit 0 of the feature support byte is set to one then the
+        display must follow the GTF standard in its frequency
+        range.
+
+• sRGB
+      - If bit 2 of the feature support byte is set to 1 then the
+        display must use chromaticity values which correspond
+        to the sRGB definition.
+                              R        G         B       W
+                        x   .6400   .3000     .1500    .3127
+                        y   .3300   .6000     .0600    .3290
+
+VESA PlugTest April 2003  www.vesa.org                                                            32
+
+VESA PlugTest April 03                                                                            16
+
+---------------------------------------------------------------------------------- PDF page 17 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                      Established Timings
+                    3 bytes - offset 23h-25h
+
+• Established timings uses 1-bit indicators to
+  show a monitor’s support of specific industry
+  timings
+• Established Timings Verification
+      - Any mode that is indicated as supported in this field
+        must be a factory supported mode of the display.
+
+VESA PlugTest April 2003  www.vesa.org                                                            33
+
+          Standard Timing Identification
+          16 bytes - offset 26h-35h
+• Standard timings are encoded in a 2-byte
+  format allowing 8 to be listed in the base
+  EDID
+• EDID Standard Timings Verification
+      - Any mode that is indicated as supported in this field
+        must be a factory supported mode of the display
+      - 2-byte standard timing identifiers that do not
+        correspond a VESA DMT correspond to timings
+        generated using GTF.
+
+VESA PlugTest April 2003  www.vesa.org                                                            34
+
+VESA PlugTest April 03                                                                            17
+
+---------------------------------------------------------------------------------- PDF page 18 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+          Standard Timing Identification
+          16 bytes - offset 26h-35h
+• Unused areas of the standard timing section
+  must be filled with 01h, 01h
+      - Byte pairs containing 00h, 00h or 20h, 20h are not
+        compliant.
+
+VESA PlugTest April 2003  www.vesa.org                                                            35
+
+                   Detailed Timing Section
+                  72 bytes - offset 36h-7Dh
+• The Detailed timing section allows 4 blocks
+  each containing 18-bytes of data.
+• Originally each 18-byte block contained a
+  single timing
+• Other data types were introduced in EDID
+  ver1 rev1
+• E-EDID requires certain data types to be
+  provided
+
+VESA PlugTest April 2003  www.vesa.org                                                            36
+
+VESA PlugTest April 03                                                                            18
+
+---------------------------------------------------------------------------------- PDF page 19 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                   Detailed Timing Section
+                  72 bytes - offset 36h-7Dh
+• All blocks shall be filled with valid data
+      - Each of the four data blocks (offsets 36h-47h, 48h-59h,
+        5Ah-6Bh and 6Ch-7Dh) must contain data which
+        follow definitions from the E-EDID standard
+      - Unused blocks must not be filled using 00h, 01h, 20h
+        or any other fill data in each byte
+      - Non timing descriptor blocks begin with a 5 byte tag
+        identifier in the format 00h, 00h, 00h, <Tag #>, 00h.
+        Compliant display must only use tag numbers defined
+        in the E-EDID standard.
+
+VESA PlugTest April 2003  www.vesa.org                                                            37
+
+                    Detailed Timing Section
+                          (continued)
+
+• Timing data must represent a supported
+  mode of the display
+• Ordering of blocks
+      - Descriptor blocks shall be ordered such that all detailed
+        timing blocks precede other types of descriptor blocks.
+
+VESA PlugTest April 2003  www.vesa.org                                                            38
+
+VESA PlugTest April 03                                                                            19
+
+---------------------------------------------------------------------------------- PDF page 20 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                    Detailed Timing Section
+                          (continued)
+• Preferred timing in first block
+      - The first descriptor block must be used to indicate the
+        display's preferred timing mode. (EDID v 1 r 3 only)
+      - When the preferred timing bit is set the first block must
+        not contain data types other than a detailed timing.
+
+• Range Limits Descriptor provided
+      - One of the four descriptors must be a range limits
+        descriptor (type FDh) . This is a requirement of EDID
+        structure version 1 revision 3 as well as a requirement
+        for GTF compliance
+
+VESA PlugTest April 2003  www.vesa.org                                                            39
+
+                    Detailed Timing Section
+                          (continued)
+• A Monitor Name Descriptor provided
+      - One of the four descriptors must be a monitor name
+        ASCII string descriptor (type FCh). This is a
+        requirement of EDID structure version1 revision 3.
+• ASCII string descriptors termination
+      - Applies to descriptors types FFh, FEh & FCh
+      - For strings < 13 chars long
+           • line feed character (0Ah) must follow the final string char
+           • space character (20h) must fill all remaining bytes of the
+             descriptor
+           • Use of 00h or 01h to fill remaining bytes is not compliant.
+
+VESA PlugTest April 2003  www.vesa.org                                                            40
+
+VESA PlugTest April 03                                                                            20
+
+---------------------------------------------------------------------------------- PDF page 21 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+                    Detailed Timing Section
+                          (continued)
+
+• Manufacturer specific data types
+      - Manufacturer specific descriptor definitions are
+        identified by tag numbers 01h-0Fh
+      - VESA does not provide compliance criteria for these
+        descriptor types
+
+VESA PlugTest April 2003  www.vesa.org                                                            41
+
+            Extension Flag and Checksum
+              2 bytes - offset 7Eh-7Fh
+
+• Extension flag
+      - The value of the extension flag should be equal to the
+        number of extensions provided with the base EDID.
+           • This number does not include the base EDID
+           • It does include the block map if that is used
+
+• Checksum byte
+      - This byte should be programmed such that a one-byte
+        checksum of the entire 128-byte EDID equals 00h.
+
+VESA PlugTest April 2003  www.vesa.org                                                            42
+
+VESA PlugTest April 03                                                                            21
+
+---------------------------------------------------------------------------------- PDF page 22 of 22
+
+EDID Compliance                                                                           Jack Hosek
+                                                                                      NEC-Mitsubishi
+
+Q&A
+
+VESA PlugTest April 2003                                                                www.vesa.org
+
+VESA PlugTest April 03                                                                            22

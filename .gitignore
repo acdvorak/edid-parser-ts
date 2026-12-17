@@ -9,3 +9,8 @@ out/
 sysinfo*.json
 
 /dumps
+
+src/import-public-api-test.ts
+
+docs/archive/
+*.pdf

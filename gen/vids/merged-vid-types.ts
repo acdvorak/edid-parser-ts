@@ -1,5 +1,5 @@
 /** Vendor IDs from the "merged" dataset. */
-export type MergedVendorId =
+export type EdidVendorId =
   | "AAA"
   | "AAE"
   | "AAM"
@@ -2735,7 +2735,7 @@ export type MergedVendorId =
 ;
 
 /** Vendor names from the "merged" dataset. */
-export type MergedVendorName =
+export type EdidVendorName =
   | "2-Tel BV"
   | "21st Century Entertainment"
   | "3Com Corp."
@@ -2770,7 +2770,6 @@ export type MergedVendorName =
   | "Acer Technologies"
   | "Achieva Shimian"
   | "Acksys"
-  | "Acnhor Datacomm"
   | "Acon"
   | "Acrolink Inc."
   | "Acroloop Motion Control Systems Inc."
@@ -2896,6 +2895,7 @@ export type MergedVendorName =
   | "Analogix Semiconductor, Inc."
   | "Anatek Electronics Inc."
   | "Anchor Bay Technologies, Inc."
+  | "Anchor Datacomm"
   | "Ancor Communications"
   | "Ancor Communications Inc."
   | "Ancot"
@@ -3047,7 +3047,6 @@ export type MergedVendorName =
   | "Barco Graphics N.V"
   | "Barco, N.V"
   | "Barnfind Technologies"
-  | "Baug & Olufsen"
   | "BBK"
   | "Beaver Computer Corporaton"
   | "Beck GmbH & Co. Elektronik Bauelemente KG"
