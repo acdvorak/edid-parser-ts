@@ -1,0 +1,414 @@
+{
+  "fixtureId": "ysi-2800",
+  "historical": {
+    "bytesSha256": "da0b3729b14406d78c85803792526979ae9369ae4c7116af915927d95ac18e15",
+    "reportSha256": "c787ea49a8a36b453a45412cf2566626ff05a0f43056c5e385c96e98340da7bf",
+    "values": {
+      "base": {
+        "vendorId": "YSI",
+        "productCode": 10240,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2022, "week": 8 },
+        "imageSizeMm": { "width": 620, "height": 350 },
+        "chromaticity": {
+          "red": [665, 340],
+          "green": [311, 609],
+          "blue": [145, 51],
+          "white": [304, 328]
+        },
+        "textDescriptors": [{ "type": "name", "text": "YZ2816" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594540
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 59.933878,
+            "pixelClockKHz": 138500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 234000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 7
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 236,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 31, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 89, "native": false },
+                { "vic": 90, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 30,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "da0b3729b14406d78c85803792526979ae9369ae4c7116af915927d95ac18e15",
+    "reportSha256": "db2eeb55aef6538e86604e8fe91a8b710573de971929c0a3e4138dbadc3f6ce8",
+    "values": {
+      "base": {
+        "vendorId": "YSI",
+        "productCode": 10240,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2022, "week": 8 },
+        "imageSizeMm": { "width": 620, "height": 350 },
+        "chromaticity": {
+          "red": [665, 340],
+          "green": [311, 609],
+          "blue": [145, 51],
+          "white": [304, 328]
+        },
+        "textDescriptors": [{ "type": "name", "text": "YZ2816" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594540
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 59.933878,
+            "pixelClockKHz": 138500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 234000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 7
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 236,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 31, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 89, "native": false },
+                { "vic": 90, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 30,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

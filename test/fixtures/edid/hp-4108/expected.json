@@ -1,0 +1,82 @@
+{
+  "fixtureId": "hp-4108",
+  "historical": {
+    "bytesSha256": "f937127573fd4e256a3bd1243f100a58bb8740082deeda5c29bbbeb22b6f981c",
+    "reportSha256": "a22803b5ed715392edc135ac5499f4669363cc21453b5bb1b2f3f804f9381108",
+    "values": {
+      "base": {
+        "vendorId": "HWP",
+        "productCode": 16648,
+        "version": 1,
+        "revision": 0,
+        "date": { "kind": "manufacture", "year": 2010, "week": 26 },
+        "imageSizeMm": { "width": 470, "height": 270 },
+        "chromaticity": {
+          "red": [652, 357],
+          "green": [341, 620],
+          "blue": [152, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "Rhine" },
+          { "type": "name", "text": "HP Omni/Pro" },
+          { "type": "text", "text": "LTM215HT03" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.017652,
+            "pixelClockKHz": 136000
+          }
+        ],
+        "standardTimings": []
+      },
+      "extensions": []
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "65fa4bdbe6fd61e326535d52b5586b520d0fddee93df8cfd57773adce12f1c89",
+    "reportSha256": "099ee428737117f272d19dfbe380321253d063d3b63bb03c1df87eb70a7fe7a4",
+    "values": {
+      "base": {
+        "vendorId": "HWP",
+        "productCode": 16648,
+        "version": 1,
+        "revision": 0,
+        "date": { "kind": "manufacture", "year": 2010, "week": 26 },
+        "imageSizeMm": { "width": 470, "height": 270 },
+        "chromaticity": {
+          "red": [652, 357],
+          "green": [341, 620],
+          "blue": [152, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "Rhine" },
+          { "type": "name", "text": "HP Omni/Pro" },
+          { "type": "text", "text": "LTM215HT03" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.017652,
+            "pixelClockKHz": 136000
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 250
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

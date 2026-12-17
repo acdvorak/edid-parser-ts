@@ -1,0 +1,394 @@
+{
+  "fixtureId": "acr-06d5",
+  "historical": {
+    "bytesSha256": "3d0f699f6af93a83eabbf7835156bbf1838fdc9ac1b2ed222bb83cbb36ffc785",
+    "reportSha256": "a51dc42e396ae00a61fa370027b95bb3490f642db8a5df623cab4c1886a10340",
+    "values": {
+      "base": {
+        "vendorId": "ACR",
+        "productCode": 1749,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2010, "week": 34 },
+        "imageSizeMm": { "width": 1200, "height": 340 },
+        "chromaticity": {
+          "red": [698, 316],
+          "green": [273, 686],
+          "blue": [147, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "EI491CR" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 59.998668,
+            "pixelClockKHz": 270270
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 186,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 63, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "colorimetry",
+              "standards": ["xvYCC709", "BT2020YCC", "BT2020RGB"]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 102,
+              "maxFrameAverageLuminanceCode": 90,
+              "minLuminanceCode": 30
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block, OUI 04-03-02"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 143.809572,
+              "pixelClockKHz": 630070
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 143.998945,
+              "pixelClockKHz": 327540
+            },
+            {
+              "width": 3840,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 119.973776,
+              "pixelClockKHz": 549000
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "8898f2e4de52688c0c8d3ad533a593968cc533729a90c09214d40ed6c71c3e9d",
+    "reportSha256": "53cbcdbea2454ced80335b0b02eee0b9af107798f8ee9a8c849ee311f6a3b0a5",
+    "values": {
+      "base": {
+        "vendorId": "ACR",
+        "productCode": 1749,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2010, "week": 34 },
+        "imageSizeMm": { "width": 1200, "height": 340 },
+        "chromaticity": {
+          "red": [698, 316],
+          "green": [273, 686],
+          "blue": [147, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "EI491CR" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 59.998668,
+            "pixelClockKHz": 270270
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 31
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 186,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 63, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "colorimetry",
+              "standards": ["xvYCC709", "BT2020YCC", "BT2020RGB"]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 102,
+              "maxFrameAverageLuminanceCode": 90,
+              "minLuminanceCode": 30
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block, OUI 04-03-02"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 143.809572,
+              "pixelClockKHz": 630070
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 143.998945,
+              "pixelClockKHz": 327540
+            },
+            {
+              "width": 3840,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 119.973776,
+              "pixelClockKHz": 549000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

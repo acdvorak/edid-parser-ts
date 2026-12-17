@@ -1,0 +1,185 @@
+{
+  "fixtureId": "boe-0bc9",
+  "historical": {
+    "bytesSha256": "291f546741ca04093321741e275bdaa80ca693302fbb290b8c683e6f6f6dc17c",
+    "reportSha256": "d04bb4b779d6d1d7df3bc94da3735ccd17aefcb1c927ef8c970a0a0f02004aed",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3017,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 48 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 323],
+          "green": [271, 709],
+          "blue": [148, 59],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE160QDM-NZ6" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.001671,
+            "pixelClockKHz": 287240
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 10
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 247,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 165,
+                  "pixelClockKHz": 789888,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.7, "height": 215.4 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "12c18d7dc5e439a3008fb845aed02181e06408fcfb2e59ac1099c9fa419c44df",
+    "reportSha256": "df6108879e1684505de28a3beb7d6260c495c6a9c0817e9350c3b57e00c2c7e3",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3017,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 48 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 323],
+          "green": [271, 709],
+          "blue": [148, 59],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE160QDM-NZ6" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.001671,
+            "pixelClockKHz": 287240
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 10
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 247,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 165,
+                  "pixelClockKHz": 789888,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.7, "height": 215.4 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 8
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

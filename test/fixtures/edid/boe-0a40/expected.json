@@ -1,0 +1,200 @@
+{
+  "fixtureId": "boe-0a40",
+  "historical": {
+    "bytesSha256": "49e597fe2ebad6b4bc90937264a6f79cf9ea8f653587d78a967c1c3155cc8063",
+    "reportSha256": "4d14a6ae461d2e4b8294f8243a826c745cc640fabad4a01058922d0117e21488",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2624,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 16 },
+        "imageSizeMm": { "width": 340, "height": 210 },
+        "chromaticity": {
+          "red": [657, 343],
+          "green": [307, 636],
+          "blue": [155, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE160QDM-NY1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.001613,
+            "pixelClockKHz": 282670
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 59
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 254,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 106,
+              "maxFrameAverageLuminanceCode": 106,
+              "minLuminanceCode": 36
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 62,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 165.003906,
+                  "pixelClockKHz": 777340,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "49e597fe2ebad6b4bc90937264a6f79cf9ea8f653587d78a967c1c3155cc8063",
+    "reportSha256": "8bf018c87840df441b959027bb881c074cdd4a8f813d92f23bfab3fba6a175ac",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2624,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 16 },
+        "imageSizeMm": { "width": 340, "height": 210 },
+        "chromaticity": {
+          "red": [657, 343],
+          "green": [307, 636],
+          "blue": [155, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE160QDM-NY1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.001613,
+            "pixelClockKHz": 282670
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 59
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 254,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 106,
+              "maxFrameAverageLuminanceCode": 106,
+              "minLuminanceCode": 36
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 62,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 165.003906,
+                  "pixelClockKHz": 777340,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

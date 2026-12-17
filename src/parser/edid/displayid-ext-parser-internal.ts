@@ -155,7 +155,20 @@ export function parseDisplayIdDataBlocks(
       } else if (displayId.isColorCharacteristicsBlock(tag)) {
         parsedDataBlock = displayId.parseColorCharacteristicsBlock(bytes);
       } else if (displayId.isCta861DisplayIdBlock(tag)) {
-        parsedDataBlock = displayId.parseCta861DisplayIdBlock(bytes);
+        parsedDataBlock = displayId.parseCta861DisplayIdBlock(
+          bytes,
+          0,
+          ({ byteOffset, ...detail }) => {
+            warn(
+              warnings,
+              'parse_error',
+              'Embedded CTA data block length exceeds the DisplayID container.',
+              reader.blockIndex,
+              dataBlockOffset + byteOffset,
+              detail,
+            );
+          },
+        );
         for (const child of parsedDataBlock.ctaBlocks) {
           if (
             child.tag.value ===

@@ -1,0 +1,387 @@
+{
+  "fixtureId": "yds-0000",
+  "historical": {
+    "bytesSha256": "27d80c4578e4310b001a2b550f1b7b61050afa8a73de4afcb9c53edfdd2966ad",
+    "reportSha256": "2493ed112a759cd71b5a1ed7978855f2b22410abae1a3aaba280cd0a8ffd3adf",
+    "values": {
+      "base": {
+        "vendorId": "YDS",
+        "productCode": 0,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 29 },
+        "imageSizeMm": { "width": 800, "height": 320 },
+        "chromaticity": {
+          "red": [705, 317],
+          "green": [264, 686],
+          "blue": [151, 63],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Q340B45" }],
+        "detailedTimings": [
+          {
+            "width": 3440,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.997766,
+            "pixelClockKHz": 322260
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 32
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 128,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 3
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 77, "native": false },
+                { "vic": 90, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 96,
+              "maxFrameAverageLuminanceCode": 80,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3440,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.992498,
+              "pixelClockKHz": 533120
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.997029,
+              "pixelClockKHz": 242340
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "09166ec52c9e3b5c6075e26c2c79b20f2f31c15ab39b14e3e76adf314c741ca0",
+    "reportSha256": "3f0d0635db35d9a142574f64d600b3abec5d61ec480b3b09b73f822c5d0cfb2d",
+    "values": {
+      "base": {
+        "vendorId": "YDS",
+        "productCode": 0,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 29 },
+        "imageSizeMm": { "width": 800, "height": 320 },
+        "chromaticity": {
+          "red": [705, 317],
+          "green": [264, 686],
+          "blue": [151, 63],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Q340B45" }],
+        "detailedTimings": [
+          {
+            "width": 3440,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.997766,
+            "pixelClockKHz": 322260
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 32
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 128,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 3
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 77, "native": false },
+                { "vic": 90, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 96,
+              "maxFrameAverageLuminanceCode": 80,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3440,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.992498,
+              "pixelClockKHz": 533120
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.997029,
+              "pixelClockKHz": 242340
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

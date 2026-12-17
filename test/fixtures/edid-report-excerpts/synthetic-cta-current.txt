@@ -1,0 +1,95 @@
+edid-decode (hex):
+
+00 ff ff ff ff ff ff 00 30 ae 51 90 00 00 00 00
+0c 1d 01 04 a5 22 13 78 02 28 65 97 59 54 8e 27
+1e 50 54 00 00 00 01 01 01 01 01 01 01 01 01 01
+01 01 01 01 01 01 36 36 80 a0 70 38 20 40 30 20
+a6 00 58 c1 10 00 00 18 00 00 00 fe 00 30 3c 35
+36 48 47 41 2d 45 41 33 0a 20 00 00 00 fe 00 43
+4d 4e 0a 20 20 20 20 20 20 20 20 20 00 00 00 fe
+00 4e 31 35 36 48 47 41 2d 45 41 33 0a 20 01 1e
+
+02 03 2c 40 46 90 10 90 00 80 ff 26 09 07 07 0f
+41 04 e3 0f 05 80 e3 05 80 00 e6 06 05 01 00 80
+00 6a d8 5d c4 01 78 80 00 00 00 00 01 1d 80 18
+71 1c 16 20 58 2c 25 00 00 00 00 00 00 9e 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00
+00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 9c
+
+----------------
+
+Block 0, Base EDID:
+  EDID Structure Version & Revision: 1.4
+  Vendor & Product Identification:
+    Manufacturer: LEN
+    Model: 36945
+    Made in: week 12 of 2019
+  Basic Display Parameters & Features:
+    Digital display
+    Bits per primary color channel: 8
+    DisplayPort interface
+    Maximum image size: 34 cm x 19 cm
+    Gamma: 2.20
+    Supported color formats: RGB 4:4:4
+    First detailed timing includes the native pixel format and preferred refresh rate
+  Color Characteristics:
+    Red  : 0.5898, 0.3496
+    Green: 0.3300, 0.5546
+    Blue : 0.1533, 0.1191
+    White: 0.3134, 0.3291
+  Established Timings I & II: none
+  Standard Timings: none
+  Detailed Timing Descriptors:
+    DTD 1:  1920x1080   60.001038 Hz  16:9     66.721 kHz    138.780000 MHz (344 mm x 193 mm)
+    Alphanumeric Data String: '0<56HGA-EA3'
+    Alphanumeric Data String: 'CMN'
+    Alphanumeric Data String: 'N156HGA-EA3'
+  Extension blocks: 1
+Checksum: 0x1e
+
+----------------
+
+Block 1, CTA-861 Extension Block:
+  Revision: 3
+  Basic audio support
+  Native detailed modes: 0
+  Video Data Block:
+    VIC  16:  1920x1080   60.000000 Hz  16:9     67.500 kHz    148.500000 MHz (native)
+    VIC  16:  1920x1080   60.000000 Hz  16:9     67.500 kHz    148.500000 MHz
+    VIC  16:  1920x1080   60.000000 Hz  16:9     67.500 kHz    148.500000 MHz (native)
+    Unknown (VIC 255)
+  Audio Data Block:
+    Linear PCM:
+      Max channels: 2
+      Supported sample rates (kHz): 48 44.1 32
+      Supported sample sizes (bits): 24 20 16
+    Linear PCM:
+      Max channels: 8
+      Supported sample rates (kHz): 192 32
+      Supported sample sizes (bits): 24
+  YCbCr 4:2:0 Capability Map Data Block:
+    VIC  16:  1920x1080   60.000000 Hz  16:9     67.500 kHz    148.500000 MHz
+    VIC  16:  1920x1080   60.000000 Hz  16:9     67.500 kHz    148.500000 MHz
+    SVD Index 16 is out of range
+  Colorimetry Data Block:
+    BT2020RGB
+  HDR Static Metadata Data Block:
+    Electro optical transfer functions:
+      Traditional gamma - SDR luminance range
+      SMPTE ST2084
+    Supported static metadata descriptors:
+      Static metadata type 1
+    Desired content max luminance: 0 (50.000 cd/m^2)
+    Desired content max frame-average luminance: 128 (800.000 cd/m^2)
+    Desired content min luminance: 0 (0.000 cd/m^2)
+  Vendor-Specific Data Block (HDMI Forum), OUI C4-5D-D8:
+    Version: 1
+    Maximum TMDS Character Rate: 600 MHz
+    SCDC Present
+    VRRmin: 0 Hz
+    VRRmax: 0 Hz
+  Detailed Timing Descriptors:
+    DTD 2:  1920x1080i  60.000000 Hz  16:9     33.750 kHz     74.250000 MHz
+Checksum: 0x9c  Unused space in Extension Block: 65 bytes

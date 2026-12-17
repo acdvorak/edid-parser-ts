@@ -1,0 +1,231 @@
+{
+  "fixtureId": "boe-0d08",
+  "historical": {
+    "bytesSha256": "e508f69a23ff8e91d1024c03de4de28481dabb87bae9332b17dd59930629f87e",
+    "reportSha256": "b17bdb5aebc6241f328e6d8e4cf0ccdab162b82010b0de116346c949134d5d60",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3336,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 28 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [699, 324],
+          "green": [250, 742],
+          "blue": [142, 44],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "name", "text": "NB140B9M-A62" }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 159
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 179,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 106,
+              "minLuminanceCode": 2
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 182,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 700416,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 700416,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 120,
+                  "maxDurationIncreaseMs": 33.25,
+                  "maxDurationDecreaseMs": 8.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "8e9d2edc6d21dbaecc062c46aeb7c3ffa15066fb3acc5c47adc32ebf17dcb529",
+    "reportSha256": "76a57e67454620713b16522685943e14102143b4a54d20d4c2024e6608c757ed",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3336,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 28 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [699, 324],
+          "green": [250, 742],
+          "blue": [142, 44],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "name", "text": "NB140B9M-A62" }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 159
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 179,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 106,
+              "minLuminanceCode": 2
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 182,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 700416,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 60,
+                  "pixelClockKHz": 700416,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 120,
+                  "maxDurationIncreaseMs": 33.25,
+                  "maxDurationDecreaseMs": 8.25
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

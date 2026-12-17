@@ -34,7 +34,7 @@ export interface ParsedEdidWarning {
   /** 0-based 128-byte block index, when the warning is tied to a specific block. */
   blockIndex?: number;
 
-  /** Byte offset within the overall EDID blob, when available. */
+  /** 0-based byte offset within the indexed EDID block, when available. */
   offset?: number;
 
   /** Additional context (implementation-defined). */

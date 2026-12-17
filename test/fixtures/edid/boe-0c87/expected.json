@@ -1,0 +1,279 @@
+{
+  "fixtureId": "boe-0c87",
+  "historical": {
+    "bytesSha256": "53046107abc2cf63e1e2833e736f2b14245722e4574f28ea53e03e3c22533089",
+    "reportSha256": "0f48cef3feaca3c833458f64621111a0531ad8400f8d1f4d40b2417fb39827a7",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3207,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 11 },
+        "imageSizeMm": { "width": 390, "height": 240 },
+        "chromaticity": {
+          "red": [701, 318],
+          "green": [262, 725],
+          "blue": [152, 48],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE180QDM-NM1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 285600
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 159
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 216,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB", "ST2113RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 149,
+              "maxFrameAverageLuminanceCode": 149,
+              "minLuminanceCode": 16
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 183,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 300,
+                  "pixelClockKHz": 1428000,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1142400,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 120,
+                  "maxRefreshHz": 300,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 3,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "1ffeede4e81c458783d12edc093659b5731ff02130a5d3bdaba9db0c0f482294",
+    "reportSha256": "485b3ce24098d3e20bc2c9c69d69b6fa01a17961c67cb49f979116c2ae8d73af",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 3207,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 11 },
+        "imageSizeMm": { "width": 390, "height": 240 },
+        "chromaticity": {
+          "red": [701, 318],
+          "green": [262, 725],
+          "blue": [152, 48],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE180QDM-NM1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 285600
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 159
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 216,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB", "ST2113RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 149,
+              "maxFrameAverageLuminanceCode": 149,
+              "minLuminanceCode": 16
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 183,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 300,
+                  "pixelClockKHz": 1428000,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1142400,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 120,
+                  "maxRefreshHz": 300,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 3,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

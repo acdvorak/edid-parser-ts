@@ -1,0 +1,276 @@
+{
+  "fixtureId": "mei-a0c1",
+  "historical": {
+    "bytesSha256": "7499042ea956ac71fc05fb88189a4e6ef1dd0e22c8a20e0cc6def6ee20217c78",
+    "reportSha256": "c0ab1d8ceba3da39e6006012780d175d24860e8b20a5494d66f0166266e42f3e",
+    "values": {
+      "base": {
+        "vendorId": "MEI",
+        "productCode": 41153,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2011 },
+        "imageSizeMm": null,
+        "chromaticity": {
+          "red": [655, 353],
+          "green": [298, 650],
+          "blue": [167, 95],
+          "white": [295, 303]
+        },
+        "textDescriptors": [{ "type": "name", "text": "PanasonicTV0" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": true,
+            "frameRateHz": 30,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 180
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 104,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1440,
+              "height": 480,
+              "interlaced": true,
+              "frameRateHz": 29.97003,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1440,
+              "height": 480,
+              "interlaced": true,
+              "frameRateHz": 29.97003,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "7499042ea956ac71fc05fb88189a4e6ef1dd0e22c8a20e0cc6def6ee20217c78",
+    "reportSha256": "7d7ae0cd04a9d06bd2827421decaaf99cb6cc2b8d751bbe79fd1664f42ab0ca7",
+    "values": {
+      "base": {
+        "vendorId": "MEI",
+        "productCode": 41153,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2011 },
+        "imageSizeMm": null,
+        "chromaticity": {
+          "red": [655, 353],
+          "green": [298, 650],
+          "blue": [167, 95],
+          "white": [295, 303]
+        },
+        "textDescriptors": [{ "type": "name", "text": "PanasonicTV0" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": true,
+            "frameRateHz": 30,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 180
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 104,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1440,
+              "height": 480,
+              "interlaced": true,
+              "frameRateHz": 29.97003,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1440,
+              "height": 480,
+              "interlaced": true,
+              "frameRateHz": 29.97003,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

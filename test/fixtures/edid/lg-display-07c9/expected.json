@@ -1,0 +1,193 @@
+{
+  "fixtureId": "lg-display-07c9",
+  "historical": {
+    "bytesSha256": "357a68d4d914576166c9e01a434a6fa2deaaabe80b6908a69e06c40c4f5bdd06",
+    "reportSha256": "042ecd19cf7f82926e907bdd07f6f99341211d78f08dabf864777a4c105f0706",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 1993,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [666, 338],
+          "green": [307, 614],
+          "blue": [148, 56],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "PHCWT" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 120.001993,
+            "pixelClockKHz": 553910
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 48.002097,
+            "pixelClockKHz": 221570
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 215
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 75,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 3C-E6-24"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 301.6, "height": 188.5 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 120.001993,
+                  "pixelClockKHz": 553910,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "9494f6b221859b185d5e44f48284b7d2f945d2a318c09c2cd9f811a9eef3556c",
+    "reportSha256": "7505041fb74058738c53c1e4339d051fe7b7b6673722b75e6c428108196f38ba",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 1993,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [666, 338],
+          "green": [307, 614],
+          "blue": [148, 56],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "PHCWT.140WQ2" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 120.001993,
+            "pixelClockKHz": 553910
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 48.002097,
+            "pixelClockKHz": 221570
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 215
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 75,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 3C-E6-24"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 301.6, "height": 188.5 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 120.001993,
+                  "pixelClockKHz": 553910,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -1,0 +1,357 @@
+{
+  "fixtureId": "tcl-9026",
+  "historical": {
+    "bytesSha256": "85348a580f52c9d422e5ba2f543a31a7a9813c7e8506d3c6770370e260862379",
+    "reportSha256": "3704163ae4e31e4535000be005f3c8e35de7af013c378e3bf956fc6574333650",
+    "values": {
+      "base": {
+        "vendorId": "TCL",
+        "productCode": 36902,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 18 },
+        "imageSizeMm": { "width": 1150, "height": 650 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Fire TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 41
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 77,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 100, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 62, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "AAC LC",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 320
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 101, "native": false }
+              ]
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "93afd1940804b630205ec27cb58b61d91dd7081d0f87db38755449426f489f84",
+    "reportSha256": "f4c79944912ae5c73845be6593db8e2492d3c4047995ef09282d5516a982ae49",
+    "values": {
+      "base": {
+        "vendorId": "TCL",
+        "productCode": 36902,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2024, "week": 18 },
+        "imageSizeMm": { "width": 1150, "height": 650 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Fire TV" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 297000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 41
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 77,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 100, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 60, "native": false },
+                { "vic": 62, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48]
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "AAC LC",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 320
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block, OUI 00-00-00"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "sYCC601",
+                "opYCC601",
+                "opRGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 101, "native": false }
+              ]
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

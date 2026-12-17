@@ -1,0 +1,252 @@
+{
+  "fixtureId": "auo-5ab1",
+  "historical": {
+    "bytesSha256": "a7fbd525af38c9c127a44ac66489892ab03fe6105975c0d49138b8cad06c3754",
+    "reportSha256": "ded5a618bb3103808ca71ba8fc2324dce7e53b51ac0a6d31ceb13c8be1ff621a",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 23217,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 16 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": null }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 30,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 4F-55-41"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.7, "height": 215.4 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1175040,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 100,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Unknown DisplayID Data Block (0x2e, length 6)"
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 105,
+          "dataBlocks": [
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Base text descriptor 1 was redacted from the archive values.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "5fc3b7a09bb76ecebf534053f128fa10405c2712bc6cdfeea44fcb6b92742fd6",
+    "reportSha256": "c8dde172f13df05007f6d14069982f57f381df8f665cf0d7555df816d6854186",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 23217,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 16 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "TEST-PANEL" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 293760
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 217
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 30,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 4F-55-41"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.7, "height": 215.4 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 8
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1175040,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 100,
+                  "maxRefreshHz": 240,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Brightness Luminance Range Data Block"
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 105,
+          "dataBlocks": [
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

@@ -1,0 +1,295 @@
+{
+  "fixtureId": "viewsonic-2e3b",
+  "historical": {
+    "bytesSha256": "2b8b9566e19aad5bf74e1700cb4a1277e18ce47eab11487df8efc386e57f9622",
+    "reportSha256": "b4a3b6db0bea6e652b13469fffd5d1f39202cf274d8ff610c013703120a8d4da",
+    "values": {
+      "base": {
+        "vendorId": "VSC",
+        "productCode": 11835,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "model", "year": 2020 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [702, 313],
+          "green": [200, 748],
+          "blue": [151, 59],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "XG271QG" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.979978,
+            "pixelClockKHz": 243250
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 92,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (NVIDIA), OUI 00-04-4B"
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 99,
+              "maxFrameAverageLuminanceCode": 90,
+              "minLuminanceCode": 39
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 143.998439,
+              "pixelClockKHz": 597690
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 5,
+          "dataBlocks": [
+            { "kind": "other", "title": "Display Interface Data Block" },
+            { "kind": "other", "title": "Color Characteristics Data Block" },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 199.992119,
+                  "pixelClockKHz": 862750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 239.969753,
+                  "pixelClockKHz": 1056750,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "40face2c5ab352891be049cf587e39d5bc56c29ae6e6b2432642e0ebb55ef2c6",
+    "reportSha256": "69de2920be728051198adfdc933b61df132439a3d373542f3c62d599ed29b541",
+    "values": {
+      "base": {
+        "vendorId": "VSC",
+        "productCode": 11835,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "model", "year": 2020 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [702, 313],
+          "green": [200, 748],
+          "blue": [151, 59],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "XG271QG" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.979978,
+            "pixelClockKHz": 243250
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 155
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 92,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (NVIDIA), OUI 00-04-4B"
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 99,
+              "maxFrameAverageLuminanceCode": 90,
+              "minLuminanceCode": 39
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 99.946436,
+              "pixelClockKHz": 410500
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 143.998439,
+              "pixelClockKHz": 597690
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 5,
+          "dataBlocks": [
+            { "kind": "other", "title": "Display Interface Data Block" },
+            { "kind": "other", "title": "Color Characteristics Data Block" },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 199.992119,
+                  "pixelClockKHz": 862750,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 239.969753,
+                  "pixelClockKHz": 1056750,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

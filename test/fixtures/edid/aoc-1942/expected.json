@@ -1,0 +1,126 @@
+{
+  "fixtureId": "aoc-1942",
+  "historical": {
+    "bytesSha256": "b42652276656c811db37e75baf1f335998497a4b01ecf35ced0f593a6531c91e",
+    "reportSha256": "c2192a370660bf01ffd7a48ff0f742fa475ea83b460c1d3b0f25b11a85c74fc8",
+    "values": {
+      "base": {
+        "vendorId": "AOC",
+        "productCode": 6466,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2010 },
+        "imageSizeMm": { "width": 410, "height": 230 },
+        "chromaticity": {
+          "red": [648, 354],
+          "green": [332, 627],
+          "blue": [152, 68],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "T942we" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.789541,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 101
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "b42652276656c811db37e75baf1f335998497a4b01ecf35ced0f593a6531c91e",
+    "reportSha256": "1c786b90836295004cd5832d132c747ebfa095230d00ee526c98f18ab2e96239",
+    "values": {
+      "base": {
+        "vendorId": "AOC",
+        "productCode": 6466,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2010 },
+        "imageSizeMm": { "width": 410, "height": 230 },
+        "chromaticity": {
+          "red": [648, 354],
+          "green": [332, 627],
+          "blue": [152, 68],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "T942we" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.789541,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 101
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 0
+  }
+}

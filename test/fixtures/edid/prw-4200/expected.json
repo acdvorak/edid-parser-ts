@@ -1,0 +1,304 @@
+{
+  "fixtureId": "prw-4200",
+  "historical": {
+    "bytesSha256": "0389babbb37d39f10f93fb3330aa5988134f50ce9e990c30a08287235b6fefe7",
+    "reportSha256": "b43b34856630cb9ef90ab61b821451caac51dab9f84ff8dcd20a9a23202dfb8a",
+    "values": {
+      "base": {
+        "vendorId": "PRW",
+        "productCode": 16896,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 1990, "week": 1 },
+        "imageSizeMm": { "width": 10, "height": 10 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "AP7_Titanium" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 2288,
+            "height": 1430,
+            "interlaced": false,
+            "frameRateHz": 61.000017,
+            "pixelClockKHz": 281864
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 14
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 238,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 48
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [99, 2],
+              "unresolvedIndices": [20, 21]
+            },
+            { "kind": "hdr", "eotfs": [], "staticMetadataTypes": [] }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1440,
+              "height": 480,
+              "interlaced": true,
+              "frameRateHz": 29.97003,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "0389babbb37d39f10f93fb3330aa5988134f50ce9e990c30a08287235b6fefe7",
+    "reportSha256": "5e6c41ff5f1ee87015e59822bd714f6ad7cad9d721b2302de57f73643cb1a41d",
+    "values": {
+      "base": {
+        "vendorId": "PRW",
+        "productCode": 16896,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 1990, "week": 1 },
+        "imageSizeMm": { "width": 10, "height": 10 },
+        "chromaticity": {
+          "red": [655, 348],
+          "green": [307, 707],
+          "blue": [141, 39],
+          "white": [289, 304]
+        },
+        "textDescriptors": [{ "type": "name", "text": "AP7_Titanium" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 2288,
+            "height": 1430,
+            "interlaced": false,
+            "frameRateHz": 61.000017,
+            "pixelClockKHz": 281864
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 14
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 238,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 2
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 48
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [99, 2],
+              "unresolvedIndices": [20, 21]
+            },
+            { "kind": "hdr", "eotfs": [], "staticMetadataTypes": [] }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1440,
+              "height": 480,
+              "interlaced": true,
+              "frameRateHz": 29.97003,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

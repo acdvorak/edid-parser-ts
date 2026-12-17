@@ -1,0 +1,323 @@
+{
+  "fixtureId": "chr-bd1b",
+  "historical": {
+    "bytesSha256": "d3718a3ac256df16ba2b69dc63ab32162faed8cd37a6eca875d9c8e2df3c51b9",
+    "reportSha256": "38df30abccdaf1c3de71a555e866392f04777307e426c15395d60cf4d1e4c777",
+    "values": {
+      "base": {
+        "vendorId": "CHR",
+        "productCode": 48411,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2013, "week": 30 },
+        "imageSizeMm": { "width": 880, "height": 500 },
+        "chromaticity": {
+          "red": [654, 337],
+          "green": [307, 613],
+          "blue": [154, 60],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Wise Luck" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 74.984427,
+            "pixelClockKHz": 136750
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 45
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 157,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": false,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 4, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 21, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1280,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.996402,
+              "pixelClockKHz": 78710
+            },
+            {
+              "width": 1366,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.999329,
+              "pixelClockKHz": 85800
+            },
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.994104,
+              "pixelClockKHz": 85470
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "212c465eecaa17416fae87aef96bf5ee769ebccf8fc8c5f194f8cbd5ea065ded",
+    "reportSha256": "90d1b7f627ac21205d76a2a45358731ce00d9804bc159256c6ce69773078212b",
+    "values": {
+      "base": {
+        "vendorId": "CHR",
+        "productCode": 48411,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2013, "week": 30 },
+        "imageSizeMm": { "width": 880, "height": 500 },
+        "chromaticity": {
+          "red": [654, 337],
+          "green": [307, 613],
+          "blue": [154, 60],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Wise Luck" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 74.984427,
+            "pixelClockKHz": 136750
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 45
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 157,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": false,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 4, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 21, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1280,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.996402,
+              "pixelClockKHz": 78710
+            },
+            {
+              "width": 1366,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.999329,
+              "pixelClockKHz": 85800
+            },
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.994104,
+              "pixelClockKHz": 85470
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

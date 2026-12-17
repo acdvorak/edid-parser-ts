@@ -1,0 +1,193 @@
+{
+  "fixtureId": "shp-15b3",
+  "historical": {
+    "bytesSha256": "019dc38ae4da4e80969c5c6a40db1107ac428e4fc97913c36f3b66470741fd77",
+    "reportSha256": "4085076959475f55b970ce5df2528dad8c2d7960f2641795847b2b4e3c41936b",
+    "values": {
+      "base": {
+        "vendorId": "SHP",
+        "productCode": 5555,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 40 },
+        "imageSizeMm": { "width": 320, "height": 210 },
+        "chromaticity": {
+          "red": [693, 323],
+          "green": [283, 693],
+          "blue": [153, 63],
+          "white": [321, 335]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LQ150P1JX61" }],
+        "detailedTimings": [
+          {
+            "width": 2496,
+            "height": 1664,
+            "interlaced": false,
+            "frameRateHz": 120.000299,
+            "pixelClockKHz": 545650
+          },
+          {
+            "width": 2496,
+            "height": 1664,
+            "interlaced": false,
+            "frameRateHz": 60.00015,
+            "pixelClockKHz": 545650
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 8C-52-19"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 317.1, "height": 211.4 },
+              "nativeResolution": { "width": 2496, "height": 1664 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2496,
+                  "height": 1664,
+                  "interlaced": false,
+                  "frameRateHz": 120.000299,
+                  "pixelClockKHz": 545650,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2496,
+                  "height": 1664,
+                  "interlaced": false,
+                  "frameRateHz": 60.00015,
+                  "pixelClockKHz": 545650,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped.",
+      "DisplayID block 1 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "10332092eb37df45c3a34a25e30aad0859ed89b7660f567f11854645c087e950",
+    "reportSha256": "6bc1bb6a23afeb6a96bae6f490d425be58cf49ce9e32da2b109545d8c574757b",
+    "values": {
+      "base": {
+        "vendorId": "SHP",
+        "productCode": 5555,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 40 },
+        "imageSizeMm": { "width": 320, "height": 210 },
+        "chromaticity": {
+          "red": [693, 323],
+          "green": [283, 693],
+          "blue": [153, 63],
+          "white": [321, 335]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LQ150P1JX61" }],
+        "detailedTimings": [
+          {
+            "width": 2496,
+            "height": 1664,
+            "interlaced": false,
+            "frameRateHz": 120.000299,
+            "pixelClockKHz": 545650
+          },
+          {
+            "width": 2496,
+            "height": 1664,
+            "interlaced": false,
+            "frameRateHz": 60.00015,
+            "pixelClockKHz": 545650
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 1
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 171,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 8C-52-19"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 317.1, "height": 211.4 },
+              "nativeResolution": { "width": 2496, "height": 1664 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2496,
+                  "height": 1664,
+                  "interlaced": false,
+                  "frameRateHz": 120.000299,
+                  "pixelClockKHz": 545650,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 2496,
+                  "height": 1664,
+                  "interlaced": false,
+                  "frameRateHz": 60.00015,
+                  "pixelClockKHz": 545650,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

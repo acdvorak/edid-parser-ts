@@ -1,0 +1,341 @@
+{
+  "fixtureId": "lg-76e7",
+  "historical": {
+    "bytesSha256": "e1d27875966205713073c25deb21f41d80ac4da305d4ba8dc942c0bfd9188d92",
+    "reportSha256": "beaeeef5f0f8b89140040f31c2818cfe931e35cc965a15a3e3cc31b81f76f849",
+    "values": {
+      "base": {
+        "vendorId": "GSM",
+        "productCode": 30439,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2013, "week": 1 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [683, 322],
+          "green": [210, 729],
+          "blue": [151, 57],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "31MU97" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 266640
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 176
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 203,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 1,
+          "extensionCount": 0,
+          "innerChecksum": 161,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 4096,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.998457,
+                  "pixelClockKHz": 556730,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 4096,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 50.000038,
+                  "pixelClockKHz": 526170,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "4244b191779cfd27378f05fb7fe531e06b5fcffd71dfa729cd519b5bfb92bb52",
+    "reportSha256": "826586cd6a57dcb517e0bc9f3cf50f1de63a4123889ffeef0b38e09c762e56fe",
+    "values": {
+      "base": {
+        "vendorId": "GSM",
+        "productCode": 30439,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2013, "week": 1 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [683, 322],
+          "green": [210, 729],
+          "blue": [151, 57],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "31MU97" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          },
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 30,
+            "pixelClockKHz": 266640
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 176
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 203,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 1,
+          "extensionCount": 0,
+          "innerChecksum": 161,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 4096,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.998457,
+                  "pixelClockKHz": 556730,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 4096,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 50.000038,
+                  "pixelClockKHz": 526170,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

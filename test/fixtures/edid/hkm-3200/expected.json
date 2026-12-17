@@ -1,0 +1,341 @@
+{
+  "fixtureId": "hkm-3200",
+  "historical": {
+    "bytesSha256": "9a588360a8c138437b1da631e2a7e83859e3577e6999c7d94b35f094ff99d747",
+    "reportSha256": "335fd8b6c132af74b8c102429337ebdbfda03024190a69c51967e59af1e591c1",
+    "values": {
+      "base": {
+        "vendorId": "HKM",
+        "productCode": 12800,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2022, "week": 14 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "JAPANNEXT MNT" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 43,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 5, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 96,
+              "maxFrameAverageLuminanceCode": 89,
+              "minLuminanceCode": 8
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [95, 16, 31, 4],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            { "kind": "other", "title": "Video Format Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.968497,
+              "pixelClockKHz": 266360
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 248880
+            },
+            {
+              "width": 1366,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.999329,
+              "pixelClockKHz": 85800
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "67fdfc469ac3132d481b976a231ccea5b9cc82228bb49eb4c5a6571212b15782",
+    "reportSha256": "95b958b6d335830382d54497aaa1d41ea30f011313b5ca6a9684f5b2447cf406",
+    "values": {
+      "base": {
+        "vendorId": "HKM",
+        "productCode": 12800,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2022, "week": 14 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "JAPANNEXT MNT" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 100
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 43,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 5, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 96,
+              "maxFrameAverageLuminanceCode": 89,
+              "minLuminanceCode": 8
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [95],
+              "unresolvedIndices": [14, 15, 16]
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            { "kind": "other", "title": "Video Format Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.968497,
+              "pixelClockKHz": 266360
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 248880
+            },
+            {
+              "width": 1366,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 59.999329,
+              "pixelClockKHz": 85800
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

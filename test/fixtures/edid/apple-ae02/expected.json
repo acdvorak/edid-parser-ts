@@ -1,0 +1,227 @@
+{
+  "fixtureId": "apple-ae02",
+  "historical": {
+    "bytesSha256": "6dc19769212278de80c0aad5f34dc2d6cfecd7d058d51c78a0a3642201ca5265",
+    "reportSha256": "eabf55b5432c6415f065529b68285ec5d3158b89e8d93b18cac6326c6dd9886b",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44546,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2014, "week": 12 },
+        "imageSizeMm": { "width": 300, "height": 340 },
+        "chromaticity": {
+          "red": [671, 340],
+          "green": [302, 640],
+          "blue": [152, 48],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "iMac" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 2880,
+            "interlaced": false,
+            "frameRateHz": 59.98158,
+            "pixelClockKHz": 483250
+          },
+          {
+            "width": 2048,
+            "height": 2304,
+            "interlaced": false,
+            "frameRateHz": 59.956506,
+            "pixelClockKHz": 313750
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 },
+              "tileLocation": { "column": 0, "row": 0 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.996625,
+                  "pixelClockKHz": 533250,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 3200,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 59.981809,
+                  "pixelClockKHz": 373250,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 59.95055,
+                  "pixelClockKHz": 241500,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (Apple), OUI 00-10-FA"
+                },
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (Apple), OUI 00-10-FA"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped.",
+      "DisplayID block 1 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "bab6a870fa53f2931137c8cf58cdd2ea971a96872a52dd3cd9a96c9b740285dc",
+    "reportSha256": "498bdd5b3b0448c0a7bcb26d09d40f331e5f37ec5b87e58df49ae68fa4562678",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44546,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2014, "week": 12 },
+        "imageSizeMm": { "width": 300, "height": 340 },
+        "chromaticity": {
+          "red": [671, 340],
+          "green": [302, 640],
+          "blue": [152, 48],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "iMac" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 2880,
+            "interlaced": false,
+            "frameRateHz": 59.98158,
+            "pixelClockKHz": 483250
+          },
+          {
+            "width": 2048,
+            "height": 2304,
+            "interlaced": false,
+            "frameRateHz": 59.956506,
+            "pixelClockKHz": 313750
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 82
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 26,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 },
+              "tileLocation": { "column": 0, "row": 0 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2160,
+                  "interlaced": false,
+                  "frameRateHz": 59.996625,
+                  "pixelClockKHz": 533250,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 3200,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 59.981809,
+                  "pixelClockKHz": 373250,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 59.95055,
+                  "pixelClockKHz": 241500,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (Apple), OUI 00-10-FA"
+                },
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (Apple), OUI 00-10-FA"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

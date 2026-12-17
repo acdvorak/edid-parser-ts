@@ -1,0 +1,330 @@
+{
+  "fixtureId": "philips-0913",
+  "historical": {
+    "bytesSha256": "cbdc5628a88d813b50220d92d10b09a44ca5ace45868a7740f9c2131373e1b74",
+    "reportSha256": "1ce99134cfccedde63d020e3f25ef92065ec77a74c6daf4e19c36b0e28913ef2",
+    "values": {
+      "base": {
+        "vendorId": "PHL",
+        "productCode": 2323,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2025, "week": 67 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [696, 313],
+          "green": [204, 724],
+          "blue": [153, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "PHL 328P6A" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 235,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 16, "native": true }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1280,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.91262,
+              "pixelClockKHz": 156000
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "60f81c9b98d44dcc77051cd149d35d4fd75404b8b78e860b3341067150dc5356",
+    "reportSha256": "2469c5b4090944b818df0c73be6defce0bd327191844d7f815ae9424ceef1c38",
+    "values": {
+      "base": {
+        "vendorId": "PHL",
+        "productCode": 2323,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2025, "week": 67 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [696, 313],
+          "green": [204, 724],
+          "blue": [153, 62],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "PHL 328P6A" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 57
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 235,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 16, "native": true }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1280,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.91262,
+              "pixelClockKHz": 156000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

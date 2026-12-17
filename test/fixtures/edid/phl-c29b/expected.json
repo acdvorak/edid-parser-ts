@@ -1,0 +1,409 @@
+{
+  "fixtureId": "phl-c29b",
+  "historical": {
+    "bytesSha256": "dacd0ddf22db6bfb5ab29e88e97fb49a78219b7c8db377605ac272be8eb182ed",
+    "reportSha256": "a81c4b9184b5a17e87adfc61ac4d3539b2f3b856cd3245db2ebda103227f3be0",
+    "values": {
+      "base": {
+        "vendorId": "PHL",
+        "productCode": 49819,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2022, "week": 36 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [692, 316],
+          "green": [255, 687],
+          "blue": [153, 94],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "27M1C5500V" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 99.999537,
+            "pixelClockKHz": 43163
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 119.999084,
+            "pixelClockKHz": 52406
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 99.999707,
+            "pixelClockKHz": 68179
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 119.999886,
+            "pixelClockKHz": 83950
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 100.000177,
+            "pixelClockKHz": 113309
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 119.999931,
+            "pixelClockKHz": 139054
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 228,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 63, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [96, 97],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 01-07-06"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 143.911545,
+              "pixelClockKHz": 592000
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            },
+            {
+              "width": 1280,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.91262,
+              "pixelClockKHz": 156000
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "52dc589bf913d279c189f7f682546eed7893652aa54a1a87958db48047a96b13",
+    "reportSha256": "06d7a5f8172710a865d0c8836d86dcd676a9a8cef535d5c4bd178a7344f6a1ad",
+    "values": {
+      "base": {
+        "vendorId": "PHL",
+        "productCode": 49819,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2022, "week": 36 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [692, 316],
+          "green": [255, 687],
+          "blue": [153, 94],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "27M1C5500V" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 99.999537,
+            "pixelClockKHz": 43163
+          },
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 119.999084,
+            "pixelClockKHz": 52406
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 99.999707,
+            "pixelClockKHz": 68179
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 119.999886,
+            "pixelClockKHz": 83950
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 100.000177,
+            "pixelClockKHz": 113309
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 119.999931,
+            "pixelClockKHz": 139054
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 48
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 228,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 63, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [96, 97],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block, OUI 01-07-06"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 143.911545,
+              "pixelClockKHz": 592000
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            },
+            {
+              "width": 1280,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.91262,
+              "pixelClockKHz": 156000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

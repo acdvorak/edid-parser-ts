@@ -1,0 +1,96 @@
+{
+  "fixtureId": "acer-7772",
+  "historical": {
+    "bytesSha256": "738037648168b88031987f8e05c9b7061f5658b85cbe1ac2b112eab41f222b50",
+    "reportSha256": "dcab15f37b44a40dbb4c7e028df8f22b2d8962b190b97912d090edcfb9d0adcd",
+    "values": {
+      "base": {
+        "vendorId": "ABO",
+        "productCode": 30578,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2003, "week": 4 },
+        "imageSizeMm": { "width": 340, "height": 270 },
+        "chromaticity": {
+          "red": [648, 362],
+          "green": [299, 612],
+          "blue": [148, 109],
+          "white": [312, 346]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "Acer AL712" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ]
+      },
+      "extensions": []
+    },
+    "omissions": ["Base checksum byte changed during serial redaction."]
+  },
+  "current": {
+    "bytesSha256": "8462ab8adeb581aebd36f9cffd9acfd4128fba8b944ff2ac36f8fbd459529175",
+    "reportSha256": "eaf5fad0d53cc012e836a42a37e627d3e9518ed35874dd78e0cc7c6724097983",
+    "values": {
+      "base": {
+        "vendorId": "ABO",
+        "productCode": 30578,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2003, "week": 4 },
+        "imageSizeMm": { "width": 340, "height": 270 },
+        "chromaticity": {
+          "red": [648, 362],
+          "green": [299, 612],
+          "blue": [148, 109],
+          "white": [312, 346]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "Acer AL712" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "checksum": 99
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

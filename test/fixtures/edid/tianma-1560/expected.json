@@ -1,0 +1,148 @@
+{
+  "fixtureId": "tianma-1560",
+  "historical": {
+    "bytesSha256": "0b8b9f91e46778377ca6b3cc468bade5c8fb91b5d0e85798dc05228f5de0ba43",
+    "reportSha256": "9617b5d14dc7e6d39648e8259b469cb9dabf23810cc61fbe80e9be7b4f749db7",
+    "values": {
+      "base": {
+        "vendorId": "TMX",
+        "productCode": 5472,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 44 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "TL156VDXP02-0" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.054005,
+            "pixelClockKHz": 133440
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 160
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 124,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 151,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 360,
+                  "pixelClockKHz": 799920,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 1,
+                  "height": 1,
+                  "interlaced": false,
+                  "frameRateHz": 2500,
+                  "pixelClockKHz": 10,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "0b8b9f91e46778377ca6b3cc468bade5c8fb91b5d0e85798dc05228f5de0ba43",
+    "reportSha256": "b1f976536c1c27b0e9357e850a9bc16e3ae91b808eeac686d2a4ebc7efbcf45b",
+    "values": {
+      "base": {
+        "vendorId": "TMX",
+        "productCode": 5472,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 44 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "TL156VDXP02-0" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60.054005,
+            "pixelClockKHz": 133440
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 160
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 124,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 151,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 1920,
+                  "height": 1080,
+                  "interlaced": false,
+                  "frameRateHz": 360,
+                  "pixelClockKHz": 799920,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 1,
+                  "height": 1,
+                  "interlaced": false,
+                  "frameRateHz": 2500,
+                  "pixelClockKHz": 10,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

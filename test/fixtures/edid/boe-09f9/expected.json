@@ -1,0 +1,578 @@
+{
+  "fixtureId": "boe-09f9",
+  "historical": {
+    "bytesSha256": "61813aafad03500c455cf92f6f7f86a363f4469b21a65020a3e8e089f8dff18c",
+    "reportSha256": "6a2ac0af45ac0e6f072942efefd8b5e6b79e73642fa28896c9e1ab7d3a14d075",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2553,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 4 },
+        "imageSizeMm": { "width": 380, "height": 210 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE173QHM-NZ1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60.00018,
+            "pixelClockKHz": 265940
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 246
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 77,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 240.002978,
+                  "pixelClockKHz": 1063770,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "other",
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 3,
+          "checksum": 208,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": true,
+              "frameRateHz": 25,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 148500
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "other",
+          "checksum": 246,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "displayid",
+          "index": 5,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 77,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 240.002978,
+                  "pixelClockKHz": 1063770,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "other",
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 7,
+          "checksum": 208,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": true,
+              "frameRateHz": 25,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 148500
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension block 2 checksum byte changed during identifier redaction.",
+      "Extension block 6 checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "9f25a5cebbbf3516919cd69171b91a33de67872f0248157b400ba66ea3d89dcc",
+    "reportSha256": "8b72e13ab722af3ebc57c3dbfb4d6b17ff7f26a62da6711be1a9b555f89d42fb",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2553,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021, "week": 4 },
+        "imageSizeMm": { "width": 380, "height": 210 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "BOE CQ" },
+          { "type": "text", "text": "NE173QHM-NZ1" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60.00018,
+            "pixelClockKHz": 265940
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 246
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 77,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 240.002978,
+                  "pixelClockKHz": 1063770,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "other",
+          "checksum": 207,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 3,
+          "checksum": 208,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": true,
+              "frameRateHz": 25,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 148500
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "kind": "other",
+          "checksum": 246,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "displayid",
+          "index": 5,
+          "checksum": 144,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 77,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 240.002978,
+                  "pixelClockKHz": 1063770,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "kind": "other",
+          "checksum": 207,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 7,
+          "checksum": 208,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 31, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": true,
+              "frameRateHz": 25,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 1280,
+              "height": 720,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 74250
+            },
+            {
+              "width": 720,
+              "height": 576,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 27000
+            },
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 50,
+              "pixelClockKHz": 148500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 7
+  }
+}

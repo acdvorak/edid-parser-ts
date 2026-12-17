@@ -1,0 +1,307 @@
+{
+  "fixtureId": "ydc-3200",
+  "historical": {
+    "bytesSha256": "3a81f0edbba3f9aa91a66593808837fd0d1e35a46216adfadf9383a167ea1f86",
+    "reportSha256": "afccdcb0b8eb88318198ac848b2b236ea762d8c2cef3c5491f8fe698f58bdc60",
+    "values": {
+      "base": {
+        "vendorId": "YDC",
+        "productCode": 12800,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 17 },
+        "imageSizeMm": { "width": 710, "height": 400 },
+        "chromaticity": {
+          "red": [695, 319],
+          "green": [259, 636],
+          "blue": [150, 69],
+          "white": [309, 330]
+        },
+        "textDescriptors": [{ "type": "name", "text": "GW32F4K60" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.981998,
+            "pixelClockKHz": 533120
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 177
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 62,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "colorimetry",
+              "standards": ["BT2020YCC", "BT2020RGB", "sRGB"]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 89,
+              "maxFrameAverageLuminanceCode": 89,
+              "minLuminanceCode": 62
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "d1842dd6481dd738a133f2a48f3b43e551aded543280a8103a7cb7a10e32d1ee",
+    "reportSha256": "50c37300b969ba9f51cf5bf2b22265ef8846a8acc8c715c928e5efd1aa3f7972",
+    "values": {
+      "base": {
+        "vendorId": "YDC",
+        "productCode": 12800,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 17 },
+        "imageSizeMm": { "width": 710, "height": 400 },
+        "chromaticity": {
+          "red": [695, 319],
+          "green": [259, 636],
+          "blue": [150, 69],
+          "white": [309, 330]
+        },
+        "textDescriptors": [{ "type": "name", "text": "GW32F4K60" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.981998,
+            "pixelClockKHz": 533120
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 177
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 62,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "colorimetry",
+              "standards": ["BT2020YCC", "BT2020RGB", "sRGB"]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 89,
+              "maxFrameAverageLuminanceCode": 89,
+              "minLuminanceCode": 62
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

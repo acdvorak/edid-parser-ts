@@ -38,11 +38,15 @@ describe('parseCta861DisplayIdBlock', () => {
     },
   );
 
-  it('throws if a CTA child block overruns payload', () => {
+  it.each([
+    { position: 'the first child', prefix: [] },
+    { position: 'a later child', prefix: [0xe1, 0x99] },
+  ])('throws by default when $position overruns the payload', ({ prefix }) => {
     const bytes = new Uint8Array([
       DISPLAYID_CTA_861_TAG,
       0x00,
-      0x04,
+      prefix.length + 4,
+      ...prefix,
       0x45,
       0x11,
       0x22,

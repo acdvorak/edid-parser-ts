@@ -1,0 +1,416 @@
+{
+  "fixtureId": "onk-1161",
+  "historical": {
+    "bytesSha256": "f414545736fbe42500173bc91842db73e4b8bc16dc1f215b8dfd58e14dde0338",
+    "reportSha256": "67a8e2a9a58ec119c417545bd28dd4a889ffd280760a02039c443c1940466ccf",
+    "values": {
+      "base": {
+        "vendorId": "ONK",
+        "productCode": 4449,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2017 },
+        "imageSizeMm": { "width": 1600, "height": 900 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "AV Receiver" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 218
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 204,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 93, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 64, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "One Bit Audio",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [44.1]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false }
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "f414545736fbe42500173bc91842db73e4b8bc16dc1f215b8dfd58e14dde0338",
+    "reportSha256": "7f4fdcdc58a231341200348864115bef6e547e8cebc2c425e1cca7413dd58303",
+    "values": {
+      "base": {
+        "vendorId": "ONK",
+        "productCode": 4449,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2017 },
+        "imageSizeMm": { "width": 1600, "height": 900 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "AV Receiver" }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 594000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 480,
+            "interlaced": false,
+            "frameRateHz": 59.940476,
+            "pixelClockKHz": 25175
+          },
+          {
+            "width": 800,
+            "height": 600,
+            "interlaced": false,
+            "frameRateHz": 60.316541,
+            "pixelClockKHz": 40000
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.00384,
+            "pixelClockKHz": 65000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 218
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 204,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 93, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 64, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1],
+                  "maxBitRateKbps": 1536
+                },
+                {
+                  "codec": "One Bit Audio",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [44.1]
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 101, "native": false },
+                { "vic": 102, "native": false }
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Video Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1360,
+              "height": 768,
+              "interlaced": false,
+              "frameRateHz": 60.015162,
+              "pixelClockKHz": 85500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

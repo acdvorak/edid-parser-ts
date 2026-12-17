@@ -1,0 +1,392 @@
+{
+  "fixtureId": "aoc-0ccd-lpcm-3d",
+  "historical": {
+    "bytesSha256": "5c707a0edb88616aed8c623c056747e06579b20c9776940fb879e5b0210da4a3",
+    "reportSha256": "0b410010874947138dfcd7b8880f8f0deb216eceaaf7b8d23ad9e498c12dda3e",
+    "values": {
+      "base": {
+        "vendorId": "AOC",
+        "productCode": 3277,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2017, "week": 3 },
+        "imageSizeMm": { "width": 620, "height": 340 },
+        "chromaticity": {
+          "red": [696, 317],
+          "green": [211, 710],
+          "blue": [155, 56],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "28E850" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 75.000068,
+            "pixelClockKHz": 220637
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 64
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 224,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 63, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 16]
+                },
+                {
+                  "codec": "L-PCM 3D Audio",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32]
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [96, 48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": false,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0",
+                "ST2113RGB"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [63, 32, 4, 19],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "6c95788df064c30aa1fa12e21230a9845a3ec5186105a9ffb5e333270f855c66",
+    "reportSha256": "c23aa7ab03c91dbe3f4cec49397c85d070e08f849419b49bcf1eb64b35fc4a13",
+    "values": {
+      "base": {
+        "vendorId": "AOC",
+        "productCode": 3277,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2017, "week": 3 },
+        "imageSizeMm": { "width": 620, "height": 340 },
+        "chromaticity": {
+          "red": [696, 317],
+          "green": [211, 710],
+          "blue": [155, 56],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "28E850" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 75.000068,
+            "pixelClockKHz": 220637
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 64
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 224,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 63, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 16]
+                },
+                {
+                  "codec": "L-PCM 3D Audio",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 16]
+                },
+                {
+                  "codec": "AC-3",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "Enhanced AC-3 (DD+)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32]
+                },
+                {
+                  "codec": "DTS",
+                  "maxChannels": 6,
+                  "sampleRatesKHz": [96, 48, 44.1, 32],
+                  "maxBitRateKbps": 640
+                },
+                {
+                  "codec": "DTS-HD",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32]
+                },
+                {
+                  "codec": "MAT (MLP)",
+                  "maxChannels": 8,
+                  "sampleRatesKHz": [96, 48, 44.1, 32]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": false,
+              "allm": false,
+              "maxTmdsMHz": 600,
+              "vrrMinHz": 0,
+              "vrrMaxHz": 0
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0",
+                "ST2113RGB"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [63, 32, 4, 19],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

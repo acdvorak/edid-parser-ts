@@ -1,0 +1,418 @@
+{
+  "fixtureId": "asm-1560",
+  "historical": {
+    "bytesSha256": "4e2efbc042ff0475d0a72a30115761f167990878375c6670a9d3a03b8a7879e8",
+    "reportSha256": "44a80b738406994ceb49c7eae37acb348e257e8f3a7eac238a2cbfd56f17a38e",
+    "values": {
+      "base": {
+        "vendorId": "ASM",
+        "productCode": 5472,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2019, "week": 40 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [661, 338],
+          "green": [317, 632],
+          "blue": [156, 75],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "ASM-156UC" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999936,
+            "pixelClockKHz": 527680
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 136
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 2,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 39, "native": false },
+                { "vic": 72, "native": false },
+                { "vic": 73, "native": false },
+                { "vic": 74, "native": false },
+                { "vic": 75, "native": false },
+                { "vic": 76, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": true },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": true },
+                { "vic": 103, "native": false },
+                { "vic": 104, "native": false },
+                { "vic": 105, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": true }
+              ]
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 105,
+              "maxFrameAverageLuminanceCode": 105,
+              "minLuminanceCode": 79
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "4e2efbc042ff0475d0a72a30115761f167990878375c6670a9d3a03b8a7879e8",
+    "reportSha256": "10741882b8c6283d273a244d24cf60ccb3e2afcf1832b70a7a12edf26201e203",
+    "values": {
+      "base": {
+        "vendorId": "ASM",
+        "productCode": 5472,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2019, "week": 40 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [661, 338],
+          "green": [317, 632],
+          "blue": [156, 75],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "ASM-156UC" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.999936,
+            "pixelClockKHz": 527680
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.978442,
+            "pixelClockKHz": 121750
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 136
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 2,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": true },
+                { "vic": 5, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 39, "native": false },
+                { "vic": 72, "native": false },
+                { "vic": 73, "native": false },
+                { "vic": 74, "native": false },
+                { "vic": 75, "native": false },
+                { "vic": 76, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": true },
+                { "vic": 98, "native": false },
+                { "vic": 99, "native": false },
+                { "vic": 100, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": true },
+                { "vic": 103, "native": false },
+                { "vic": 104, "native": false },
+                { "vic": 105, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 16, "native": true }
+              ]
+            },
+            { "kind": "colorimetry", "standards": ["BT2020YCC", "BT2020RGB"] },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [192, 176.4, 96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [],
+              "unresolvedIndices": []
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 105,
+              "maxFrameAverageLuminanceCode": 105,
+              "minLuminanceCode": 79
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "video420",
+              "descriptors": [
+                { "vic": 96, "native": false },
+                { "vic": 97, "native": false }
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 1920,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 148500
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

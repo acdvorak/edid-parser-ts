@@ -1,0 +1,140 @@
+{
+  "fixtureId": "lgd-0722",
+  "historical": {
+    "bytesSha256": "16b5d5fc98e3d491b200e1d454c8d30d3e5ad566d7d0a776b41b535ebd737820",
+    "reportSha256": "6b0f49ec10b621d40836780ff69d05128810e374b8ba2f9de162eee211823a15",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 1826,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [666, 338],
+          "green": [307, 625],
+          "blue": [154, 56],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.000779,
+            "pixelClockKHz": 154130
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 39.999221,
+            "pixelClockKHz": 102750
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 55
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 213,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "16b5d5fc98e3d491b200e1d454c8d30d3e5ad566d7d0a776b41b535ebd737820",
+    "reportSha256": "9119cea0d56435e1799465f826bfef5e97d096f7550963e2cecedf8b9c37f519",
+    "values": {
+      "base": {
+        "vendorId": "LGD",
+        "productCode": 1826,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [666, 338],
+          "green": [307, 625],
+          "blue": [154, 56],
+          "white": [321, 337]
+        },
+        "textDescriptors": [],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60.000779,
+            "pixelClockKHz": 154130
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 39.999221,
+            "pixelClockKHz": 102750
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 55
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 213,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -59,6 +59,13 @@ export interface Cta861DisplayIdChildBlock {
   byteOffset: number;
 }
 
+type CtaChildOverrunHandler = (child: {
+  byteOffset: number;
+  tagCode: number;
+  length: number;
+  availableLength: number;
+}) => void;
+
 /**
  * CTA-861 data block tag code (3-bit field).
  *
@@ -88,10 +95,13 @@ export enum Cta861DisplayIdChildBlockTagCodeEnum {
  * Parse one CTA DisplayID Data Block from a byte array.
  *
  * The CTA DisplayID Data Block starts at `offset`, where the tag is 0x81.
+ * If supplied, `onChildOverrun` allows returning the complete preceding
+ * children and reports the first child whose length exceeds the payload.
  */
 export function parseCta861DisplayIdBlock(
   bytes: Uint8Array,
   offset = 0,
+  onChildOverrun?: CtaChildOverrunHandler,
 ): Cta861DisplayIdBlock {
   const requireAvailable = (need: number, what: string): void => {
     const have = bytes.length - offset;
@@ -129,9 +139,6 @@ export function parseCta861DisplayIdBlock(
   const payloadStart = offset + HEADER_LENGTH;
   const payloadEnd = payloadStart + numberOfPayloadBytes;
 
-  // If the array is shorter than declared payload, parse what we can but keep
-  // behavior strict by default. You can soften this if your overall framework
-  // prefers best-effort decoding.
   if (payloadEnd > bytes.length) {
     throw new RangeError(
       `CTA DisplayID block truncated: payload declares ${numberOfPayloadBytes} bytes, but only ${
@@ -144,6 +151,7 @@ export function parseCta861DisplayIdBlock(
     bytes,
     payloadStart,
     numberOfPayloadBytes,
+    onChildOverrun,
   );
 
   return {
@@ -166,6 +174,7 @@ export function parseCta861DisplayIdBlocks(
   bytes: Uint8Array,
   payloadOffset: number,
   payloadLength: number,
+  onChildOverrun?: CtaChildOverrunHandler,
 ): Cta861DisplayIdChildBlock[] {
   const blocks: Cta861DisplayIdChildBlock[] = [];
   const end = payloadOffset + payloadLength;
@@ -180,11 +189,21 @@ export function parseCta861DisplayIdBlocks(
     const header = bytes[p]!;
     const tagCode = (header >>> 5) & 0x07;
     const length = header & 0x1f;
+    const byteOffset = HEADER_LENGTH + (p - payloadOffset);
 
     const descStart = p + 1;
     const descEnd = descStart + length;
 
     if (descEnd > end) {
+      if (onChildOverrun && blocks.length > 0) {
+        onChildOverrun({
+          byteOffset,
+          tagCode,
+          length,
+          availableLength: end - descStart,
+        });
+        break;
+      }
       throw new RangeError(
         `CTA data block overruns payload: tagCode=${tagCode}, length=${length}, remainingPayload=${remaining}`,
       );
@@ -196,7 +215,7 @@ export function parseCta861DisplayIdBlocks(
       tag: enumOf(Cta861DisplayIdChildBlockTagCodeEnum, tagCode),
       length,
       descriptors,
-      byteOffset: HEADER_LENGTH + (p - payloadOffset),
+      byteOffset,
     });
 
     p = descEnd;

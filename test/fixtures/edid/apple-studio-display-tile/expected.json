@@ -1,0 +1,201 @@
+{
+  "fixtureId": "apple-studio-display-tile",
+  "historical": {
+    "bytesSha256": "e1b0f2653931d2f3ec2177bf27185326f02d7322bff5350471fe13925dba1876",
+    "reportSha256": "2fa4883ada7a618040e6f131e568850f035f16db7b4beb1f4ed1b53d3702093c",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44602,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 7 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "StudioDisplay" }],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "dataBlocks": [
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 595.2, "height": 334.8 },
+              "nativeResolution": { "width": 5120, "height": 2880 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7f) (Apple), OUI 00-10-FA"
+            },
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 },
+              "tileLocation": { "column": 1, "row": 0 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (Apple), OUI 00-10-FA"
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped.",
+      "DisplayID block 2 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "7aab58599cc3b804a352f4dd1863fbe60715e943a8e51ff059920efd6b4449e9",
+    "reportSha256": "85b1b6ed78b259a22be970a3328208e7f97ff55c2ea44cdcad10174f5a230e3c",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 44602,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022, "week": 7 },
+        "imageSizeMm": { "width": 600, "height": 330 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "StudioDisplay" }],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 39
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 18,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": [] },
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 115,
+              "maxFrameAverageLuminanceCode": 115,
+              "minLuminanceCode": 0
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 2880,
+              "interlaced": false,
+              "frameRateHz": 60,
+              "pixelClockKHz": 482400
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 18,
+          "dataBlocks": [
+            { "kind": "other", "title": "ContainerID Data Block" },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 595.2, "height": 334.8 },
+              "nativeResolution": { "width": 5120, "height": 2880 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7f) (Apple), OUI 00-10-FA"
+            },
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 2560, "height": 2880 },
+              "tileLocation": { "column": 1, "row": 0 }
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (Apple), OUI 00-10-FA"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

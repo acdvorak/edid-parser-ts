@@ -1,0 +1,110 @@
+{
+  "fixtureId": "aoc-2036",
+  "historical": {
+    "bytesSha256": "4fc675000b486e91eede7edcf0616e61d9e78763ae66dd38fe64254c36254996",
+    "reportSha256": "afb3efb9a77076d949d2003af901a41b92c8811e50419ee10ad4457f2949b1ff",
+    "values": {
+      "base": {
+        "vendorId": "AOC",
+        "productCode": 8246,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2009 },
+        "imageSizeMm": { "width": 440, "height": 250 },
+        "chromaticity": {
+          "red": [666, 343],
+          "green": [302, 620],
+          "blue": [148, 77],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "2036" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "checksum": 0
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "4fc675000b486e91eede7edcf0616e61d9e78763ae66dd38fe64254c36254996",
+    "reportSha256": "8191a5b40e0113dcb7c8e145258c1d1f5e883a0261fbd1703a1c2406bd0ba50b",
+    "values": {
+      "base": {
+        "vendorId": "AOC",
+        "productCode": 8246,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2009 },
+        "imageSizeMm": { "width": 440, "height": 250 },
+        "chromaticity": {
+          "red": [666, 343],
+          "green": [302, 620],
+          "blue": [148, 77],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "2036" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1600,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "checksum": 0
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

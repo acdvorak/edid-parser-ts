@@ -1,0 +1,293 @@
+{
+  "fixtureId": "sdc-4218",
+  "historical": {
+    "bytesSha256": "6fec360feb7b1a838a2c649c91aa3379fc75d8b3436bc8c549da1938bc4da2e1",
+    "reportSha256": "c826e98887aba317c9ccda5dfc25758773ddba01ddd1254b723c1ba83f5fa9dd",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16920,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [697, 326],
+          "green": [225, 742],
+          "blue": [146, 40],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "SDC          " },
+          { "type": "name", "text": "ATNA60HR04-0 " }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 5
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 113,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI BA-41-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.4, "height": 215.3 },
+              "nativeResolution": { "width": 2880, "height": 1800 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 120.000169,
+                  "pixelClockKHz": 709633,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 60.000085,
+                  "pixelClockKHz": 709633,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 143,
+                  "maxFrameAverageLuminanceCode": 106,
+                  "minLuminanceCode": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 51,
+          "dataBlocks": [
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 120,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Unknown DisplayID Data Block (0x2e, length 6)"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "0ed563c5a8451d9fab34b4292347bb841fe21811ab03d1b5c8340be9043bab6c",
+    "reportSha256": "9484b10df0ef40d9fd7399faeb458b1d0de3f044e17dffc7ca97ab1ada1e6933",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16920,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [697, 326],
+          "green": [225, 742],
+          "blue": [146, 40],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "SDC          " },
+          { "type": "name", "text": "ATNA60HR04-0 " }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 5
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 113,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI BA-41-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344.4, "height": 215.3 },
+              "nativeResolution": { "width": 2880, "height": 1800 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 120.000169,
+                  "pixelClockKHz": 709633,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 60.000085,
+                  "pixelClockKHz": 709633,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 143,
+                  "maxFrameAverageLuminanceCode": 106,
+                  "minLuminanceCode": 1
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 51,
+          "dataBlocks": [
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 120,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 30,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Brightness Luminance Range Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

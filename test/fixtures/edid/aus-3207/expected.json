@@ -1,0 +1,596 @@
+{
+  "fixtureId": "aus-3207",
+  "historical": {
+    "bytesSha256": "782d2d5bdf4d7bf12bf76745e6328a0934cd1d2232b988db929c0c4c585d2a20",
+    "reportSha256": "8902a538521ac50d6d71fb3da6dd16c6d57e987040903483c6afee089db7f41a",
+    "values": {
+      "base": {
+        "vendorId": "AUS",
+        "productCode": 12807,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 14 },
+        "imageSizeMm": { "width": 700, "height": 400 },
+        "chromaticity": {
+          "red": [700, 312],
+          "green": [250, 726],
+          "blue": [147, 57],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "PA32UCDM" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 75,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            { "kind": "extensionOverride", "extensionCount": 2 },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 139,
+              "maxFrameAverageLuminanceCode": 77,
+              "minLuminanceCode": 1
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 118, "native": false },
+                { "vic": 117, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 22, "native": false }
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [118, 117, 97, 96],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "other",
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 3,
+          "checksum": 75,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            { "kind": "extensionOverride", "extensionCount": 2 },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 139,
+              "maxFrameAverageLuminanceCode": 77,
+              "minLuminanceCode": 1
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 118, "native": false },
+                { "vic": 117, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 22, "native": false }
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [118, 117, 97, 96],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension block 2 checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "438f1a8508458f42b5aaedbaff13df3cb9e5b178df8cea73135b3ca17ff33fdd",
+    "reportSha256": "fd97aea461885e78c81605a83a79283ee15441ddf5e53149a040e58d49ea1863",
+    "values": {
+      "base": {
+        "vendorId": "AUS",
+        "productCode": 12807,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2025, "week": 14 },
+        "imageSizeMm": { "width": 700, "height": 400 },
+        "chromaticity": {
+          "red": [700, 312],
+          "green": [250, 726],
+          "blue": [147, 57],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "PA32UCDM" },
+          { "type": "serial", "text": null }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 533280
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 960,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 720,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 74250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 168
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 75,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            { "kind": "extensionOverride", "extensionCount": 2 },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "allm": false,
+              "maxTmdsMHz": 600,
+              "vrrMinHz": 0,
+              "vrrMaxHz": 0
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 139,
+              "maxFrameAverageLuminanceCode": 77,
+              "minLuminanceCode": 1
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 118, "native": false },
+                { "vic": 117, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 22, "native": false }
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [118, 117, 97, 96],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "kind": "other",
+          "checksum": 168,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 3,
+          "checksum": 75,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            { "kind": "extensionOverride", "extensionCount": 2 },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "allm": false,
+              "maxTmdsMHz": 600,
+              "vrrMinHz": 0,
+              "vrrMaxHz": 0
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 139,
+              "maxFrameAverageLuminanceCode": 77,
+              "minLuminanceCode": 1
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 118, "native": false },
+                { "vic": 117, "native": false },
+                { "vic": 97, "native": false },
+                { "vic": 96, "native": false },
+                { "vic": 95, "native": false },
+                { "vic": 94, "native": false },
+                { "vic": 93, "native": false },
+                { "vic": 63, "native": false },
+                { "vic": 64, "native": false },
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 34, "native": false },
+                { "vic": 33, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 1, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 22, "native": false }
+              ]
+            },
+            {
+              "kind": "ycbcr420Map",
+              "all": false,
+              "vics": [118, 117, 97, 96],
+              "unresolvedIndices": []
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 119.997589,
+              "pixelClockKHz": 497750
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 3
+  }
+}

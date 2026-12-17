@@ -1,0 +1,305 @@
+{
+  "fixtureId": "lhc-ffff",
+  "historical": {
+    "bytesSha256": "1234120938cc542da30937ab2378a06cd4d0e14cf3210005062bd91e3360424a",
+    "reportSha256": "9b762424a3b869249d507776c626bf088ce7b46f2d7a030da13b56a4576d711d",
+    "values": {
+      "base": {
+        "vendorId": "LHC",
+        "productCode": 65535,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2023, "week": 42 },
+        "imageSizeMm": { "width": 690, "height": 290 },
+        "chromaticity": {
+          "red": [706, 311],
+          "green": [291, 681],
+          "blue": [156, 57],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "C30SK PRO" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 191700
+          },
+          {
+            "width": 2560,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 120,
+            "pixelClockKHz": 367200
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 181
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 130,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 63, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 144,
+              "pixelClockKHz": 440640
+            },
+            {
+              "width": 2560,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 164.998699,
+              "pixelClockKHz": 507140
+            },
+            {
+              "width": 2560,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 180.000651,
+              "pixelClockKHz": 553250
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "135359b0bf3927628b3bc775da07689924fb76b1d7033f3448c903e9a8a316fc",
+    "reportSha256": "4f32b4092ac93ee87ff1f79ac3c6af0a9965a95dda06803af677e15427f70a4b",
+    "values": {
+      "base": {
+        "vendorId": "LHC",
+        "productCode": 65535,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2023, "week": 42 },
+        "imageSizeMm": { "width": 690, "height": 290 },
+        "chromaticity": {
+          "red": [706, 311],
+          "green": [291, 681],
+          "blue": [156, 57],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "C30SK PRO" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 191700
+          },
+          {
+            "width": 2560,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 120,
+            "pixelClockKHz": 367200
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          },
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 81624
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 181
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 130,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 16, "native": true },
+                { "vic": 17, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 63, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "hdmiForumVendor",
+              "version": 1,
+              "scdc": true,
+              "maxTmdsMHz": 600
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+            },
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC601",
+                "xvYCC709",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0"
+              ]
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2560,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 144,
+              "pixelClockKHz": 440640
+            },
+            {
+              "width": 2560,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 164.998699,
+              "pixelClockKHz": 507140
+            },
+            {
+              "width": 2560,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 180.000651,
+              "pixelClockKHz": 553250
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

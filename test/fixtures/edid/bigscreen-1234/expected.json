@@ -1,0 +1,125 @@
+{
+  "fixtureId": "bigscreen-1234",
+  "historical": {
+    "bytesSha256": "d4cb9051a1eb2335e316b7be73cc45d1fd109b05991f35f40392c7416e5ca35e",
+    "reportSha256": "20cf3677e3c898b78c6a618be529879afb0de5ee142ad2870d00a820c3102b4e",
+    "values": {
+      "base": {
+        "vendorId": "BIG",
+        "productCode": 4660,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "model", "year": 2022 },
+        "imageSizeMm": null,
+        "chromaticity": {
+          "red": [681, 343],
+          "green": [238, 712],
+          "blue": [165, 67],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Beyond" }],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 134,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 1920,
+                  "interlaced": false,
+                  "frameRateHz": 90.000035,
+                  "pixelClockKHz": 718111,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "a9992a6909659588c64aa59886dd67bae80cd12ebf243a9cc79ae9bfde427926",
+    "reportSha256": "c2b690ccdf280e985cadbc5e93976ef6f86f6f1d63e1eec424bcb924d182a669",
+    "values": {
+      "base": {
+        "vendorId": "BIG",
+        "productCode": 4660,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "model", "year": 2022 },
+        "imageSizeMm": null,
+        "chromaticity": {
+          "red": [681, 343],
+          "green": [238, 712],
+          "blue": [165, 67],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Beyond" }],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 14
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 134,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 1920,
+                  "interlaced": false,
+                  "frameRateHz": 90.000035,
+                  "pixelClockKHz": 718111,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (0x7e) (VESA), OUI 3A-02-92"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

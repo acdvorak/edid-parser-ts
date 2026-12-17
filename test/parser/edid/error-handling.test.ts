@@ -196,14 +196,14 @@ describe('EDID Error Handling and Edge Cases', () => {
   });
 
   describe('Invalid Timing Data', () => {
-    it('should handle DTD with zero pixel clock', () => {
+    it('ignores a zero-clock DTD and recovers the next base timing', () => {
       const zeroDtdEdid = createFullEdidArray(FAKE_1080P60);
       zeroDtdEdid[54] = 0x00;
       zeroDtdEdid[55] = 0x00;
       zeroDtdEdid[127] = calculateChecksum(zeroDtdEdid);
 
       const parsed = parseEdid(new Uint8Array(zeroDtdEdid));
-      expect(parsed.baseBlock.dtds?.length ?? 0).toBe(0);
+      expect(parsed.baseBlock.dtds).toMatchObject([{ pixelClockMhz: 25.12 }]);
     });
 
     it('should handle DTD with invalid timing values', () => {
@@ -295,7 +295,7 @@ describe('EDID Error Handling and Edge Cases', () => {
       unknownBlockEdid[126] = 1;
       unknownBlockEdid[127] = calculateChecksum(unknownBlockEdid);
 
-      const ctaExtension = buildBlock([0x02, 0x03, 0x05, 0xf1, 0xc1, 0xff]);
+      const ctaExtension = buildBlock([0x02, 0x03, 0x06, 0xf1, 0xc1, 0xff]);
 
       const parsed = parseEdid(
         new Uint8Array(unknownBlockEdid.concat(ctaExtension)),

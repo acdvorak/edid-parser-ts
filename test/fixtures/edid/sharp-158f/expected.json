@@ -1,0 +1,203 @@
+{
+  "fixtureId": "sharp-158f",
+  "historical": {
+    "bytesSha256": "9fdd23229a418f444de5394813deb8762a42829c883daa4303e614a434948234",
+    "reportSha256": "fdbb2e2991892b29beceddd46dea56a5a0cd6f08892ba25e437cf648db641b0a",
+    "values": {
+      "base": {
+        "vendorId": "SHP",
+        "productCode": 5519,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 46 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "C71M1" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.000912,
+            "pixelClockKHz": 552930
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 234
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 88,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 8C-52-19"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 288, "height": 180 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 120.000087,
+                  "pixelClockKHz": 552922,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 106,
+                  "maxFrameAverageLuminanceCode": 106,
+                  "minLuminanceCode": 57
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "ee5aaee7c93634be63e248cfa9a73cd8c3e6649e9646ddd52baa55e099c04b9f",
+    "reportSha256": "36230e49922e60bef4dcd1912604bb3f8565cb2aedc1cf55d87a0ec45083eba7",
+    "values": {
+      "base": {
+        "vendorId": "SHP",
+        "productCode": 5519,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 46 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "C71M1.LQ134Z1" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.000912,
+            "pixelClockKHz": 552930
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 234
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 88,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 8C-52-19"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 288, "height": 180 },
+              "nativeResolution": { "width": 2560, "height": 1600 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1600,
+                  "interlaced": false,
+                  "frameRateHz": 120.000087,
+                  "pixelClockKHz": 552922,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 106,
+                  "maxFrameAverageLuminanceCode": 106,
+                  "minLuminanceCode": 57
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

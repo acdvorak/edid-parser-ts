@@ -1,0 +1,446 @@
+{
+  "fixtureId": "dell-4147",
+  "historical": {
+    "bytesSha256": "efd9c5d607e51d5f65465aa7c7162d54f73a09416db4c85030b751a8f9a87de1",
+    "reportSha256": "adbb44ecff5def0c8905f7672dfe02f0097fdb053e2487e8b954b3ca51e24a99",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 16711,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2020, "week": 32 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [697, 327],
+          "green": [205, 746],
+          "blue": [153, 52],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL UP3218K" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.996625,
+            "pixelClockKHz": 533250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 71,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.980602,
+              "pixelClockKHz": 262750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            },
+            {
+              "width": 2048,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 59.989695,
+              "pixelClockKHz": 147160
+            },
+            {
+              "width": 2048,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 23.901834,
+              "pixelClockKHz": 58000
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 3840, "height": 4320 },
+              "tileLocation": { "column": 0, "row": 0 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 7680,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 29.931865,
+                  "pixelClockKHz": 1030250,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 7680,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 23.999847,
+                  "pixelClockKHz": 826260,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 3840,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 47.99952,
+                  "pixelClockKHz": 856730,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 3840,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 59.999819,
+                  "pixelClockKHz": 1058800,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "DisplayID block 2 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "095a9696fb15bd8ce63bb4c5962010156e075e844cb8023c7f0ab014d4280620",
+    "reportSha256": "2ab6eb3616a5f10dc763706c27827fe690e50eb7acc5f9bd0e024b50c1fba5b4",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 16711,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2020, "week": 32 },
+        "imageSizeMm": { "width": 700, "height": 390 },
+        "chromaticity": {
+          "red": [697, 327],
+          "green": [205, 746],
+          "blue": [153, 52],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL UP3218K" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2160,
+            "interlaced": false,
+            "frameRateHz": 59.996625,
+            "pixelClockKHz": 533250
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1280,
+            "height": 800,
+            "interlaced": false,
+            "frameRateHz": 59.810326,
+            "pixelClockKHz": 83500
+          },
+          {
+            "width": 1680,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 59.95425,
+            "pixelClockKHz": 146250
+          },
+          {
+            "width": 1920,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 59.8846,
+            "pixelClockKHz": 193250
+          },
+          {
+            "width": 1600,
+            "height": 1200,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 162000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 148500
+          }
+        ],
+        "declaredExtensions": 2,
+        "checksum": 174
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 71,
+          "revision": 3,
+          "flags": {
+            "underscan": true,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 31, "native": false },
+                { "vic": 32, "native": false },
+                { "vic": 5, "native": false },
+                { "vic": 20, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 19, "native": false },
+                { "vic": 18, "native": false },
+                { "vic": 17, "native": false },
+                { "vic": 3, "native": false },
+                { "vic": 2, "native": false },
+                { "vic": 22, "native": false },
+                { "vic": 21, "native": false },
+                { "vic": 7, "native": false },
+                { "vic": 6, "native": false },
+                { "vic": 1, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [96, 88.2, 48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 3840,
+              "height": 2160,
+              "interlaced": false,
+              "frameRateHz": 29.980602,
+              "pixelClockKHz": 262750
+            },
+            {
+              "width": 2560,
+              "height": 1440,
+              "interlaced": false,
+              "frameRateHz": 59.95055,
+              "pixelClockKHz": 241500
+            },
+            {
+              "width": 2048,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 59.989695,
+              "pixelClockKHz": 147160
+            },
+            {
+              "width": 2048,
+              "height": 1080,
+              "interlaced": false,
+              "frameRateHz": 23.901834,
+              "pixelClockKHz": 58000
+            }
+          ]
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 1,
+          "revision": 2,
+          "extensionCount": 0,
+          "innerChecksum": 93,
+          "dataBlocks": [
+            {
+              "kind": "tiled",
+              "tileCount": { "width": 2, "height": 1 },
+              "tileResolution": { "width": 3840, "height": 4320 },
+              "tileLocation": { "column": 0, "row": 0 }
+            },
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 7680,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 29.931865,
+                  "pixelClockKHz": 1030250,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 7680,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 23.999847,
+                  "pixelClockKHz": 826260,
+                  "label": "DTD",
+                  "preferred": true
+                },
+                {
+                  "width": 3840,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 47.99952,
+                  "pixelClockKHz": 856730,
+                  "label": "DTD",
+                  "preferred": false
+                },
+                {
+                  "width": 3840,
+                  "height": 4320,
+                  "interlaced": false,
+                  "frameRateHz": 59.999819,
+                  "pixelClockKHz": 1058800,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

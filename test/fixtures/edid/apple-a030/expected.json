@@ -1,0 +1,74 @@
+{
+  "fixtureId": "apple-a030",
+  "historical": {
+    "bytesSha256": "e2dea167ed550c2f373484fb25484e8bfcb6cc24d891a8bd24bd4f2cf723b11d",
+    "reportSha256": "dab259f9e0b1752d422920ec49a02c1d15c994e7a10226aecc5fbf95e5713158",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 41008,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2015, "week": 38 },
+        "imageSizeMm": { "width": 330, "height": 210 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 52],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Color LCD" }],
+        "detailedTimings": [
+          {
+            "width": 2880,
+            "height": 1800,
+            "interlaced": false,
+            "frameRateHz": 60.000876,
+            "pixelClockKHz": 328920
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 209
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "e2dea167ed550c2f373484fb25484e8bfcb6cc24d891a8bd24bd4f2cf723b11d",
+    "reportSha256": "dab259f9e0b1752d422920ec49a02c1d15c994e7a10226aecc5fbf95e5713158",
+    "values": {
+      "base": {
+        "vendorId": "APP",
+        "productCode": 41008,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2015, "week": 38 },
+        "imageSizeMm": { "width": 330, "height": 210 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [271, 707],
+          "blue": [154, 52],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "Color LCD" }],
+        "detailedTimings": [
+          {
+            "width": 2880,
+            "height": 1800,
+            "interlaced": false,
+            "frameRateHz": 60.000876,
+            "pixelClockKHz": 328920
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 209
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

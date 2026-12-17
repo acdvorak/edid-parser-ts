@@ -1,0 +1,139 @@
+{
+  "fixtureId": "csot-1416",
+  "historical": {
+    "bytesSha256": "aa4baa74517128d824406ca17b16c1e31ad3e3dcbd04a037c0ea03ef915ce180",
+    "reportSha256": "720493e70b192ffba0a9d70d0197d3309e1eb034fe2bff31795b8c4cd7d0d713",
+    "values": {
+      "base": {
+        "vendorId": "CSO",
+        "productCode": 5142,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [672, 334],
+          "green": [292, 625],
+          "blue": [148, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "CSOT T3" },
+          { "type": "text", "text": "MNE007ZA1-5" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2880,
+            "height": 1800,
+            "interlaced": false,
+            "frameRateHz": 60.000966,
+            "pixelClockKHz": 347660
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 175
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 152,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 240,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 120.000207,
+                  "pixelClockKHz": 695310,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "06e2158eb2905925bc866007bcb70a96ea0a09582cadcb9b43e8d994a7ad5905",
+    "reportSha256": "5966cc69f638b41d52fdf78a6857a4ae5bcc51de7a2b43912b55d84e609b5f53",
+    "values": {
+      "base": {
+        "vendorId": "CSO",
+        "productCode": 5142,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022 },
+        "imageSizeMm": { "width": 300, "height": 190 },
+        "chromaticity": {
+          "red": [672, 334],
+          "green": [292, 625],
+          "blue": [148, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "CSOT T3" },
+          { "type": "text", "text": "MNE007ZA1-5" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2880,
+            "height": 1800,
+            "interlaced": false,
+            "frameRateHz": 60.000966,
+            "pixelClockKHz": 347660
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 175
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 152,
+          "version": 1,
+          "revision": 3,
+          "extensionCount": 0,
+          "innerChecksum": 240,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 1,
+              "timings": [
+                {
+                  "width": 2880,
+                  "height": 1800,
+                  "interlaced": false,
+                  "frameRateHz": 120.000207,
+                  "pixelClockKHz": 695310,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

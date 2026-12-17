@@ -1,0 +1,80 @@
+{
+  "fixtureId": "cpt-1006",
+  "historical": {
+    "bytesSha256": "c5d84b6dd9540e3bcbd6b6f0c8dc39206de02c79b30f47b8b25fafae6cb42c0d",
+    "reportSha256": "6b48bf67a166af10defdbefe42ae5ecfcbe39df490cdadf85f294ac5306aa68e",
+    "values": {
+      "base": {
+        "vendorId": "CPT",
+        "productCode": 4102,
+        "version": 1,
+        "revision": 2,
+        "date": { "kind": "manufacture", "year": 2005, "week": 27 },
+        "imageSizeMm": { "width": 300, "height": 230 },
+        "chromaticity": {
+          "red": [607, 348],
+          "green": [309, 598],
+          "blue": [158, 151],
+          "white": [312, 348]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "CPT" },
+          { "type": "text", "text": "CLAA150PB03" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 63.49953,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 105
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "c5d84b6dd9540e3bcbd6b6f0c8dc39206de02c79b30f47b8b25fafae6cb42c0d",
+    "reportSha256": "6b48bf67a166af10defdbefe42ae5ecfcbe39df490cdadf85f294ac5306aa68e",
+    "values": {
+      "base": {
+        "vendorId": "CPT",
+        "productCode": 4102,
+        "version": 1,
+        "revision": 2,
+        "date": { "kind": "manufacture", "year": 2005, "week": 27 },
+        "imageSizeMm": { "width": 300, "height": 230 },
+        "chromaticity": {
+          "red": [607, 348],
+          "green": [309, 598],
+          "blue": [158, 151],
+          "white": [312, 348]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "CPT" },
+          { "type": "text", "text": "CLAA150PB03" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1400,
+            "height": 1050,
+            "interlaced": false,
+            "frameRateHz": 63.49953,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 105
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

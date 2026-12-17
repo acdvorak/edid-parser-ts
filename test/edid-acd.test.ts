@@ -8,7 +8,7 @@ import { inspect } from 'node:util';
 import type { PartialDeep } from 'type-fest';
 import { describe, expect, it } from 'vitest';
 
-import type { ParsedEdid, ParsedEdidWarning } from '#src/parser/edid';
+import type { ParsedEdid } from '#src/parser/edid';
 import { parseEdid } from '#src/parser/edid/parse-edid';
 import { nukeBytes } from '#src/util/bytes';
 
@@ -28,7 +28,7 @@ import {
 const FALSE = Date.now() < 0;
 
 describe('EDID Parser - ACD Test Data', () => {
-  it('parses the Samsung S95C despite its underreported extension count', () => {
+  it('parses the three Samsung S95C extensions advertised by its HDMI Forum override', () => {
     const parsed = parseEdid(SAMSUNG_S95C_BYTES, { keepRawBytes: true });
 
     expect(parsed.bytes.byteLength).toBe(512);
@@ -139,11 +139,9 @@ describe('EDID Parser - ACD Test Data', () => {
       ],
     });
 
-    expect(parsed.warnings).toHaveLength(1);
-    expect(parsed.warnings[0]).toMatchObject<PartialDeep<ParsedEdidWarning>>({
-      code: 'extension_count_mismatch',
-      detail: { expected: 1, actual: 3 },
-    });
+    expect(parsed.expectedExtensionCount).toBe(1);
+    expect(parsed.extensions).toHaveLength(3);
+    expect(parsed.warnings).toEqual([]);
   });
 
   it('should parse "Apple Thunderbolt 27in" EDID data', () => {

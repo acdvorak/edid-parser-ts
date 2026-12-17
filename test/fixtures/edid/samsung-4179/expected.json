@@ -1,0 +1,192 @@
+{
+  "fixtureId": "samsung-4179",
+  "historical": {
+    "bytesSha256": "895ae742f0cb3617afab5532c88e46c58aec50ef5c0254823afa4136a0ade460",
+    "reportSha256": "ae699fa250ae26c07af813bd6791fb0b11751b5e37053dbcdc3e40203003cbbf",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16761,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [243, 740],
+          "blue": [143, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "ATNA562P02-0 " }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.999583,
+            "pixelClockKHz": 287710
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 244
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 158,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI BA-41-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344, "height": 194 },
+              "nativeResolution": { "width": 2560, "height": 1440 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1073088,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 116,
+                  "maxFrameAverageLuminanceCode": 96,
+                  "minLuminanceCode": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "895ae742f0cb3617afab5532c88e46c58aec50ef5c0254823afa4136a0ade460",
+    "reportSha256": "e1881a3b82d5934ee9c042756cb6c5dd0c974b616217d85610042334dbc3c697",
+    "values": {
+      "base": {
+        "vendorId": "SDC",
+        "productCode": 16761,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2022 },
+        "imageSizeMm": { "width": 340, "height": 190 },
+        "chromaticity": {
+          "red": [696, 328],
+          "green": [243, 740],
+          "blue": [143, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "text", "text": "ATNA562P02-0 " }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.999583,
+            "pixelClockKHz": 287710
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 244
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 158,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI BA-41-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 344, "height": 194 },
+              "nativeResolution": { "width": 2560, "height": 1440 },
+              "nativeColorDepth": 8
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 2560,
+                  "height": 1440,
+                  "interlaced": false,
+                  "frameRateHz": 240,
+                  "pixelClockKHz": 1073088,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 116,
+                  "maxFrameAverageLuminanceCode": 96,
+                  "minLuminanceCode": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

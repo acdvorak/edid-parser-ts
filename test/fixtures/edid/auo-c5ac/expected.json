@@ -1,0 +1,249 @@
+{
+  "fixtureId": "auo-c5ac",
+  "historical": {
+    "bytesSha256": "ed92d3d2a20d18cc8943bd25b6d468e09b27190c87fde31f7ff8a1545b75bb3c",
+    "reportSha256": "998b73c6f49862087788e09b594a2b8ae7270e9b606fdd037ef93d0dae25d508",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 50604,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 33 },
+        "imageSizeMm": { "width": 390, "height": 240 },
+        "chromaticity": {
+          "red": [711, 310],
+          "green": [255, 738],
+          "blue": [153, 48],
+          "white": [327, 349]
+        },
+        "textDescriptors": [{ "type": "text", "text": "B180ZAN01.0 " }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2400,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 599040
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 101,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 142,
+              "maxFrameAverageLuminanceCode": 142,
+              "minLuminanceCode": 17
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 254,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2400,
+                  "interlaced": false,
+                  "frameRateHz": 120.0001,
+                  "pixelClockKHz": 1198081,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 50,
+                  "maxRefreshHz": 120,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 40,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "e20e0d45cbf2b36696244fbf6642f29fb6ed5b73db41ed4b79b89d8ef88298af",
+    "reportSha256": "49ab18c6ba3f725d32dd2ac99ca23bbb15f85d7e5a34e17ad488d5f2accd6682",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 50604,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2023, "week": 33 },
+        "imageSizeMm": { "width": 390, "height": 240 },
+        "chromaticity": {
+          "red": [711, 310],
+          "green": [255, 738],
+          "blue": [153, 48],
+          "white": [327, 349]
+        },
+        "textDescriptors": [{ "type": "text", "text": "B180ZAN01.0 " }],
+        "detailedTimings": [
+          {
+            "width": 3840,
+            "height": 2400,
+            "interlaced": false,
+            "frameRateHz": 60,
+            "pixelClockKHz": 599040
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 2
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 101,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 142,
+              "maxFrameAverageLuminanceCode": 142,
+              "minLuminanceCode": 17
+            }
+          ],
+          "detailedTimings": []
+        },
+        {
+          "kind": "displayid",
+          "index": 2,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 254,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3840,
+                  "height": 2400,
+                  "interlaced": false,
+                  "frameRateHz": 120.0001,
+                  "pixelClockKHz": 1198081,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 50,
+                  "maxRefreshHz": 120,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 40,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

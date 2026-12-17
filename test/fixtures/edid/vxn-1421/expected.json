@@ -1,0 +1,192 @@
+{
+  "fixtureId": "vxn-1421",
+  "historical": {
+    "bytesSha256": "7a3550c66c1f8357d0e77051728c7bd6f90818e2c377672603ca3d16dd35d3c7",
+    "reportSha256": "8152a77d1be2e4b5cf4447733041722080c8c0142bd54d70d8b70ea83f22ac34",
+    "values": {
+      "base": {
+        "vendorId": "VXN",
+        "productCode": 5153,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 18 },
+        "imageSizeMm": { "width": 300, "height": 200 },
+        "chromaticity": {
+          "red": [697, 327],
+          "green": [246, 732],
+          "blue": [138, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "VisN236HUZ15" },
+          { "type": "text", "text": null }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 84-8A-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 300, "height": 200 },
+              "nativeResolution": { "width": 3120, "height": 2080 },
+              "nativeColorDepth": 12
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3120,
+                  "height": 2080,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 842400,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "colorimetry",
+                  "standards": ["xvYCC709", "opRGB", "BT2020cYCC", "BT2020YCC"]
+                },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 139,
+                  "maxFrameAverageLuminanceCode": 128,
+                  "minLuminanceCode": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Base text descriptor 2 was redacted from the archive values.",
+      "Extension reports beyond the first exact payload copy were dropped.",
+      "DisplayID block 1 inner checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "921aa48b9a6978daa57efd2dd0274d5d2ee302088833d3fc761a3b26083098d7",
+    "reportSha256": "afd35a1c60580bd74634e894774cc8f51cbfb098719e6cf237bf08141c66c702",
+    "values": {
+      "base": {
+        "vendorId": "VXN",
+        "productCode": 5153,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 18 },
+        "imageSizeMm": { "width": 300, "height": 200 },
+        "chromaticity": {
+          "red": [697, 327],
+          "green": [246, 732],
+          "blue": [138, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "VisN236HUZ15" },
+          { "type": "text", "text": "TEST-PANEL" }
+        ],
+        "detailedTimings": [],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 23
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 230,
+          "dataBlocks": [
+            {
+              "kind": "other",
+              "title": "Product Identification Data Block (0x20), OUI 84-8A-59"
+            },
+            {
+              "kind": "params",
+              "imageSizeMm": { "width": 300, "height": 200 },
+              "nativeResolution": { "width": 3120, "height": 2080 },
+              "nativeColorDepth": 10
+            },
+            {
+              "kind": "other",
+              "title": "Display Interface Features Data Block"
+            },
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3120,
+                  "height": 2080,
+                  "interlaced": false,
+                  "frameRateHz": 120,
+                  "pixelClockKHz": 842400,
+                  "label": "DTD",
+                  "preferred": true
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                {
+                  "kind": "colorimetry",
+                  "standards": ["xvYCC709", "opRGB", "BT2020cYCC", "BT2020YCC"]
+                },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 139,
+                  "maxFrameAverageLuminanceCode": 128,
+                  "minLuminanceCode": 7
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

@@ -1,0 +1,175 @@
+{
+  "fixtureId": "cso-1311",
+  "historical": {
+    "bytesSha256": "2850300dcde4d72396591e8855868a1051c68a2ddf613e66eb72a0577e96412e",
+    "reportSha256": "ee44d87ffde2fcd9868a7d57ca1f83f9d91cdc6c1dad81002fb8d1faf0721603",
+    "values": {
+      "base": {
+        "vendorId": "CSO",
+        "productCode": 4881,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [663, 338],
+          "green": [307, 617],
+          "blue": [152, 59],
+          "white": [320, 336]
+        },
+        "textDescriptors": [{ "type": "text", "text": "MND307DA1-9" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.000587,
+            "pixelClockKHz": 408820
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 90.000881,
+            "pixelClockKHz": 408820
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 117
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 254,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 96,
+              "maxFrameAverageLuminanceCode": 96,
+              "minLuminanceCode": 40
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "f10f63c43bb0ba58f4b2d6d5aeca73ec2cbfb78c58deecf70aa6e50d35ce0fa1",
+    "reportSha256": "98bc8cd3491557fa9b1a883672f913208a34d26ea88841f0dd8fdc3e58068a6f",
+    "values": {
+      "base": {
+        "vendorId": "CSO",
+        "productCode": 4881,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2021 },
+        "imageSizeMm": { "width": 290, "height": 180 },
+        "chromaticity": {
+          "red": [663, 338],
+          "green": [307, 617],
+          "blue": [152, 59],
+          "white": [320, 336]
+        },
+        "textDescriptors": [{ "type": "text", "text": "MND307DA1-9" }],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 60.000587,
+            "pixelClockKHz": 408820
+          },
+          {
+            "width": 2560,
+            "height": 1600,
+            "interlaced": false,
+            "frameRateHz": 90.000881,
+            "pixelClockKHz": 408820
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 117
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 254,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "hdr",
+              "eotfs": ["Traditional gamma - SDR luminance range"],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 96,
+              "maxFrameAverageLuminanceCode": 96,
+              "minLuminanceCode": 40
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            },
+            {
+              "kind": "other",
+              "title": "Unknown CTA-861 Data Block (tag 0x00, length 0)"
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

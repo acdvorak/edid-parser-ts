@@ -1,0 +1,289 @@
+{
+  "fixtureId": "auo-c4b5",
+  "historical": {
+    "bytesSha256": "206f2c9be3d814157115066df6bc503871deaa3a6c8f2181cf35f7baed650159",
+    "reportSha256": "0413ccfc5d538fe4056f5a443c8b09f11a3007b7eada4b760658ce4f934cc8d3",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 50357,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 25 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [694, 327],
+          "green": [270, 698],
+          "blue": [154, 63],
+          "white": [321, 336]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "AUO" },
+          { "type": "name", "text": "B160QAN04.U " }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3200,
+            "height": 2000,
+            "interlaced": false,
+            "frameRateHz": 60.000165,
+            "pixelClockKHz": 437070
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 88,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3200,
+                  "height": 2000,
+                  "interlaced": false,
+                  "frameRateHz": 165.00011,
+                  "pixelClockKHz": 1201940,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 165,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "Traditional gamma - HDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 107,
+                  "maxFrameAverageLuminanceCode": 107,
+                  "minLuminanceCode": 71
+                },
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 117,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 107,
+              "maxFrameAverageLuminanceCode": 107,
+              "minLuminanceCode": 71
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "d1c811a61004672f182000764e716a26b0984e275af2f71c377b22d941eb1517",
+    "reportSha256": "105b355cbf3961643cadb79b4caf84a9599861cd18585f637fc96a86dddc649c",
+    "values": {
+      "base": {
+        "vendorId": "AUO",
+        "productCode": 50357,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2024, "week": 25 },
+        "imageSizeMm": { "width": 340, "height": 220 },
+        "chromaticity": {
+          "red": [694, 327],
+          "green": [270, 698],
+          "blue": [154, 63],
+          "white": [321, 336]
+        },
+        "textDescriptors": [
+          { "type": "text", "text": "AUO" },
+          { "type": "name", "text": "B160QAN04.U " }
+        ],
+        "detailedTimings": [
+          {
+            "width": 3200,
+            "height": 2000,
+            "interlaced": false,
+            "frameRateHz": 60.000165,
+            "pixelClockKHz": 437070
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 2,
+        "checksum": 57
+      },
+      "extensions": [
+        {
+          "kind": "displayid",
+          "index": 1,
+          "checksum": 144,
+          "version": 2,
+          "revision": 0,
+          "extensionCount": 0,
+          "innerChecksum": 88,
+          "dataBlocks": [
+            {
+              "kind": "timing",
+              "timingType": 7,
+              "timings": [
+                {
+                  "width": 3200,
+                  "height": 2000,
+                  "interlaced": false,
+                  "frameRateHz": 165.00011,
+                  "pixelClockKHz": 1201940,
+                  "label": "DTD",
+                  "preferred": false
+                }
+              ]
+            },
+            {
+              "kind": "other",
+              "title": "Dynamic Video Timing Range Limits Data Block"
+            },
+            {
+              "kind": "adaptiveSync",
+              "descriptors": [
+                {
+                  "index": 1,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 60,
+                  "maxRefreshHz": 165,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                },
+                {
+                  "index": 2,
+                  "nativePanelRange": true,
+                  "minRefreshHz": 48,
+                  "maxRefreshHz": 60,
+                  "maxDurationIncreaseMs": 0,
+                  "maxDurationDecreaseMs": 0
+                }
+              ]
+            },
+            {
+              "kind": "embeddedCta",
+              "dataBlocks": [
+                { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+                {
+                  "kind": "hdr",
+                  "eotfs": [
+                    "Traditional gamma - SDR luminance range",
+                    "Traditional gamma - HDR luminance range",
+                    "SMPTE ST2084"
+                  ],
+                  "staticMetadataTypes": [1],
+                  "maxLuminanceCode": 107,
+                  "maxFrameAverageLuminanceCode": 107,
+                  "minLuminanceCode": 71
+                },
+                {
+                  "kind": "other",
+                  "title": "Vendor-Specific Data Block (AMD), OUI 00-00-1A"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 117,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            { "kind": "colorimetry", "standards": ["BT2020RGB"] },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "SMPTE ST2084"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 107,
+              "maxFrameAverageLuminanceCode": 107,
+              "minLuminanceCode": 71
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 2,
+    "effectiveExtensions": 2,
+    "physicallyPresentExtensions": 2
+  }
+}

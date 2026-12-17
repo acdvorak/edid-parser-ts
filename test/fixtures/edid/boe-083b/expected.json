@@ -1,0 +1,179 @@
+{
+  "fixtureId": "boe-083b",
+  "historical": {
+    "bytesSha256": "d80e715cf1e587832da0e978d82e97fea067f77261be2b55bd53802cf1c8c935",
+    "reportSha256": "3c1ce6f9c5326ff02eff7a397fee40977654901053002a0cd2c16939435beda2",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2107,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2018, "week": 1 },
+        "imageSizeMm": { "width": 480, "height": 270 },
+        "chromaticity": {
+          "red": [655, 337],
+          "green": [307, 614],
+          "blue": [153, 61],
+          "white": [320, 336]
+        },
+        "textDescriptors": [{ "type": "name", "text": "BOE083B" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 143.999225,
+            "pixelClockKHz": 342050
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 229
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 28,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC709",
+                "opRGB",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0",
+                "Reserved Gamut Boundary Description Metadata Profile P1",
+                "Reserved Gamut Boundary Description Metadata Profile P2",
+                "Reserved Gamut Boundary Description Metadata Profile P3",
+                "ST2113RGB"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 117,
+              "maxFrameAverageLuminanceCode": 117,
+              "minLuminanceCode": 40
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "abdda0766a7912dda24c654560a38703d69ae32b3f2407c3bb99cd7e70ef7cb0",
+    "reportSha256": "189af1ef5d4a46d2198a983ae4e5c1680e1480f9560d366dfed9c5c1aac942cb",
+    "values": {
+      "base": {
+        "vendorId": "BOE",
+        "productCode": 2107,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2018, "week": 1 },
+        "imageSizeMm": { "width": 480, "height": 270 },
+        "chromaticity": {
+          "red": [655, 337],
+          "green": [307, 614],
+          "blue": [153, 61],
+          "white": [320, 336]
+        },
+        "textDescriptors": [{ "type": "name", "text": "BOE083B" }],
+        "detailedTimings": [
+          {
+            "width": 1920,
+            "height": 1080,
+            "interlaced": false,
+            "frameRateHz": 143.999225,
+            "pixelClockKHz": 342050
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 229
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 28,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": false,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "colorimetry",
+              "standards": [
+                "xvYCC709",
+                "opRGB",
+                "BT2020cYCC",
+                "BT2020YCC",
+                "BT2020RGB",
+                "Gamut Boundary Description Metadata Profile P0",
+                "Reserved F41",
+                "Reserved F42",
+                "Reserved F43",
+                "ST2113RGB"
+              ]
+            },
+            {
+              "kind": "hdr",
+              "eotfs": [
+                "Traditional gamma - SDR luminance range",
+                "Traditional gamma - HDR luminance range",
+                "SMPTE ST2084",
+                "Hybrid Log-Gamma"
+              ],
+              "staticMetadataTypes": [1],
+              "maxLuminanceCode": 117,
+              "maxFrameAverageLuminanceCode": 117,
+              "minLuminanceCode": 40
+            },
+            { "kind": "other", "title": "Video Capability Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (Dolby), OUI 00-D0-46"
+            }
+          ],
+          "detailedTimings": []
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

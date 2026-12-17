@@ -1,0 +1,98 @@
+{
+  "fixtureId": "achieva-049b",
+  "historical": {
+    "bytesSha256": "dc398fc81434f9b7a5c97971d96725b47764df6f6c56091006f06413ed793c22",
+    "reportSha256": "c23e7983e465702ff35e42a4e2d6442acc90b1f6ed8de98012dfb0d7829236b7",
+    "values": {
+      "base": {
+        "vendorId": "ACB",
+        "productCode": 1179,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2011, "week": 40 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [669, 342],
+          "green": [307, 635],
+          "blue": [150, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "QHD270" },
+          { "type": "name", "text": "" },
+          { "type": "name", "text": "" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 125
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 255,
+          "title": "Manufacturer-Specific Extension Block"
+        }
+      ]
+    }
+  },
+  "current": {
+    "bytesSha256": "dc398fc81434f9b7a5c97971d96725b47764df6f6c56091006f06413ed793c22",
+    "reportSha256": "c23e7983e465702ff35e42a4e2d6442acc90b1f6ed8de98012dfb0d7829236b7",
+    "values": {
+      "base": {
+        "vendorId": "ACB",
+        "productCode": 1179,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2011, "week": 40 },
+        "imageSizeMm": { "width": 600, "height": 340 },
+        "chromaticity": {
+          "red": [669, 342],
+          "green": [307, 635],
+          "blue": [150, 51],
+          "white": [320, 337]
+        },
+        "textDescriptors": [
+          { "type": "name", "text": "QHD270" },
+          { "type": "name", "text": "" },
+          { "type": "name", "text": "" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 2560,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 59.95055,
+            "pixelClockKHz": 241500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 125
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 255,
+          "title": "Manufacturer-Specific Extension Block"
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

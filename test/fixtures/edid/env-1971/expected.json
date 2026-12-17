@@ -1,0 +1,223 @@
+{
+  "fixtureId": "env-1971",
+  "historical": {
+    "bytesSha256": "f9d0dcda6cc24fb531d97f393c1c15a75dcb362ee8f65bdec8866f3fdf648603",
+    "reportSha256": "8168e29ec8e9526879f997eb8bbda32b0858badde535059eec7e1e86042092dd",
+    "values": {
+      "base": {
+        "vendorId": "ENV",
+        "productCode": 6513,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2010 },
+        "imageSizeMm": { "width": 410, "height": 230 },
+        "chromaticity": {
+          "red": [651, 355],
+          "green": [331, 624],
+          "blue": [156, 63],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LCD1971w" }],
+        "detailedTimings": [
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.789541,
+            "pixelClockKHz": 85500
+          },
+          {
+            "width": 1360,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.015162,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 400,
+            "interlaced": false,
+            "frameRateHz": 70,
+            "pixelClockKHz": 23352
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 70.069359,
+            "pixelClockKHz": 75000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 112
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 212,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "184846ba2391f03d7c965239047d030500ddd99244882ed46e0fd5439af2dd1c",
+    "reportSha256": "f9a5543a32e402eccc195ea1b2664e2e7a380f38a397e2f1f15b81ed994f7be8",
+    "values": {
+      "base": {
+        "vendorId": "ENV",
+        "productCode": 6513,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2010 },
+        "imageSizeMm": { "width": 410, "height": 230 },
+        "chromaticity": {
+          "red": [651, 355],
+          "green": [331, 624],
+          "blue": [156, 63],
+          "white": [321, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "LCD1971w" }],
+        "detailedTimings": [
+          {
+            "width": 1366,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 59.789541,
+            "pixelClockKHz": 85500
+          },
+          {
+            "width": 1360,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.015162,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 640,
+            "height": 400,
+            "interlaced": false,
+            "frameRateHz": 70,
+            "pixelClockKHz": 23352
+          },
+          {
+            "width": 1024,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 70.069359,
+            "pixelClockKHz": 75000
+          }
+        ],
+        "declaredExtensions": 1,
+        "checksum": 112
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 212,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}

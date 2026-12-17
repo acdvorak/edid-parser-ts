@@ -333,9 +333,9 @@ export interface ProductInfo {
    */
   unspecifiedStrings?: string[];
 
-  /** Manufacturing week number (1-54), when provided. */
+  /** Manufacturing week (1–54 for EDID 1.4, 1–53 earlier), when provided. */
   manufactureWeek?: number;
 
-  /** Manufacturing year or model year from the base block. */
+  /** Manufacturing year or model year from the base block, when plausible. */
   manufactureYear?: number;
 }

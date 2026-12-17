@@ -1,0 +1,422 @@
+{
+  "fixtureId": "del-4020",
+  "historical": {
+    "bytesSha256": "e000fab2e6954d6f6166730aa7eb57168a45d9db236f8f1c4717977afacd6227",
+    "reportSha256": "ce161db537f766ffdef362f7fdd04c373283dc61bc637a423fa4d8cedb38c494",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 16416,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2007, "week": 45 },
+        "imageSizeMm": { "width": 380, "height": 300 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL 1907FPV" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ]
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 215,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 153,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "other",
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "index": 4,
+          "kind": "other",
+          "checksum": 215,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 5,
+          "checksum": 153,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Base checksum byte changed during serial redaction.",
+      "Extension block 3 checksum byte changed during identifier redaction."
+    ]
+  },
+  "current": {
+    "bytesSha256": "64a502343af57e0b08a6843bfed25d1ed38f8248a29a1962f8bb800455f152dc",
+    "reportSha256": "c7452ed06c7d79231d5289450c71321379152825fe941b1d05b909c8aab58b54",
+    "values": {
+      "base": {
+        "vendorId": "DEL",
+        "productCode": 16416,
+        "version": 1,
+        "revision": 3,
+        "date": { "kind": "manufacture", "year": 2007, "week": 45 },
+        "imageSizeMm": { "width": 380, "height": 300 },
+        "chromaticity": {
+          "red": [655, 338],
+          "green": [307, 614],
+          "blue": [154, 61],
+          "white": [321, 337]
+        },
+        "textDescriptors": [
+          { "type": "serial", "text": null },
+          { "type": "name", "text": "DELL 1907FPV" }
+        ],
+        "detailedTimings": [
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "standardTimings": [
+          {
+            "width": 1152,
+            "height": 864,
+            "interlaced": false,
+            "frameRateHz": 75,
+            "pixelClockKHz": 108000
+          },
+          {
+            "width": 1280,
+            "height": 1024,
+            "interlaced": false,
+            "frameRateHz": 60.01974,
+            "pixelClockKHz": 108000
+          }
+        ],
+        "checksum": 204
+      },
+      "extensions": [
+        {
+          "index": 1,
+          "kind": "other",
+          "checksum": 215,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 2,
+          "checksum": 153,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "kind": "other",
+          "checksum": 204,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "index": 4,
+          "kind": "other",
+          "checksum": 215,
+          "title": "Unknown EDID Extension Block 0x00"
+        },
+        {
+          "kind": "cta",
+          "index": 5,
+          "checksum": 153,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": false,
+            "ycbcr422": false,
+            "nativeDetailedModes": 0
+          },
+          "dataBlocks": [
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 1, "native": false },
+                { "vic": 2, "native": false }
+              ]
+            },
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            }
+          ],
+          "detailedTimings": [
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            },
+            {
+              "width": 2160,
+              "height": 1200,
+              "interlaced": false,
+              "frameRateHz": 89.527296,
+              "pixelClockKHz": 297000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 5
+  }
+}

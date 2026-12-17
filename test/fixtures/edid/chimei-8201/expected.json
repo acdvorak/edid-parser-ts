@@ -1,0 +1,74 @@
+{
+  "fixtureId": "chimei-8201",
+  "historical": {
+    "bytesSha256": "cbaf33fba2842b669adcca0b8b222aac18466ca2933416fe0f41ebb58f7e2688",
+    "reportSha256": "f8f38185198e20ce563c16c8a497320894794527f99cc05492b56b3ae4acd281",
+    "values": {
+      "base": {
+        "vendorId": "CMN",
+        "productCode": 33281,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2016, "week": 47 },
+        "imageSizeMm": { "width": 280, "height": 180 },
+        "chromaticity": {
+          "red": [689, 329],
+          "green": [292, 655],
+          "blue": [155, 61],
+          "white": [304, 324]
+        },
+        "textDescriptors": [{ "type": "name", "text": "P130ZDZ-EF1" }],
+        "detailedTimings": [
+          {
+            "width": 2160,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60.001165,
+            "pixelClockKHz": 206020
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 123
+      },
+      "extensions": []
+    }
+  },
+  "current": {
+    "bytesSha256": "cbaf33fba2842b669adcca0b8b222aac18466ca2933416fe0f41ebb58f7e2688",
+    "reportSha256": "f8f38185198e20ce563c16c8a497320894794527f99cc05492b56b3ae4acd281",
+    "values": {
+      "base": {
+        "vendorId": "CMN",
+        "productCode": 33281,
+        "version": 1,
+        "revision": 4,
+        "date": { "kind": "manufacture", "year": 2016, "week": 47 },
+        "imageSizeMm": { "width": 280, "height": 180 },
+        "chromaticity": {
+          "red": [689, 329],
+          "green": [292, 655],
+          "blue": [155, 61],
+          "white": [304, 324]
+        },
+        "textDescriptors": [{ "type": "name", "text": "P130ZDZ-EF1" }],
+        "detailedTimings": [
+          {
+            "width": 2160,
+            "height": 1440,
+            "interlaced": false,
+            "frameRateHz": 60.001165,
+            "pixelClockKHz": 206020
+          }
+        ],
+        "standardTimings": [],
+        "checksum": 123
+      },
+      "extensions": []
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 0,
+    "effectiveExtensions": 0,
+    "physicallyPresentExtensions": 0
+  }
+}

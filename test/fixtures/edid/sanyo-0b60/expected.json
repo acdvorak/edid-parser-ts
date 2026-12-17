@@ -1,0 +1,193 @@
+{
+  "fixtureId": "sanyo-0b60",
+  "historical": {
+    "bytesSha256": "4a9c4734d9dfce6221c4562400f838cf7593174a4c1e6908ba9e53dba76eac76",
+    "reportSha256": "529d22592de0222c9d114d9971f84ad99c4bf6acc8c3c440a2c53d98bff9b1fe",
+    "values": {
+      "base": {
+        "vendorId": "SAN",
+        "productCode": 2912,
+        "version": 1,
+        "revision": 2,
+        "date": { "kind": "manufacture", "year": 2008 },
+        "imageSizeMm": { "width": 400, "height": 250 },
+        "chromaticity": {
+          "red": [666, 348],
+          "green": [297, 625],
+          "blue": [154, 72],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "SANYO LCD" }],
+        "detailedTimings": [
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1360,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.015162,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 213
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 24,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    },
+    "omissions": [
+      "Extension reports beyond the first exact payload copy were dropped."
+    ]
+  },
+  "current": {
+    "bytesSha256": "793081b321a3006c0f153727c8bc680eb934ce0f8f005f99383da5b2460941e4",
+    "reportSha256": "d01470be68eec5b999443e65338ddd23f39d534a75a582ecaee515a5a7cacd5c",
+    "values": {
+      "base": {
+        "vendorId": "SAN",
+        "productCode": 2912,
+        "version": 1,
+        "revision": 2,
+        "date": { "kind": "manufacture", "year": 2008 },
+        "imageSizeMm": { "width": 400, "height": 250 },
+        "chromaticity": {
+          "red": [666, 348],
+          "green": [297, 625],
+          "blue": [154, 72],
+          "white": [320, 337]
+        },
+        "textDescriptors": [{ "type": "name", "text": "SANYO LCD" }],
+        "detailedTimings": [
+          {
+            "width": 1440,
+            "height": 900,
+            "interlaced": false,
+            "frameRateHz": 59.887445,
+            "pixelClockKHz": 106500
+          },
+          {
+            "width": 1360,
+            "height": 768,
+            "interlaced": false,
+            "frameRateHz": 60.015162,
+            "pixelClockKHz": 85500
+          }
+        ],
+        "standardTimings": [],
+        "declaredExtensions": 1,
+        "checksum": 213
+      },
+      "extensions": [
+        {
+          "kind": "cta",
+          "index": 1,
+          "checksum": 24,
+          "revision": 3,
+          "flags": {
+            "underscan": false,
+            "basicAudio": true,
+            "ycbcr444": true,
+            "ycbcr422": true,
+            "nativeDetailedModes": 1
+          },
+          "dataBlocks": [
+            {
+              "kind": "audio",
+              "descriptors": [
+                {
+                  "codec": "Linear PCM",
+                  "maxChannels": 2,
+                  "sampleRatesKHz": [48, 44.1, 32],
+                  "sampleSizesBits": [24, 20, 16]
+                }
+              ]
+            },
+            { "kind": "other", "title": "Speaker Allocation Data Block" },
+            {
+              "kind": "other",
+              "title": "Vendor-Specific Data Block (HDMI), OUI 00-0C-03"
+            },
+            {
+              "kind": "video",
+              "descriptors": [
+                { "vic": 16, "native": false },
+                { "vic": 4, "native": false },
+                { "vic": 3, "native": false }
+              ]
+            },
+            { "kind": "other", "title": "Video Capability Data Block" }
+          ],
+          "detailedTimings": [
+            {
+              "width": 720,
+              "height": 480,
+              "interlaced": false,
+              "frameRateHz": 59.94006,
+              "pixelClockKHz": 27000
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "structure": {
+    "baseDeclaredExtensions": 1,
+    "effectiveExtensions": 1,
+    "physicallyPresentExtensions": 1
+  }
+}
